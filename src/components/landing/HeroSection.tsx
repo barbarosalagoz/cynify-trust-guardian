@@ -1,4 +1,4 @@
-import { Shield, ArrowRight, Lock, FileCheck } from "lucide-react";
+import { ArrowRight, Lock, FileCheck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 

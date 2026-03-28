@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Shield, Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
+import cynifyLogo from "@/assets/cynify-logo.png";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -16,8 +17,7 @@ const LoginPage = () => {
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-cynify-teal blur-3xl" />
         </div>
         <div className="relative text-center max-w-md">
-          <Shield className="h-16 w-16 text-cynify-teal mx-auto mb-6" />
-          <h1 className="font-display text-3xl font-bold text-primary-foreground mb-4">Patient Data Trust</h1>
+          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-16 mx-auto mb-8 brightness-0 invert" />
           <p className="text-primary-foreground/60 text-lg">
             Secure patient document workflows, structured consent collection, and audit-ready evidence — all in one platform.
           </p>
@@ -27,9 +27,8 @@ const LoginPage = () => {
       {/* Right panel */}
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
-          <div className="flex items-center gap-2 mb-8 lg:hidden">
-            <Shield className="h-7 w-7 text-primary" />
-            <span className="font-display text-xl font-bold">Cynify</span>
+          <div className="mb-8 lg:hidden">
+            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-10" />
           </div>
           <h2 className="font-display text-2xl font-bold text-foreground mb-1">Welcome back</h2>
           <p className="text-sm text-muted-foreground mb-8">Sign in to your workspace</p>
