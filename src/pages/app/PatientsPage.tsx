@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Plus, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
 
 const statusColors: Record<string, string> = {
   draft: "bg-muted text-muted-foreground",
@@ -15,14 +16,24 @@ const statusColors: Record<string, string> = {
   archived: "bg-muted text-muted-foreground",
 };
 
+const statusLabels: Record<string, string> = {
+  draft: "Draft",
+  sent: "Sent",
+  partially_completed: "In Progress",
+  completed: "Completed",
+  under_review: "Under Review",
+  approved: "Approved",
+  archived: "Archived",
+};
+
 const PatientsPage = () => (
   <div className="space-y-6">
     <div className="flex items-center justify-between">
       <div>
-        <h1 className="font-display text-2xl font-bold text-foreground">Patients & Intake</h1>
-        <p className="text-sm text-muted-foreground mt-1">Manage patient intake requests and track submissions</p>
+        <h1 className="font-display text-2xl font-bold text-foreground">Patients</h1>
+        <p className="text-sm text-muted-foreground mt-1">Manage patient records and track intake progress</p>
       </div>
-      <Button><Plus className="h-4 w-4 mr-2" /> New Intake</Button>
+      <Button><Plus className="h-4 w-4 mr-2" /> Add Patient</Button>
     </div>
     <div className="max-w-sm">
       <div className="relative">
@@ -45,12 +56,16 @@ const PatientsPage = () => (
         </thead>
         <tbody>
           {patients.map((p) => (
-            <tr key={p.id} className="border-b last:border-b-0 hover:bg-muted/30 transition-colors">
-              <td className="p-3 font-mono text-xs text-muted-foreground">{p.id}</td>
-              <td className="p-3 font-medium text-foreground">{p.name}</td>
+            <tr key={p.id} className="border-b last:border-b-0 hover:bg-muted/30 transition-colors cursor-pointer">
+              <td className="p-3 font-mono text-xs text-muted-foreground">
+                <Link to={`/app/patients/${p.id}`} className="hover:text-primary">{p.id}</Link>
+              </td>
+              <td className="p-3 font-medium text-foreground">
+                <Link to={`/app/patients/${p.id}`} className="hover:text-primary hover:underline">{p.name}</Link>
+              </td>
               <td className="p-3 text-muted-foreground">{p.country}</td>
               <td className="p-3 text-muted-foreground">{p.service}</td>
-              <td className="p-3"><Badge variant="outline" className={statusColors[p.status]}>{p.status.replace("_", " ")}</Badge></td>
+              <td className="p-3"><Badge variant="outline" className={statusColors[p.status]}>{statusLabels[p.status] || p.status}</Badge></td>
               <td className="p-3 w-32"><Progress value={p.intake} className="h-1.5" /></td>
               <td className="p-3 text-muted-foreground">{p.documents}</td>
             </tr>

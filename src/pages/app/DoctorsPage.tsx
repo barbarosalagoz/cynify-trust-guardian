@@ -2,6 +2,7 @@ import { doctors } from "@/data/demoData";
 import { Stethoscope, Star, Mail, Briefcase } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const statusColors: Record<string, string> = {
   active: "bg-cynify-success/10 text-cynify-success border-cynify-success/20",
@@ -21,7 +22,7 @@ const DoctorsPage = () => (
 
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
       {doctors.map((d) => (
-        <div key={d.id} className="card-elevated p-5">
+        <Link key={d.id} to={`/app/doctors/${d.id}`} className="card-elevated p-5 block hover:border-primary/30 transition-colors">
           <div className="flex items-start gap-3 mb-3">
             <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
               <Stethoscope className="h-5 w-5 text-primary" />
@@ -42,7 +43,7 @@ const DoctorsPage = () => (
             </span>
             <span className="text-xs text-muted-foreground">{d.casesCompleted} cases completed</span>
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   </div>

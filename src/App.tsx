@@ -13,8 +13,11 @@ import DashboardPage from "./pages/app/DashboardPage";
 import CompaniesPage from "./pages/app/CompaniesPage";
 import HospitalsPage from "./pages/app/HospitalsPage";
 import DoctorsPage from "./pages/app/DoctorsPage";
+import DoctorDetailPage from "./pages/app/DoctorDetailPage";
 import PatientsPage from "./pages/app/PatientsPage";
+import PatientDetailPage from "./pages/app/PatientDetailPage";
 import CasesPage from "./pages/app/CasesPage";
+import CaseDetailPage from "./pages/app/CaseDetailPage";
 import StatusUpdatesPage from "./pages/app/StatusUpdatesPage";
 import DocumentsPage from "./pages/app/DocumentsPage";
 import ConsentsPage from "./pages/app/ConsentsPage";
@@ -47,8 +50,11 @@ const App = () => (
             <Route path="companies" element={<CompaniesPage />} />
             <Route path="hospitals" element={<HospitalsPage />} />
             <Route path="doctors" element={<DoctorsPage />} />
+            <Route path="doctors/:id" element={<DoctorDetailPage />} />
             <Route path="patients" element={<PatientsPage />} />
+            <Route path="patients/:id" element={<PatientDetailPage />} />
             <Route path="cases" element={<CasesPage />} />
+            <Route path="cases/:id" element={<CaseDetailPage />} />
             <Route path="status-updates" element={<StatusUpdatesPage />} />
             <Route path="documents" element={<DocumentsPage />} />
             <Route path="consents" element={<ConsentsPage />} />

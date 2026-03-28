@@ -1,7 +1,6 @@
-import { Settings as SettingsIcon, Building, Globe, Palette, CreditCard, Shield, Bell } from "lucide-react";
+import { Building, CreditCard, Shield, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 
 const SettingsPage = () => (
   <div className="space-y-6 max-w-3xl">
@@ -32,8 +31,29 @@ const SettingsPage = () => (
         <h3 className="font-display font-semibold text-foreground">Subscription</h3>
       </div>
       <div className="flex items-center gap-3">
-        <Badge className="bg-primary/10 text-primary border-primary/20">Professional Plan</Badge>
+        <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-primary/10 text-primary border-primary/20">Professional Plan</span>
         <span className="text-sm text-muted-foreground">$199/mo · 10 seats · Renews Apr 15, 2025</span>
+      </div>
+    </div>
+
+    <div className="card-elevated p-6">
+      <div className="flex items-center gap-3 mb-4">
+        <Bell className="h-5 w-5 text-primary" />
+        <h3 className="font-display font-semibold text-foreground">Notifications</h3>
+      </div>
+      <div className="space-y-3 text-sm">
+        <div className="flex items-center justify-between">
+          <span className="text-foreground">Email notifications for status changes</span>
+          <span className="text-xs text-cynify-success font-medium">Enabled</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-foreground">Incident alerts</span>
+          <span className="text-xs text-cynify-success font-medium">Enabled</span>
+        </div>
+        <div className="flex items-center justify-between">
+          <span className="text-foreground">Document upload notifications</span>
+          <span className="text-xs text-cynify-success font-medium">Enabled</span>
+        </div>
       </div>
     </div>
 
@@ -45,7 +65,7 @@ const SettingsPage = () => (
       <div className="space-y-3 text-sm">
         <div className="flex items-center justify-between">
           <span className="text-foreground">Two-Factor Authentication</span>
-          <Badge variant="outline" className="bg-cynify-success/10 text-cynify-success border-cynify-success/20">Enabled</Badge>
+          <span className="text-xs text-cynify-success font-medium">Enabled</span>
         </div>
         <div className="flex items-center justify-between">
           <span className="text-foreground">Session Timeout</span>
