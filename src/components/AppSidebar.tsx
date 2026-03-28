@@ -1,7 +1,8 @@
 import {
-  LayoutDashboard, Users, FileText, ClipboardCheck, Clock, AlertTriangle,
-  Building2, Shield, BarChart3, FileQuestion, Rocket, Heart, FileBarChart,
-  UserCog, Settings, ChevronDown,
+  LayoutDashboard, Building2, Hospital, Stethoscope, Users, Briefcase,
+  ArrowRightLeft, FileText, ClipboardCheck, Clock, AlertTriangle,
+  Shield, BarChart3, FileQuestion, Heart, FileBarChart,
+  UserCog, Settings, ChevronDown, Truck,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -11,26 +12,33 @@ import {
 } from "@/components/ui/sidebar";
 import cynifyLogo from "@/assets/cynify-logo.png";
 
-const mainItems = [
+const networkItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
-  { title: "Patients / Intake", url: "/app/patients", icon: Users },
+  { title: "Companies / Partners", url: "/app/companies", icon: Building2 },
+  { title: "Hospitals & Clinics", url: "/app/hospitals", icon: Hospital },
+  { title: "Doctors", url: "/app/doctors", icon: Stethoscope },
+];
+
+const operationsItems = [
+  { title: "Patients", url: "/app/patients", icon: Users },
+  { title: "Cases", url: "/app/cases", icon: Briefcase },
+  { title: "Status Updates", url: "/app/status-updates", icon: ArrowRightLeft },
   { title: "Documents", url: "/app/documents", icon: FileText },
   { title: "Consents", url: "/app/consents", icon: ClipboardCheck },
+];
+
+const complianceItems = [
   { title: "Retention", url: "/app/retention", icon: Clock },
   { title: "Incidents", url: "/app/incidents", icon: AlertTriangle },
-  { title: "Vendors", url: "/app/vendors", icon: Building2 },
+  { title: "Vendors / Third Parties", url: "/app/vendors", icon: Truck },
   { title: "Evidence Center", url: "/app/evidence", icon: Shield },
   { title: "Readiness Score", url: "/app/readiness", icon: BarChart3 },
 ];
 
-const operationsItems = [
+const managementItems = [
   { title: "Assessments", url: "/app/assessments", icon: FileQuestion },
-  { title: "PoC Management", url: "/app/poc", icon: Rocket },
   { title: "Customer Success", url: "/app/success", icon: Heart },
   { title: "Reports", url: "/app/reports", icon: FileBarChart },
-];
-
-const settingsItems = [
   { title: "Team", url: "/app/team", icon: UserCog },
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
@@ -41,15 +49,19 @@ export function AppSidebar() {
   const location = useLocation();
   const isActive = (path: string) => location.pathname === path;
 
-  const renderGroup = (label: string, items: typeof mainItems) => (
+  const renderGroup = (label: string, items: typeof networkItems) => (
     <SidebarGroup>
-      {!collapsed && <SidebarGroupLabel className="text-sidebar-foreground/50 text-[10px] uppercase tracking-widest font-semibold">{label}</SidebarGroupLabel>}
+      {!collapsed && (
+        <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.15em] font-semibold px-3 mb-1">
+          {label}
+        </SidebarGroupLabel>
+      )}
       <SidebarGroupContent>
         <SidebarMenu>
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                <NavLink to={item.url} end className="hover:bg-sidebar-accent" activeClassName="bg-sidebar-accent text-sidebar-primary font-medium">
+                <NavLink to={item.url} end className="hover:bg-sidebar-accent/80 transition-colors" activeClassName="bg-sidebar-accent text-sidebar-primary font-medium">
                   <item.icon className="h-4 w-4 mr-2.5 shrink-0" />
                   {!collapsed && <span className="text-sm">{item.title}</span>}
                 </NavLink>
@@ -63,31 +75,44 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
-      <SidebarHeader className="p-4">
+      {/* Premium brand header */}
+      <SidebarHeader className="px-5 pt-5 pb-4">
         {collapsed ? (
-          <div className="h-8 w-8 rounded-lg bg-sidebar-primary flex items-center justify-center shrink-0">
-            <Shield className="h-4 w-4 text-sidebar-primary-foreground" />
+          <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-sidebar-primary to-accent flex items-center justify-center shrink-0">
+            <Shield className="h-4.5 w-4.5 text-sidebar-primary-foreground" />
           </div>
         ) : (
-          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9 brightness-0 invert" />
+          <div className="flex flex-col">
+            <img
+              src={cynifyLogo}
+              alt="Cynify — Patient Data Trust"
+              className="h-11 w-auto object-contain object-left brightness-0 invert"
+            />
+            <div className="mt-3 px-0.5">
+              <div className="h-px bg-sidebar-border" />
+            </div>
+          </div>
         )}
       </SidebarHeader>
 
       <SidebarContent className="px-2">
-        {renderGroup("Main", mainItems)}
+        {renderGroup("Network", networkItems)}
         {renderGroup("Operations", operationsItems)}
-        {renderGroup("System", settingsItems)}
+        {renderGroup("Security & Compliance", complianceItems)}
+        {renderGroup("Management", managementItems)}
       </SidebarContent>
 
       {!collapsed && (
         <SidebarFooter className="p-4">
-          <div className="flex items-center gap-2.5 p-2 rounded-lg bg-sidebar-accent">
-            <div className="h-8 w-8 rounded-full bg-sidebar-primary/20 flex items-center justify-center text-sidebar-primary text-xs font-bold">AK</div>
+          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-sidebar-accent/60 border border-sidebar-border/50">
+            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
+              AK
+            </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
-              <p className="text-[10px] text-sidebar-foreground/50 truncate">Clinic Admin</p>
+              <p className="text-[10px] text-sidebar-foreground/40 truncate">Organization Owner</p>
             </div>
-            <ChevronDown className="h-3.5 w-3.5 text-sidebar-foreground/50 shrink-0" />
+            <ChevronDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
           </div>
         </SidebarFooter>
       )}
