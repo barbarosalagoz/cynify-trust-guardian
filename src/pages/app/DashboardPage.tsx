@@ -1,27 +1,29 @@
-import { dashboardStats, recentActivity } from "@/data/demoData";
-import { Users, FileText, ClipboardCheck, Clock, AlertTriangle, Shield, Building2, BarChart3, Upload, ArrowUpRight } from "lucide-react";
+import { dashboardStats, recentActivity, cases, caseStatuses } from "@/data/demoData";
+import { Users, Briefcase, Building2, Hospital, FileText, Clock, AlertTriangle, Shield, BarChart3, ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 
 const stats = [
+  { label: "Active Cases", value: dashboardStats.activeCases, icon: Briefcase, color: "text-primary" },
+  { label: "Partner Companies", value: dashboardStats.partnerCompanies, icon: Building2, color: "text-cynify-teal" },
+  { label: "Partner Hospitals", value: dashboardStats.partnerHospitals, icon: Hospital, color: "text-accent" },
   { label: "Total Patients", value: dashboardStats.totalPatients, icon: Users, color: "text-primary" },
-  { label: "New Intake Requests", value: dashboardStats.newIntakeRequests, icon: Upload, color: "text-cynify-teal" },
-  { label: "Awaiting Review", value: dashboardStats.documentsAwaitingReview, icon: FileText, color: "text-cynify-warning" },
-  { label: "Expiring Retention", value: dashboardStats.expiringRetention, icon: Clock, color: "text-destructive" },
+  { label: "Docs Awaiting Review", value: dashboardStats.documentsAwaitingReview, icon: FileText, color: "text-cynify-warning" },
   { label: "Open Incidents", value: dashboardStats.openIncidents, icon: AlertTriangle, color: "text-destructive" },
-  { label: "Active Vendors", value: dashboardStats.vendorsActive, icon: Building2, color: "text-primary" },
 ];
 
 const activityIcons: Record<string, string> = {
-  upload: "text-primary", consent: "text-cynify-teal", intake: "text-cynify-success",
+  upload: "text-primary", consent: "text-cynify-teal", intake: "text-cynify-success", status: "text-accent",
   incident: "text-destructive", retention: "text-cynify-warning", vendor: "text-muted-foreground",
 };
+
+const getStatusLabel = (key: string) => caseStatuses.find((s) => s.key === key)?.label || key;
 
 const DashboardPage = () => (
   <div className="space-y-6">
     <div>
       <h1 className="font-display text-2xl font-bold text-foreground">Dashboard</h1>
-      <p className="text-sm text-muted-foreground mt-1">Istanbul Dental Excellence — Overview</p>
+      <p className="text-sm text-muted-foreground mt-1">Istanbul Dental Excellence — Operational Overview</p>
     </div>
 
     {/* Readiness banner */}
@@ -51,23 +53,19 @@ const DashboardPage = () => (
       ))}
     </div>
 
-    {/* Consent + Activity */}
+    {/* Cases + Activity */}
     <div className="grid lg:grid-cols-2 gap-6">
       <div className="card-elevated p-5">
-        <h3 className="font-display font-semibold text-foreground mb-4">Consent Completion</h3>
+        <h3 className="font-display font-semibold text-foreground mb-4">Recent Cases</h3>
         <div className="space-y-3">
-          {[
-            { name: "GDPR Data Processing", pct: 97 },
-            { name: "Medical Data Sharing", pct: 96 },
-            { name: "Cross-Border Transfer", pct: 94 },
-            { name: "Marketing Consent", pct: 49 },
-          ].map((c, i) => (
-            <div key={i}>
-              <div className="flex justify-between text-sm mb-1">
-                <span className="text-foreground">{c.name}</span>
-                <span className="text-muted-foreground font-medium">{c.pct}%</span>
+          {cases.slice(0, 4).map((c) => (
+            <div key={c.id} className="flex items-start gap-3 p-2.5 rounded-lg bg-muted/30">
+              <Briefcase className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm text-foreground font-medium truncate">{c.patientName} — {c.service}</p>
+                <p className="text-xs text-muted-foreground">{c.referringCompanyName} → {c.hospitalName}</p>
               </div>
-              <Progress value={c.pct} className="h-1.5" />
+              <Badge variant="outline" className="text-[10px] shrink-0">{getStatusLabel(c.status)}</Badge>
             </div>
           ))}
         </div>
@@ -87,6 +85,16 @@ const DashboardPage = () => (
             </div>
           ))}
         </div>
+      </div>
+    </div>
+
+    {/* Security posture */}
+    <div className="card-elevated p-4 bg-muted/30 border-dashed">
+      <div className="flex items-center gap-2">
+        <Shield className="h-4 w-4 text-primary shrink-0" />
+        <p className="text-xs text-muted-foreground">
+          <strong>Security posture:</strong> All document access is audit-logged. Partner visibility is controlled per-case with consent-aware data sharing. This workspace operates under a least-privilege access model with multi-tenant data isolation.
+        </p>
       </div>
     </div>
   </div>
