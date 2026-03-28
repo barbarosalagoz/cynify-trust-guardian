@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, MessageSquare } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const ContactSection = () => (
   <section id="contact" className="section-padding bg-muted/50">
@@ -47,6 +47,9 @@ const ContactSection = () => (
             </Button>
           </form>
         </div>
+        <p className="text-center text-sm text-muted-foreground mt-8">
+          After the demo, feel free to contact us to discuss pricing, onboarding, and next steps.
+        </p>
       </div>
     </div>
   </section>

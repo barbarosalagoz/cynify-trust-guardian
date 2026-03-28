@@ -51,11 +51,11 @@ const LoginPage = () => {
           </form>
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            Demo credentials are pre-filled. Just click Sign In.
+            Demo credentials are pre-filled. Click Sign In to explore.
           </p>
           <p className="text-xs text-center mt-4">
-            Don't have an account?{" "}
-            <Link to="/signup" className="text-primary hover:underline font-medium">Create organization</Link>
+            New to Cynify?{" "}
+            <Link to="/signup" className="text-primary hover:underline font-medium">Create your organization</Link>
           </p>
           <p className="text-xs text-center mt-2">
             <Link to="/" className="text-muted-foreground hover:underline">← Back to homepage</Link>

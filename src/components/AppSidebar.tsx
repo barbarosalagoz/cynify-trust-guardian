@@ -2,14 +2,17 @@ import {
   LayoutDashboard, Building2, Hospital, Stethoscope, Users, Briefcase,
   ArrowRightLeft, FileText, ClipboardCheck, Clock, AlertTriangle,
   Shield, BarChart3, FileQuestion, Heart, FileBarChart,
-  UserCog, Settings, ChevronDown, Truck,
+  UserCog, Settings, ChevronDown, Truck, LogOut, User, Building, ChevronsUpDown,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
 } from "@/components/ui/sidebar";
+import {
+  DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import cynifyLogo from "@/assets/cynify-logo.png";
 
 const networkItems = [
@@ -47,6 +50,7 @@ export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
+  const navigate = useNavigate();
   const isActive = (path: string) => location.pathname === path;
 
   const renderGroup = (label: string, items: typeof networkItems) => (
@@ -75,7 +79,6 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
-      {/* Premium brand header */}
       <SidebarHeader className="px-5 pt-5 pb-4">
         {collapsed ? (
           <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-sidebar-primary to-accent flex items-center justify-center shrink-0">
@@ -102,20 +105,49 @@ export function AppSidebar() {
         {renderGroup("Management", managementItems)}
       </SidebarContent>
 
-      {!collapsed && (
-        <SidebarFooter className="p-4">
-          <div className="flex items-center gap-2.5 p-2.5 rounded-lg bg-sidebar-accent/60 border border-sidebar-border/50">
-            <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
-              AK
+      <SidebarFooter className="p-4">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-lg bg-sidebar-accent/60 border border-sidebar-border/50 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
+              <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
+                AK
+              </div>
+              {!collapsed && (
+                <>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
+                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Organization Owner</p>
+                  </div>
+                  <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
+                </>
+              )}
+            </button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent side="top" align="start" className="w-56">
+            <div className="px-3 py-2 border-b">
+              <p className="text-sm font-medium text-foreground">Dr. Ayşe Kaya</p>
+              <p className="text-xs text-muted-foreground">ayse@dentalexcellence.com.tr</p>
             </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
-              <p className="text-[10px] text-sidebar-foreground/40 truncate">Organization Owner</p>
-            </div>
-            <ChevronDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
-          </div>
-        </SidebarFooter>
-      )}
+            <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
+              <User className="h-4 w-4 mr-2" />
+              Profile
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
+              <Settings className="h-4 w-4 mr-2" />
+              Account Settings
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
+              <Building className="h-4 w-4 mr-2" />
+              Organization Settings
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => navigate("/login")} className="cursor-pointer text-destructive focus:text-destructive">
+              <LogOut className="h-4 w-4 mr-2" />
+              Sign Out
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
