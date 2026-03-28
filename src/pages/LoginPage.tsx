@@ -54,7 +54,11 @@ const LoginPage = () => {
             Demo credentials are pre-filled. Just click Sign In.
           </p>
           <p className="text-xs text-center mt-4">
-            <Link to="/" className="text-primary hover:underline">← Back to homepage</Link>
+            Don't have an account?{" "}
+            <Link to="/signup" className="text-primary hover:underline font-medium">Create organization</Link>
+          </p>
+          <p className="text-xs text-center mt-2">
+            <Link to="/" className="text-muted-foreground hover:underline">← Back to homepage</Link>
           </p>
         </div>
       </div>
