@@ -9,6 +9,7 @@ import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
 } from "@/components/ui/sidebar";
+import cynifyLogo from "@/assets/cynify-logo.png";
 
 const mainItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
@@ -63,17 +64,13 @@ export function AppSidebar() {
   return (
     <Sidebar collapsible="icon" className="border-r-0">
       <SidebarHeader className="p-4">
-        <div className="flex items-center gap-2.5">
+        {collapsed ? (
           <div className="h-8 w-8 rounded-lg bg-sidebar-primary flex items-center justify-center shrink-0">
             <Shield className="h-4 w-4 text-sidebar-primary-foreground" />
           </div>
-          {!collapsed && (
-            <div>
-              <p className="font-display text-sm font-bold text-sidebar-accent-foreground">Cynify</p>
-              <p className="text-[10px] text-sidebar-foreground/50">Patient Data Trust</p>
-            </div>
-          )}
-        </div>
+        ) : (
+          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9 brightness-0 invert" />
+        )}
       </SidebarHeader>
 
       <SidebarContent className="px-2">

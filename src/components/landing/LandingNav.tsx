@@ -1,13 +1,12 @@
-import { Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
+import cynifyLogo from "@/assets/cynify-logo.png";
 
 const LandingNav = () => (
   <nav className="fixed top-0 left-0 right-0 z-50 bg-glass border-b">
     <div className="container flex items-center justify-between h-16">
-      <Link to="/" className="flex items-center gap-2">
-        <Shield className="h-7 w-7 text-primary" />
-        <span className="font-display text-xl font-bold text-foreground">Cynify</span>
+      <Link to="/">
+        <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-11" />
       </Link>
       <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
         <a href="#features" className="hover:text-foreground transition-colors">Features</a>
