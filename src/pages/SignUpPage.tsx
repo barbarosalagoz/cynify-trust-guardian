@@ -31,7 +31,7 @@ const SignUpPage = () => {
           <div className="absolute bottom-20 right-10 w-56 h-56 rounded-full bg-primary blur-3xl" />
         </div>
         <div className="relative text-center max-w-md">
-          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-16 mx-auto mb-8 brightness-0 invert" />
+          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-12 mx-auto mb-8 brightness-0 invert" />
           <h2 className="font-display text-2xl font-bold text-primary-foreground mb-4">
             Start securing patient data in minutes
           </h2>
@@ -58,7 +58,7 @@ const SignUpPage = () => {
       <div className="flex-1 flex items-center justify-center p-8 overflow-auto">
         <div className="w-full max-w-md">
           <div className="mb-6 lg:hidden">
-            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-10" />
+            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9" />
           </div>
 
           <div className="flex items-center gap-2 mb-6">
