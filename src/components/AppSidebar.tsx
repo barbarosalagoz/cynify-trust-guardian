@@ -1,8 +1,7 @@
 import {
-  LayoutDashboard, Building2, Hospital, Stethoscope, Users, Briefcase,
-  ArrowRightLeft, FileText, ClipboardCheck, Clock, AlertTriangle,
-  Shield, BarChart3, FileQuestion, Heart, FileBarChart,
-  UserCog, Settings, ChevronDown, Truck, LogOut, User, Building, ChevronsUpDown,
+  LayoutDashboard, Users, CalendarDays, Stethoscope, CreditCard,
+  ScrollText, ShieldAlert, Settings, LogOut, User, Building,
+  ChevronsUpDown, Shield,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -13,36 +12,23 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { api } from "@/lib/api";
 import cynifyLogo from "@/assets/cynify-logo.png";
 
-const networkItems = [
-  { title: "Dashboard", url: "/app", icon: LayoutDashboard },
-  { title: "Companies / Partners", url: "/app/companies", icon: Building2 },
-  { title: "Hospitals & Clinics", url: "/app/hospitals", icon: Hospital },
-  { title: "Doctors", url: "/app/doctors", icon: Stethoscope },
-];
-
 const operationsItems = [
+  { title: "Dashboard", url: "/app", icon: LayoutDashboard },
   { title: "Patients", url: "/app/patients", icon: Users },
-  { title: "Cases", url: "/app/cases", icon: Briefcase },
-  { title: "Status Updates", url: "/app/status-updates", icon: ArrowRightLeft },
-  { title: "Documents", url: "/app/documents", icon: FileText },
-  { title: "Consents", url: "/app/consents", icon: ClipboardCheck },
+  { title: "Appointments", url: "/app/appointments", icon: CalendarDays },
+  { title: "Treatments", url: "/app/treatments", icon: Stethoscope },
+  { title: "Payments", url: "/app/payments", icon: CreditCard },
 ];
 
-const complianceItems = [
-  { title: "Retention", url: "/app/retention", icon: Clock },
-  { title: "Incidents", url: "/app/incidents", icon: AlertTriangle },
-  { title: "Vendors / Third Parties", url: "/app/vendors", icon: Truck },
-  { title: "Evidence Center", url: "/app/evidence", icon: Shield },
-  { title: "Readiness Score", url: "/app/readiness", icon: BarChart3 },
+const governanceItems = [
+  { title: "Audit Logs", url: "/app/audit-logs", icon: ScrollText },
+  { title: "Security Incidents", url: "/app/security-incidents", icon: ShieldAlert },
 ];
 
-const managementItems = [
-  { title: "Assessments", url: "/app/assessments", icon: FileQuestion },
-  { title: "Customer Success", url: "/app/success", icon: Heart },
-  { title: "Reports", url: "/app/reports", icon: FileBarChart },
-  { title: "Team", url: "/app/team", icon: UserCog },
+const systemItems = [
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
 
@@ -51,9 +37,9 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const location = useLocation();
   const navigate = useNavigate();
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path || (path !== "/app" && location.pathname.startsWith(path + "/"));
 
-  const renderGroup = (label: string, items: typeof networkItems) => (
+  const renderGroup = (label: string, items: typeof operationsItems) => (
     <SidebarGroup>
       {!collapsed && (
         <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.15em] font-semibold px-3 mb-1">
@@ -65,7 +51,7 @@ export function AppSidebar() {
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                <NavLink to={item.url} end className="hover:bg-sidebar-accent/80 transition-colors" activeClassName="bg-sidebar-accent text-sidebar-primary font-medium">
+                <NavLink to={item.url} end={item.url === "/app"} className="hover:bg-sidebar-accent/80 transition-colors" activeClassName="bg-sidebar-accent text-sidebar-primary font-medium">
                   <item.icon className="h-4 w-4 mr-2.5 shrink-0" />
                   {!collapsed && <span className="text-sm">{item.title}</span>}
                 </NavLink>
@@ -86,23 +72,16 @@ export function AppSidebar() {
           </div>
         ) : (
           <div className="flex flex-col">
-            <img
-              src={cynifyLogo}
-              alt="Cynify — Patient Data Trust"
-              className="h-11 w-auto object-contain object-left brightness-0 invert"
-            />
-            <div className="mt-3 px-0.5">
-              <div className="h-px bg-sidebar-border" />
-            </div>
+            <img src={cynifyLogo} alt="Cynify" className="h-11 w-auto object-contain object-left brightness-0 invert" />
+            <div className="mt-3 px-0.5"><div className="h-px bg-sidebar-border" /></div>
           </div>
         )}
       </SidebarHeader>
 
       <SidebarContent className="px-2">
-        {renderGroup("Network", networkItems)}
         {renderGroup("Operations", operationsItems)}
-        {renderGroup("Security & Compliance", complianceItems)}
-        {renderGroup("Management", managementItems)}
+        {renderGroup("Governance", governanceItems)}
+        {renderGroup("System", systemItems)}
       </SidebarContent>
 
       <SidebarFooter className="p-4">
@@ -116,7 +95,7 @@ export function AppSidebar() {
                 <>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
-                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Organization Owner</p>
+                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Clinic Admin</p>
                   </div>
                   <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
                 </>
@@ -129,21 +108,17 @@ export function AppSidebar() {
               <p className="text-xs text-muted-foreground">ayse@dentalexcellence.com.tr</p>
             </div>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <User className="h-4 w-4 mr-2" />
-              Profile
+              <User className="h-4 w-4 mr-2" /> Profile
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <Settings className="h-4 w-4 mr-2" />
-              Account Settings
+              <Settings className="h-4 w-4 mr-2" /> Account Settings
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <Building className="h-4 w-4 mr-2" />
-              Organization Settings
+              <Building className="h-4 w-4 mr-2" /> Organization Settings
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => navigate("/login")} className="cursor-pointer text-destructive focus:text-destructive">
-              <LogOut className="h-4 w-4 mr-2" />
-              Sign Out
+            <DropdownMenuItem onClick={() => { api.auth.logout(); navigate("/login"); }} className="cursor-pointer text-destructive focus:text-destructive">
+              <LogOut className="h-4 w-4 mr-2" /> Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

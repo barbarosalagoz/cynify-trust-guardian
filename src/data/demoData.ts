@@ -1,154 +1,96 @@
-// Demo data for Cynify platform — Health Tourism Model
+/**
+ * Demo / seed data for the Cynify frontend.
+ * In production, all data comes from the PostgreSQL backend via API.
+ * This file provides realistic placeholder data for demo & pilot use.
+ */
 
-export const organizations = [
-  { id: "org-1", name: "Istanbul Dental Excellence", type: "Dental Clinic", country: "Turkey", patients: 847, readinessScore: 78 },
-  { id: "org-2", name: "Cappadocia Hair Restoration", type: "Hair Transplant Clinic", country: "Turkey", patients: 1245, readinessScore: 62 },
-  { id: "org-3", name: "MedBridge Health Tourism", type: "Health Tourism Agency", country: "Turkey", patients: 3120, readinessScore: 45 },
+import type {
+  Patient, Appointment, Treatment, Payment, AuditLog, SecurityIncident,
+} from "@/types/domain";
+
+// ─── Patients ──────────────────────────────────────────────
+export const patients: Patient[] = [
+  { id: "P-4821", first_name: "Hans", last_name: "Müller", email: "hans@mail.de", phone: "+49 170 1234567", nationality: "Germany", date_of_birth: "1978-04-12", gender: "male", journey_status: "in_treatment", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "standard", created_at: "2025-02-15T10:00:00Z", updated_at: "2025-03-26T14:30:00Z" },
+  { id: "P-4820", first_name: "Sophie", last_name: "Laurent", nationality: "France", gender: "female", journey_status: "post_treatment", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Selin Arslan", sensitivity: "standard", created_at: "2025-03-01T09:00:00Z", updated_at: "2025-03-27T11:00:00Z" },
+  { id: "P-4819", first_name: "James", last_name: "Williams", nationality: "United Kingdom", gender: "male", journey_status: "treatment_planned", assigned_doctor_name: "Dr. Ali Demir", sensitivity: "standard", created_at: "2025-03-20T08:00:00Z", updated_at: "2025-03-27T16:45:00Z" },
+  { id: "P-4818", first_name: "Maria", last_name: "García", nationality: "Spain", gender: "female", journey_status: "documents_pending", assigned_coordinator_name: "Elif Demir", sensitivity: "elevated", created_at: "2025-03-25T07:00:00Z", updated_at: "2025-03-27T08:30:00Z" },
+  { id: "P-4817", first_name: "Ahmed", last_name: "Al-Rashid", nationality: "UAE", gender: "male", journey_status: "completed", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "standard", created_at: "2024-12-10T10:00:00Z", updated_at: "2025-02-28T12:00:00Z" },
+  { id: "P-4816", first_name: "Elena", last_name: "Petrova", nationality: "Russia", gender: "female", journey_status: "inquiry", sensitivity: "standard", created_at: "2025-03-28T06:00:00Z", updated_at: "2025-03-28T06:00:00Z" },
+  { id: "P-4815", first_name: "Yuki", last_name: "Tanaka", nationality: "Japan", gender: "female", journey_status: "consultation_scheduled", assigned_doctor_name: "Dr. Mehmet Yılmaz", sensitivity: "standard", created_at: "2025-03-22T09:00:00Z", updated_at: "2025-03-26T10:00:00Z" },
+  { id: "P-4814", first_name: "Oliver", last_name: "Smith", nationality: "Australia", gender: "male", journey_status: "arrived", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "elevated", created_at: "2025-03-10T08:00:00Z", updated_at: "2025-03-27T07:00:00Z" },
 ];
 
-// === Health Tourism Network Entities ===
-
-export const companies = [
-  { id: "C-001", name: "EuroMed Health Tours", type: "Health Tourism Agency", country: "Germany", website: "euromed-health.de", contactPerson: "Klaus Weber", email: "klaus@euromed-health.de", phone: "+49 30 1234567", status: "active" as const, partnersCount: 4, patientsReferred: 312, since: "2023-06" },
-  { id: "C-002", name: "UK Medical Travel Ltd", type: "Health Tourism Agency", country: "United Kingdom", website: "ukmedtravel.co.uk", contactPerson: "Sarah Mitchell", email: "sarah@ukmedtravel.co.uk", phone: "+44 20 7946000", status: "active" as const, partnersCount: 2, patientsReferred: 187, since: "2024-01" },
-  { id: "C-003", name: "Gulf Health Connect", type: "Health Tourism Agency", country: "UAE", website: "gulfhealthconnect.ae", contactPerson: "Ahmed Al-Rashid", email: "ahmed@gulfhealthconnect.ae", phone: "+971 4 1234567", status: "active" as const, partnersCount: 3, patientsReferred: 245, since: "2023-09" },
-  { id: "C-004", name: "Scandinavian Care Partners", type: "Health Tourism Agency", country: "Sweden", website: "scancare.se", contactPerson: "Erik Lindström", email: "erik@scancare.se", phone: "+46 8 1234567", status: "pending" as const, partnersCount: 0, patientsReferred: 0, since: "2025-03" },
+// ─── Treatments ────────────────────────────────────────────
+export const treatments: Treatment[] = [
+  { id: "TRT-001", name: "Dental Implants (Full Arch)", category: "Dental", description: "Full arch implant restoration with zirconia prosthetics", duration_estimate: "3–5 days", base_price: 8500, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-002", name: "Dental Veneers (per unit)", category: "Dental", description: "E-max porcelain veneer per tooth", duration_estimate: "2–3 days", base_price: 350, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-003", name: "FUE Hair Transplant", category: "Hair Restoration", description: "Follicular unit extraction, up to 5000 grafts", duration_estimate: "1–2 days", base_price: 3200, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-004", name: "Rhinoplasty", category: "Plastic Surgery", description: "Cosmetic nose reshaping procedure", duration_estimate: "1 day + recovery", base_price: 4500, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-005", name: "Dental Crowns (per unit)", category: "Dental", description: "Zirconia dental crown per tooth", duration_estimate: "2–3 days", base_price: 280, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-006", name: "Full Mouth Rehabilitation", category: "Dental", description: "Comprehensive dental restoration including implants, crowns, and bridges", duration_estimate: "7–10 days", base_price: 15000, currency: "EUR", status: "active", created_at: "2024-01-01T00:00:00Z" },
+  { id: "TRT-007", name: "Teeth Whitening", category: "Dental", description: "Professional laser whitening treatment", duration_estimate: "1 hour", base_price: 250, currency: "EUR", status: "active", created_at: "2024-06-01T00:00:00Z" },
+  { id: "TRT-008", name: "Breast Augmentation", category: "Plastic Surgery", description: "Silicone implant breast augmentation", duration_estimate: "1 day + recovery", base_price: 5500, currency: "EUR", status: "draft", created_at: "2025-03-01T00:00:00Z" },
 ];
 
-export const hospitals = [
-  { id: "H-001", name: "Istanbul Dental Excellence", type: "Dental Clinic", city: "Istanbul", country: "Turkey", doctorCount: 8, contactPerson: "Dr. Ayşe Kaya", email: "admin@dentalexcellence.com.tr", phone: "+90 212 1234567", status: "active" as const, partnerCompanies: ["C-001", "C-002", "C-003"] },
-  { id: "H-002", name: "Antalya Aesthetic Center", type: "Plastic Surgery Clinic", city: "Antalya", country: "Turkey", doctorCount: 12, contactPerson: "Dr. Mehmet Özkan", email: "info@antalyaaesthetic.com", phone: "+90 242 7654321", status: "active" as const, partnerCompanies: ["C-001", "C-003"] },
-  { id: "H-003", name: "Cappadocia Hair Institute", type: "Hair Transplant Clinic", city: "Istanbul", country: "Turkey", doctorCount: 5, contactPerson: "Dr. Ali Demir", email: "info@cappahair.com", phone: "+90 212 9876543", status: "active" as const, partnerCompanies: ["C-002"] },
-  { id: "H-004", name: "Ankara University Medical Center", type: "Hospital", city: "Ankara", country: "Turkey", doctorCount: 45, contactPerson: "Prof. Dr. Fatma Yılmaz", email: "international@ankamed.edu.tr", phone: "+90 312 5551234", status: "pending" as const, partnerCompanies: [] },
+// ─── Appointments ──────────────────────────────────────────
+export const appointments: Appointment[] = [
+  { id: "APT-3001", patient_id: "P-4821", patient_name: "Hans Müller", treatment_id: "TRT-001", treatment_name: "Dental Implants (Full Arch)", assigned_doctor_name: "Dr. Ayşe Kaya", scheduled_at: "2025-03-28T09:00:00Z", duration_minutes: 180, status: "confirmed", location: "Op Room 2", created_at: "2025-03-20T10:00:00Z" },
+  { id: "APT-3002", patient_id: "P-4820", patient_name: "Sophie Laurent", treatment_name: "Post-Op Follow-Up", assigned_doctor_name: "Dr. Selin Arslan", scheduled_at: "2025-03-29T11:00:00Z", duration_minutes: 30, status: "scheduled", location: "Consultation Room A", created_at: "2025-03-27T11:00:00Z" },
+  { id: "APT-3003", patient_id: "P-4819", patient_name: "James Williams", treatment_id: "TRT-003", treatment_name: "FUE Hair Transplant", assigned_doctor_name: "Dr. Ali Demir", scheduled_at: "2025-04-02T08:00:00Z", duration_minutes: 480, status: "scheduled", location: "Op Room 1", created_at: "2025-03-27T16:45:00Z" },
+  { id: "APT-3004", patient_id: "P-4815", patient_name: "Yuki Tanaka", treatment_name: "Initial Consultation", assigned_doctor_name: "Dr. Mehmet Yılmaz", scheduled_at: "2025-03-30T14:00:00Z", duration_minutes: 45, status: "scheduled", location: "Consultation Room B", created_at: "2025-03-26T10:00:00Z" },
+  { id: "APT-3005", patient_id: "P-4814", patient_name: "Oliver Smith", treatment_id: "TRT-001", treatment_name: "Dental Implants (Full Arch)", assigned_doctor_name: "Dr. Ayşe Kaya", scheduled_at: "2025-03-27T10:00:00Z", duration_minutes: 180, status: "in_progress", location: "Op Room 2", created_at: "2025-03-15T08:00:00Z" },
+  { id: "APT-3006", patient_id: "P-4817", patient_name: "Ahmed Al-Rashid", treatment_name: "Final Review", assigned_doctor_name: "Dr. Ayşe Kaya", scheduled_at: "2025-02-28T09:00:00Z", duration_minutes: 30, status: "completed", location: "Consultation Room A", created_at: "2025-02-20T10:00:00Z" },
 ];
 
-export const doctors = [
-  { id: "D-001", name: "Dr. Ayşe Kaya", specialization: "Implantology", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", email: "ayse@dentalexcellence.com.tr", status: "active" as const, casesCompleted: 342, rating: 4.9 },
-  { id: "D-002", name: "Dr. Mehmet Yılmaz", specialization: "Prosthodontics", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", email: "mehmet@dentalexcellence.com.tr", status: "active" as const, casesCompleted: 218, rating: 4.8 },
-  { id: "D-003", name: "Dr. Mehmet Özkan", specialization: "Rhinoplasty", hospital: "H-002", hospitalName: "Antalya Aesthetic Center", email: "mozkan@antalyaaesthetic.com", status: "active" as const, casesCompleted: 567, rating: 4.7 },
-  { id: "D-004", name: "Dr. Ali Demir", specialization: "Hair Transplant (FUE)", hospital: "H-003", hospitalName: "Cappadocia Hair Institute", email: "ali@cappahair.com", status: "active" as const, casesCompleted: 890, rating: 4.9 },
-  { id: "D-005", name: "Dr. Selin Arslan", specialization: "Cosmetic Dentistry", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", email: "selin@dentalexcellence.com.tr", status: "active" as const, casesCompleted: 156, rating: 4.6 },
-  { id: "D-006", name: "Dr. Can Polat", specialization: "Aesthetic Surgery", hospital: "H-002", hospitalName: "Antalya Aesthetic Center", email: "can@antalyaaesthetic.com", status: "on_leave" as const, casesCompleted: 412, rating: 4.8 },
+// ─── Payments ──────────────────────────────────────────────
+export const payments: Payment[] = [
+  { id: "PAY-7001", patient_id: "P-4821", patient_name: "Hans Müller", treatment_name: "Dental Implants (Full Arch)", amount: 8500, currency: "EUR", status: "paid", reference_id: "INV-8830", method: "Bank Transfer", created_at: "2025-03-20T10:00:00Z", updated_at: "2025-03-22T14:00:00Z" },
+  { id: "PAY-7002", patient_id: "P-4820", patient_name: "Sophie Laurent", treatment_name: "Dental Veneers (16 units)", amount: 5600, currency: "EUR", status: "paid", reference_id: "INV-8829", method: "Credit Card", created_at: "2025-03-05T09:00:00Z", updated_at: "2025-03-05T09:30:00Z" },
+  { id: "PAY-7003", patient_id: "P-4819", patient_name: "James Williams", treatment_name: "FUE Hair Transplant", amount: 3200, currency: "EUR", status: "pending", reference_id: "INV-8831", created_at: "2025-03-27T16:45:00Z", updated_at: "2025-03-27T16:45:00Z" },
+  { id: "PAY-7004", patient_id: "P-4818", patient_name: "Maria García", treatment_name: "Rhinoplasty", amount: 4500, currency: "EUR", status: "pending", reference_id: "INV-8832", created_at: "2025-03-27T08:30:00Z", updated_at: "2025-03-27T08:30:00Z" },
+  { id: "PAY-7005", patient_id: "P-4817", patient_name: "Ahmed Al-Rashid", treatment_name: "Full Mouth Rehabilitation", amount: 15000, currency: "EUR", status: "paid", reference_id: "INV-8821", method: "Bank Transfer", created_at: "2024-12-15T10:00:00Z", updated_at: "2025-01-10T12:00:00Z" },
+  { id: "PAY-7006", patient_id: "P-4814", patient_name: "Oliver Smith", treatment_name: "Dental Implants (Full Arch)", amount: 8500, currency: "EUR", status: "partially_paid", reference_id: "INV-8833", method: "Bank Transfer", notes: "50% deposit received", created_at: "2025-03-12T08:00:00Z", updated_at: "2025-03-12T14:00:00Z" },
+  { id: "PAY-7007", patient_id: "P-4816", patient_name: "Elena Petrova", treatment_name: "Dental Crowns", amount: 1680, currency: "EUR", status: "failed", reference_id: "INV-8834", method: "Credit Card", notes: "Card declined — awaiting retry", created_at: "2025-03-28T06:00:00Z", updated_at: "2025-03-28T06:15:00Z" },
 ];
 
-export const cases = [
-  { id: "CASE-1001", patientId: "P-4821", patientName: "Hans Müller", referringCompany: "C-001", referringCompanyName: "EuroMed Health Tours", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", doctor: "D-001", doctorName: "Dr. Ayşe Kaya", service: "Dental Implants (Full Arch)", status: "procedure_completed" as const, created: "2025-02-15", lastUpdate: "2025-03-26" },
-  { id: "CASE-1002", patientId: "P-4820", patientName: "Sophie Laurent", referringCompany: "C-001", referringCompanyName: "EuroMed Health Tours", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", doctor: "D-005", doctorName: "Dr. Selin Arslan", service: "Dental Veneers (16 units)", status: "post_op_followup" as const, created: "2025-03-01", lastUpdate: "2025-03-27" },
-  { id: "CASE-1003", patientId: "P-4819", patientName: "James Williams", referringCompany: "C-002", referringCompanyName: "UK Medical Travel Ltd", hospital: "H-003", hospitalName: "Cappadocia Hair Institute", doctor: "D-004", doctorName: "Dr. Ali Demir", service: "FUE Hair Transplant (3500 grafts)", status: "treatment_plan_prepared" as const, created: "2025-03-20", lastUpdate: "2025-03-27" },
-  { id: "CASE-1004", patientId: "P-4818", patientName: "Maria García", referringCompany: "C-003", referringCompanyName: "Gulf Health Connect", hospital: "H-002", hospitalName: "Antalya Aesthetic Center", doctor: "D-003", doctorName: "Dr. Mehmet Özkan", service: "Rhinoplasty", status: "documents_requested" as const, created: "2025-03-25", lastUpdate: "2025-03-27" },
-  { id: "CASE-1005", patientId: "P-4817", patientName: "Ahmed Al-Rashid", referringCompany: "C-003", referringCompanyName: "Gulf Health Connect", hospital: "H-001", hospitalName: "Istanbul Dental Excellence", doctor: "D-001", doctorName: "Dr. Ayşe Kaya", service: "Full Mouth Rehabilitation", status: "closed" as const, created: "2024-12-10", lastUpdate: "2025-02-28" },
+// ─── Audit Logs ────────────────────────────────────────────
+export const auditLogs: AuditLog[] = [
+  { id: "AL-9001", actor_name: "Dr. Ayşe Kaya", action: "patient.status_updated", resource_type: "patient", resource_id: "P-4821", severity: "info", details: "Journey status changed to in_treatment", timestamp: "2025-03-26T14:30:00Z" },
+  { id: "AL-9002", actor_name: "Dr. Ayşe Kaya", action: "document.uploaded", resource_type: "document", resource_id: "DOC-1201", severity: "info", details: "Post-op X-Ray uploaded for patient P-4821", timestamp: "2025-03-26T14:15:00Z" },
+  { id: "AL-9003", actor_name: "System", action: "consent.collected", resource_type: "consent", resource_id: "CON-4819", severity: "info", details: "GDPR Data Processing consent collected from patient P-4819", timestamp: "2025-03-26T13:28:00Z" },
+  { id: "AL-9004", actor_name: "Elif Demir", action: "patient.created", resource_type: "patient", resource_id: "P-4818", severity: "info", details: "New patient Maria García registered via intake form", timestamp: "2025-03-25T07:00:00Z" },
+  { id: "AL-9005", actor_name: "Admin", action: "incident.created", resource_type: "incident", resource_id: "INC-0042", severity: "warning", details: "Security incident reported: Document sent to wrong email address", timestamp: "2025-03-27T08:00:00Z" },
+  { id: "AL-9006", actor_name: "System", action: "auth.login_failed", resource_type: "auth", severity: "warning", details: "Failed login attempt for user admin@clinic.com from IP 185.42.xx.xx", ip_address: "185.42.xx.xx", timestamp: "2025-03-27T03:12:00Z" },
+  { id: "AL-9007", actor_name: "Dr. Ayşe Kaya", action: "auth.login", resource_type: "auth", severity: "info", details: "Successful login", ip_address: "88.240.xx.xx", timestamp: "2025-03-27T08:45:00Z" },
+  { id: "AL-9008", actor_name: "Sara Özkan", action: "settings.rbac_updated", resource_type: "settings", severity: "warning", details: "Role updated for user U-6 from invited to auditor", timestamp: "2025-03-26T16:00:00Z" },
+  { id: "AL-9009", actor_name: "System", action: "payment.received", resource_type: "payment", resource_id: "PAY-7001", severity: "info", details: "Payment of €8,500 received for patient P-4821", timestamp: "2025-03-22T14:00:00Z" },
+  { id: "AL-9010", actor_name: "System", action: "retention.warning", resource_type: "document", severity: "warning", details: "8 documents approaching retention expiry within 30 days", timestamp: "2025-03-27T00:00:00Z" },
 ];
 
-export const caseStatuses = [
-  { key: "lead_received", label: "Lead Received", color: "text-muted-foreground" },
-  { key: "documents_requested", label: "Documents Requested", color: "text-cynify-warning" },
-  { key: "documents_received", label: "Documents Received", color: "text-primary" },
-  { key: "medical_review_started", label: "Medical Review Started", color: "text-primary" },
-  { key: "doctor_review_completed", label: "Doctor Review Completed", color: "text-primary" },
-  { key: "treatment_plan_prepared", label: "Treatment Plan Prepared", color: "text-cynify-teal" },
-  { key: "quote_shared", label: "Quote Shared", color: "text-cynify-teal" },
-  { key: "patient_approved", label: "Patient Approved", color: "text-cynify-success" },
-  { key: "travel_planning", label: "Travel Planning", color: "text-cynify-success" },
-  { key: "appointment_scheduled", label: "Appointment Scheduled", color: "text-cynify-success" },
-  { key: "patient_arrived", label: "Patient Arrived", color: "text-cynify-success" },
-  { key: "procedure_completed", label: "Procedure Completed", color: "text-cynify-success" },
-  { key: "post_op_followup", label: "Post-Op Follow-Up", color: "text-cynify-warning" },
-  { key: "closed", label: "Closed", color: "text-muted-foreground" },
-] as const;
-
-export const statusUpdates = [
-  { id: "SU-001", caseId: "CASE-1001", status: "procedure_completed", note: "All implants placed successfully. Patient stable. Post-op instructions provided.", author: "Dr. Ayşe Kaya", role: "Doctor", timestamp: "2025-03-26T14:30:00Z", visibility: "shared" as const },
-  { id: "SU-002", caseId: "CASE-1001", status: "patient_arrived", note: "Patient arrived at clinic. Pre-op bloodwork normal. Cleared for procedure.", author: "Elif Demir", role: "Coordinator", timestamp: "2025-03-25T09:15:00Z", visibility: "shared" as const },
-  { id: "SU-003", caseId: "CASE-1002", status: "post_op_followup", note: "Day 3 follow-up: healing well, no complications. Patient returning to France in 2 days.", author: "Dr. Selin Arslan", role: "Doctor", timestamp: "2025-03-27T11:00:00Z", visibility: "shared" as const },
-  { id: "SU-004", caseId: "CASE-1003", status: "treatment_plan_prepared", note: "FUE plan: 3500 grafts, 2 sessions over 2 days. Estimated cost shared with agency.", author: "Dr. Ali Demir", role: "Doctor", timestamp: "2025-03-27T16:45:00Z", visibility: "shared" as const },
-  { id: "SU-005", caseId: "CASE-1003", status: "documents_received", note: "Blood test and dermatology report received. Reviewing for eligibility.", author: "System", role: "System", timestamp: "2025-03-24T10:00:00Z", visibility: "shared" as const },
-  { id: "SU-006", caseId: "CASE-1004", status: "documents_requested", note: "Requested: frontal and profile photos, blood panel, allergy history.", author: "Elif Demir", role: "Coordinator", timestamp: "2025-03-27T08:30:00Z", visibility: "shared" as const },
-  { id: "SU-007", caseId: "CASE-1001", status: "appointment_scheduled", note: "Internal note: patient requested specific anesthesiologist. Confirmed Dr. Polat.", author: "Elif Demir", role: "Coordinator", timestamp: "2025-03-23T15:00:00Z", visibility: "internal" as const },
+// ─── Security Incidents ────────────────────────────────────
+export const securityIncidents: SecurityIncident[] = [
+  { id: "INC-0042", title: "Document sent to wrong email address", incident_type: "Data Leak", severity: "high", status: "investigating", reporter_name: "Elif Demir", summary: "A post-op report for patient P-4821 was accidentally emailed to an incorrect recipient. The email was recalled within 12 minutes. The recipient has been contacted and confirmed deletion.", affected_records: 1, created_at: "2025-03-27T08:00:00Z", updated_at: "2025-03-27T10:30:00Z" },
+  { id: "INC-0041", title: "Unauthorized folder access attempt", incident_type: "Access Violation", severity: "medium", status: "contained", reporter_name: "System", summary: "An authenticated user (role: nurse) attempted to access the financial reports folder, which is restricted to admin and compliance roles. Access was denied by RBAC. No data was exposed.", affected_records: 0, created_at: "2025-03-25T14:22:00Z", updated_at: "2025-03-25T16:00:00Z" },
+  { id: "INC-0040", title: "Expired retention — documents not deleted on schedule", incident_type: "Policy Violation", severity: "low", status: "resolved", reporter_name: "Sara Özkan", summary: "A batch of 15 documents past their retention date were not automatically deleted due to a cron job misconfiguration. The issue was resolved and documents were securely deleted.", affected_records: 15, created_at: "2025-03-20T09:00:00Z", updated_at: "2025-03-21T11:00:00Z", resolved_at: "2025-03-21T11:00:00Z" },
 ];
 
-// === Original entities (preserved) ===
-
+// ─── Dashboard aggregates ──────────────────────────────────
 export const dashboardStats = {
-  totalPatients: 847,
-  activeCases: 23,
-  partnerCompanies: 4,
-  partnerHospitals: 4,
+  totalPatients: patients.length,
+  activeJourneys: patients.filter(p => !["completed", "archived", "inquiry"].includes(p.journey_status)).length,
+  upcomingAppointments: appointments.filter(a => ["scheduled", "confirmed"].includes(a.status)).length,
+  pendingPayments: payments.filter(p => p.status === "pending").length,
+  openIncidents: securityIncidents.filter(i => i.status !== "resolved" && i.status !== "closed").length,
+  recentAuditEvents: auditLogs.length,
   documentsAwaitingReview: 14,
-  expiringRetention: 8,
-  consentCompletion: 92,
-  openIncidents: 2,
-  riskAlerts: 5,
-  vendorsActive: 12,
-  readinessScore: 78,
-  newIntakeRequests: 23,
+  retentionAlerts: 8,
 };
 
 export const recentActivity = [
-  { id: 1, action: "Status updated", subject: "CASE-1001 — Procedure completed (Hans Müller)", user: "Dr. Ayşe Kaya", time: "5 min ago", type: "status" as const },
-  { id: 2, action: "Document uploaded", subject: "Post-op X-Ray — Patient #4821", user: "Dr. Ayşe Kaya", time: "12 min ago", type: "upload" as const },
-  { id: 3, action: "Consent collected", subject: "GDPR Data Processing — Patient #4819", user: "Intake System", time: "28 min ago", type: "consent" as const },
-  { id: 4, action: "New case created", subject: "CASE-1004 — Maria García (Rhinoplasty)", user: "Coordinator Elif", time: "1 hour ago", type: "intake" as const },
-  { id: 5, action: "Incident created", subject: "INC-0042 — Document sent to wrong email", user: "Admin", time: "2 hours ago", type: "incident" as const },
-  { id: 6, action: "Partner onboarded", subject: "Scandinavian Care Partners — pending review", user: "System", time: "3 hours ago", type: "vendor" as const },
-];
-
-export const patients = [
-  { id: "P-4821", name: "Hans Müller", country: "Germany", service: "Dental Implants", status: "under_review" as const, intake: 85, documents: 6 },
-  { id: "P-4820", name: "Sophie Laurent", country: "France", service: "Dental Veneers", status: "completed" as const, intake: 100, documents: 8 },
-  { id: "P-4819", name: "James Williams", country: "UK", service: "Hair Transplant", status: "partially_completed" as const, intake: 60, documents: 3 },
-  { id: "P-4818", name: "Maria García", country: "Spain", service: "Rhinoplasty", status: "sent" as const, intake: 20, documents: 1 },
-  { id: "P-4817", name: "Ahmed Al-Rashid", country: "UAE", service: "Full Mouth Rehab", status: "approved" as const, intake: 100, documents: 12 },
-  { id: "P-4816", name: "Elena Petrova", country: "Russia", service: "Dental Crowns", status: "draft" as const, intake: 0, documents: 0 },
-];
-
-export const documents = [
-  { id: "DOC-1201", name: "Passport Scan", patient: "Hans Müller", category: "Identity", classification: "passport", sensitivity: "high" as const, uploaded: "2025-03-27", status: "active" as const },
-  { id: "DOC-1200", name: "Panoramic X-Ray", patient: "Sophie Laurent", category: "Medical", classification: "imaging", sensitivity: "high" as const, uploaded: "2025-03-26", status: "active" as const },
-  { id: "DOC-1199", name: "Lab Results — Blood Work", patient: "James Williams", category: "Medical", classification: "lab_result", sensitivity: "high" as const, uploaded: "2025-03-26", status: "pending_review" as const },
-  { id: "DOC-1198", name: "Travel Insurance Certificate", patient: "Maria García", category: "Travel", classification: "travel", sensitivity: "medium" as const, uploaded: "2025-03-25", status: "active" as const },
-  { id: "DOC-1197", name: "Treatment Plan v2", patient: "Ahmed Al-Rashid", category: "Treatment", classification: "treatment_plan", sensitivity: "medium" as const, uploaded: "2025-03-25", status: "active" as const },
-  { id: "DOC-1196", name: "Before Photo — Smile", patient: "Ahmed Al-Rashid", category: "Clinical", classification: "before_after", sensitivity: "high" as const, uploaded: "2025-03-24", status: "active" as const },
-  { id: "DOC-1195", name: "GDPR Consent Form", patient: "Hans Müller", category: "Consent", classification: "consent", sensitivity: "medium" as const, uploaded: "2025-03-24", status: "active" as const },
-  { id: "DOC-1194", name: "Invoice #INV-8821", patient: "Sophie Laurent", category: "Financial", classification: "invoice", sensitivity: "medium" as const, uploaded: "2025-03-23", status: "archived" as const },
-];
-
-export const incidents = [
-  { id: "INC-0042", title: "Document sent to wrong email address", severity: "high" as const, status: "investigating" as const, assignee: "Dr. Ayşe Kaya", created: "2025-03-27", affected: 1 },
-  { id: "INC-0041", title: "Unauthorized folder access attempt", severity: "medium" as const, status: "contained" as const, assignee: "IT Admin", created: "2025-03-25", affected: 0 },
-  { id: "INC-0040", title: "Expired retention — documents not deleted", severity: "low" as const, status: "resolved" as const, assignee: "Compliance Officer", created: "2025-03-20", affected: 15 },
-];
-
-export const vendors = [
-  { id: "V-01", name: "Lab Partner GmbH", category: "Laboratory", riskLevel: "low" as const, dpaStatus: "signed" as const, status: "active" as const, sharedData: ["Lab Results", "Patient ID"], contact: "Dr. Weber" },
-  { id: "V-02", name: "CloudStore Medical", category: "Cloud Storage", riskLevel: "medium" as const, dpaStatus: "signed" as const, status: "active" as const, sharedData: ["Documents", "Images"], contact: "Support Team" },
-  { id: "V-03", name: "TranslateHealth EU", category: "Translation", riskLevel: "low" as const, dpaStatus: "pending" as const, status: "active" as const, sharedData: ["Medical Reports"], contact: "Anna K." },
-  { id: "V-04", name: "MediTransfer Logistics", category: "Patient Transport", riskLevel: "medium" as const, dpaStatus: "expired" as const, status: "inactive" as const, sharedData: ["Patient Name", "Travel Dates"], contact: "Ops Desk" },
-];
-
-export const consents = [
-  { id: "CON-1", name: "GDPR Data Processing Consent", version: "2.1", status: "active" as const, collected: 823, pending: 24 },
-  { id: "CON-2", name: "Medical Data Sharing Consent", version: "1.4", status: "active" as const, collected: 810, pending: 37 },
-  { id: "CON-3", name: "Cross-Border Transfer Acknowledgment", version: "1.2", status: "active" as const, collected: 798, pending: 49 },
-  { id: "CON-4", name: "Marketing Communication Consent", version: "1.0", status: "active" as const, collected: 412, pending: 435 },
-  { id: "CON-5", name: "Before/After Image Usage Consent", version: "1.1", status: "draft" as const, collected: 0, pending: 0 },
-];
-
-export const readinessModules = [
-  { name: "Access Control", score: 85, status: "good" as const },
-  { name: "Consent Discipline", score: 92, status: "good" as const },
-  { name: "Document Classification", score: 70, status: "moderate" as const },
-  { name: "Retention Setup", score: 55, status: "needs_attention" as const },
-  { name: "Incident Readiness", score: 80, status: "good" as const },
-  { name: "Vendor Register", score: 65, status: "moderate" as const },
-  { name: "Team Training", score: 50, status: "needs_attention" as const },
-  { name: "Security Hygiene", score: 88, status: "good" as const },
-];
-
-export const teamMembers = [
-  { id: "U-1", name: "Dr. Ayşe Kaya", email: "ayse@dentalexcellence.com", role: "Organization Owner", status: "active" as const, lastLogin: "5 min ago" },
-  { id: "U-2", name: "Elif Demir", email: "elif@dentalexcellence.com", role: "Patient Coordinator", status: "active" as const, lastLogin: "28 min ago" },
-  { id: "U-3", name: "Mehmet Yılmaz", email: "mehmet@dentalexcellence.com", role: "Doctor", status: "active" as const, lastLogin: "1 hour ago" },
-  { id: "U-4", name: "Sara Özkan", email: "sara@dentalexcellence.com", role: "Compliance Officer", status: "active" as const, lastLogin: "2 hours ago" },
-  { id: "U-5", name: "Ali Çelik", email: "ali@dentalexcellence.com", role: "Operations Manager", status: "active" as const, lastLogin: "1 day ago" },
-  { id: "U-6", name: "External Auditor", email: "audit@partner.eu", role: "Read-only Auditor", status: "invited" as const, lastLogin: "Never" },
+  { id: 1, action: "Status updated", subject: "Hans Müller — now In Treatment", actor: "Dr. Ayşe Kaya", time: "5 min ago", type: "status" as const },
+  { id: 2, action: "Document uploaded", subject: "Post-op X-Ray — Hans Müller", actor: "Dr. Ayşe Kaya", time: "12 min ago", type: "document" as const },
+  { id: 3, action: "Consent collected", subject: "GDPR Processing — James Williams", actor: "System", time: "28 min ago", type: "consent" as const },
+  { id: 4, action: "New patient registered", subject: "Maria García — Rhinoplasty inquiry", actor: "Elif Demir", time: "1 hour ago", type: "patient" as const },
+  { id: 5, action: "Incident reported", subject: "INC-0042 — Document mis-delivery", actor: "Elif Demir", time: "2 hours ago", type: "incident" as const },
+  { id: 6, action: "Payment received", subject: "€8,500 — Hans Müller", actor: "System", time: "6 hours ago", type: "payment" as const },
 ];
