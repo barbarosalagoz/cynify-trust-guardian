@@ -1,4 +1,4 @@
-import cynifyLogo from "@/assets/cynify-logo.png";
+import cynifyLogo from "@/assets/cynify-website-logo.png";
 
 const FooterSection = () => (
   <footer className="bg-cynify-navy py-12">
