@@ -10,12 +10,12 @@ const HeroSection = () => (
       <div className="absolute bottom-16 right-10 w-96 h-96 rounded-full bg-primary blur-3xl" />
     </div>
 
-    <div className="container relative pt-36 pb-20 md:pt-44 md:pb-28">
+    <div className="container relative pt-40 pb-20 md:pt-48 md:pb-28">
       <div className="max-w-4xl mx-auto text-center">
         <img
           src={heroCynify}
           alt="Cynify — Patient Data Trust"
-          className="h-16 md:h-20 w-auto mx-auto mb-8 object-contain animate-fade-in"
+          className="h-[72px] md:h-[96px] w-auto mx-auto mb-10 object-contain animate-fade-in"
         />
 
         <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-sm text-primary-foreground/80 mb-6 animate-fade-in">
