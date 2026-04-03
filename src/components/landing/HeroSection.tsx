@@ -1,7 +1,7 @@
 import { ArrowRight, Lock, FileCheck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import logoCynify from "@/assets/logo-cynify.svg";
+import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
 
 const HeroSection = () => (
   <section className="relative bg-hero-gradient overflow-hidden">
@@ -12,14 +12,14 @@ const HeroSection = () => (
 
     <div className="container relative pt-40 pb-20 md:pt-48 md:pb-28">
       <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
-        {/* 1. Logo */}
+        {/* 1. Hero-safe logo — light treatment for dark background */}
         <img
-          src={logoCynify}
+          src={logoCynifyHero}
           alt="Cynify"
-          className="h-[68px] md:h-[84px] w-auto object-contain brightness-[1.18] drop-shadow-[0_0_32px_rgba(255,255,255,0.04)] animate-fade-in"
+          className="h-[68px] md:h-[84px] w-auto object-contain animate-fade-in"
         />
 
-        {/* 2. Badge — directly under logo */}
+        {/* 2. Badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-4 py-1.5 text-sm text-primary-foreground/75 mt-5 mb-8 animate-fade-in">
           <Shield className="h-3.5 w-3.5" />
           <span>Patient Data Trust Platform</span>
