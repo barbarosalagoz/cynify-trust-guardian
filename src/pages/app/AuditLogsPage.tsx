@@ -1,7 +1,11 @@
-import { auditLogs } from "@/data/demoData";
+import { useState } from "react";
+import { useAuditLogs } from "@/hooks/useApiHooks";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Search, ScrollText } from "lucide-react";
+import { Search, ScrollText, Loader2, Eye } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { AuditLogDetailModal } from "@/components/modals/AuditLogDetailModal";
+import type { AuditLog } from "@/types/domain";
 
 const severityColors: Record<string, string> = {
   info: "bg-primary/10 text-primary border-primary/20",
@@ -9,65 +13,73 @@ const severityColors: Record<string, string> = {
   critical: "bg-destructive/10 text-destructive border-destructive/20",
 };
 
-const AuditLogsPage = () => (
-  <div className="space-y-6">
-    <div>
-      <h1 className="font-display text-2xl font-bold text-foreground">Audit Logs</h1>
-      <p className="text-sm text-muted-foreground mt-1">Complete audit trail of system activity — searchable and filterable</p>
-    </div>
+const AuditLogsPage = () => {
+  const [search, setSearch] = useState("");
+  const [selectedLog, setSelectedLog] = useState<AuditLog | null>(null);
+  const { data: auditLogs = [], isLoading } = useAuditLogs();
 
-    <div className="flex items-center gap-3">
-      <div className="relative flex-1 max-w-sm">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search by actor, action, or resource..." className="pl-9" />
+  const filtered = auditLogs.filter(l =>
+    `${l.actor_name} ${l.action} ${l.resource_type} ${l.resource_id} ${l.details}`.toLowerCase().includes(search.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-foreground">Audit Logs</h1>
+        <p className="text-sm text-muted-foreground mt-1">Complete audit trail — searchable and filterable</p>
       </div>
-    </div>
 
-    <div className="card-elevated overflow-hidden">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b bg-muted/30">
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Timestamp</th>
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Actor</th>
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Action</th>
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Resource</th>
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Severity</th>
-            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          {auditLogs.map(log => (
-            <tr key={log.id} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
-              <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
-                {new Date(log.timestamp).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
-              </td>
-              <td className="px-4 py-3 text-foreground font-medium">{log.actor_name}</td>
-              <td className="px-4 py-3">
-                <code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">{log.action}</code>
-              </td>
-              <td className="px-4 py-3 text-foreground">
-                <span className="text-xs">{log.resource_type}</span>
-                {log.resource_id && <span className="text-xs text-muted-foreground ml-1">({log.resource_id})</span>}
-              </td>
-              <td className="px-4 py-3">
-                <Badge variant="outline" className={`text-[10px] ${severityColors[log.severity]}`}>{log.severity}</Badge>
-              </td>
-              <td className="px-4 py-3 text-xs text-muted-foreground max-w-xs truncate">{log.details}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-
-    <div className="card-elevated p-4 bg-muted/30 border-dashed">
-      <div className="flex items-center gap-2">
-        <ScrollText className="h-4 w-4 text-primary shrink-0" />
-        <p className="text-xs text-muted-foreground">
-          <strong>Audit integrity:</strong> All events are immutably logged with actor identity, timestamp, IP address, and affected resource. Logs are retained per your organization's policy and are available for export.
-        </p>
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1 max-w-sm">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input placeholder="Search by actor, action, or resource..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+        </div>
       </div>
+
+      {isLoading ? (
+        <div className="flex items-center justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+      ) : (
+        <div className="card-elevated overflow-hidden">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b bg-muted/30">
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Timestamp</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Actor</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Action</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Resource</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Severity</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground">Details</th>
+                <th className="text-left px-4 py-3 font-medium text-muted-foreground"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map(log => (
+                <tr key={log.id} className="border-b last:border-0 hover:bg-muted/20 transition-colors cursor-pointer" onClick={() => setSelectedLog(log)}>
+                  <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">{new Date(log.timestamp).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+                  <td className="px-4 py-3 text-foreground font-medium">{log.actor_name}</td>
+                  <td className="px-4 py-3"><code className="text-xs bg-muted px-1.5 py-0.5 rounded font-mono">{log.action}</code></td>
+                  <td className="px-4 py-3 text-foreground"><span className="text-xs">{log.resource_type}</span>{log.resource_id && <span className="text-xs text-muted-foreground ml-1">({log.resource_id})</span>}</td>
+                  <td className="px-4 py-3"><Badge variant="outline" className={`text-[10px] ${severityColors[log.severity]}`}>{log.severity}</Badge></td>
+                  <td className="px-4 py-3 text-xs text-muted-foreground max-w-xs truncate">{log.details}</td>
+                  <td className="px-4 py-3"><Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setSelectedLog(log); }}><Eye className="h-3.5 w-3.5" /></Button></td>
+                </tr>
+              ))}
+              {filtered.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">No audit events found.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div className="card-elevated p-4 bg-muted/30 border-dashed">
+        <div className="flex items-center gap-2">
+          <ScrollText className="h-4 w-4 text-primary shrink-0" />
+          <p className="text-xs text-muted-foreground"><strong>Audit integrity:</strong> All events are immutably logged with actor identity, timestamp, IP address, and affected resource. Logs are retained per your organization's policy and are available for export.</p>
+        </div>
+      </div>
+
+      <AuditLogDetailModal log={selectedLog} open={!!selectedLog} onOpenChange={(open) => { if (!open) setSelectedLog(null); }} />
     </div>
-  </div>
-);
+  );
+};
 
 export default AuditLogsPage;
