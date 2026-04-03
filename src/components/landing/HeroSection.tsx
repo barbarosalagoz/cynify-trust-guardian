@@ -1,21 +1,21 @@
 import { ArrowRight, Lock, FileCheck, Shield } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import cynifyWebsiteLogo from "@/assets/cynify-website-logo.png";
+import heroCynify from "@/assets/hero-cynify.svg";
 
 const HeroSection = () => (
   <section className="relative bg-hero-gradient overflow-hidden">
-    <div className="absolute inset-0 opacity-15">
-      <div className="absolute top-24 left-12 w-72 h-72 rounded-full bg-cynify-teal blur-3xl" />
-      <div className="absolute bottom-16 right-10 w-96 h-96 rounded-full bg-cynify-sky blur-3xl" />
+    <div className="absolute inset-0 opacity-10">
+      <div className="absolute top-24 left-12 w-72 h-72 rounded-full bg-accent blur-3xl" />
+      <div className="absolute bottom-16 right-10 w-96 h-96 rounded-full bg-primary blur-3xl" />
     </div>
 
     <div className="container relative pt-36 pb-20 md:pt-44 md:pb-28">
       <div className="max-w-4xl mx-auto text-center">
         <img
-          src={cynifyWebsiteLogo}
+          src={heroCynify}
           alt="Cynify — Patient Data Trust"
-          className="h-12 md:h-14 w-auto mx-auto mb-8 object-contain animate-fade-in"
+          className="h-16 md:h-20 w-auto mx-auto mb-8 object-contain animate-fade-in"
         />
 
         <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-sm text-primary-foreground/80 mb-6 animate-fade-in">
@@ -24,10 +24,10 @@ const HeroSection = () => (
         </div>
 
         <h1 className="font-display text-4xl md:text-6xl font-extrabold text-primary-foreground leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
-          Secure Patient Data. <span className="text-cynify-teal">Build Trust.</span> Stay Audit-Ready.
+          Secure Patient Data. <span className="text-accent">Build Trust.</span> Stay Audit-Ready.
         </h1>
 
-        <p className="text-lg md:text-xl text-primary-foreground/72 mb-10 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <p className="text-lg md:text-xl text-primary-foreground/70 mb-10 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
           Cynify helps health tourism companies, clinics, and agencies protect sensitive patient documents,
           structure consent workflows, and generate compliance evidence without operational friction.
         </p>

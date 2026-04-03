@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ArrowRight, ArrowLeft, Building2, Hospital, Stethoscope, Users, Bell, Shield, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import cynifyLogo from "@/assets/cynify-logo.png";
+import logoCynify from "@/assets/logo-cynify.svg";
 
 const steps = [
   { icon: Building2, title: "Company Profile", desc: "Confirm your organization details" },
@@ -22,14 +22,12 @@ const OnboardingPage = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Header */}
-      <header className="border-b bg-card px-6 py-4 flex items-center justify-between">
-        <img src={cynifyLogo} alt="Cynify" className="h-8" />
+      <header className="border-b bg-card px-6 py-3 flex items-center justify-between">
+        <img src={logoCynify} alt="Cynify" className="h-8 w-auto object-contain" />
         <Button variant="ghost" size="sm" onClick={() => navigate("/app")}>Skip for now</Button>
       </header>
 
       <div className="flex-1 flex">
-        {/* Step sidebar */}
         <div className="hidden md:flex w-72 border-r bg-card p-6 flex-col">
           <h3 className="font-display font-semibold text-foreground mb-6">Setup Wizard</h3>
           <div className="space-y-1">
@@ -43,11 +41,11 @@ const OnboardingPage = () => {
                 }`}
               >
                 <div className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${
-                  i < currentStep ? "bg-cynify-success/10" :
+                  i < currentStep ? "bg-emerald-500/10" :
                   i === currentStep ? "bg-primary/10" : "bg-muted"
                 }`}>
                   {i < currentStep ? (
-                    <CheckCircle2 className="h-4 w-4 text-cynify-success" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-500" />
                   ) : (
                     <s.icon className={`h-4 w-4 ${i === currentStep ? "text-primary" : "text-muted-foreground"}`} />
                   )}
@@ -61,7 +59,6 @@ const OnboardingPage = () => {
           </div>
         </div>
 
-        {/* Content */}
         <div className="flex-1 flex items-center justify-center p-8">
           <div className="w-full max-w-lg">
             <div className="flex items-center gap-2 mb-2">
@@ -133,7 +130,7 @@ const OnboardingPage = () => {
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between p-3 rounded-lg bg-muted/50">
                     <span className="text-sm text-foreground">{item.label}</span>
-                    <span className="text-xs text-cynify-success font-medium">{item.status}</span>
+                    <span className="text-xs text-emerald-600 font-medium">{item.status}</span>
                   </div>
                 ))}
               </div>

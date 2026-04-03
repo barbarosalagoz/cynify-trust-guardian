@@ -13,8 +13,8 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { api } from "@/lib/api";
-import cynifyLogo from "@/assets/cynify-logo.png";
-import cynifyFavicon from "@/assets/cynify-favicon.png";
+import logoCynify from "@/assets/logo-cynify.svg";
+import faviconCynify from "@/assets/favicon-cynify.svg";
 
 const operationsItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
@@ -43,7 +43,7 @@ export function AppSidebar() {
   const renderGroup = (label: string, items: typeof operationsItems) => (
     <SidebarGroup>
       {!collapsed && (
-        <SidebarGroupLabel className="text-sidebar-foreground/45 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
+        <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
           {label}
         </SidebarGroupLabel>
       )}
@@ -75,21 +75,17 @@ export function AppSidebar() {
         {collapsed ? (
           <Link
             to="/app"
-            className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-sidebar-border/80 bg-card/95 shadow-sm"
+            className="mx-auto flex h-10 w-10 items-center justify-center"
             aria-label="Cynify dashboard"
           >
-            <img src={cynifyFavicon} alt="Cynify" className="h-7 w-7 object-contain" />
+            <img src={faviconCynify} alt="Cynify" className="h-8 w-8 object-contain" />
           </Link>
         ) : (
           <div className="flex flex-col gap-3">
-            <Link
-              to="/app"
-              className="flex items-center rounded-2xl border border-sidebar-border/80 bg-card/95 px-3 py-3 shadow-sm"
-              aria-label="Cynify dashboard"
-            >
-              <img src={cynifyLogo} alt="Cynify" className="h-8 w-auto object-contain" />
+            <Link to="/app" className="flex items-center px-1 py-1" aria-label="Cynify dashboard">
+              <img src={logoCynify} alt="Cynify" className="h-9 w-auto object-contain" />
             </Link>
-            <div className="h-px bg-sidebar-border" />
+            <div className="h-px bg-sidebar-border/60" />
           </div>
         )}
       </SidebarHeader>
@@ -103,7 +99,7 @@ export function AppSidebar() {
       <SidebarFooter className="p-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-sidebar-accent/70 border border-sidebar-border/50 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
+            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-sidebar-accent/60 border border-sidebar-border/40 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
                 AK
               </div>
@@ -111,9 +107,9 @@ export function AppSidebar() {
                 <>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
-                    <p className="text-[10px] text-sidebar-foreground/45 truncate">Clinic Admin</p>
+                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Clinic Admin</p>
                   </div>
-                  <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/45 shrink-0" />
+                  <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
                 </>
               )}
             </button>
