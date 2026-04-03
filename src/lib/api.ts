@@ -92,7 +92,7 @@ let _backendReachable = false;
 
 export async function probeBackend(): Promise<boolean> {
   try {
-    const res = await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(2000) });
+    const res = await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(800) });
     _backendReachable = res.ok;
     return res.ok;
   } catch {
