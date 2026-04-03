@@ -1,29 +1,22 @@
 import { patients } from "@/data/demoData";
+import { journeyStatusLabels } from "@/types/domain";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
-import { Plus, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Plus, Search, Shield } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const statusColors: Record<string, string> = {
-  draft: "bg-muted text-muted-foreground",
-  sent: "bg-cynify-info/10 text-cynify-info border-cynify-info/20",
-  partially_completed: "bg-cynify-warning/10 text-cynify-warning border-cynify-warning/20",
-  completed: "bg-cynify-success/10 text-cynify-success border-cynify-success/20",
-  under_review: "bg-primary/10 text-primary border-primary/20",
-  approved: "bg-cynify-teal/10 text-cynify-teal border-cynify-teal/20",
+  inquiry: "bg-muted text-muted-foreground",
+  intake: "bg-primary/10 text-primary border-primary/20",
+  documents_pending: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
+  consultation_scheduled: "bg-primary/10 text-primary border-primary/20",
+  treatment_planned: "bg-accent/10 text-accent border-accent/20",
+  arrived: "bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))] border-[hsl(var(--cynify-success))]/20",
+  in_treatment: "bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))] border-[hsl(var(--cynify-success))]/20",
+  post_treatment: "bg-accent/10 text-accent border-accent/20",
+  completed: "bg-muted text-muted-foreground",
   archived: "bg-muted text-muted-foreground",
-};
-
-const statusLabels: Record<string, string> = {
-  draft: "Draft",
-  sent: "Sent",
-  partially_completed: "In Progress",
-  completed: "Completed",
-  under_review: "Under Review",
-  approved: "Approved",
-  archived: "Archived",
 };
 
 const PatientsPage = () => (
@@ -31,43 +24,55 @@ const PatientsPage = () => (
     <div className="flex items-center justify-between">
       <div>
         <h1 className="font-display text-2xl font-bold text-foreground">Patients</h1>
-        <p className="text-sm text-muted-foreground mt-1">Manage patient records and track intake progress</p>
+        <p className="text-sm text-muted-foreground mt-1">{patients.length} registered patients</p>
       </div>
       <Button><Plus className="h-4 w-4 mr-2" /> Add Patient</Button>
     </div>
-    <div className="max-w-sm">
-      <div className="relative">
+
+    <div className="flex items-center gap-3">
+      <div className="relative flex-1 max-w-sm">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search patients..." className="pl-9" />
+        <Input placeholder="Search by name, nationality, or ID..." className="pl-9" />
       </div>
     </div>
+
     <div className="card-elevated overflow-hidden">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b bg-muted/50">
-            <th className="text-left p-3 font-medium text-muted-foreground">ID</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Patient</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Country</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Service</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Status</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Progress</th>
-            <th className="text-left p-3 font-medium text-muted-foreground">Docs</th>
+          <tr className="border-b bg-muted/30">
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Patient</th>
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Nationality</th>
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Journey Status</th>
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Assigned Doctor</th>
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground">Coordinator</th>
+            <th className="text-left px-4 py-3 font-medium text-muted-foreground"></th>
           </tr>
         </thead>
         <tbody>
-          {patients.map((p) => (
-            <tr key={p.id} className="border-b last:border-b-0 hover:bg-muted/30 transition-colors cursor-pointer">
-              <td className="p-3 font-mono text-xs text-muted-foreground">
-                <Link to={`/app/patients/${p.id}`} className="hover:text-primary">{p.id}</Link>
+          {patients.map(p => (
+            <tr key={p.id} className="border-b last:border-0 hover:bg-muted/20 transition-colors">
+              <td className="px-4 py-3">
+                <Link to={`/app/patients/${p.id}`} className="hover:underline">
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium text-foreground">{p.first_name} {p.last_name}</p>
+                    {p.sensitivity !== "standard" && (
+                      <Shield className="h-3.5 w-3.5 text-[hsl(var(--cynify-warning))]" />
+                    )}
+                  </div>
+                  <p className="text-xs text-muted-foreground">{p.id}</p>
+                </Link>
               </td>
-              <td className="p-3 font-medium text-foreground">
-                <Link to={`/app/patients/${p.id}`} className="hover:text-primary hover:underline">{p.name}</Link>
+              <td className="px-4 py-3 text-foreground">{p.nationality}</td>
+              <td className="px-4 py-3">
+                <Badge variant="outline" className={`text-[10px] ${statusColors[p.journey_status] || ""}`}>
+                  {journeyStatusLabels[p.journey_status]}
+                </Badge>
               </td>
-              <td className="p-3 text-muted-foreground">{p.country}</td>
-              <td className="p-3 text-muted-foreground">{p.service}</td>
-              <td className="p-3"><Badge variant="outline" className={statusColors[p.status]}>{statusLabels[p.status] || p.status}</Badge></td>
-              <td className="p-3 w-32"><Progress value={p.intake} className="h-1.5" /></td>
-              <td className="p-3 text-muted-foreground">{p.documents}</td>
+              <td className="px-4 py-3 text-foreground">{p.assigned_doctor_name || "—"}</td>
+              <td className="px-4 py-3 text-foreground">{p.assigned_coordinator_name || "—"}</td>
+              <td className="px-4 py-3">
+                <Link to={`/app/patients/${p.id}`} className="text-xs text-primary hover:underline">View</Link>
+              </td>
             </tr>
           ))}
         </tbody>
