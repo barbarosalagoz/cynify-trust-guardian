@@ -23,19 +23,20 @@ const SignUpPage = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left branding panel */}
+    <div className="min-h-screen flex bg-background">
       <div className="hidden lg:flex lg:w-[45%] bg-hero-gradient relative overflow-hidden items-center justify-center p-12">
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-15">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-cynify-teal blur-3xl" />
           <div className="absolute bottom-20 right-10 w-56 h-56 rounded-full bg-primary blur-3xl" />
         </div>
         <div className="relative text-center max-w-md">
-          <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-12 mx-auto mb-8 brightness-0 invert" />
+          <div className="inline-flex items-center justify-center rounded-3xl bg-card/96 px-6 py-4 shadow-2xl shadow-cynify-navy/10 mb-8">
+            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-12 w-auto object-contain" />
+          </div>
           <h2 className="font-display text-2xl font-bold text-primary-foreground mb-4">
             Start securing patient data in minutes
           </h2>
-          <p className="text-primary-foreground/60 text-sm leading-relaxed">
+          <p className="text-primary-foreground/68 text-sm leading-relaxed">
             Create your organization workspace, add partner hospitals and doctors, and establish secure, auditable patient data workflows from day one.
           </p>
           <div className="mt-8 space-y-3 text-left">
@@ -45,7 +46,7 @@ const SignUpPage = () => {
               "Encrypted document storage infrastructure",
               "Continuous audit trail and evidence generation",
             ].map((item, i) => (
-              <div key={i} className="flex items-center gap-2 text-primary-foreground/70 text-sm">
+              <div key={i} className="flex items-center gap-2 text-primary-foreground/72 text-sm">
                 <Shield className="h-4 w-4 text-cynify-teal shrink-0" />
                 <span>{item}</span>
               </div>
@@ -54,11 +55,10 @@ const SignUpPage = () => {
         </div>
       </div>
 
-      {/* Right form */}
       <div className="flex-1 flex items-center justify-center p-8 overflow-auto">
         <div className="w-full max-w-md">
           <div className="mb-6 lg:hidden">
-            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9" />
+            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9 w-auto object-contain" />
           </div>
 
           <div className="flex items-center gap-2 mb-6">
@@ -146,8 +146,7 @@ const SignUpPage = () => {
           )}
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            Already have an account?{" "}
-            <Link to="/login" className="text-primary hover:underline font-medium">Sign in</Link>
+            Already have an account? <Link to="/login" className="text-primary hover:underline font-medium">Sign in</Link>
           </p>
           <p className="text-[10px] text-muted-foreground text-center mt-3">
             By creating an account you agree to Cynify's Terms of Service and Privacy Policy.

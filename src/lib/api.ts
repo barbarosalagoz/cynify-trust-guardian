@@ -2,33 +2,54 @@
  * API client for the Cynify Rust backend.
  *
  * In production this reads from the reverse-proxied backend.
- * During frontend-only development it falls back to local demo data.
- *
  * The backend is expected at /api (proxied through nginx)
  * or at the VITE_API_BASE_URL environment variable.
  */
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
 
+type RequestOptions = {
+  redirectOnUnauthorized?: boolean;
+};
+
 function authHeaders(): HeadersInit {
   const token = localStorage.getItem("cynify_token");
-  return token ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" } : { "Content-Type": "application/json" };
+  return token
+    ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
+    : { "Content-Type": "application/json" };
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: { ...authHeaders(), ...(init?.headers ?? {}) },
-  });
+async function request<T>(path: string, init?: RequestInit, options: RequestOptions = {}): Promise<T> {
+  const { redirectOnUnauthorized = true } = options;
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: { ...authHeaders(), ...(init?.headers ?? {}) },
+    });
+  } catch (error) {
+    _backendReachable = false;
+    throw error;
+  }
+
+  if (res.ok) {
+    _backendReachable = true;
+  }
+
   if (res.status === 401) {
     localStorage.removeItem("cynify_token");
-    window.location.href = "/login";
+    if (redirectOnUnauthorized && window.location.pathname !== "/login") {
+      window.location.assign("/login");
+    }
     throw new Error("Unauthorized");
   }
+
   if (!res.ok) {
     const body = await res.text();
     throw new Error(`API ${res.status}: ${body}`);
   }
+
   return res.json();
 }
 
@@ -41,16 +62,21 @@ export const api = {
 
   auth: {
     login: async (email: string, password: string) => {
-      const data = await request<{ token: string; user: import("@/types/domain").User }>("/auth/login", {
-        method: "POST",
-        body: JSON.stringify({ email, password }),
-      });
+      const data = await request<{ token: string; user: import("@/types/domain").User }>(
+        "/auth/login",
+        {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        },
+        { redirectOnUnauthorized: false },
+      );
       localStorage.setItem("cynify_token", data.token);
       return data;
     },
+    me: () => request<import("@/types/domain").User>("/auth/me"),
     logout: () => {
       localStorage.removeItem("cynify_token");
-      window.location.href = "/login";
+      window.location.assign("/login");
     },
     isAuthenticated: () => !!localStorage.getItem("cynify_token"),
   },
@@ -58,13 +84,7 @@ export const api = {
   health: () => request<{ status: string }>("/health"),
 };
 
-/**
- * Demo fallback: when the Rust backend is unreachable (e.g. running in
- * Lovable preview without Docker), operations fall back to local demo
- * data so the UI remains functional for demos.
- */
 export function isBackendAvailable(): boolean {
-  // This will be set to true once the first successful API call completes
   return _backendReachable;
 }
 
@@ -72,9 +92,9 @@ let _backendReachable = false;
 
 export async function probeBackend(): Promise<boolean> {
   try {
-    await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(2000) });
-    _backendReachable = true;
-    return true;
+    const res = await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(2000) });
+    _backendReachable = res.ok;
+    return res.ok;
   } catch {
     _backendReachable = false;
     return false;

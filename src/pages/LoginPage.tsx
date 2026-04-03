@@ -18,33 +18,31 @@ const LoginPage = () => {
     e.preventDefault();
     setLoading(true);
     setError("");
+
     try {
       await api.auth.login(email, password);
+      await api.auth.me();
       navigate("/app", { replace: true });
     } catch (err: any) {
-      // If backend unreachable, allow demo bypass
-      if (err?.message?.includes("Failed to fetch") || err?.message?.includes("NetworkError")) {
-        localStorage.setItem("cynify_token", "demo-token");
-        navigate("/app", { replace: true });
-      } else {
-        setError(err?.message || "Sign in failed. Please check your credentials.");
-      }
+      setError(err?.message || "Sign in failed. Please check your credentials.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left panel */}
+    <div className="min-h-screen flex bg-background">
       <div className="hidden lg:flex lg:w-1/2 bg-hero-gradient relative overflow-hidden items-center justify-center p-12">
-        <div className="absolute inset-0 opacity-10">
+        <div className="absolute inset-0 opacity-15">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-accent blur-3xl" />
           <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-primary blur-3xl" />
         </div>
+
         <div className="relative text-center max-w-md">
-          <img src={cynifyLogo} alt="Cynify" className="h-12 mx-auto mb-8 brightness-0 invert" />
-          <p className="text-primary-foreground/70 text-lg leading-relaxed">
+          <div className="inline-flex items-center justify-center rounded-3xl bg-card/96 px-6 py-4 shadow-2xl shadow-cynify-navy/10 mb-8">
+            <img src={cynifyLogo} alt="Cynify" className="h-12 w-auto object-contain" />
+          </div>
+          <p className="text-primary-foreground/72 text-lg leading-relaxed">
             Health tourism operations, compliance workflows, and audit-ready governance — all in one secure platform.
           </p>
           <div className="mt-10 grid grid-cols-3 gap-4">
@@ -52,24 +50,24 @@ const LoginPage = () => {
               { icon: Shield, label: "Protected Records" },
               { icon: Lock, label: "Secure Access" },
               { icon: ScrollText, label: "Audit-Ready" },
-            ].map(item => (
+            ].map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-2">
-                <div className="h-10 w-10 rounded-lg bg-white/10 flex items-center justify-center">
-                  <item.icon className="h-5 w-5 text-primary-foreground/60" />
+                <div className="h-10 w-10 rounded-xl bg-white/10 flex items-center justify-center">
+                  <item.icon className="h-5 w-5 text-primary-foreground/70" />
                 </div>
-                <span className="text-xs text-primary-foreground/50">{item.label}</span>
+                <span className="text-xs text-primary-foreground/55">{item.label}</span>
               </div>
             ))}
           </div>
         </div>
       </div>
 
-      {/* Right panel */}
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
-            <img src={cynifyLogo} alt="Cynify" className="h-9" />
+            <img src={cynifyLogo} alt="Cynify" className="h-9 w-auto object-contain" />
           </div>
+
           <h2 className="font-display text-2xl font-bold text-foreground mb-1">Welcome back</h2>
           <p className="text-sm text-muted-foreground mb-8">Sign in to your workspace</p>
 
@@ -82,12 +80,12 @@ const LoginPage = () => {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
-              <Input type="email" placeholder="you@clinic.com" value={email} onChange={e => setEmail(e.target.value)} />
+              <Input type="email" placeholder="you@clinic.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">Password</label>
               <div className="relative">
-                <Input type={showPassword ? "text" : "password"} placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} />
+                <Input type={showPassword ? "text" : "password"} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword(!showPassword)}>
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -99,11 +97,10 @@ const LoginPage = () => {
           </form>
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            Demo credentials are pre-filled. Click Sign In to explore.
+            Sign in with your organization credentials to access the Cynify workspace.
           </p>
           <p className="text-xs text-center mt-4">
-            New to Cynify?{" "}
-            <Link to="/signup" className="text-primary hover:underline font-medium">Request access</Link>
+            New to Cynify? <Link to="/signup" className="text-primary hover:underline font-medium">Request access</Link>
           </p>
           <p className="text-xs text-center mt-2">
             <Link to="/" className="text-muted-foreground hover:underline">← Back to homepage</Link>
