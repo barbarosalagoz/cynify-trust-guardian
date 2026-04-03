@@ -75,15 +75,15 @@ export function AppSidebar() {
         {collapsed ? (
           <Link
             to="/app"
-            className="mx-auto flex h-11 w-11 items-center justify-center"
+            className="mx-auto flex h-12 w-12 items-center justify-center"
             aria-label="Cynify dashboard"
           >
-            <img src={faviconCynify} alt="Cynify" className="h-9 w-9 object-contain" />
+            <img src={faviconCynify} alt="Cynify" className="h-10 w-10 object-contain" />
           </Link>
         ) : (
           <div className="flex flex-col gap-4">
             <Link to="/app" className="flex items-center px-2" aria-label="Cynify dashboard">
-              <img src={logoCynify} alt="Cynify" className="h-[40px] w-auto object-contain" />
+              <img src={logoCynify} alt="Cynify" className="h-[42px] w-auto object-contain" />
             </Link>
             <div className="h-px bg-sidebar-border/50" />
           </div>
