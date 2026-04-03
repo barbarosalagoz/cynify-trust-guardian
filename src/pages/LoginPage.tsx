@@ -44,7 +44,7 @@ const LoginPage = () => {
         </div>
 
         <div className="relative text-center max-w-md">
-          <img src={logoCynify} alt="Cynify" className="h-[72px] w-auto mx-auto mb-10 object-contain" />
+          <img src={logoCynify} alt="Cynify" className="h-[80px] w-auto mx-auto mb-10 object-contain" />
           <p className="text-primary-foreground/70 text-lg leading-relaxed">
             Health tourism operations, compliance workflows, and audit-ready governance — all in one secure platform.
           </p>
@@ -68,7 +68,7 @@ const LoginPage = () => {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
           <div className="mb-10 lg:hidden">
-            <img src={logoCynify} alt="Cynify" className="h-[48px] w-auto object-contain" />
+            <img src={logoCynify} alt="Cynify" className="h-[52px] w-auto object-contain" />
           </div>
 
           <h2 className="font-display text-2xl font-bold text-foreground mb-1">Welcome back</h2>
