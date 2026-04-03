@@ -22,20 +22,43 @@ import SettingsPage from "./pages/app/SettingsPage";
 
 const queryClient = new QueryClient();
 
-const ProtectedAppRoute = () => {
+function ProtectedAppRoute() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <AppLayout /> : <Navigate to="/login" replace />;
-};
+}
 
-const GuestLoginRoute = () => {
+function GuestLoginRoute() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Navigate to="/app" replace /> : <LoginPage />;
-};
+}
 
-const GuestSignUpRoute = () => {
+function GuestSignUpRoute() {
   const { isAuthenticated } = useAuth();
   return isAuthenticated ? <Navigate to="/app" replace /> : <SignUpPage />;
-};
+}
+
+function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Index />} />
+      <Route path="/login" element={<GuestLoginRoute />} />
+      <Route path="/signup" element={<GuestSignUpRoute />} />
+      <Route path="/onboarding" element={<OnboardingPage />} />
+      <Route path="/app" element={<ProtectedAppRoute />}>
+        <Route index element={<DashboardPage />} />
+        <Route path="patients" element={<PatientsPage />} />
+        <Route path="patients/:id" element={<PatientDetailPage />} />
+        <Route path="appointments" element={<AppointmentsPage />} />
+        <Route path="treatments" element={<TreatmentsPage />} />
+        <Route path="payments" element={<PaymentsPage />} />
+        <Route path="audit-logs" element={<AuditLogsPage />} />
+        <Route path="security-incidents" element={<SecurityIncidentsPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+      </Route>
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  );
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -44,24 +67,7 @@ const App = () => (
       <Sonner />
       <AuthProvider>
         <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/login" element={<GuestLoginRoute />} />
-            <Route path="/signup" element={<GuestSignUpRoute />} />
-            <Route path="/onboarding" element={<OnboardingPage />} />
-            <Route path="/app" element={<ProtectedAppRoute />}>
-              <Route index element={<DashboardPage />} />
-              <Route path="patients" element={<PatientsPage />} />
-              <Route path="patients/:id" element={<PatientDetailPage />} />
-              <Route path="appointments" element={<AppointmentsPage />} />
-              <Route path="treatments" element={<TreatmentsPage />} />
-              <Route path="payments" element={<PaymentsPage />} />
-              <Route path="audit-logs" element={<AuditLogsPage />} />
-              <Route path="security-incidents" element={<SecurityIncidentsPage />} />
-              <Route path="settings" element={<SettingsPage />} />
-            </Route>
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <AppRoutes />
         </BrowserRouter>
       </AuthProvider>
     </TooltipProvider>
