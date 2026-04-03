@@ -12,11 +12,14 @@ const HeroSection = () => (
 
     <div className="container relative pt-40 pb-20 md:pt-48 md:pb-28">
       <div className="max-w-4xl mx-auto text-center">
-        <img
-          src={logoCynify}
-          alt="Cynify — Patient Data Trust"
-          className="h-[80px] md:h-[100px] w-auto mx-auto mb-10 object-contain animate-fade-in"
-        />
+        {/* Logo with subtle glass plate for contrast separation */}
+        <div className="inline-flex items-center justify-center rounded-2xl bg-white/[0.07] backdrop-blur-sm border border-white/[0.08] px-10 py-5 mb-10 animate-fade-in">
+          <img
+            src={logoCynify}
+            alt="Cynify — Patient Data Trust"
+            className="h-[88px] md:h-[108px] w-auto object-contain brightness-[1.15] drop-shadow-[0_0_24px_rgba(255,255,255,0.06)]"
+          />
+        </div>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-sm text-primary-foreground/80 mb-6 animate-fade-in">
           <Shield className="h-4 w-4" />
