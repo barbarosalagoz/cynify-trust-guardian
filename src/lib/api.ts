@@ -93,8 +93,11 @@ let _backendReachable = false;
 export async function probeBackend(): Promise<boolean> {
   try {
     const res = await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(800) });
-    _backendReachable = res.ok;
-    return res.ok;
+    if (!res.ok) { _backendReachable = false; return false; }
+    const contentType = res.headers.get("content-type") ?? "";
+    if (!contentType.includes("application/json")) { _backendReachable = false; return false; }
+    _backendReachable = true;
+    return true;
   } catch {
     _backendReachable = false;
     return false;
