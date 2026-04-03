@@ -11,30 +11,32 @@ const HeroSection = () => (
     </div>
 
     <div className="container relative pt-40 pb-20 md:pt-48 md:pb-28">
-      <div className="max-w-4xl mx-auto text-center">
-        {/* Logo with subtle glass plate for contrast separation */}
-        <div className="inline-flex items-center justify-center rounded-2xl bg-white/[0.06] backdrop-blur-sm border border-white/[0.06] px-8 py-4 mb-8 animate-fade-in">
-          <img
-            src={logoCynify}
-            alt="Cynify — Patient Data Trust"
-            className="h-[72px] md:h-[88px] w-auto object-contain brightness-[1.2] drop-shadow-[0_0_20px_rgba(255,255,255,0.05)]"
-          />
-        </div>
+      <div className="max-w-4xl mx-auto text-center flex flex-col items-center">
+        {/* 1. Logo */}
+        <img
+          src={logoCynify}
+          alt="Cynify"
+          className="h-[68px] md:h-[84px] w-auto object-contain brightness-[1.18] drop-shadow-[0_0_32px_rgba(255,255,255,0.04)] animate-fade-in"
+        />
 
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-4 py-1.5 text-sm text-primary-foreground/80 mb-6 animate-fade-in">
-          <Shield className="h-4 w-4" />
+        {/* 2. Badge — directly under logo */}
+        <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-4 py-1.5 text-sm text-primary-foreground/75 mt-5 mb-8 animate-fade-in">
+          <Shield className="h-3.5 w-3.5" />
           <span>Patient Data Trust Platform</span>
         </div>
 
+        {/* 3. Headline */}
         <h1 className="font-display text-4xl md:text-6xl font-extrabold text-primary-foreground leading-tight mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
           Secure Patient Data. <span className="text-accent">Build Trust.</span> Stay Audit-Ready.
         </h1>
 
-        <p className="text-lg md:text-xl text-primary-foreground/70 mb-10 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        {/* 4. Supporting paragraph */}
+        <p className="text-lg md:text-xl text-primary-foreground/70 mb-10 max-w-2xl animate-fade-in" style={{ animationDelay: "0.2s" }}>
           Cynify helps health tourism companies, clinics, and agencies protect sensitive patient documents,
           structure consent workflows, and generate compliance evidence without operational friction.
         </p>
 
+        {/* 5. CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in" style={{ animationDelay: "0.3s" }}>
           <Button variant="hero" size="lg" asChild>
             <Link to="/login">
@@ -46,7 +48,8 @@ const HeroSection = () => (
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-12 text-primary-foreground/55 text-sm animate-fade-in" style={{ animationDelay: "0.4s" }}>
+        {/* 6. Compliance labels */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 mt-12 text-primary-foreground/50 text-sm animate-fade-in" style={{ animationDelay: "0.4s" }}>
           <span className="flex items-center gap-1.5"><Lock className="h-4 w-4" /> GDPR-Ready</span>
           <span className="flex items-center gap-1.5"><FileCheck className="h-4 w-4" /> KVKK-Ready</span>
           <span className="flex items-center gap-1.5"><Shield className="h-4 w-4" /> NIS2-Ready</span>
