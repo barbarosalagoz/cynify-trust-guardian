@@ -3,8 +3,8 @@ import {
   ScrollText, ShieldAlert, Settings, LogOut, User, Building,
   ChevronsUpDown,
 } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
-import { useLocation, useNavigate } from "react-router-dom";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter, useSidebar,
@@ -43,7 +43,7 @@ export function AppSidebar() {
   const renderGroup = (label: string, items: typeof operationsItems) => (
     <SidebarGroup>
       {!collapsed && (
-        <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.15em] font-semibold px-3 mb-1">
+        <SidebarGroupLabel className="text-sidebar-foreground/45 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
           {label}
         </SidebarGroupLabel>
       )}
@@ -52,7 +52,12 @@ export function AppSidebar() {
           {items.map((item) => (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton asChild isActive={isActive(item.url)}>
-                <NavLink to={item.url} end={item.url === "/app"} className="hover:bg-sidebar-accent/80 transition-colors" activeClassName="bg-sidebar-accent text-sidebar-primary font-medium">
+                <NavLink
+                  to={item.url}
+                  end={item.url === "/app"}
+                  className="hover:bg-sidebar-accent/85 transition-colors rounded-xl"
+                  activeClassName="bg-sidebar-accent text-sidebar-primary font-medium rounded-xl"
+                >
                   <item.icon className="h-4 w-4 mr-2.5 shrink-0" />
                   {!collapsed && <span className="text-sm">{item.title}</span>}
                 </NavLink>
@@ -65,16 +70,26 @@ export function AppSidebar() {
   );
 
   return (
-    <Sidebar collapsible="icon" className="border-r-0">
-      <SidebarHeader className="px-4 pt-4 pb-3">
+    <Sidebar collapsible="icon" className="border-r border-sidebar-border/60 bg-sidebar">
+      <SidebarHeader className="px-3 pt-4 pb-3">
         {collapsed ? (
-          <div className="flex items-center justify-center">
-            <img src={cynifyFavicon} alt="Cynify" className="h-8 w-8 object-contain" />
-          </div>
+          <Link
+            to="/app"
+            className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl border border-sidebar-border/80 bg-card/95 shadow-sm"
+            aria-label="Cynify dashboard"
+          >
+            <img src={cynifyFavicon} alt="Cynify" className="h-7 w-7 object-contain" />
+          </Link>
         ) : (
-          <div className="flex flex-col">
-            <img src={cynifyLogo} alt="Cynify" className="h-9 w-auto object-contain object-left brightness-0 invert" />
-            <div className="mt-3"><div className="h-px bg-sidebar-border" /></div>
+          <div className="flex flex-col gap-3">
+            <Link
+              to="/app"
+              className="flex items-center rounded-2xl border border-sidebar-border/80 bg-card/95 px-3 py-3 shadow-sm"
+              aria-label="Cynify dashboard"
+            >
+              <img src={cynifyLogo} alt="Cynify" className="h-8 w-auto object-contain" />
+            </Link>
+            <div className="h-px bg-sidebar-border" />
           </div>
         )}
       </SidebarHeader>
@@ -88,7 +103,7 @@ export function AppSidebar() {
       <SidebarFooter className="p-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-lg bg-sidebar-accent/60 border border-sidebar-border/50 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
+            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-sidebar-accent/70 border border-sidebar-border/50 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
                 AK
               </div>
@@ -96,9 +111,9 @@ export function AppSidebar() {
                 <>
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
-                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Clinic Admin</p>
+                    <p className="text-[10px] text-sidebar-foreground/45 truncate">Clinic Admin</p>
                   </div>
-                  <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
+                  <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/45 shrink-0" />
                 </>
               )}
             </button>
@@ -118,7 +133,7 @@ export function AppSidebar() {
               <Building className="h-4 w-4 mr-2" /> Organization Settings
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => { api.auth.logout(); navigate("/login"); }} className="cursor-pointer text-destructive focus:text-destructive">
+            <DropdownMenuItem onClick={api.auth.logout} className="cursor-pointer text-destructive focus:text-destructive">
               <LogOut className="h-4 w-4 mr-2" /> Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>

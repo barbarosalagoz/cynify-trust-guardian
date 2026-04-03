@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { api } from "@/lib/api";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
@@ -21,6 +22,15 @@ import SettingsPage from "./pages/app/SettingsPage";
 
 const queryClient = new QueryClient();
 
+const ProtectedAppRoute = () =>
+  api.auth.isAuthenticated() ? <AppLayout /> : <Navigate to="/login" replace />;
+
+const GuestLoginRoute = () =>
+  api.auth.isAuthenticated() ? <Navigate to="/app" replace /> : <LoginPage />;
+
+const GuestSignUpRoute = () =>
+  api.auth.isAuthenticated() ? <Navigate to="/app" replace /> : <SignUpPage />;
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -29,10 +39,10 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignUpPage />} />
+          <Route path="/login" element={<GuestLoginRoute />} />
+          <Route path="/signup" element={<GuestSignUpRoute />} />
           <Route path="/onboarding" element={<OnboardingPage />} />
-          <Route path="/app" element={<AppLayout />}>
+          <Route path="/app" element={<ProtectedAppRoute />}>
             <Route index element={<DashboardPage />} />
             <Route path="patients" element={<PatientsPage />} />
             <Route path="patients/:id" element={<PatientDetailPage />} />
