@@ -12,7 +12,7 @@ import {
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { api } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 import logoCynify from "@/assets/logo-cynify.svg";
 import faviconCynify from "@/assets/favicon-cynify.svg";
 
@@ -38,7 +38,13 @@ export function AppSidebar() {
   const collapsed = state === "collapsed";
   const location = useLocation();
   const navigate = useNavigate();
+  const { logout } = useAuth();
   const isActive = (path: string) => location.pathname === path || (path !== "/app" && location.pathname.startsWith(path + "/"));
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   const renderGroup = (label: string, items: typeof operationsItems) => (
     <SidebarGroup>
@@ -129,7 +135,7 @@ export function AppSidebar() {
               <Building className="h-4 w-4 mr-2" /> Organization Settings
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={api.auth.logout} className="cursor-pointer text-destructive focus:text-destructive">
+            <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">
               <LogOut className="h-4 w-4 mr-2" /> Sign Out
             </DropdownMenuItem>
           </DropdownMenuContent>

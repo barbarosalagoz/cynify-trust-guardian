@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Shield, Lock, ScrollText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import { api } from "@/lib/api";
+import { useAuth } from "@/contexts/AuthContext";
 import logoCynify from "@/assets/logo-cynify.svg";
 
 const LoginPage = () => {
@@ -13,6 +13,7 @@ const LoginPage = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
+  const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,16 +21,11 @@ const LoginPage = () => {
     setError("");
 
     try {
-      await api.auth.login(email, password);
-      await api.auth.me();
+      await login(email, password);
+      // Auth context is now updated — navigate into the app
       navigate("/app", { replace: true });
-    } catch {
-      if (email === "demo@cynify.io" && password === "demo1234") {
-        localStorage.setItem("cynify_token", "demo-token");
-        navigate("/app", { replace: true });
-        return;
-      }
-      setError("Sign in failed. Please check your credentials.");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Sign in failed. Please check your credentials.");
     } finally {
       setLoading(false);
     }
