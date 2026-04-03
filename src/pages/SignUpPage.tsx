@@ -58,7 +58,7 @@ const SignUpPage = () => {
       <div className="flex-1 flex items-center justify-center p-8 overflow-auto">
         <div className="w-full max-w-md">
           <div className="mb-6 lg:hidden">
-            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-10" />
+            <img src={cynifyLogo} alt="Cynify — Patient Data Trust" className="h-9" />
           </div>
 
           <div className="flex items-center gap-2 mb-6">

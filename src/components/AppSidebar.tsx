@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, CalendarDays, Stethoscope, CreditCard,
   ScrollText, ShieldAlert, Settings, LogOut, User, Building,
-  ChevronsUpDown, Shield,
+  ChevronsUpDown,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { api } from "@/lib/api";
 import cynifyLogo from "@/assets/cynify-logo.png";
+import cynifyFavicon from "@/assets/cynify-favicon.png";
 
 const operationsItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
@@ -65,15 +66,15 @@ export function AppSidebar() {
 
   return (
     <Sidebar collapsible="icon" className="border-r-0">
-      <SidebarHeader className="px-5 pt-5 pb-4">
+      <SidebarHeader className="px-4 pt-4 pb-3">
         {collapsed ? (
-          <div className="h-9 w-9 rounded-lg bg-gradient-to-br from-sidebar-primary to-accent flex items-center justify-center shrink-0">
-            <Shield className="h-4.5 w-4.5 text-sidebar-primary-foreground" />
+          <div className="flex items-center justify-center">
+            <img src={cynifyFavicon} alt="Cynify" className="h-8 w-8 object-contain" />
           </div>
         ) : (
           <div className="flex flex-col">
-            <img src={cynifyLogo} alt="Cynify" className="h-11 w-auto object-contain object-left brightness-0 invert" />
-            <div className="mt-3 px-0.5"><div className="h-px bg-sidebar-border" /></div>
+            <img src={cynifyLogo} alt="Cynify" className="h-9 w-auto object-contain object-left brightness-0 invert" />
+            <div className="mt-3"><div className="h-px bg-sidebar-border" /></div>
           </div>
         )}
       </SidebarHeader>

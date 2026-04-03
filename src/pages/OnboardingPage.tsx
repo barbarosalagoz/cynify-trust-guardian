@@ -24,7 +24,7 @@ const OnboardingPage = () => {
     <div className="min-h-screen bg-background flex flex-col">
       {/* Header */}
       <header className="border-b bg-card px-6 py-4 flex items-center justify-between">
-        <img src={cynifyLogo} alt="Cynify" className="h-9" />
+        <img src={cynifyLogo} alt="Cynify" className="h-8" />
         <Button variant="ghost" size="sm" onClick={() => navigate("/app")}>Skip for now</Button>
       </header>
 

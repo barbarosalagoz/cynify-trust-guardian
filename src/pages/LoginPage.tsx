@@ -11,18 +11,24 @@ const LoginPage = () => {
   const [email, setEmail] = useState("demo@cynify.io");
   const [password, setPassword] = useState("demo1234");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
     try {
-      // In production: await api.auth.login(email, password);
-      // Demo mode: bypass and navigate directly
-      localStorage.setItem("cynify_token", "demo-token");
-      navigate("/app");
-    } catch {
-      // handle error
+      await api.auth.login(email, password);
+      navigate("/app", { replace: true });
+    } catch (err: any) {
+      // If backend unreachable, allow demo bypass
+      if (err?.message?.includes("Failed to fetch") || err?.message?.includes("NetworkError")) {
+        localStorage.setItem("cynify_token", "demo-token");
+        navigate("/app", { replace: true });
+      } else {
+        setError(err?.message || "Sign in failed. Please check your credentials.");
+      }
     } finally {
       setLoading(false);
     }
@@ -37,7 +43,7 @@ const LoginPage = () => {
           <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-primary blur-3xl" />
         </div>
         <div className="relative text-center max-w-md">
-          <img src={cynifyLogo} alt="Cynify" className="h-16 mx-auto mb-8 brightness-0 invert" />
+          <img src={cynifyLogo} alt="Cynify" className="h-12 mx-auto mb-8 brightness-0 invert" />
           <p className="text-primary-foreground/70 text-lg leading-relaxed">
             Health tourism operations, compliance workflows, and audit-ready governance — all in one secure platform.
           </p>
@@ -62,10 +68,16 @@ const LoginPage = () => {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-sm">
           <div className="mb-8 lg:hidden">
-            <img src={cynifyLogo} alt="Cynify" className="h-10" />
+            <img src={cynifyLogo} alt="Cynify" className="h-9" />
           </div>
           <h2 className="font-display text-2xl font-bold text-foreground mb-1">Welcome back</h2>
           <p className="text-sm text-muted-foreground mb-8">Sign in to your workspace</p>
+
+          {error && (
+            <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm">
+              {error}
+            </div>
+          )}
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
