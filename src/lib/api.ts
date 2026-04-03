@@ -36,9 +36,9 @@ export const api = {
   get: <T>(path: string) => request<T>(path),
   post: <T>(path: string, body: unknown) => request<T>(path, { method: "POST", body: JSON.stringify(body) }),
   put: <T>(path: string, body: unknown) => request<T>(path, { method: "PUT", body: JSON.stringify(body) }),
+  patch: <T>(path: string, body: unknown) => request<T>(path, { method: "PATCH", body: JSON.stringify(body) }),
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 
-  /** Auth helpers */
   auth: {
     login: async (email: string, password: string) => {
       const data = await request<{ token: string; user: import("@/types/domain").User }>("/auth/login", {
@@ -57,3 +57,26 @@ export const api = {
 
   health: () => request<{ status: string }>("/health"),
 };
+
+/**
+ * Demo fallback: when the Rust backend is unreachable (e.g. running in
+ * Lovable preview without Docker), operations fall back to local demo
+ * data so the UI remains functional for demos.
+ */
+export function isBackendAvailable(): boolean {
+  // This will be set to true once the first successful API call completes
+  return _backendReachable;
+}
+
+let _backendReachable = false;
+
+export async function probeBackend(): Promise<boolean> {
+  try {
+    await fetch(`${API_BASE}/health`, { method: "GET", signal: AbortSignal.timeout(2000) });
+    _backendReachable = true;
+    return true;
+  } catch {
+    _backendReachable = false;
+    return false;
+  }
+}
