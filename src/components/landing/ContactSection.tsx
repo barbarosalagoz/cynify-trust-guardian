@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Mail, Loader2, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { supabase } from "@/integrations/supabase/client";
 
 const ContactSection = () => {
   const { t } = useLanguage();
@@ -41,16 +42,28 @@ const ContactSection = () => {
 
     setLoading(true);
     try {
-      const subject = encodeURIComponent(
-        `Demo Request from ${formData.fullName} — ${formData.organization || "N/A"}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${formData.fullName}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nRole: ${formData.role}\n\nMessage:\n${formData.message}`
-      );
-      window.location.href = `mailto:info@cynify.io?subject=${subject}&body=${body}`;
+      // Try edge function first
+      const { error: fnError } = await supabase.functions.invoke("demo-request", {
+        body: {
+          fullName: formData.fullName.trim(),
+          organization: formData.organization.trim(),
+          email: formData.email.trim(),
+          role: formData.role.trim(),
+          message: formData.message.trim(),
+        },
+      });
 
-      // Show success after a brief moment (mailto will open)
-      await new Promise((r) => setTimeout(r, 500));
+      if (fnError) {
+        // Fallback to mailto
+        const subject = encodeURIComponent(
+          `Demo Request from ${formData.fullName} — ${formData.organization || "N/A"}`
+        );
+        const body = encodeURIComponent(
+          `Name: ${formData.fullName}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nRole: ${formData.role}\n\nMessage:\n${formData.message}`
+        );
+        window.open(`mailto:info@cynify.io?subject=${subject}&body=${body}`, "_self");
+      }
+
       setSuccess(true);
     } catch {
       setError(t("contactForm.errorGeneral"));
