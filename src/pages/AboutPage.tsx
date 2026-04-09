@@ -5,6 +5,7 @@ import ComplianceFooter from "@/components/landing/ComplianceFooter";
 
 const AboutPage = () => {
   const { t } = useLanguage();
+  useAutoLang();
 
   const servicesList = [
     "about.servicesList.0", "about.servicesList.1", "about.servicesList.2",
