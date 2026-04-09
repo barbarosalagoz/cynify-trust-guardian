@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
+import PricingPage from "./pages/PricingPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
@@ -49,6 +50,7 @@ function AppRoutes() {
       <Route path="/" element={<Index />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
+      <Route path="/pricing" element={<PricingPage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
 
       {/* Legal / Info pages — English */}
