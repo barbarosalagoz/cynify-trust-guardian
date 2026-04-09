@@ -78,6 +78,9 @@ function AppRoutes() {
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="treatments" element={<TreatmentsPage />} />
         <Route path="payments" element={<PaymentsPage />} />
+        <Route path="workflows" element={<WorkflowsPage />} />
+        <Route path="jobs" element={<JobsPage />} />
+        <Route path="evidence" element={<EvidencePage />} />
         <Route path="audit-logs" element={<AuditLogsPage />} />
         <Route path="security-incidents" element={<SecurityIncidentsPage />} />
         <Route path="settings" element={<SettingsPage />} />
