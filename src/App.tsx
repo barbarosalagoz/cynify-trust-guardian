@@ -21,6 +21,9 @@ import PaymentsPage from "./pages/app/PaymentsPage";
 import AuditLogsPage from "./pages/app/AuditLogsPage";
 import SecurityIncidentsPage from "./pages/app/SecurityIncidentsPage";
 import SettingsPage from "./pages/app/SettingsPage";
+import WorkflowsPage from "./pages/app/WorkflowsPage";
+import JobsPage from "./pages/app/JobsPage";
+import EvidencePage from "./pages/app/EvidencePage";
 import AboutPage from "./pages/AboutPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
@@ -75,6 +78,9 @@ function AppRoutes() {
         <Route path="appointments" element={<AppointmentsPage />} />
         <Route path="treatments" element={<TreatmentsPage />} />
         <Route path="payments" element={<PaymentsPage />} />
+        <Route path="workflows" element={<WorkflowsPage />} />
+        <Route path="jobs" element={<JobsPage />} />
+        <Route path="evidence" element={<EvidencePage />} />
         <Route path="audit-logs" element={<AuditLogsPage />} />
         <Route path="security-incidents" element={<SecurityIncidentsPage />} />
         <Route path="settings" element={<SettingsPage />} />

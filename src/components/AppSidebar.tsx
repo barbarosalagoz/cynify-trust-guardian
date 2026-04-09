@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, CalendarDays, Stethoscope, CreditCard,
   ScrollText, ShieldAlert, Settings, LogOut, User, Building,
-  ChevronsUpDown,
+  ChevronsUpDown, GitBranch, Cog, FileCheck,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
@@ -22,6 +22,12 @@ const operationsItems = [
   { title: "Appointments", url: "/app/appointments", icon: CalendarDays },
   { title: "Treatments", url: "/app/treatments", icon: Stethoscope },
   { title: "Payments", url: "/app/payments", icon: CreditCard },
+];
+
+const automationItems = [
+  { title: "Workflows", url: "/app/workflows", icon: GitBranch },
+  { title: "Jobs", url: "/app/jobs", icon: Cog },
+  { title: "Evidence", url: "/app/evidence", icon: FileCheck },
 ];
 
 const governanceItems = [
@@ -98,6 +104,7 @@ export function AppSidebar() {
 
       <SidebarContent className="px-2">
         {renderGroup("Operations", operationsItems)}
+        {renderGroup("Automation", automationItems)}
         {renderGroup("Governance", governanceItems)}
         {renderGroup("System", systemItems)}
       </SidebarContent>

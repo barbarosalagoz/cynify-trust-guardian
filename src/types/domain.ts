@@ -144,3 +144,135 @@ export interface SecurityIncident {
   updated_at: string;
   resolved_at?: string;
 }
+
+// ── Automation & Compliance Engine ──────────────────────────────────
+
+export type WorkflowStatus = "draft" | "active" | "paused" | "archived";
+export type WorkflowRunStatus = "pending" | "running" | "completed" | "failed" | "cancelled";
+export type WorkflowStepStatus = "pending" | "running" | "completed" | "failed" | "skipped";
+export type JobStatus = "queued" | "running" | "completed" | "failed" | "retrying" | "cancelled" | "dead_letter";
+export type EvidenceStatus = "collecting" | "collected" | "verified" | "expired" | "failed";
+
+export interface Workflow {
+  id: string;
+  name: string;
+  description?: string;
+  category: WorkflowCategory;
+  trigger_type: "manual" | "scheduled" | "event";
+  status: WorkflowStatus;
+  steps_count: number;
+  last_run_at?: string;
+  last_run_status?: WorkflowRunStatus;
+  schedule?: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export type WorkflowCategory =
+  | "nis2_compliance"
+  | "incident_response"
+  | "evidence_collection"
+  | "risk_assessment"
+  | "access_review"
+  | "vulnerability_scan"
+  | "policy_enforcement"
+  | "continuity_test"
+  | "custom";
+
+export const workflowCategoryLabels: Record<WorkflowCategory, string> = {
+  nis2_compliance: "NIS2 Compliance",
+  incident_response: "Incident Response",
+  evidence_collection: "Evidence Collection",
+  risk_assessment: "Risk Assessment",
+  access_review: "Access Review",
+  vulnerability_scan: "Vulnerability Scan",
+  policy_enforcement: "Policy Enforcement",
+  continuity_test: "Continuity Test",
+  custom: "Custom",
+};
+
+export interface WorkflowRun {
+  id: string;
+  workflow_id: string;
+  workflow_name: string;
+  status: WorkflowRunStatus;
+  triggered_by: string;
+  started_at: string;
+  completed_at?: string;
+  duration_ms?: number;
+  steps_total: number;
+  steps_completed: number;
+  steps_failed: number;
+  error_message?: string;
+}
+
+export interface WorkflowStep {
+  id: string;
+  run_id: string;
+  name: string;
+  order: number;
+  status: WorkflowStepStatus;
+  started_at?: string;
+  completed_at?: string;
+  duration_ms?: number;
+  output?: string;
+  error_message?: string;
+}
+
+export interface Job {
+  id: string;
+  name: string;
+  job_type: string;
+  status: JobStatus;
+  workflow_run_id?: string;
+  workflow_name?: string;
+  priority: "low" | "normal" | "high" | "critical";
+  attempts: number;
+  max_attempts: number;
+  scheduled_at?: string;
+  started_at?: string;
+  completed_at?: string;
+  next_retry_at?: string;
+  error_message?: string;
+  created_at: string;
+}
+
+export interface EvidenceRecord {
+  id: string;
+  title: string;
+  evidence_type: EvidenceType;
+  category: string;
+  status: EvidenceStatus;
+  source: string;
+  collected_at: string;
+  verified_at?: string;
+  expires_at?: string;
+  hash?: string;
+  size_bytes?: number;
+  workflow_id?: string;
+  workflow_name?: string;
+  created_at: string;
+}
+
+export type EvidenceType =
+  | "policy_document"
+  | "configuration_snapshot"
+  | "access_log"
+  | "scan_report"
+  | "training_record"
+  | "incident_report"
+  | "risk_assessment"
+  | "audit_trail"
+  | "compliance_certificate"
+  | "screenshot"
+  | "custom";
+
+export interface SystemHealth {
+  status: "healthy" | "degraded" | "unhealthy";
+  uptime_seconds: number;
+  database: "connected" | "disconnected";
+  job_queue: { depth: number; processing: number; dead_letter: number };
+  workflows: { active: number; running: number; failed_24h: number };
+  evidence: { collected_30d: number; expiring_soon: number };
+  last_check: string;
+}
