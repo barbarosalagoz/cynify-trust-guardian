@@ -20,7 +20,7 @@ const CTASection = () => {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button variant="hero" size="lg" asChild>
-            <Link to="/login">{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            <Link to="/pricing">{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
           </Button>
           <Button variant="hero-outline" size="lg" asChild>
             <a href="#contact">{t("cta.ctaSecondary")}</a>
