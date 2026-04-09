@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Eye, EyeOff, Shield, Lock, ScrollText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynify from "@/assets/logo-cynify.svg";
 
 const LoginPage = () => {
@@ -14,6 +15,7 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { t } = useLanguage();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -22,7 +24,6 @@ const LoginPage = () => {
 
     try {
       await login(email, password);
-      // Auth context is now updated — navigate into the app
       navigate("/app", { replace: true });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Sign in failed. Please check your credentials.");
@@ -42,13 +43,13 @@ const LoginPage = () => {
         <div className="relative text-center max-w-md">
           <img src={logoCynify} alt="Cynify" className="h-[80px] w-auto mx-auto mb-10 object-contain" />
           <p className="text-primary-foreground/70 text-lg leading-relaxed">
-            Health tourism operations, compliance workflows, and audit-ready governance — all in one secure platform.
+            {t("login.sideText")}
           </p>
           <div className="mt-12 grid grid-cols-3 gap-6">
             {[
-              { icon: Shield, label: "Protected Records" },
-              { icon: Lock, label: "Secure Access" },
-              { icon: ScrollText, label: "Audit-Ready" },
+              { icon: Shield, label: t("login.protectedRecords") },
+              { icon: Lock, label: t("login.secureAccess") },
+              { icon: ScrollText, label: t("login.auditReady") },
             ].map((item) => (
               <div key={item.label} className="flex flex-col items-center gap-2.5">
                 <div className="h-11 w-11 rounded-xl bg-primary-foreground/10 flex items-center justify-center">
@@ -67,8 +68,8 @@ const LoginPage = () => {
             <img src={logoCynify} alt="Cynify" className="h-[52px] w-auto object-contain" />
           </div>
 
-          <h2 className="font-display text-2xl font-bold text-foreground mb-1">Welcome back</h2>
-          <p className="text-sm text-muted-foreground mb-8">Sign in to your workspace</p>
+          <h2 className="font-display text-2xl font-bold text-foreground mb-1">{t("login.welcomeBack")}</h2>
+          <p className="text-sm text-muted-foreground mb-8">{t("login.signInToWorkspace")}</p>
 
           {error && (
             <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm">
@@ -78,11 +79,11 @@ const LoginPage = () => {
 
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
+              <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.email")}</label>
               <Input type="email" placeholder="you@clinic.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">Password</label>
+              <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.password")}</label>
               <div className="relative">
                 <Input type={showPassword ? "text" : "password"} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} />
                 <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword(!showPassword)}>
@@ -91,18 +92,18 @@ const LoginPage = () => {
               </div>
             </div>
             <Button className="w-full" size="lg" type="submit" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
+              {loading ? t("login.signingIn") : t("login.signIn")}
             </Button>
           </form>
 
           <p className="text-xs text-muted-foreground text-center mt-6">
-            Sign in with your organization credentials to access the Cynify workspace.
+            {t("login.orgCredentials")}
           </p>
           <p className="text-xs text-center mt-4">
-            New to Cynify? <Link to="/signup" className="text-primary hover:underline font-medium">Request access</Link>
+            {t("login.newToCynify")} <Link to="/signup" className="text-primary hover:underline font-medium">{t("login.requestAccess")}</Link>
           </p>
           <p className="text-xs text-center mt-2">
-            <Link to="/" className="text-muted-foreground hover:underline">← Back to homepage</Link>
+            <Link to="/" className="text-muted-foreground hover:underline">{t("login.backToHomepage")}</Link>
           </p>
         </div>
       </div>
