@@ -100,7 +100,7 @@ const LoginPage = () => {
             {t("login.orgCredentials")}
           </p>
           <p className="text-xs text-center mt-4">
-            {t("login.newToCynify")} <Link to="/pricing" className="text-primary hover:underline font-medium">{t("login.requestAccess")}</Link>
+            {t("login.newToCynify")} <Link to="/pricing" className="text-primary hover:underline font-medium">{t("login.signUp")}</Link>
           </p>
           <p className="text-xs text-center mt-2">
             <Link to="/" className="text-muted-foreground hover:underline">{t("login.backToHomepage")}</Link>
