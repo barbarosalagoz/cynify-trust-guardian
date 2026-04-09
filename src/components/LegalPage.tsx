@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAutoLang } from "@/hooks/useAutoLang";
 import LandingNav from "@/components/landing/LandingNav";
 import ComplianceFooter from "@/components/landing/ComplianceFooter";
 
@@ -10,6 +11,7 @@ const LegalPage = ({
   sections: { type: "intro" | "section" | "list"; titleKey?: string; descKey?: string; listKeys?: string[] }[];
 }) => {
   const { t } = useLanguage();
+  useAutoLang();
 
   return (
     <div className="min-h-screen flex flex-col">

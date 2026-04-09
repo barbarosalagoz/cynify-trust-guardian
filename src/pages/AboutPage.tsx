@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAutoLang } from "@/hooks/useAutoLang";
 import LandingNav from "@/components/landing/LandingNav";
 import ComplianceFooter from "@/components/landing/ComplianceFooter";
 

@@ -1,4 +1,5 @@
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAutoLang } from "@/hooks/useAutoLang";
 import LandingNav from "@/components/landing/LandingNav";
 import ComplianceFooter from "@/components/landing/ComplianceFooter";
 import { Input } from "@/components/ui/input";
@@ -8,6 +9,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 
 const ContactPage = () => {
   const { t } = useLanguage();
+  useAutoLang();
 
   return (
     <div className="min-h-screen flex flex-col">
