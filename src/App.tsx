@@ -4,6 +4,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
@@ -19,6 +20,11 @@ import PaymentsPage from "./pages/app/PaymentsPage";
 import AuditLogsPage from "./pages/app/AuditLogsPage";
 import SecurityIncidentsPage from "./pages/app/SecurityIncidentsPage";
 import SettingsPage from "./pages/app/SettingsPage";
+import AboutPage from "./pages/AboutPage";
+import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
+import DeliveryRefundPage from "./pages/DeliveryRefundPage";
+import DistanceSalesPage from "./pages/DistanceSalesPage";
+import ContactPage from "./pages/ContactPage";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +50,22 @@ function AppRoutes() {
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
+
+      {/* Legal / Info pages — English */}
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
+      <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+
+      {/* Legal / Info pages — Turkish */}
+      <Route path="/tr/hakkimizda" element={<AboutPage />} />
+      <Route path="/tr/gizlilik-politikasi" element={<PrivacyPolicyPage />} />
+      <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
+      <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
+      <Route path="/tr/iletisim" element={<ContactPage />} />
+
+      {/* App routes */}
       <Route path="/app" element={<ProtectedAppRoute />}>
         <Route index element={<DashboardPage />} />
         <Route path="patients" element={<PatientsPage />} />
@@ -65,11 +87,13 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <AuthProvider>
-        <BrowserRouter>
-          <AppRoutes />
-        </BrowserRouter>
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <BrowserRouter>
+            <AppRoutes />
+          </BrowserRouter>
+        </AuthProvider>
+      </LanguageProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

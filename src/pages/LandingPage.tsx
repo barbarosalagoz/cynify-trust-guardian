@@ -6,7 +6,7 @@ import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import ModulesSection from "@/components/landing/ModulesSection";
 import CTASection from "@/components/landing/CTASection";
 import ContactSection from "@/components/landing/ContactSection";
-import FooterSection from "@/components/landing/FooterSection";
+import ComplianceFooter from "@/components/landing/ComplianceFooter";
 
 const LandingPage = () => (
   <div className="min-h-screen">
@@ -18,7 +18,7 @@ const LandingPage = () => (
     <ModulesSection />
     <CTASection />
     <ContactSection />
-    <FooterSection />
+    <ComplianceFooter />
   </div>
 );
 
