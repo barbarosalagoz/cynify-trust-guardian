@@ -1,7 +1,7 @@
 import {
   LayoutDashboard, Users, CalendarDays, Stethoscope, CreditCard,
   ScrollText, ShieldAlert, Settings, LogOut, User, Building,
-  ChevronsUpDown, GitBranch, Cog, FileCheck,
+  ChevronsUpDown, GitBranch, Cog, FileCheck, ShieldCheck,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
@@ -13,6 +13,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
+import { useUserRole } from "@/hooks/useUserRole";
 import logoCynify from "@/assets/logo-cynify.svg";
 import faviconCynify from "@/assets/favicon-cynify.svg";
 
@@ -39,12 +40,17 @@ const systemItems = [
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
 
+const superadminItems = [
+  { title: "Platform Admin", url: "/app/superadmin", icon: ShieldCheck },
+];
+
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { isSuperadmin } = useUserRole();
   const isActive = (path: string) => location.pathname === path || (path !== "/app" && location.pathname.startsWith(path + "/"));
 
   const handleLogout = () => {
@@ -107,6 +113,7 @@ export function AppSidebar() {
         {renderGroup("Automation", automationItems)}
         {renderGroup("Governance", governanceItems)}
         {renderGroup("System", systemItems)}
+        {isSuperadmin && renderGroup("Platform", superadminItems)}
       </SidebarContent>
 
       <SidebarFooter className="p-4">
