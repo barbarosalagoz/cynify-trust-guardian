@@ -121,7 +121,7 @@ export default function SuperadminPage() {
                     </TableCell>
                     <TableCell className="space-x-1">
                       {p.is_seeded && <Badge variant="outline">seeded</Badge>}
-                      {p.must_change_password && <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400">must change pw</Badge>}
+                      {p.must_change_password && <Badge variant="outline" className="border-warning/40 text-warning">must change pw</Badge>}
                     </TableCell>
                   </TableRow>
                 ))}
