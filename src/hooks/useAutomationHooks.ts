@@ -1,6 +1,9 @@
 /**
- * React Query hooks for the Cynify automation engine endpoints.
- * Falls back to demo data when the Rust backend is offline.
+ * React Query hooks for the Cynify Rust automation backend.
+ *
+ * Production: when VITE_API_BASE_URL is configured, all queries hit the Rust API.
+ * Preview:    when the backend is unreachable, falls back to demo scaffolding so
+ *             the Lovable preview stays interactive — never used for real customers.
  */
 import { useQuery } from "@tanstack/react-query";
 import { api, probeBackend } from "@/lib/api";
@@ -11,21 +14,30 @@ import type {
   Workflow, WorkflowRun, Job, EvidenceRecord, SystemHealth,
 } from "@/types/domain";
 
-let backendOnline: boolean | null = null;
+// `true` only when the explicit env var is set — production frontends must
+// always go through the Rust API and never silently render demo data.
+const STRICT_BACKEND = !!import.meta.env.VITE_API_BASE_URL;
 
+let backendOnline: boolean | null = null;
 async function isOnline(): Promise<boolean> {
+  if (STRICT_BACKEND) return true;
   if (backendOnline === null) backendOnline = await probeBackend();
   return backendOnline;
+}
+
+async function fetchOrDemo<T>(path: string, demo: T): Promise<T> {
+  if (await isOnline()) return api.get<T>(path);
+  if (STRICT_BACKEND) {
+    throw new Error(`Backend unavailable (${path}). Check the Rust API at VITE_API_BASE_URL.`);
+  }
+  return demo;
 }
 
 // ── Workflows ─────────────────────────────────────────────────────────
 export function useWorkflows() {
   return useQuery({
     queryKey: ["workflows"],
-    queryFn: async () => {
-      if (await isOnline()) return api.get<Workflow[]>("/workflows");
-      return demoWorkflows;
-    },
+    queryFn: () => fetchOrDemo<Workflow[]>("/workflows", demoWorkflows),
   });
 }
 
@@ -33,13 +45,11 @@ export function useWorkflowRuns(workflowId?: string) {
   return useQuery({
     queryKey: ["workflow-runs", workflowId],
     queryFn: async () => {
-      if (await isOnline()) {
-        const path = workflowId ? `/workflows/${workflowId}/runs` : "/workflows/runs";
-        return api.get<WorkflowRun[]>(path);
-      }
-      return workflowId
+      const path = workflowId ? `/workflows/${workflowId}/runs` : "/workflows/runs";
+      const fallback = workflowId
         ? demoWorkflowRuns.filter(r => r.workflow_id === workflowId)
         : demoWorkflowRuns;
+      return fetchOrDemo<WorkflowRun[]>(path, fallback);
     },
   });
 }
@@ -48,10 +58,7 @@ export function useWorkflowRuns(workflowId?: string) {
 export function useJobs() {
   return useQuery({
     queryKey: ["jobs"],
-    queryFn: async () => {
-      if (await isOnline()) return api.get<Job[]>("/jobs");
-      return demoJobs;
-    },
+    queryFn: () => fetchOrDemo<Job[]>("/jobs", demoJobs),
   });
 }
 
@@ -59,10 +66,7 @@ export function useJobs() {
 export function useEvidence() {
   return useQuery({
     queryKey: ["evidence"],
-    queryFn: async () => {
-      if (await isOnline()) return api.get<EvidenceRecord[]>("/evidence");
-      return demoEvidence;
-    },
+    queryFn: () => fetchOrDemo<EvidenceRecord[]>("/evidence", demoEvidence),
   });
 }
 
@@ -70,10 +74,7 @@ export function useEvidence() {
 export function useSystemHealth() {
   return useQuery({
     queryKey: ["system-health"],
-    queryFn: async () => {
-      if (await isOnline()) return api.get<SystemHealth>("/dashboard/health");
-      return demoSystemHealth;
-    },
+    queryFn: () => fetchOrDemo<SystemHealth>("/dashboard/health", demoSystemHealth),
     refetchInterval: 30_000,
   });
 }

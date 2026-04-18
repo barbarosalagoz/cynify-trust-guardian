@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cynify-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: cynify
+      POSTGRES_PASSWORD: cynify_dev_password
+      POSTGRES_DB: cynify
+    ports:
+      - "5432:5432"
+    volumes:
+      - cynify_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cynify -d cynify"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cynify-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    ports:
+      - "8080:8080"
+
+volumes:
+  cynify_pg_data:
+    driver: local

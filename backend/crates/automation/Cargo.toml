@@ -1,0 +1,13 @@
+[package]
+name = "automation"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+sqlx = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+serde = { workspace = true }
+tracing = { workspace = true }
+domain = { workspace = true }
+audit = { workspace = true }
