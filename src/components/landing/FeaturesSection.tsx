@@ -18,7 +18,7 @@ const FeaturesSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="features" className="section-padding bg-muted/50">
+    <section id="solution" className="section-padding bg-muted/50">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">{t("features.label")}</p>
@@ -29,8 +29,8 @@ const FeaturesSection = () => {
             {t("features.description")}
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
-          {featureKeys.map((f, i) => (
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 max-w-6xl mx-auto">
+          {featureKeys.slice(0, 6).map((f, i) => (
             <div key={i} className="card-elevated p-5 text-center group">
               <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-3 group-hover:bg-primary/20 transition-colors">
                 <f.icon className="h-5 w-5 text-primary" />
