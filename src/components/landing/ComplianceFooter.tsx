@@ -35,14 +35,22 @@ const ComplianceFooter = () => {
   return (
     <footer className="border-t bg-card py-14">
       <div className="container">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-10">
           <div className="space-y-4">
             <img src={logoCynify} alt="Cynify" className="h-[38px] w-auto object-contain" />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
-              {lang === "tr"
-                ? "Sağlık turizmi sağlayıcıları, klinikler ve koordinasyon ekipleri için operasyonel uyumluluk altyapısı."
-                : "Operational compliance infrastructure for health tourism providers, clinics, and coordination teams."}
+              {t("footer.tagline")}
             </p>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold text-foreground mb-4">{t("footer.platform")}</h4>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
+              <li><a href="/#solution" className="hover:text-foreground transition-colors">{t("footer.platformReadiness")}</a></li>
+              <li><a href="/#modules" className="hover:text-foreground transition-colors">{t("footer.platformEvidence")}</a></li>
+              <li><a href="/#modules" className="hover:text-foreground transition-colors">{t("footer.platformRisk")}</a></li>
+              <li><a href="/#modules" className="hover:text-foreground transition-colors">{t("footer.platformReports")}</a></li>
+            </ul>
           </div>
 
           <div>
@@ -87,6 +95,9 @@ const ComplianceFooter = () => {
         </div>
 
         <div className="border-t border-border pt-6">
+          <p className="text-xs text-muted-foreground/80 leading-relaxed mb-4 italic">
+            {t("footer.disclaimer")}
+          </p>
           <p className="text-xs text-muted-foreground leading-relaxed mb-4">
             {t("footer.blockforgeNote")}
           </p>
