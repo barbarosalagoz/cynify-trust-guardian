@@ -14,10 +14,12 @@ const LandingNav = () => {
           <img src={logoCynify} alt="Cynify" className="h-[44px] w-auto object-contain" />
         </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-          <a href="/#features" className="hover:text-foreground transition-colors">{t("nav.features")}</a>
-          <a href="/#how-it-works" className="hover:text-foreground transition-colors">{t("nav.howItWorks")}</a>
+        <div className="hidden lg:flex items-center gap-7 text-sm font-medium text-muted-foreground">
+          <a href="/#solution" className="hover:text-foreground transition-colors">{t("nav.platform")}</a>
+          <a href="/#how-it-works" className="hover:text-foreground transition-colors">{t("nav.readiness")}</a>
           <a href="/#modules" className="hover:text-foreground transition-colors">{t("nav.modules")}</a>
+          <a href="/#sectors" className="hover:text-foreground transition-colors">{t("nav.sectors")}</a>
+          <Link to="/pricing" className="hover:text-foreground transition-colors">{t("nav.pricing")}</Link>
           <a href="/#contact" className="hover:text-foreground transition-colors">{t("nav.contact")}</a>
         </div>
 
@@ -27,7 +29,7 @@ const LandingNav = () => {
             <Link to="/login">{t("nav.signIn")}</Link>
           </Button>
           <Button size="sm" asChild>
-            <Link to="/pricing">{t("nav.requestDemo")}</Link>
+            <a href="/#contact">{t("nav.requestDemo")}</a>
           </Button>
         </div>
       </div>
