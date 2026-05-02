@@ -17,7 +17,7 @@ const AppLayout = () => (
           <div className="flex-1 max-w-xl">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder="Search patients, documents, incidents..." className="pl-9 h-9 bg-muted/50 border-border/50 text-sm" />
+              <Input placeholder="Search controls, evidence, risks, policies, actions..." className="pl-9 h-9 bg-muted/50 border-border/50 text-sm" />
             </div>
           </div>
 
@@ -27,7 +27,7 @@ const AppLayout = () => (
               <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" />
             </Button>
             <Badge variant="outline" className="hidden md:inline-flex text-xs font-normal bg-muted/40 border-border/50">
-              Istanbul Dental Excellence
+              Acme Manufacturing Ltd.
             </Badge>
           </div>
         </header>
