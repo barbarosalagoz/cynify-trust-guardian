@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const CTASection = () => {
@@ -20,7 +19,7 @@ const CTASection = () => {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button variant="hero" size="lg" asChild>
-            <Link to="/pricing">{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            <a href="#contact">{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></a>
           </Button>
           <Button variant="hero-outline" size="lg" asChild>
             <a href="#contact">{t("cta.ctaSecondary")}</a>

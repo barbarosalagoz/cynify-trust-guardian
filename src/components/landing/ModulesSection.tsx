@@ -5,16 +5,12 @@ import {
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const moduleKeys = [
-  { icon: Users, key: "intake" },
-  { icon: FileText, key: "documents" },
-  { icon: ClipboardCheck, key: "consent" },
-  { icon: ArrowRightLeft, key: "status" },
-  { icon: Clock, key: "retention" },
-  { icon: AlertTriangle, key: "incident" },
-  { icon: Building2, key: "vendor" },
-  { icon: Shield, key: "evidence" },
-  { icon: BarChart3, key: "readiness" },
-  { icon: FileBarChart, key: "reports" },
+  { icon: ClipboardCheck, key: "intake" },
+  { icon: Shield, key: "documents" },
+  { icon: FileText, key: "consent" },
+  { icon: Building2, key: "status" },
+  { icon: ArrowRightLeft, key: "retention" },
+  { icon: BarChart3, key: "incident" },
 ];
 
 const ModulesSection = () => {
