@@ -1,4 +1,4 @@
-import { ArrowRight, Lock, FileCheck, Shield, CheckCircle2, Activity, FileBarChart, AlertTriangle } from "lucide-react";
+import { ArrowRight, Lock, FileCheck, Shield, CheckCircle2, Activity, FileBarChart, AlertTriangle, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -23,8 +23,8 @@ const HeroSection = () => {
               className="h-[56px] md:h-[68px] w-auto object-contain animate-fade-in"
             />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-4 py-1.5 text-xs text-primary-foreground/75 mt-5 mb-6 animate-fade-in">
-              <Shield className="h-3.5 w-3.5" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-3.5 py-1 text-xs font-medium tracking-wide text-primary-foreground/75 mt-5 mb-6 animate-fade-in">
+              <Zap className="h-3 w-3" />
               <span>{t("hero.badge")}</span>
             </div>
 
