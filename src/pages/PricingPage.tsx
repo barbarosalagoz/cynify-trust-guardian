@@ -1,4 +1,4 @@
-import { Check, Shield, ArrowRight, Lock, Mail, FileCheck, BarChart3, Layers, Users, Building2, Zap, Plus } from "lucide-react";
+import { Check, Shield, ArrowRight, Lock, Mail, FileCheck, BarChart3, Layers, Zap, Plus, Sparkles, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
@@ -12,6 +12,7 @@ type Plan = {
   priceSub?: string;
   altPrice?: string;
   subtitle: string;
+  bestFor?: string;
   features: string[];
   cta: string;
   ctaHref: string;
@@ -23,8 +24,9 @@ const PLANS: Plan[] = [
   {
     name: "Readiness Check",
     price: "€1,500",
-    priceSub: "one-time · NIS2 or SOC 2",
+    priceSub: "one-time",
     subtitle: "For companies that need a structured first assessment.",
+    bestFor: "Best for first-time readiness",
     features: [
       "NIS2 or SOC 2 readiness questionnaire",
       "Gap overview",
@@ -42,6 +44,7 @@ const PLANS: Plan[] = [
     priceSub: "/ month",
     altPrice: "€6,500 / year",
     subtitle: "For teams managing one compliance framework continuously.",
+    bestFor: "Best for ongoing operational use",
     features: [
       "NIS2 or SOC 2 readiness dashboard",
       "Risk & control tracker",
@@ -63,6 +66,7 @@ const PLANS: Plan[] = [
     priceSub: "/ month",
     altPrice: "€12,000 / year",
     subtitle: "For organizations managing NIS2 and SOC 2 together.",
+    bestFor: "Best for multi-framework teams",
     features: [
       "Everything in Compliance Workspace",
       "NIS2 + SOC 2 framework support",
@@ -80,7 +84,9 @@ const PLANS: Plan[] = [
   {
     name: "Enterprise / Partner",
     price: "Custom",
+    priceSub: "tailored to scope",
     subtitle: "For multi-entity organizations, consultants, sector-specific deployments, and strategic partners.",
+    bestFor: "Best for custom deployments",
     features: [
       "Custom frameworks",
       "Multi-entity structure",
@@ -128,81 +134,123 @@ const PricingPage = () => {
               {t("pricing.backHome")}
             </Link>
           </div>
-          <div className="max-w-3xl mx-auto text-center pb-16">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-4 py-1.5 text-sm text-primary-foreground/75 mb-6">
-              <Zap className="h-3.5 w-3.5" />
+          <div className="max-w-2xl mx-auto text-center pb-20">
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-3.5 py-1 text-xs font-medium tracking-wide text-primary-foreground/75 mb-6">
+              <Zap className="h-3 w-3" />
               <span>NIS2 &amp; SOC 2 Compliance Automation</span>
             </div>
-            <h1 className="font-display text-3xl md:text-5xl font-extrabold text-primary-foreground leading-tight mb-5">
-              Start with readiness. Scale into compliance automation.
+            <h1 className="font-display text-[28px] md:text-[40px] font-bold text-primary-foreground leading-[1.15] tracking-tight mb-5">
+              Start with readiness.<br className="hidden md:block" />{" "}
+              <span className="text-primary-foreground/90">Scale into compliance automation.</span>
             </h1>
-            <p className="text-lg text-primary-foreground/65 max-w-2xl mx-auto leading-relaxed">
-              Cynify gives NIS2- and SOC 2-affected teams a structured way to assess readiness, collect evidence,
-              manage actions, and report progress.
+            <p className="text-[15px] md:text-base text-primary-foreground/60 max-w-xl mx-auto leading-relaxed">
+              Cynify gives NIS2- and SOC 2-affected teams a structured way to assess readiness,
+              collect evidence, manage actions, and report progress.
             </p>
           </div>
         </div>
       </section>
 
       {/* Plans */}
-      <section className="container -mt-10 relative z-10 pb-16">
-        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-5 max-w-7xl mx-auto">
-          {PLANS.map((p) => (
-            <Card
-              key={p.name}
-              className={`bg-card shadow-lg relative overflow-hidden flex flex-col ${
-                p.highlight ? "border-accent/40 ring-1 ring-accent/20" : "border-border/60"
-              }`}
-            >
-              <div className={`absolute top-0 left-0 right-0 h-1 ${p.highlight ? "bg-accent" : "bg-primary"}`} />
-              {p.badge && (
-                <div className="absolute top-4 right-4">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-accent/10 text-accent px-3 py-1 text-[11px] font-semibold">
-                    {p.badge}
-                  </span>
-                </div>
-              )}
-              <CardContent className="p-6 flex flex-col flex-1">
-                <h3 className="font-display font-bold text-lg text-foreground mb-1">{p.name}</h3>
-                <p className="text-xs text-muted-foreground mb-4">{p.subtitle}</p>
-
-                <div className="mb-5">
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-display text-3xl font-extrabold text-foreground">{p.price}</span>
-                    {p.priceSub && <span className="text-muted-foreground text-sm">{p.priceSub}</span>}
+      <section className="container -mt-12 relative z-10 pb-20">
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-7xl mx-auto items-stretch">
+          {PLANS.map((p) => {
+            const isFeatured = !!p.highlight;
+            return (
+              <div key={p.name} className={`relative flex ${isFeatured ? "xl:-mt-4" : ""}`}>
+                {p.badge && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-10">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-accent text-accent-foreground px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] shadow-md shadow-accent/20">
+                      <Star className="h-3 w-3 fill-current" />
+                      {p.badge}
+                    </span>
                   </div>
-                  {p.altPrice && <p className="text-xs text-muted-foreground mt-1">or {p.altPrice}</p>}
-                </div>
-
-                <ul className="space-y-2.5 mb-6 flex-1">
-                  {p.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2 text-sm text-foreground">
-                      <Check className={`h-4 w-4 mt-0.5 shrink-0 ${p.highlight ? "text-accent" : "text-primary"}`} />
-                      <span>{f}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Button
-                  className={`w-full ${p.highlight ? "bg-accent hover:bg-accent/90 text-accent-foreground" : ""}`}
-                  size="lg"
-                  asChild
+                )}
+                <Card
+                  className={`bg-card relative flex flex-col w-full rounded-2xl transition-all duration-200 ${
+                    isFeatured
+                      ? "border-accent/50 ring-1 ring-accent/30 shadow-xl shadow-accent/10"
+                      : "border-border/60 shadow-sm hover:shadow-md hover:-translate-y-0.5"
+                  }`}
                 >
-                  <Link to={p.ctaHref}>
-                    {p.cta} <ArrowRight className="ml-1 h-4 w-4" />
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+                  <CardContent className="p-7 flex flex-col flex-1">
+                    {/* Header */}
+                    <div className="mb-6 pb-6 border-b border-border/50 min-h-[120px]">
+                      <h3 className="font-display font-bold text-lg text-foreground mb-1.5 tracking-tight">{p.name}</h3>
+                      <p className="text-[13px] text-muted-foreground leading-relaxed">{p.subtitle}</p>
+                    </div>
+
+                    {/* Price */}
+                    <div className="mb-6 min-h-[72px]">
+                      <div className="flex items-baseline gap-1.5">
+                        <span className="font-display text-[34px] leading-none font-extrabold text-foreground tracking-tight">
+                          {p.price}
+                        </span>
+                        {p.priceSub && (
+                          <span className="text-muted-foreground text-sm font-medium">{p.priceSub}</span>
+                        )}
+                      </div>
+                      {p.altPrice ? (
+                        <p className="text-xs text-muted-foreground mt-2">or {p.altPrice}</p>
+                      ) : (
+                        <p className="text-xs text-muted-foreground mt-2">&nbsp;</p>
+                      )}
+                    </div>
+
+                    {/* CTA — moved up for visual symmetry on featured */}
+                    <Button
+                      className={`w-full h-11 rounded-xl text-sm font-semibold mb-6 ${
+                        isFeatured
+                          ? "bg-accent hover:bg-accent/90 text-accent-foreground shadow-md shadow-accent/20"
+                          : "bg-foreground text-background hover:bg-foreground/90"
+                      }`}
+                      asChild
+                    >
+                      <Link to={p.ctaHref}>
+                        {p.cta}
+                        <ArrowRight className="ml-1.5 h-4 w-4" />
+                      </Link>
+                    </Button>
+
+                    {/* Features */}
+                    <ul className="space-y-3 flex-1">
+                      {p.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2.5 text-[13px] text-foreground/85 leading-snug">
+                          <span
+                            className={`mt-0.5 inline-flex h-4 w-4 items-center justify-center rounded-full shrink-0 ${
+                              isFeatured ? "bg-accent/15 text-accent" : "bg-primary/10 text-primary"
+                            }`}
+                          >
+                            <Check className="h-2.5 w-2.5" strokeWidth={3.5} />
+                          </span>
+                          <span>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {p.bestFor && (
+                      <p className="mt-6 pt-5 border-t border-border/50 text-[11px] uppercase tracking-[0.12em] font-semibold text-muted-foreground">
+                        {p.bestFor}
+                      </p>
+                    )}
+                  </CardContent>
+                </Card>
+              </div>
+            );
+          })}
         </div>
 
         {/* Disclaimer */}
-        <p className="text-xs text-muted-foreground text-center max-w-3xl mx-auto mt-8 leading-relaxed">
-          Cynify provides cybersecurity compliance automation, readiness support, evidence management, and workflow tooling.
-          Cynify does not provide legal advice, official certification, SOC 2 attestation, or guaranteed compliance.
-          Formal SOC 2 reports must be issued by an independent qualified auditor.
-        </p>
+        <div className="mt-12 max-w-3xl mx-auto">
+          <div className="rounded-xl border border-border/50 bg-muted/30 px-5 py-4 flex items-start gap-3">
+            <Shield className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Cynify provides compliance automation, readiness support, evidence management, and workflow tooling.
+              It does not provide legal advice, official certification, SOC 2 attestation, or guaranteed compliance.
+              Formal SOC 2 reports must be issued by an independent qualified auditor.
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* Add-ons */}
