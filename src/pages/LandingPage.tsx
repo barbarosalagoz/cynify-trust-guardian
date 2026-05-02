@@ -23,8 +23,8 @@ const LandingPage = () => (
     <PositioningSection />
     <HowItWorksSection />
     <ModulesSection />
-    <SectorsSection />
     <MultiFrameworkSection />
+    <SectorsSection />
     <WhyNowSection />
     <DifferentiationSection />
     <PrinciplesSection />
