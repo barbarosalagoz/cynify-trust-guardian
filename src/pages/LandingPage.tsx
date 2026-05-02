@@ -6,6 +6,7 @@ import PositioningSection from "@/components/landing/PositioningSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import ModulesSection from "@/components/landing/ModulesSection";
 import SectorsSection from "@/components/landing/SectorsSection";
+import MultiFrameworkSection from "@/components/landing/MultiFrameworkSection";
 import WhyNowSection from "@/components/landing/WhyNowSection";
 import DifferentiationSection from "@/components/landing/DifferentiationSection";
 import PrinciplesSection from "@/components/landing/PrinciplesSection";
@@ -23,6 +24,7 @@ const LandingPage = () => (
     <HowItWorksSection />
     <ModulesSection />
     <SectorsSection />
+    <MultiFrameworkSection />
     <WhyNowSection />
     <DifferentiationSection />
     <PrinciplesSection />
