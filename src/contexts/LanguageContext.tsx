@@ -135,10 +135,10 @@ const translations: Record<Language, Record<string, unknown>> = {
       },
     },
     cta: {
-      title: "Ready to turn cybersecurity compliance into a manageable workflow?",
-      description: "Start with a readiness conversation and see how Cynify can help your team structure actions, evidence, and reporting.",
+      title: "Ready to turn compliance uncertainty into an operational system?",
+      description: "See how Cynify helps teams manage NIS2 and SOC 2 readiness through actions, evidence, workflows, and reporting.",
       ctaPrimary: "Request Demo",
-      ctaSecondary: "Start NIS2 Readiness Check",
+      ctaSecondary: "Start Readiness Check",
     },
     sectors: {
       label: "Sectors",
@@ -632,10 +632,10 @@ const translations: Record<Language, Record<string, unknown>> = {
       },
     },
     cta: {
-      title: "Siber güvenlik uyumluluğunu yönetilebilir bir iş akışına dönüştürmeye hazır mısınız?",
-      description: "Bir hazırlık görüşmesiyle başlayın ve Cynify'ın ekibinizin aksiyonları, kanıtları ve raporlamayı nasıl yapılandırabileceğini görün.",
+      title: "Uyumluluk belirsizliğini operasyonel bir sisteme dönüştürmeye hazır mısınız?",
+      description: "Cynify'ın ekiplerin NIS2 ve SOC 2 hazırlığını aksiyonlar, kanıtlar, iş akışları ve raporlama ile nasıl yönettiğini görün.",
       ctaPrimary: "Demo Talep Et",
-      ctaSecondary: "NIS2 Hazırlık Değerlendirmesi",
+      ctaSecondary: "Hazırlık Değerlendirmesi",
     },
     sectors: {
       label: "Sektörler",
