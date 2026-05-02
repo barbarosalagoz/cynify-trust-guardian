@@ -17,7 +17,7 @@ const ModulesSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="modules" className="section-padding bg-background">
+    <section id="modules" className="section-padding section-dark">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">{t("modules.label")}</p>
