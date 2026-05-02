@@ -20,7 +20,7 @@ const LandingNav = () => {
           <a href="/#modules" className="hover:text-foreground transition-colors">{t("nav.modules")}</a>
           <a href="/#sectors" className="hover:text-foreground transition-colors">{t("nav.sectors")}</a>
           <Link to="/pricing" className="hover:text-foreground transition-colors">{t("nav.pricing")}</Link>
-          <a href="/#contact" className="hover:text-foreground transition-colors">{t("nav.contact")}</a>
+          <Link to="/contact" className="hover:text-foreground transition-colors">{t("nav.contact")}</Link>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -29,7 +29,7 @@ const LandingNav = () => {
             <Link to="/login">{t("nav.signIn")}</Link>
           </Button>
           <Button size="sm" asChild>
-            <a href="/#contact">{t("nav.requestDemo")}</a>
+            <Link to="/contact">{t("nav.requestDemo")}</Link>
           </Button>
         </div>
       </div>
