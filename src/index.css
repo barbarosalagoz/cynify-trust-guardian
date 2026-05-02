@@ -122,6 +122,34 @@
     @apply bg-card rounded-xl border shadow-sm hover:shadow-md transition-shadow duration-200;
   }
 
+  .section-dark {
+    background-color: hsl(var(--cynify-navy));
+    color: hsl(0 0% 100%);
+  }
+  .section-dark h1,
+  .section-dark h2,
+  .section-dark h3,
+  .section-dark h4 {
+    color: hsl(0 0% 100%);
+  }
+  .section-dark .text-foreground { color: hsl(0 0% 100%); }
+  .section-dark .text-muted-foreground { color: hsl(210 30% 80%); }
+  .section-dark .text-primary { color: hsl(var(--cynify-teal)); }
+  .section-dark .border-border,
+  .section-dark .border-border\/40,
+  .section-dark .border-border\/60 { border-color: hsl(0 0% 100% / 0.12); }
+  .section-dark .card-elevated {
+    background-color: hsl(229 50% 22%);
+    border-color: hsl(0 0% 100% / 0.10);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  }
+  .section-dark .bg-primary\/10 { background-color: hsl(var(--cynify-teal) / 0.18); }
+  .section-dark .bg-primary\/20 { background-color: hsl(var(--cynify-teal) / 0.28); }
+  .section-dark .bg-destructive\/10 { background-color: hsl(0 75% 60% / 0.18); }
+  .section-dark .bg-destructive\/20 { background-color: hsl(0 75% 60% / 0.28); }
+  .section-dark .bg-muted\/40,
+  .section-dark .bg-muted\/50 { background-color: hsl(0 0% 100% / 0.04); }
+
   .card-stat {
     @apply bg-card rounded-xl border p-5;
   }

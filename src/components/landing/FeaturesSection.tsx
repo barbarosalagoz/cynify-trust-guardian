@@ -18,7 +18,7 @@ const FeaturesSection = () => {
   const { t } = useLanguage();
 
   return (
-    <section id="solution" className="section-padding bg-muted/50">
+    <section id="solution" className="section-padding section-dark">
       <div className="container">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-sm font-semibold text-primary uppercase tracking-wider mb-3">{t("features.label")}</p>
