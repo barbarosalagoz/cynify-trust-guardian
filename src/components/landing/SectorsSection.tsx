@@ -1,13 +1,13 @@
-import { HeartPulse, Cloud, Factory, Briefcase, Building2, Layers } from "lucide-react";
+import { HeartPulse, Cloud, Cpu, Factory, Briefcase, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const items = [
   { icon: HeartPulse, key: "health" },
   { icon: Cloud, key: "digital" },
-  { icon: Factory, key: "manufacturing" },
-  { icon: Briefcase, key: "professional" },
-  { icon: Building2, key: "critical" },
-  { icon: Layers, key: "sme" },
+  { icon: Cpu, key: "manufacturing" },
+  { icon: Factory, key: "professional" },
+  { icon: Briefcase, key: "critical" },
+  { icon: ShieldCheck, key: "sme" },
 ];
 
 const SectorsSection = () => {

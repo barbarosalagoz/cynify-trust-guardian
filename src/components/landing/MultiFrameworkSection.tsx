@@ -5,22 +5,22 @@ const CARDS = [
   {
     icon: Shield,
     title: "NIS2 readiness",
-    desc: "Operationalize NIS2 obligations for regulated European operations and essential entities.",
+    desc: "For organizations affected by European cybersecurity obligations and operational resilience expectations.",
   },
   {
     icon: ShieldCheck,
     title: "SOC 2 readiness",
-    desc: "Prepare evidence, controls, and policies for SaaS and trust-driven enterprise sales.",
+    desc: "For SaaS and technology teams preparing for customer security reviews, audits, and trust requirements.",
   },
   {
     icon: Layers,
-    title: "Shared evidence",
-    desc: "Reuse evidence and controls across frameworks instead of duplicating audit work.",
+    title: "Shared controls and evidence",
+    desc: "Reuse evidence across related requirements instead of duplicating work across folders and spreadsheets.",
   },
   {
     icon: BarChart3,
     title: "Executive visibility",
-    desc: "One view of readiness, risk, gaps, and progress across compliance programs.",
+    desc: "Give leadership one clear view of readiness, risk, evidence, and open actions across frameworks.",
   },
 ];
 
@@ -30,14 +30,14 @@ const MultiFrameworkSection = () => (
       <div className="text-center mb-12">
         <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/40 px-3.5 py-1 text-xs font-medium tracking-wide text-muted-foreground mb-5">
           <Layers className="h-3 w-3" />
-          <span>NIS2 &amp; SOC 2 Compliance Automation</span>
+          <span>Multi-Framework Readiness</span>
         </div>
         <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-tight mb-4">
-          Built for NIS2-first teams. Ready for SOC 2.
+          NIS2-first. SOC 2-ready.
         </h2>
         <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-          Cynify helps organizations operationalize NIS2 readiness while also supporting SOC 2 preparation
-          for B2B SaaS, technology, and enterprise-facing teams.
+          Cynify is built for organizations preparing for European cybersecurity obligations while also
+          supporting SOC 2 readiness for B2B SaaS, technology, and enterprise-facing teams.
         </p>
       </div>
 
