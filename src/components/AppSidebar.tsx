@@ -1,7 +1,7 @@
 import {
-  LayoutDashboard, Users, CalendarDays, Stethoscope, CreditCard,
-  ScrollText, ShieldAlert, Settings, LogOut, User, Building,
-  ChevronsUpDown, GitBranch, Cog, FileCheck, ShieldCheck,
+  LayoutDashboard, ScrollText, ShieldAlert, Settings, LogOut, User, Building,
+  ChevronsUpDown, GitBranch, Cog, FileCheck, ShieldCheck, Shield, BarChart3,
+  ClipboardList, FileText, Layers, Network, Building2, Clock, KeyRound, CreditCard,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
@@ -17,27 +17,42 @@ import { useUserRole } from "@/hooks/useUserRole";
 import logoCynify from "@/assets/logo-cynify.svg";
 import faviconCynify from "@/assets/favicon-cynify.svg";
 
-const operationsItems = [
+const overviewItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
-  { title: "Patients", url: "/app/patients", icon: Users },
-  { title: "Appointments", url: "/app/appointments", icon: CalendarDays },
-  { title: "Treatments", url: "/app/treatments", icon: Stethoscope },
-  { title: "Payments", url: "/app/payments", icon: CreditCard },
+  { title: "Frameworks", url: "/app/patients", icon: Layers },
+  { title: "Executive Reports", url: "/app/audit-logs", icon: BarChart3 },
 ];
 
-const automationItems = [
+const complianceItems = [
+  { title: "Actions", url: "/app/workflows", icon: ClipboardList },
   { title: "Workflows", url: "/app/workflows", icon: GitBranch },
-  { title: "Jobs", url: "/app/jobs", icon: Cog },
-  { title: "Evidence", url: "/app/evidence", icon: FileCheck },
+  { title: "Evidence Vault", url: "/app/evidence", icon: FileCheck },
+  { title: "Policies", url: "/app/treatments", icon: FileText },
+  { title: "Risk & Controls", url: "/app/treatments", icon: Shield },
+  { title: "Audit Requests", url: "/app/audit-logs", icon: ScrollText },
+];
+
+const frameworkItems = [
+  { title: "NIS2 Readiness", url: "/app/patients", icon: Shield },
+  { title: "SOC 2 Readiness", url: "/app/patients", icon: ShieldCheck },
+  { title: "Multi-Framework Mapping", url: "/app/patients", icon: Network },
 ];
 
 const governanceItems = [
-  { title: "Audit Logs", url: "/app/audit-logs", icon: ScrollText },
   { title: "Security Incidents", url: "/app/security-incidents", icon: ShieldAlert },
+  { title: "Audit Logs", url: "/app/audit-logs", icon: ScrollText },
+  { title: "Vendors", url: "/app/patients", icon: Building2 },
+  { title: "Access Reviews", url: "/app/patients", icon: KeyRound },
+  { title: "Deadlines", url: "/app/appointments", icon: Clock },
+];
+
+const automationItems = [
+  { title: "Automation Jobs", url: "/app/jobs", icon: Cog },
 ];
 
 const systemItems = [
   { title: "Settings", url: "/app/settings", icon: Settings },
+  { title: "Billing", url: "/app/payments", icon: CreditCard },
 ];
 
 const superadminItems = [
@@ -58,7 +73,7 @@ export function AppSidebar() {
     navigate("/login", { replace: true });
   };
 
-  const renderGroup = (label: string, items: typeof operationsItems) => (
+  const renderGroup = (label: string, items: typeof overviewItems) => (
     <SidebarGroup>
       {!collapsed && (
         <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
@@ -109,9 +124,11 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="px-2">
-        {renderGroup("Operations", operationsItems)}
+        {renderGroup("Overview", overviewItems)}
+        {renderGroup("Compliance Operations", complianceItems)}
+        {renderGroup("Frameworks", frameworkItems)}
+        {renderGroup("Security Governance", governanceItems)}
         {renderGroup("Automation", automationItems)}
-        {renderGroup("Governance", governanceItems)}
         {renderGroup("System", systemItems)}
         {isSuperadmin && renderGroup("Platform", superadminItems)}
       </SidebarContent>
