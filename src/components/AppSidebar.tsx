@@ -73,7 +73,7 @@ export function AppSidebar() {
     navigate("/login", { replace: true });
   };
 
-  const renderGroup = (label: string, items: typeof operationsItems) => (
+  const renderGroup = (label: string, items: typeof overviewItems) => (
     <SidebarGroup>
       {!collapsed && (
         <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
