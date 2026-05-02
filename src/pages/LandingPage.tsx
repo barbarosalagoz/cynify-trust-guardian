@@ -9,9 +9,7 @@ import SectorsSection from "@/components/landing/SectorsSection";
 import MultiFrameworkSection from "@/components/landing/MultiFrameworkSection";
 import WhyNowSection from "@/components/landing/WhyNowSection";
 import DifferentiationSection from "@/components/landing/DifferentiationSection";
-import PrinciplesSection from "@/components/landing/PrinciplesSection";
 import CTASection from "@/components/landing/CTASection";
-import ContactSection from "@/components/landing/ContactSection";
 import ComplianceFooter from "@/components/landing/ComplianceFooter";
 
 const LandingPage = () => (
@@ -27,9 +25,7 @@ const LandingPage = () => (
     <SectorsSection />
     <WhyNowSection />
     <DifferentiationSection />
-    <PrinciplesSection />
     <CTASection />
-    <ContactSection />
     <ComplianceFooter />
   </div>
 );
