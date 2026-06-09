@@ -12,13 +12,37 @@ export interface User {
 
 export type UserRole =
   | "super_admin"
+  | "company_admin"
+  | "case_manager"
+  | "doctor"
+  | "hospital_partner"
+  | "translator"
+  | "auditor"
+  // legacy / additional internal roles
   | "clinic_admin"
   | "operations_manager"
   | "patient_coordinator"
-  | "doctor"
   | "nurse"
-  | "compliance_officer"
+  | "compliance_officer";
+
+export type DemoRole =
+  | "super_admin"
+  | "company_admin"
+  | "case_manager"
+  | "doctor"
+  | "hospital_partner"
+  | "translator"
   | "auditor";
+
+export const demoRoleLabels: Record<DemoRole, string> = {
+  super_admin: "Super Admin",
+  company_admin: "Company Admin",
+  case_manager: "Case Manager",
+  doctor: "Doctor / Medical Reviewer",
+  hospital_partner: "Hospital Partner",
+  translator: "Translator",
+  auditor: "Read-only Auditor",
+};
 
 export interface Patient {
   id: string;
@@ -36,6 +60,11 @@ export interface Patient {
   assigned_doctor_name?: string;
   notes?: string;
   sensitivity: "standard" | "elevated" | "critical";
+  preferred_language?: string;
+  treatment_interest?: string;
+  medical_notes?: string;
+  assigned_case_manager_name?: string;
+  partner_hospital_name?: string;
   created_at: string;
   updated_at: string;
 }
@@ -143,6 +172,73 @@ export interface SecurityIncident {
   created_at: string;
   updated_at: string;
   resolved_at?: string;
+}
+
+// ── Documents ─────────────────────────────────────────────
+export type DocumentCategory =
+  | "passport_id"
+  | "medical_report"
+  | "lab_results"
+  | "imaging"
+  | "epikriz"
+  | "consent_form"
+  | "insurance_payment";
+
+export const documentCategoryLabels: Record<DocumentCategory, string> = {
+  passport_id: "Passport / ID",
+  medical_report: "Medical Report",
+  lab_results: "Lab Results",
+  imaging: "Imaging",
+  epikriz: "Epikriz / Discharge Report",
+  consent_form: "Consent Form",
+  insurance_payment: "Insurance / Payment",
+};
+
+export type PatientDocumentStatus = "pending_review" | "approved" | "rejected" | "archived";
+
+export interface PatientDocument {
+  id: string;
+  patient_id: string;
+  patient_name: string;
+  category: DocumentCategory;
+  title: string;
+  uploaded_by: string;
+  uploaded_at: string;
+  size_bytes?: number;
+  mime_type?: string;
+  status: PatientDocumentStatus;
+  allowed_roles: DemoRole[];
+  source?: "portal_upload" | "secure_link" | "email_intake" | "in_clinic";
+  notes?: string;
+}
+
+// ── Consents ──────────────────────────────────────────────
+export type ConsentType =
+  | "kvkk_gdpr_notice"
+  | "explicit_consent"
+  | "international_transfer"
+  | "medical_data_processing";
+
+export const consentTypeLabels: Record<ConsentType, string> = {
+  kvkk_gdpr_notice: "KVKK / GDPR Notice Acknowledged",
+  explicit_consent: "Explicit Consent",
+  international_transfer: "International Transfer Consent",
+  medical_data_processing: "Medical Data Processing Consent",
+};
+
+export type ConsentStatus = "granted" | "acknowledged" | "revoked" | "pending" | "expired";
+
+export interface ConsentRecord {
+  id: string;
+  patient_id: string;
+  patient_name: string;
+  type: ConsentType;
+  status: ConsentStatus;
+  version: string;
+  source: "web_form" | "in_person" | "email" | "portal" | "secure_link";
+  collected_at?: string;
+  expires_at?: string;
+  notes?: string;
 }
 
 // ── Automation & Compliance Engine ──────────────────────────────────

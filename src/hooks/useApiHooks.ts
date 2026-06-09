@@ -16,10 +16,13 @@ import {
   auditLogs as demoAuditLogs,
   securityIncidents as demoIncidents,
   dashboardStats as demoDashboardStats,
+  patientDocuments as demoDocuments,
+  consents as demoConsents,
 } from "@/data/demoData";
 import type {
   Patient, Appointment, Treatment, Payment, AuditLog, SecurityIncident,
   AppointmentStatus, PaymentStatus,
+  PatientDocument, ConsentRecord, DemoRole, ConsentStatus,
 } from "@/types/domain";
 
 // ── Local mutable demo stores (used when backend is offline) ──────────
@@ -29,6 +32,8 @@ let localTreatments = [...demoTreatments];
 let localPayments = [...demoPayments];
 let localAuditLogs = [...demoAuditLogs];
 let localIncidents = [...demoIncidents];
+let localDocuments = [...demoDocuments];
+let localConsents = [...demoConsents];
 
 let backendOnline: boolean | null = null;
 
@@ -307,9 +312,115 @@ export function useDashboardStats() {
         pendingPayments: localPayments.filter(p => p.status === "pending").length,
         openIncidents: localIncidents.filter(i => i.status !== "resolved" && i.status !== "closed").length,
         recentAuditEvents: localAuditLogs.length,
-        documentsAwaitingReview: 14,
+        documentsAwaitingReview: localDocuments.filter(d => d.status === "pending_review").length,
         retentionAlerts: 8,
       };
+    },
+  });
+}
+
+// ── Documents ─────────────────────────────────────────────
+export function useDocuments() {
+  return useQuery({
+    queryKey: ["documents"],
+    queryFn: async () => {
+      if (await isOnline()) return api.get<PatientDocument[]>("/documents");
+      return localDocuments;
+    },
+  });
+}
+
+export function useCreateDocument() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (data: Partial<PatientDocument>) => {
+      if (await isOnline()) return api.post<PatientDocument>("/documents", data);
+      const doc: PatientDocument = {
+        id: `DOC-${Date.now()}`,
+        patient_id: data.patient_id ?? "",
+        patient_name: data.patient_name ?? "",
+        category: data.category ?? "medical_report",
+        title: data.title ?? "Untitled document",
+        uploaded_by: data.uploaded_by ?? "Dr. Ayşe Kaya",
+        uploaded_at: new Date().toISOString(),
+        size_bytes: data.size_bytes ?? Math.floor(200_000 + Math.random() * 2_000_000),
+        mime_type: data.mime_type ?? "application/pdf",
+        status: data.status ?? "pending_review",
+        allowed_roles: data.allowed_roles ?? ["company_admin", "case_manager", "auditor"],
+        source: data.source ?? "portal_upload",
+        notes: data.notes,
+      };
+      localDocuments = [doc, ...localDocuments];
+      localAuditLogs = [{ id: `AL-${Date.now()}`, actor_name: doc.uploaded_by, action: "document.uploaded", resource_type: "document", resource_id: doc.id, severity: "info", details: `Document "${doc.title}" uploaded for ${doc.patient_name}`, timestamp: new Date().toISOString() }, ...localAuditLogs];
+      return doc;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["documents"] });
+      qc.invalidateQueries({ queryKey: ["dashboard"] });
+      qc.invalidateQueries({ queryKey: ["audit-logs"] });
+    },
+  });
+}
+
+export function useUpdateDocumentAccess() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, allowed_roles, actor }: { id: string; allowed_roles: DemoRole[]; actor?: string }) => {
+      const before = localDocuments.find(d => d.id === id);
+      localDocuments = localDocuments.map(d => d.id === id ? { ...d, allowed_roles } : d);
+      const added = allowed_roles.filter(r => !before?.allowed_roles.includes(r));
+      const removed = before?.allowed_roles.filter(r => !allowed_roles.includes(r)) ?? [];
+      const who = actor ?? "Dr. Ayşe Kaya";
+      const stamp = new Date().toISOString();
+      if (added.length) {
+        localAuditLogs = [{ id: `AL-${Date.now()}-g`, actor_name: who, action: "document.access_granted", resource_type: "document", resource_id: id, severity: "info", details: `Granted access to ${added.join(", ")} on ${before?.title ?? id}`, timestamp: stamp }, ...localAuditLogs];
+      }
+      if (removed.length) {
+        localAuditLogs = [{ id: `AL-${Date.now()}-r`, actor_name: who, action: "document.access_revoked", resource_type: "document", resource_id: id, severity: "warning", details: `Revoked access from ${removed.join(", ")} on ${before?.title ?? id}`, timestamp: stamp }, ...localAuditLogs];
+      }
+      return localDocuments.find(d => d.id === id)!;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["documents"] });
+      qc.invalidateQueries({ queryKey: ["audit-logs"] });
+    },
+  });
+}
+
+// ── Consents ──────────────────────────────────────────────
+export function useConsents() {
+  return useQuery({
+    queryKey: ["consents"],
+    queryFn: async () => {
+      if (await isOnline()) return api.get<ConsentRecord[]>("/consents");
+      return localConsents;
+    },
+  });
+}
+
+export function useUpdateConsentStatus() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id, status, actor }: { id: string; status: ConsentStatus; actor?: string }) => {
+      const before = localConsents.find(c => c.id === id);
+      localConsents = localConsents.map(c => c.id === id ? { ...c, status, collected_at: status === "granted" || status === "acknowledged" ? new Date().toISOString() : c.collected_at } : c);
+      const sev: AuditLog["severity"] = status === "revoked" ? "warning" : "info";
+      const entry: AuditLog = {
+        id: `AL-${Date.now()}`,
+        actor_name: actor ?? "Dr. Ayşe Kaya",
+        action: "consent.updated",
+        resource_type: "consent",
+        resource_id: id,
+        severity: sev,
+        details: `Consent ${before?.type ?? id} for ${before?.patient_name ?? ""} changed to ${status}`,
+        timestamp: new Date().toISOString(),
+      };
+      localAuditLogs = [entry, ...localAuditLogs];
+      return localConsents.find(c => c.id === id)!;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["consents"] });
+      qc.invalidateQueries({ queryKey: ["audit-logs"] });
     },
   });
 }
