@@ -298,7 +298,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       distanceSales: "Distance Sales Agreement",
       payments: "Payments",
       blockforgeNote: "Cynify is a brand operating under BlockForge. Payments made through this website are processed by BlockForge.",
-      copyright: "© {year} Cynify. NIS2 Compliance Automation.",
+      copyright: "© {year} Cynify. Patient Data Trust Platform.",
       securePayments: "Secure Payments",
       platform: "Platform",
       platformReadiness: "Patient Data Trust",
