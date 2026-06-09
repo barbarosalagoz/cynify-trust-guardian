@@ -31,7 +31,7 @@ const SecurityIncidentsPage = () => {
           <h1 className="font-display text-2xl font-bold text-foreground">Security Incidents</h1>
           <p className="text-sm text-muted-foreground mt-1">Track, investigate, and resolve security events</p>
         </div>
-        <Button><Plus className="h-4 w-4 mr-2" /> Report Incident</Button>
+        <Button className="hidden md:inline-flex"><Plus className="h-4 w-4 mr-2" /> Report Incident</Button>
       </div>
 
       {isLoading ? (
@@ -64,11 +64,24 @@ const SecurityIncidentsPage = () => {
               </div>
             </div>
           ))}
-          {incidents.length === 0 && <p className="text-center text-muted-foreground py-8">No security incidents.</p>}
+          {incidents.length === 0 && (
+            <div className="card-elevated p-10 text-center">
+              <ShieldAlert className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
+              <h3 className="font-display font-semibold text-foreground">No security incidents</h3>
+              <p className="text-sm text-muted-foreground mt-1">All clear. Report an incident to start tracking response.</p>
+            </div>
+          )}
         </div>
       )}
 
       <IncidentDetailModal incident={selected} open={!!selected} onOpenChange={(open) => { if (!open) setSelected(null); }} />
+
+      <button
+        className="md:hidden fixed right-4 bottom-20 z-30 h-14 w-14 rounded-full bg-destructive text-destructive-foreground shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+        aria-label="Report incident"
+      >
+        <Plus className="h-6 w-6" />
+      </button>
     </div>
   );
 };
