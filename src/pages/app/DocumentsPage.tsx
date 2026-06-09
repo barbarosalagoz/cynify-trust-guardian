@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useDocuments } from "@/hooks/useApiHooks";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { documentCategoryLabels, demoRoleLabels, type DocumentCategory, type DemoRole } from "@/types/domain";
-import { FileText, Search, Upload, ShieldCheck } from "lucide-react";
+import { FileText, Search, Upload, ShieldCheck, Camera, Plus } from "lucide-react";
 import { Link } from "react-router-dom";
+import { toast } from "sonner";
 
 const statusColors: Record<string, string> = {
   pending_review: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
@@ -29,6 +30,15 @@ const DocumentsPage = () => {
   const { data: docs = [] } = useDocuments();
   const [search, setSearch] = useState("");
   const [cat, setCat] = useState<"all" | DocumentCategory>("all");
+  const fileRef = useRef<HTMLInputElement>(null);
+  const cameraRef = useRef<HTMLInputElement>(null);
+
+  const handleFiles = (files: FileList | null) => {
+    if (!files?.length) return;
+    toast.success(`${files.length} file${files.length > 1 ? "s" : ""} ready for upload`, {
+      description: "Connect the document vault to persist uploads.",
+    });
+  };
 
   const filtered = docs.filter(d => {
     if (cat !== "all" && d.category !== cat) return false;
@@ -38,25 +48,30 @@ const DocumentsPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h1 className="font-display text-2xl font-bold text-foreground">Documents</h1>
           <p className="text-sm text-muted-foreground mt-1">Secure document vault — categorized, access-controlled, fully auditable.</p>
         </div>
-        <Button><Upload className="h-4 w-4 mr-2" /> Upload Document</Button>
+        <div className="hidden md:flex items-center gap-2">
+          <Button variant="outline" onClick={() => cameraRef.current?.click()}><Camera className="h-4 w-4 mr-2" /> Capture</Button>
+          <Button onClick={() => fileRef.current?.click()}><Upload className="h-4 w-4 mr-2" /> Upload Document</Button>
+        </div>
+        <input ref={fileRef} type="file" multiple className="hidden" onChange={e => handleFiles(e.target.files)} />
+        <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={e => handleFiles(e.target.files)} />
       </div>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <div className="relative flex-1 max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search by title, patient, or ID..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+          <Input placeholder="Search documents..." className="pl-9 h-11 md:h-10" value={search} onChange={e => setSearch(e.target.value)} />
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-nowrap gap-1.5 overflow-x-auto -mx-1 px-1 pb-1 sm:flex-wrap sm:overflow-visible">
           {CATEGORY_FILTERS.map(c => (
             <button
               key={c}
               onClick={() => setCat(c)}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+              className={`shrink-0 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
                 cat === c ? "bg-primary text-primary-foreground" : "bg-muted/40 text-muted-foreground hover:bg-muted"
               }`}
             >
@@ -97,8 +112,23 @@ const DocumentsPage = () => {
             </div>
           </div>
         ))}
-        {filtered.length === 0 && <p className="text-center text-muted-foreground py-8">No documents match this filter.</p>}
+        {filtered.length === 0 && (
+          <div className="card-elevated p-10 text-center">
+            <FileText className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
+            <h3 className="font-display font-semibold text-foreground">No documents</h3>
+            <p className="text-sm text-muted-foreground mt-1">{docs.length === 0 ? "Upload your first patient document to get started." : "No results match this filter."}</p>
+          </div>
+        )}
       </div>
+
+      {/* Mobile FAB */}
+      <button
+        onClick={() => fileRef.current?.click()}
+        className="md:hidden fixed right-4 bottom-20 z-30 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+        aria-label="Upload document"
+      >
+        <Plus className="h-6 w-6" />
+      </button>
     </div>
   );
 };

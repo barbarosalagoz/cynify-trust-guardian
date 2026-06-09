@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useAuditLogs } from "@/hooks/useApiHooks";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Search, ScrollText, Loader2, Eye } from "lucide-react";
+import { Search, ScrollText, Loader2, Eye, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AuditLogDetailModal } from "@/components/modals/AuditLogDetailModal";
 import type { AuditLog } from "@/types/domain";
@@ -30,16 +30,42 @@ const AuditLogsPage = () => {
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 md:max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search by actor, action, or resource..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+          <Input placeholder="Search audit events..." className="pl-9 h-11 md:h-10" value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
 
       {isLoading ? (
         <div className="flex items-center justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+      ) : filtered.length === 0 ? (
+        <div className="card-elevated p-10 text-center">
+          <ScrollText className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
+          <h3 className="font-display font-semibold text-foreground">No audit events</h3>
+          <p className="text-sm text-muted-foreground mt-1">Events will appear here as actions are taken in the platform.</p>
+        </div>
       ) : (
-        <div className="card-elevated overflow-hidden">
+        <>
+        {/* Mobile timeline */}
+        <ol className="md:hidden relative space-y-3 pl-5 border-l border-border/60">
+          {filtered.map(log => (
+            <li key={log.id} className="relative">
+              <span className="absolute -left-[26px] top-3 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background" />
+              <button onClick={() => setSelectedLog(log)} className="w-full text-left card-elevated p-3 active:bg-muted/30 transition-colors">
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <code className="text-[10px] bg-muted px-1.5 py-0.5 rounded font-mono">{log.action}</code>
+                  <Badge variant="outline" className={`text-[10px] ${severityColors[log.severity]}`}>{log.severity}</Badge>
+                </div>
+                <p className="text-sm text-foreground line-clamp-2">{log.details}</p>
+                <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
+                  <Clock className="h-3 w-3" /> {new Date(log.timestamp).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })} · {log.actor_name}
+                </p>
+              </button>
+            </li>
+          ))}
+        </ol>
+        {/* Desktop table */}
+        <div className="hidden md:block card-elevated overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted/30">
@@ -64,10 +90,10 @@ const AuditLogsPage = () => {
                   <td className="px-4 py-3"><Button variant="ghost" size="icon" className="h-7 w-7" onClick={(e) => { e.stopPropagation(); setSelectedLog(log); }}><Eye className="h-3.5 w-3.5" /></Button></td>
                 </tr>
               ))}
-              {filtered.length === 0 && <tr><td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">No audit events found.</td></tr>}
             </tbody>
           </table>
         </div>
+        </>
       )}
 
       <div className="card-elevated p-4 bg-muted/30 border-dashed">
