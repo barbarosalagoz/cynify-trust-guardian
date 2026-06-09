@@ -404,7 +404,18 @@ export function useUpdateConsentStatus() {
     mutationFn: async ({ id, status, actor }: { id: string; status: ConsentStatus; actor?: string }) => {
       const before = localConsents.find(c => c.id === id);
       localConsents = localConsents.map(c => c.id === id ? { ...c, status, collected_at: status === "granted" || status === "acknowledged" ? new Date().toISOString() : c.collected_at } : c);
-      localAuditLogs = [{ id: `AL-${Date.now()}`, actor_name: actor ?? "Dr. Ayşe Kaya", action: "consent.updated", resource_type: "consent", resource_id: id, severity: status === "revoked" ? "warning" : "info", details: `Consent ${before?.type ?? id} for ${before?.patient_name ?? ""} changed to ${status}`, timestamp: new Date().toISOString() }, ...localConsents.length ? [] : []].concat(localAuditLogs);
+      const sev: AuditLog["severity"] = status === "revoked" ? "warning" : "info";
+      const entry: AuditLog = {
+        id: `AL-${Date.now()}`,
+        actor_name: actor ?? "Dr. Ayşe Kaya",
+        action: "consent.updated",
+        resource_type: "consent",
+        resource_id: id,
+        severity: sev,
+        details: `Consent ${before?.type ?? id} for ${before?.patient_name ?? ""} changed to ${status}`,
+        timestamp: new Date().toISOString(),
+      };
+      localAuditLogs = [entry, ...localAuditLogs];
       return localConsents.find(c => c.id === id)!;
     },
     onSuccess: () => {
