@@ -1,4 +1,4 @@
-import { ArrowRight, Lock, FileCheck, Shield, CheckCircle2, Activity, FileBarChart, AlertTriangle, Zap } from "lucide-react";
+import { ArrowRight, Lock, FileCheck, Shield, CheckCircle2, Activity, FileBarChart, AlertTriangle, Zap, Handshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -38,12 +38,12 @@ const HeroSection = () => {
 
             <div className="flex flex-col sm:flex-row items-start gap-3 animate-fade-in" style={{ animationDelay: "0.3s" }}>
               <Button variant="hero" size="lg" asChild>
-                <a href="#contact">
+                <Link to="/contact">
                   {t("hero.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" />
-                </a>
+                </Link>
               </Button>
               <Button variant="hero-outline" size="lg" asChild>
-                <a href="#contact">{t("hero.ctaSecondary")}</a>
+                <a href="#solution">{t("hero.ctaSecondary")}</a>
               </Button>
             </div>
 
@@ -51,10 +51,20 @@ const HeroSection = () => {
               {t("hero.trustLine")}
             </p>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mt-6 text-primary-foreground/55 text-xs animate-fade-in" style={{ animationDelay: "0.4s" }}>
-              <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" /> {t("hero.gdpr")}</span>
-              <span className="flex items-center gap-1.5"><FileCheck className="h-3.5 w-3.5" /> {t("hero.kvkk")}</span>
-              <span className="flex items-center gap-1.5"><Shield className="h-3.5 w-3.5" /> {t("hero.nis2")}</span>
+            <div className="flex flex-wrap items-center gap-2 mt-6 animate-fade-in" style={{ animationDelay: "0.4s" }}>
+              {[
+                { icon: FileCheck, label: t("hero.kvkk") },
+                { icon: Lock, label: t("hero.gdpr") },
+                { icon: Shield, label: t("hero.nis2") },
+                { icon: Handshake, label: t("hero.dora") },
+              ].map((b, i) => (
+                <span
+                  key={i}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1 text-[11px] font-medium text-primary-foreground/75"
+                >
+                  <b.icon className="h-3.5 w-3.5 text-accent" /> {b.label}
+                </span>
+              ))}
             </div>
           </div>
 

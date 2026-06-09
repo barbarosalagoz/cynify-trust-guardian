@@ -6,7 +6,8 @@ import PositioningSection from "@/components/landing/PositioningSection";
 import HowItWorksSection from "@/components/landing/HowItWorksSection";
 import ModulesSection from "@/components/landing/ModulesSection";
 import SectorsSection from "@/components/landing/SectorsSection";
-import MultiFrameworkSection from "@/components/landing/MultiFrameworkSection";
+import UseCaseSection from "@/components/landing/UseCaseSection";
+import PricingPreviewSection from "@/components/landing/PricingPreviewSection";
 import WhyNowSection from "@/components/landing/WhyNowSection";
 import DifferentiationSection from "@/components/landing/DifferentiationSection";
 import CTASection from "@/components/landing/CTASection";
@@ -21,8 +22,9 @@ const LandingPage = () => (
     <PositioningSection />
     <HowItWorksSection />
     <ModulesSection />
-    <MultiFrameworkSection />
+    <UseCaseSection />
     <SectorsSection />
+    <PricingPreviewSection />
     <WhyNowSection />
     <DifferentiationSection />
     <CTASection />

@@ -1,16 +1,18 @@
 import {
-  Users, FileText, ClipboardCheck, ArrowRightLeft, Clock,
-  AlertTriangle, Building2, Shield, BarChart3, FileBarChart,
+  Users, FileText, ClipboardCheck, Shield, Building2,
+  ScrollText, AlertTriangle, BarChart3,
 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const moduleKeys = [
-  { icon: ClipboardCheck, key: "intake" },
-  { icon: Shield, key: "documents" },
+  { icon: Users, key: "patients" },
+  { icon: Shield, key: "vault" },
   { icon: FileText, key: "consent" },
-  { icon: Building2, key: "status" },
-  { icon: ArrowRightLeft, key: "retention" },
-  { icon: BarChart3, key: "incident" },
+  { icon: ClipboardCheck, key: "rbac" },
+  { icon: Building2, key: "sharing" },
+  { icon: ScrollText, key: "audit" },
+  { icon: AlertTriangle, key: "incident" },
+  { icon: BarChart3, key: "reports" },
 ];
 
 const ModulesSection = () => {
@@ -28,16 +30,14 @@ const ModulesSection = () => {
             {t("modules.description")}
           </p>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-5 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
           {moduleKeys.map((m, i) => (
-            <div key={i} className="card-elevated p-6 flex items-start gap-4 group">
-              <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+            <div key={i} className="card-elevated p-5 group">
+              <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <m.icon className="h-5 w-5 text-primary" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-display font-semibold text-foreground mb-1">{t(`modules.items.${m.key}.title`)}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{t(`modules.items.${m.key}.desc`)}</p>
-              </div>
+              <h3 className="font-display font-semibold text-foreground text-sm mb-1.5">{t(`modules.items.${m.key}.title`)}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t(`modules.items.${m.key}.desc`)}</p>
             </div>
           ))}
         </div>
