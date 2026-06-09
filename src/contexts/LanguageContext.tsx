@@ -143,6 +143,28 @@ const translations: Record<Language, Record<string, unknown>> = {
       ctaPrimary: "Request Demo",
       ctaSecondary: "Talk to Our Team",
     },
+    useCase: {
+      label: "Use Case",
+      title: "How a health tourism agency runs a patient case on Cynify.",
+      description: "From the first inquiry to post-treatment follow-up, every patient interaction stays inside one controlled, auditable workflow.",
+      steps: {
+        s1: { num: "01", title: "Patient inquiry", desc: "Coordinator creates a patient case in Cynify instead of starting a WhatsApp thread. Identity and contact data are captured with explicit consent." },
+        s2: { num: "02", title: "Document collection", desc: "Patient uploads passport, medical reports and photos into the secure vault through a controlled link — no email attachments, no chat files." },
+        s3: { num: "03", title: "Partner hospital review", desc: "Selected documents are shared with the partner hospital and doctors through time-bound, role-based access — every view is logged." },
+        s4: { num: "04", title: "Treatment & follow-up", desc: "Treatment plans, invoices and follow-up notes stay attached to the case. Retention rules and audit trails apply automatically." },
+      },
+    },
+    pricingPreview: {
+      label: "Pricing",
+      title: "Simple plans for health tourism and medical assistance teams.",
+      description: "Choose an onboarding path that fits your organization. All plans include the secure patient data trust layer, audit trails and KVKK / GDPR / NIS2 readiness support.",
+      starterTitle: "Standard Trial",
+      starterDesc: "Explore Cynify with a 7-day trial. Full platform access for small clinics and coordinators.",
+      premiumTitle: "Premium NIS2-Aligned",
+      premiumDesc: "Direct onboarding with legal certification readiness support by Karakod, for organizations that need structured implementation from day one.",
+      seePricing: "See Full Pricing",
+      requestDemo: "Request Demo",
+    },
     sectors: {
       label: "Sectors",
       title: "Built for organizations that move patients, documents and trust across borders.",
