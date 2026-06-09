@@ -27,7 +27,7 @@ const AppLayout = () => (
               <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" />
             </Button>
             <Badge variant="outline" className="hidden md:inline-flex text-xs font-normal bg-muted/40 border-border/50">
-              Acme Manufacturing Ltd.
+              MediTrust Global Health · Demo
             </Badge>
           </div>
         </header>
