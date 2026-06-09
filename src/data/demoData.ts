@@ -90,6 +90,13 @@ export const auditLogs: AuditLog[] = [
   { id: "AL-9008", actor_name: "Sara Özkan", action: "settings.rbac_updated", resource_type: "settings", severity: "warning", details: "Role updated for user U-6 from invited to auditor", timestamp: "2025-03-26T16:00:00Z" },
   { id: "AL-9009", actor_name: "System", action: "payment.received", resource_type: "payment", resource_id: "PAY-7001", severity: "info", details: "Payment of €8,500 received for patient P-4821", timestamp: "2025-03-22T14:00:00Z" },
   { id: "AL-9010", actor_name: "System", action: "retention.warning", resource_type: "document", severity: "warning", details: "8 documents approaching retention expiry within 30 days", timestamp: "2025-03-27T00:00:00Z" },
+  { id: "AL-9011", actor_name: "Elif Demir", action: "document.access_granted", resource_type: "document", resource_id: "DOC-1190", severity: "info", details: "Cardiology clearance shared with Acıbadem Maslak Hospital (time-bound, 14 days)", timestamp: "2025-03-27T09:15:00Z" },
+  { id: "AL-9012", actor_name: "Dr. Ali Demir", action: "document.viewed", resource_type: "document", resource_id: "DOC-1197", severity: "info", details: "Viewed pre-op blood panel for patient P-4819", timestamp: "2025-03-27T09:48:00Z" },
+  { id: "AL-9013", actor_name: "Elif Demir", action: "document.access_revoked", resource_type: "document", resource_id: "DOC-1193", severity: "info", details: "Revoked Acıbadem Maslak Hospital access to discharge report DOC-1193 (case closed)", timestamp: "2025-03-27T11:02:00Z" },
+  { id: "AL-9014", actor_name: "Oliver Smith (Patient)", action: "consent.updated", resource_type: "consent", resource_id: "CON-5023", severity: "warning", details: "International transfer consent revoked by patient via email", timestamp: "2025-03-27T12:20:00Z" },
+  { id: "AL-9015", actor_name: "Elif Demir", action: "patient.created", resource_type: "patient", resource_id: "P-4816", severity: "info", details: "New patient Elena Petrova registered via web inquiry", timestamp: "2025-03-28T06:00:00Z" },
+  { id: "AL-9016", actor_name: "Hannah Weber", action: "document.viewed", resource_type: "document", resource_id: "DOC-1191", severity: "info", details: "Translator opened intraoral photos for patient P-4815 (JP→EN)", timestamp: "2025-03-27T15:30:00Z" },
+  { id: "AL-9017", actor_name: "Sara Özkan", action: "report.exported", resource_type: "report", severity: "info", details: "Auditor exported monthly patient data trust summary (March 2025)", timestamp: "2025-03-28T08:00:00Z" },
 ];
 
 // ─── Security Incidents ────────────────────────────────────
