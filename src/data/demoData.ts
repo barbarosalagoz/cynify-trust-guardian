@@ -6,18 +6,43 @@
 
 import type {
   Patient, Appointment, Treatment, Payment, AuditLog, SecurityIncident,
+  PatientDocument, ConsentRecord, DemoRole,
 } from "@/types/domain";
+
+// ─── Company (demo) ────────────────────────────────────────
+export const demoCompany = {
+  name: "MediTrust Global Health",
+  type: "Health Tourism & Medical Assistance",
+  country: "Türkiye",
+  contact: "hello@meditrust-global.health",
+};
+
+// ─── Roles / Team (demo) ───────────────────────────────────
+export const demoTeam: {
+  id: string; name: string; email: string; role: DemoRole; status: "active" | "invited" | "suspended";
+}[] = [
+  { id: "U-1", name: "Mehmet Aydın", email: "mehmet@meditrust-global.health", role: "super_admin", status: "active" },
+  { id: "U-2", name: "Dr. Ayşe Kaya", email: "ayse@meditrust-global.health", role: "company_admin", status: "active" },
+  { id: "U-3", name: "Elif Demir", email: "elif@meditrust-global.health", role: "case_manager", status: "active" },
+  { id: "U-4", name: "Selin Arslan", email: "selin@meditrust-global.health", role: "case_manager", status: "active" },
+  { id: "U-5", name: "Dr. Ali Demir", email: "ali.demir@partner-hospital.com", role: "doctor", status: "active" },
+  { id: "U-6", name: "Dr. Mehmet Yılmaz", email: "mehmet.yilmaz@partner-hospital.com", role: "doctor", status: "active" },
+  { id: "U-7", name: "Acıbadem Maslak Hospital", email: "ops@acibadem-partner.com", role: "hospital_partner", status: "active" },
+  { id: "U-8", name: "Liv Hospital Ulus", email: "ops@liv-partner.com", role: "hospital_partner", status: "active" },
+  { id: "U-9", name: "Hannah Weber (DE/EN)", email: "hannah@meditrust-global.health", role: "translator", status: "active" },
+  { id: "U-10", name: "Sara Özkan", email: "sara.auditor@external-audit.com", role: "auditor", status: "active" },
+];
 
 // ─── Patients ──────────────────────────────────────────────
 export const patients: Patient[] = [
-  { id: "P-4821", first_name: "Hans", last_name: "Müller", email: "hans@mail.de", phone: "+49 170 1234567", nationality: "Germany", date_of_birth: "1978-04-12", gender: "male", journey_status: "in_treatment", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "standard", created_at: "2025-02-15T10:00:00Z", updated_at: "2025-03-26T14:30:00Z" },
-  { id: "P-4820", first_name: "Sophie", last_name: "Laurent", nationality: "France", gender: "female", journey_status: "post_treatment", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Selin Arslan", sensitivity: "standard", created_at: "2025-03-01T09:00:00Z", updated_at: "2025-03-27T11:00:00Z" },
-  { id: "P-4819", first_name: "James", last_name: "Williams", nationality: "United Kingdom", gender: "male", journey_status: "treatment_planned", assigned_doctor_name: "Dr. Ali Demir", sensitivity: "standard", created_at: "2025-03-20T08:00:00Z", updated_at: "2025-03-27T16:45:00Z" },
-  { id: "P-4818", first_name: "Maria", last_name: "García", nationality: "Spain", gender: "female", journey_status: "documents_pending", assigned_coordinator_name: "Elif Demir", sensitivity: "elevated", created_at: "2025-03-25T07:00:00Z", updated_at: "2025-03-27T08:30:00Z" },
-  { id: "P-4817", first_name: "Ahmed", last_name: "Al-Rashid", nationality: "UAE", gender: "male", journey_status: "completed", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "standard", created_at: "2024-12-10T10:00:00Z", updated_at: "2025-02-28T12:00:00Z" },
-  { id: "P-4816", first_name: "Elena", last_name: "Petrova", nationality: "Russia", gender: "female", journey_status: "inquiry", sensitivity: "standard", created_at: "2025-03-28T06:00:00Z", updated_at: "2025-03-28T06:00:00Z" },
-  { id: "P-4815", first_name: "Yuki", last_name: "Tanaka", nationality: "Japan", gender: "female", journey_status: "consultation_scheduled", assigned_doctor_name: "Dr. Mehmet Yılmaz", sensitivity: "standard", created_at: "2025-03-22T09:00:00Z", updated_at: "2025-03-26T10:00:00Z" },
-  { id: "P-4814", first_name: "Oliver", last_name: "Smith", nationality: "Australia", gender: "male", journey_status: "arrived", assigned_coordinator_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", sensitivity: "elevated", created_at: "2025-03-10T08:00:00Z", updated_at: "2025-03-27T07:00:00Z" },
+  { id: "P-4821", first_name: "Hans", last_name: "Müller", email: "hans.mueller@example.de", phone: "+49 170 1234567", nationality: "Germany", date_of_birth: "1978-04-12", gender: "male", journey_status: "in_treatment", assigned_coordinator_name: "Elif Demir", assigned_case_manager_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", partner_hospital_name: "Acıbadem Maslak Hospital", preferred_language: "German", treatment_interest: "Full-Arch Dental Implants", medical_notes: "Mild hypertension, controlled with medication. No known allergies.", sensitivity: "standard", created_at: "2025-02-15T10:00:00Z", updated_at: "2025-03-26T14:30:00Z" },
+  { id: "P-4820", first_name: "Sophie", last_name: "Laurent", email: "sophie.laurent@example.fr", phone: "+33 6 12 34 56 78", nationality: "France", date_of_birth: "1985-09-22", gender: "female", journey_status: "post_treatment", assigned_coordinator_name: "Elif Demir", assigned_case_manager_name: "Elif Demir", assigned_doctor_name: "Dr. Selin Arslan", partner_hospital_name: "Liv Hospital Ulus", preferred_language: "French", treatment_interest: "Porcelain Veneers (16 units)", medical_notes: "No chronic conditions. Vegetarian diet noted.", sensitivity: "standard", created_at: "2025-03-01T09:00:00Z", updated_at: "2025-03-27T11:00:00Z" },
+  { id: "P-4819", first_name: "James", last_name: "Williams", email: "j.williams@example.co.uk", phone: "+44 7700 900123", nationality: "United Kingdom", date_of_birth: "1982-01-30", gender: "male", journey_status: "treatment_planned", assigned_case_manager_name: "Selin Arslan", assigned_doctor_name: "Dr. Ali Demir", partner_hospital_name: "Acıbadem Maslak Hospital", preferred_language: "English", treatment_interest: "FUE Hair Transplant (4,500 grafts)", medical_notes: "On low-dose aspirin. To be stopped 7 days pre-op.", sensitivity: "standard", created_at: "2025-03-20T08:00:00Z", updated_at: "2025-03-27T16:45:00Z" },
+  { id: "P-4818", first_name: "Maria", last_name: "García", email: "maria.garcia@example.es", phone: "+34 600 123 456", nationality: "Spain", date_of_birth: "1990-07-04", gender: "female", journey_status: "documents_pending", assigned_coordinator_name: "Elif Demir", assigned_case_manager_name: "Elif Demir", preferred_language: "Spanish", treatment_interest: "Rhinoplasty", medical_notes: "Previous septoplasty 2018. Awaiting recent ENT report.", sensitivity: "elevated", created_at: "2025-03-25T07:00:00Z", updated_at: "2025-03-27T08:30:00Z" },
+  { id: "P-4817", first_name: "Ahmed", last_name: "Al-Rashid", email: "ahmed.alrashid@example.ae", phone: "+971 50 123 4567", nationality: "UAE", date_of_birth: "1972-11-15", gender: "male", journey_status: "completed", assigned_case_manager_name: "Selin Arslan", assigned_doctor_name: "Dr. Ayşe Kaya", partner_hospital_name: "Acıbadem Maslak Hospital", preferred_language: "Arabic", treatment_interest: "Full Mouth Rehabilitation", medical_notes: "Type 2 diabetes (HbA1c 6.4). Follow-up scheduled.", sensitivity: "standard", created_at: "2024-12-10T10:00:00Z", updated_at: "2025-02-28T12:00:00Z" },
+  { id: "P-4816", first_name: "Elena", last_name: "Petrova", email: "e.petrova@example.ru", phone: "+7 912 345 67 89", nationality: "Russia", date_of_birth: "1995-05-18", gender: "female", journey_status: "inquiry", assigned_case_manager_name: "Elif Demir", preferred_language: "Russian", treatment_interest: "Zirconia Crowns (6 units)", medical_notes: "—", sensitivity: "standard", created_at: "2025-03-28T06:00:00Z", updated_at: "2025-03-28T06:00:00Z" },
+  { id: "P-4815", first_name: "Yuki", last_name: "Tanaka", email: "y.tanaka@example.jp", phone: "+81 90-1234-5678", nationality: "Japan", date_of_birth: "1988-02-09", gender: "female", journey_status: "consultation_scheduled", assigned_case_manager_name: "Selin Arslan", assigned_doctor_name: "Dr. Mehmet Yılmaz", partner_hospital_name: "Liv Hospital Ulus", preferred_language: "Japanese / English", treatment_interest: "Smile Design Consultation", medical_notes: "No medical issues reported.", sensitivity: "standard", created_at: "2025-03-22T09:00:00Z", updated_at: "2025-03-26T10:00:00Z" },
+  { id: "P-4814", first_name: "Oliver", last_name: "Smith", email: "oliver.smith@example.com.au", phone: "+61 412 345 678", nationality: "Australia", date_of_birth: "1969-08-25", gender: "male", journey_status: "arrived", assigned_coordinator_name: "Elif Demir", assigned_case_manager_name: "Elif Demir", assigned_doctor_name: "Dr. Ayşe Kaya", partner_hospital_name: "Acıbadem Maslak Hospital", preferred_language: "English", treatment_interest: "Full-Arch Dental Implants", medical_notes: "Heart stent 2021, cleared by cardiologist for dental surgery.", sensitivity: "elevated", created_at: "2025-03-10T08:00:00Z", updated_at: "2025-03-27T07:00:00Z" },
 ];
 
 // ─── Treatments ────────────────────────────────────────────
