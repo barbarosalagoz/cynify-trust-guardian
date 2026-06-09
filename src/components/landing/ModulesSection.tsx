@@ -32,14 +32,12 @@ const ModulesSection = () => {
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
           {moduleKeys.map((m, i) => (
-            <div key={i} className="card-elevated p-6 flex items-start gap-4 group">
-              <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+            <div key={i} className="card-elevated p-5 group">
+              <div className="h-11 w-11 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
                 <m.icon className="h-5 w-5 text-primary" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-display font-semibold text-foreground mb-1">{t(`modules.items.${m.key}.title`)}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{t(`modules.items.${m.key}.desc`)}</p>
-              </div>
+              <h3 className="font-display font-semibold text-foreground text-sm mb-1.5">{t(`modules.items.${m.key}.title`)}</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">{t(`modules.items.${m.key}.desc`)}</p>
             </div>
           ))}
         </div>
