@@ -689,15 +689,15 @@ const translations: Record<Language, Record<string, unknown>> = {
     },
     sectors: {
       label: "Sektörler",
-      title: "Siber güvenlik düzenlemesi, denetimler ve güven beklentileriyle karşılaşan kuruluşlar için tasarlandı.",
-      description: "Cynify, NIS2 hazırlığı ile başlar ve daha güçlü siber güvenlik yönetişimine, operasyonel kanıta ve yönetim görünürlüğüne ihtiyaç duyan SaaS, teknoloji ve B2B ekipleri için SOC 2 hazırlığını da kapsar.",
+      title: "Sınır ötesinde hasta, belge ve güven taşıyan kuruluşlar için tasarlandı.",
+      description: "Cynify; kontrollü hasta verisi iş akışlarına ve KVKK, GDPR ile NIS2 hazırlık desteğine ihtiyaç duyan sağlık turizmi ajansları, klinikler, hastaneler ve medikal asistans ekipleri için tasarlandı.",
       items: {
-        health: "Sağlık ve Sağlık Turizmi",
-        digital: "Dijital Hizmet Sağlayıcılar",
-        manufacturing: "B2B SaaS ve Teknoloji",
-        professional: "Üretim ve Tedarik Zinciri",
-        critical: "Profesyonel Hizmetler",
-        sme: "Düzenlemeye Tabi KOBİ'ler ve Kritik Tedarikçiler",
+        health: "Sağlık Turizmi Ajansları",
+        digital: "Diş, Saç ve Estetik Klinikleri",
+        manufacturing: "Hastaneler ve Tıp Merkezleri",
+        professional: "Medikal Asistans ve Koordinasyon Ekipleri",
+        critical: "Uluslararası Sigorta ve Asistans Ortakları",
+        sme: "Sınır Ötesi Hasta Koordinatörleri",
       },
     },
     positioning: {
