@@ -842,7 +842,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       distanceSales: "Mesafeli Satış Sözleşmesi",
       payments: "Ödeme",
       blockforgeNote: "Cynify, BlockForge bünyesinde faaliyet gösteren bir markadır. Bu web sitesi üzerinden yapılan ödemeler BlockForge tarafından tahsil edilmektedir.",
-      copyright: "© {year} Cynify. NIS2 Uyumluluk Otomasyonu.",
+      copyright: "© {year} Cynify. Hasta Verisi Güven Platformu.",
       securePayments: "Güvenli Ödeme",
       platform: "Platform",
       platformReadiness: "Hasta Verisi Güveni",
