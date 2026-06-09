@@ -4,7 +4,7 @@ import { journeyStatusLabels } from "@/types/domain";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Plus, Search, Shield, Loader2 } from "lucide-react";
+import { Plus, Search, Shield, Loader2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AddPatientModal } from "@/components/modals/AddPatientModal";
 
@@ -32,25 +32,56 @@ const PatientsPage = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h1 className="font-display text-2xl font-bold text-foreground">Patients</h1>
           <p className="text-sm text-muted-foreground mt-1">{patients.length} registered patients</p>
         </div>
-        <Button onClick={() => setAddOpen(true)}><Plus className="h-4 w-4 mr-2" /> Add Patient</Button>
+        <Button onClick={() => setAddOpen(true)} className="hidden md:inline-flex"><Plus className="h-4 w-4 mr-2" /> Add Patient</Button>
       </div>
 
       <div className="flex items-center gap-3">
-        <div className="relative flex-1 max-w-sm">
+        <div className="relative flex-1 md:max-w-sm">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search by name, nationality, or ID..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+          <Input placeholder="Search patients..." className="pl-9 h-11 md:h-10" value={search} onChange={e => setSearch(e.target.value)} />
         </div>
       </div>
 
       {isLoading ? (
         <div className="flex items-center justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+      ) : filtered.length === 0 ? (
+        <div className="card-elevated p-10 text-center">
+          <Users className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
+          <h3 className="font-display font-semibold text-foreground">No patients yet</h3>
+          <p className="text-sm text-muted-foreground mt-1">{patients.length === 0 ? "Add your first patient to start a journey." : "No results match your search."}</p>
+          {patients.length === 0 && (
+            <Button onClick={() => setAddOpen(true)} className="mt-4"><Plus className="h-4 w-4 mr-2" /> Add Patient</Button>
+          )}
+        </div>
       ) : (
-        <div className="card-elevated overflow-hidden">
+        <>
+        {/* Mobile cards */}
+        <ul className="md:hidden space-y-3">
+          {filtered.map(p => (
+            <li key={p.id}>
+              <Link to={`/app/patients/${p.id}`} className="card-elevated p-4 flex items-center gap-3 active:bg-muted/30 transition-colors">
+                <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm font-semibold shrink-0">
+                  {p.first_name[0]}{p.last_name[0]}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <p className="font-medium text-foreground truncate">{p.first_name} {p.last_name}</p>
+                    {p.sensitivity !== "standard" && <Shield className="h-3.5 w-3.5 text-[hsl(var(--cynify-warning))] shrink-0" />}
+                  </div>
+                  <p className="text-[11px] text-muted-foreground truncate">{p.nationality} · {p.assigned_doctor_name || "Unassigned"}</p>
+                  <Badge variant="outline" className={`text-[10px] mt-1 ${statusColors[p.journey_status] || ""}`}>{journeyStatusLabels[p.journey_status]}</Badge>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        {/* Desktop table */}
+        <div className="hidden md:block card-elevated overflow-hidden">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted/30">
@@ -81,13 +112,20 @@ const PatientsPage = () => {
                   <td className="px-4 py-3"><Link to={`/app/patients/${p.id}`} className="text-xs text-primary hover:underline">View</Link></td>
                 </tr>
               ))}
-              {filtered.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">No patients found.</td></tr>
-              )}
             </tbody>
           </table>
         </div>
+        </>
       )}
+
+      {/* Sticky mobile FAB */}
+      <button
+        onClick={() => setAddOpen(true)}
+        className="md:hidden fixed right-4 bottom-20 z-30 h-14 w-14 rounded-full bg-primary text-primary-foreground shadow-lg flex items-center justify-center active:scale-95 transition-transform"
+        aria-label="Add patient"
+      >
+        <Plus className="h-6 w-6" />
+      </button>
 
       <AddPatientModal open={addOpen} onOpenChange={setAddOpen} />
     </div>

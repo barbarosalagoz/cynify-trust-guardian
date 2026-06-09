@@ -3,7 +3,7 @@ import { useConsents } from "@/hooks/useApiHooks";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { consentTypeLabels } from "@/types/domain";
-import { FileCheck, Search } from "lucide-react";
+import { FileCheck, Search, CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const statusColors: Record<string, string> = {
@@ -29,12 +29,42 @@ const ConsentsPage = () => {
         <p className="text-sm text-muted-foreground mt-1">Track KVKK/GDPR, explicit, international transfer and medical data processing consents.</p>
       </div>
 
-      <div className="relative max-w-sm">
+      <div className="relative md:max-w-sm">
         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input placeholder="Search consents..." className="pl-9" value={search} onChange={e => setSearch(e.target.value)} />
+        <Input placeholder="Search consents..." className="pl-9 h-11 md:h-10" value={search} onChange={e => setSearch(e.target.value)} />
       </div>
 
-      <div className="card-elevated overflow-hidden">
+      {filtered.length === 0 ? (
+        <div className="card-elevated p-10 text-center">
+          <CheckCircle2 className="h-10 w-10 mx-auto text-muted-foreground/60 mb-3" />
+          <h3 className="font-display font-semibold text-foreground">No consent records</h3>
+          <p className="text-sm text-muted-foreground mt-1">{consents.length === 0 ? "Consent records will appear here once collected." : "No results match your search."}</p>
+        </div>
+      ) : (
+      <>
+      {/* Mobile checklist cards */}
+      <ul className="md:hidden space-y-3">
+        {filtered.map(c => (
+          <li key={c.id} className="card-elevated p-4">
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <FileCheck className="h-4 w-4 text-primary shrink-0" />
+                  <p className="text-sm font-medium text-foreground truncate">{consentTypeLabels[c.type]}</p>
+                </div>
+                <Link to={`/app/patients/${c.patient_id}`} className="text-xs text-muted-foreground hover:underline">{c.patient_name}</Link>
+              </div>
+              <Badge variant="outline" className={`text-[10px] shrink-0 ${statusColors[c.status]}`}>{c.status}</Badge>
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-muted-foreground mt-2 pt-2 border-t border-border/50">
+              <span className="font-mono">{c.version}</span>
+              <span>{c.collected_at ? new Date(c.collected_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—"}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {/* Desktop table */}
+      <div className="hidden md:block card-elevated overflow-hidden">
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/30">
@@ -62,10 +92,11 @@ const ConsentsPage = () => {
                 <td className="px-4 py-3 text-xs text-muted-foreground">{c.collected_at ? new Date(c.collected_at).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "—"}</td>
               </tr>
             ))}
-            {filtered.length === 0 && <tr><td colSpan={6} className="px-4 py-8 text-center text-muted-foreground">No consents found.</td></tr>}
           </tbody>
         </table>
       </div>
+      </>
+      )}
     </div>
   );
 };
