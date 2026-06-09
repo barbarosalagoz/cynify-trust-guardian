@@ -25,6 +25,9 @@ import WorkflowsPage from "./pages/app/WorkflowsPage";
 import JobsPage from "./pages/app/JobsPage";
 import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
+import DocumentsPage from "./pages/app/DocumentsPage";
+import ConsentsPage from "./pages/app/ConsentsPage";
+import ReportsPage from "./pages/app/ReportsPage";
 import AboutPage from "./pages/AboutPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
@@ -84,6 +87,9 @@ function AppRoutes() {
         <Route path="evidence" element={<EvidencePage />} />
         <Route path="audit-logs" element={<AuditLogsPage />} />
         <Route path="security-incidents" element={<SecurityIncidentsPage />} />
+        <Route path="documents" element={<DocumentsPage />} />
+        <Route path="consents" element={<ConsentsPage />} />
+        <Route path="reports" element={<ReportsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="superadmin" element={<SuperadminPage />} />
       </Route>
