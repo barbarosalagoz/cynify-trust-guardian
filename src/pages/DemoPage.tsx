@@ -154,6 +154,8 @@ const initialForm: DemoForm = {
 const DemoPage = () => {
   const [form, setForm] = useState<DemoForm>(initialForm);
   const [submitting, setSubmitting] = useState(false);
+  const [website, setWebsite] = useState(""); // honeypot
+  const [mountedAt] = useState<number>(() => Date.now());
 
   const update = (k: keyof DemoForm, v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -187,25 +189,47 @@ const DemoPage = () => {
       ].join("\n");
       const { error } = await supabase.functions.invoke("demo-request", {
         body: {
+          formType: "demo",
           fullName: form.fullName,
           organization: form.company,
+          company: form.company,
           email: form.workEmail,
+          workEmail: form.workEmail,
           role: form.role,
+          organizationType: form.organizationType,
+          userCount: form.userCount,
+          mainInterest: form.mainInterest,
           message,
+          website,
+          dwellMs: Date.now() - mountedAt,
+          sourceLang: typeof navigator !== "undefined" ? navigator.language?.slice(0, 5) : null,
+          sourceUrl: typeof window !== "undefined" ? window.location.href : null,
         },
       });
-      if (error) throw error;
+      if (error) {
+        const ctx = (error as { context?: { body?: string } }).context;
+        let serverMsg = "";
+        try {
+          serverMsg = ctx?.body ? (JSON.parse(ctx.body)?.error ?? "") : "";
+        } catch { /* ignore */ }
+        toast({
+          title: "We couldn't send your request",
+          description: serverMsg || "Please try again, or email info@cynify.io.",
+          variant: "destructive",
+        });
+        return;
+      }
       toast({
         title: "Demo request received",
         description: "Our team will reach out within one business day.",
       });
       setForm(initialForm);
     } catch {
-      const subject = encodeURIComponent("Cynify guided demo request");
-      const body = encodeURIComponent(
-        `Name: ${form.fullName}\nEmail: ${form.workEmail}\nCompany: ${form.company}\nRole: ${form.role}\nOrg type: ${form.organizationType}\nUsers: ${form.userCount}\nInterest: ${form.mainInterest}\n\n${form.message}`
-      );
-      window.location.href = `mailto:info@cynify.io?subject=${subject}&body=${body}`;
+      toast({
+        title: "Network error",
+        description: "Please check your connection and try again, or email info@cynify.io.",
+        variant: "destructive",
+      });
     } finally {
       setSubmitting(false);
     }
