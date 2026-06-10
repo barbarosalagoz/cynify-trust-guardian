@@ -181,6 +181,8 @@ async function tryNotify(
       body: {
         templateName,
         recipientEmail: "info@cynify.io",
+        cc: Deno.env.get("LEAD_NOTIFY_CC")?.split(",").map((s) => s.trim()).filter(Boolean),
+        bcc: Deno.env.get("LEAD_NOTIFY_BCC")?.split(",").map((s) => s.trim()).filter(Boolean),
         idempotencyKey: `${templateName}-${correlationId}`,
         templateData: {
           fullName: payload.fullName,
@@ -196,6 +198,8 @@ async function tryNotify(
           message: payload.message,
           sourceLang: payload.sourceLang,
           sourceUrl: payload.sourceUrl,
+          submittedAt: new Date().toISOString(),
+          correlationId,
         },
       },
     });
