@@ -433,6 +433,19 @@ const DemoPage = () => {
             className="card-elevated p-6 md:p-7 space-y-4"
             noValidate
           >
+            {/* Honeypot — hidden from real users. Bots will fill it and get rejected. */}
+            <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+              <label>
+                Website
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </label>
+            </div>
             <div className="grid sm:grid-cols-2 gap-4">
               <div>
                 <Label htmlFor="fullName">Full Name *</Label>
