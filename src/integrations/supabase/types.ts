@@ -18,17 +18,22 @@ export type Database = {
         Row: {
           company: string | null
           consent: boolean
+          correlation_id: string | null
           created_at: string
           form_type: string
           full_name: string
           id: string
+          internal_notes: string | null
           ip_address: string | null
+          lead_status: string
           main_interest: string | null
           message: string | null
           notification_error: string | null
           notification_status: string
           organization_type: string | null
           phone: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
           role: string | null
           service_interest: string | null
           source_lang: string | null
@@ -42,17 +47,22 @@ export type Database = {
         Insert: {
           company?: string | null
           consent?: boolean
+          correlation_id?: string | null
           created_at?: string
           form_type: string
           full_name: string
           id?: string
+          internal_notes?: string | null
           ip_address?: string | null
+          lead_status?: string
           main_interest?: string | null
           message?: string | null
           notification_error?: string | null
           notification_status?: string
           organization_type?: string | null
           phone?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           role?: string | null
           service_interest?: string | null
           source_lang?: string | null
@@ -66,17 +76,22 @@ export type Database = {
         Update: {
           company?: string | null
           consent?: boolean
+          correlation_id?: string | null
           created_at?: string
           form_type?: string
           full_name?: string
           id?: string
+          internal_notes?: string | null
           ip_address?: string | null
+          lead_status?: string
           main_interest?: string | null
           message?: string | null
           notification_error?: string | null
           notification_status?: string
           organization_type?: string | null
           phone?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           role?: string | null
           service_interest?: string | null
           source_lang?: string | null
