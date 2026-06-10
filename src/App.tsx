@@ -25,6 +25,7 @@ import WorkflowsPage from "./pages/app/WorkflowsPage";
 import JobsPage from "./pages/app/JobsPage";
 import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
+import LeadsPage from "./pages/app/LeadsPage";
 import DocumentsPage from "./pages/app/DocumentsPage";
 import ConsentsPage from "./pages/app/ConsentsPage";
 import ReportsPage from "./pages/app/ReportsPage";
@@ -98,6 +99,7 @@ function AppRoutes() {
         <Route path="reports" element={<ReportsPage />} />
         <Route path="settings" element={<SettingsPage />} />
         <Route path="superadmin" element={<SuperadminPage />} />
+        <Route path="admin/leads" element={<LeadsPage />} />
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
