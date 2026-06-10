@@ -34,6 +34,7 @@ import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import ContactPage from "./pages/ContactPage";
 import DemoPage from "./pages/DemoPage";
+import BlogPage from "./pages/BlogPage";
 
 const queryClient = new QueryClient();
 
@@ -69,6 +70,8 @@ function AppRoutes() {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/demo" element={<DemoPage />} />
       <Route path="/tr/demo" element={<DemoPage />} />
+      <Route path="/blog" element={<BlogPage />} />
+      <Route path="/tr/blog" element={<BlogPage />} />
 
       {/* Legal / Info pages — Turkish */}
       <Route path="/tr/hakkimizda" element={<AboutPage />} />
