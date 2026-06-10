@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useAutoLang } from "@/hooks/useAutoLang";
 import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
 import iyzicoFooterColored from "@/assets/iyzico-footer-colored.svg";
 
@@ -178,7 +177,6 @@ const VALUE_CARDS: { icon: typeof Shield; title: { en: string; tr: string }; des
 
 const PricingPage = () => {
   const { t, lang } = useLanguage();
-  useAutoLang();
 
   return (
     <div className="min-h-screen bg-background">
