@@ -10,10 +10,12 @@ const ComplianceFooter = () => {
     ? [
         { label: t("footer.aboutUs"), to: "/tr/hakkimizda" },
         { label: t("footer.contact"), to: "/tr/iletisim" },
+        { label: t("footer.blog"), to: "/tr/blog" },
       ]
     : [
         { label: t("footer.aboutUs"), to: "/about" },
         { label: t("footer.contact"), to: "/contact" },
+        { label: t("footer.blog"), to: "/blog" },
       ];
 
   const legalLinks = lang === "tr"
@@ -27,6 +29,30 @@ const ComplianceFooter = () => {
         { label: t("footer.deliveryRefund"), to: "/delivery-and-refund" },
         { label: t("footer.distanceSales"), to: "/distance-sales-agreement" },
       ];
+
+  const blogBase = lang === "tr" ? "/tr/blog" : "/blog";
+  const contactBase = lang === "tr" ? "/tr/iletisim" : "/contact";
+  const solutionLinks: { label: string; to: string }[] = [
+    { label: t("solutions.patientDataPlatform"), to: blogBase },
+    { label: t("solutions.healthTourismSoftware"), to: blogBase },
+    { label: t("solutions.healthcareCompliance"), to: blogBase },
+    { label: t("solutions.patientDataMgmt"), to: blogBase },
+    { label: t("solutions.secureDocs"), to: blogBase },
+    { label: t("solutions.secureRecords"), to: blogBase },
+    { label: t("solutions.eConsent"), to: blogBase },
+    { label: t("solutions.encryptedVault"), to: blogBase },
+    { label: t("solutions.rbac"), to: blogBase },
+    { label: t("solutions.auditLogs"), to: blogBase },
+    { label: t("solutions.retention"), to: blogBase },
+    { label: t("solutions.gdprHipaa"), to: blogBase },
+    { label: t("solutions.evidenceCenter"), to: blogBase },
+    { label: t("solutions.medicalTourismPrivacy"), to: blogBase },
+    { label: t("solutions.internationalTransfer"), to: blogBase },
+    { label: t("solutions.agencyOps"), to: blogBase },
+    { label: t("solutions.freePilot"), to: contactBase },
+    { label: t("solutions.complianceDemo"), to: "/demo" },
+    { label: t("solutions.autoEvidence"), to: blogBase },
+  ];
 
   const paymentStripAlt = lang === "tr"
     ? "iyzico ile Öde, Visa, Mastercard, American Express ve Troy destekli ödeme yöntemleri"
@@ -95,6 +121,21 @@ const ComplianceFooter = () => {
         </div>
 
         <div className="border-t border-border pt-6">
+          <div className="mb-8">
+            <h4 className="text-sm font-semibold text-foreground mb-4">{t("footer.solutionsTitle")}</h4>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2">
+              {solutionLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    to={link.to}
+                    className="text-xs text-muted-foreground hover:text-foreground transition-colors leading-snug"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           <p className="text-xs text-muted-foreground/80 leading-relaxed mb-4 italic">
             {t("footer.disclaimer")}
           </p>
