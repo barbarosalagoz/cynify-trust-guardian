@@ -9,8 +9,8 @@ import logoCynify from "@/assets/logo-cynify.svg";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("demo@cynify.io");
-  const [password, setPassword] = useState("demo1234");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
@@ -26,7 +26,12 @@ const LoginPage = () => {
       await login(email, password);
       navigate("/app", { replace: true });
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Sign in failed. Please check your credentials.");
+      const msg = err instanceof Error ? err.message : "";
+      if (!msg || /unexpected token|not valid json|doctype/i.test(msg)) {
+        setError("Authentication service is not configured correctly.");
+      } else {
+        setError(msg);
+      }
     } finally {
       setLoading(false);
     }

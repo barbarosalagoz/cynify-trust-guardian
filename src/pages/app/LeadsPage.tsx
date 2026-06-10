@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Navigate } from "react-router-dom";
-import { Inbox, Search, Copy, Check, Download, ShieldCheck } from "lucide-react";
+import { Inbox, Search, Copy, Check, Download, ShieldCheck, ShieldX } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -157,7 +156,23 @@ export default function LeadsPage() {
   };
 
   if (loading) return <div className="p-6"><Skeleton className="h-32 w-full" /></div>;
-  if (!isSuperadmin) return <Navigate to="/app" replace />;
+  if (!isSuperadmin) {
+    return (
+      <div className="p-6">
+        <Card className="max-w-md mx-auto mt-12">
+          <CardHeader className="text-center">
+            <div className="h-12 w-12 rounded-xl bg-destructive/10 flex items-center justify-center mx-auto mb-2">
+              <ShieldX className="h-6 w-6 text-destructive" />
+            </div>
+            <CardTitle>Access denied.</CardTitle>
+            <CardDescription>
+              This area is restricted to platform superadmins. Contact your administrator if you believe this is an error.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div className="p-6 space-y-6">

@@ -50,6 +50,13 @@ async function request<T>(path: string, init?: RequestInit, options: RequestOpti
     throw new Error(`API ${res.status}: ${body}`);
   }
 
+  // JSON parsing safety: never attempt to parse HTML (SPA fallback) as JSON.
+  const contentType = res.headers.get("content-type") ?? "";
+  if (!contentType.includes("application/json")) {
+    _backendReachable = false;
+    throw new Error("Authentication service is not configured correctly.");
+  }
+
   return res.json();
 }
 

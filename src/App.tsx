@@ -40,17 +40,20 @@ import BlogPage from "./pages/BlogPage";
 const queryClient = new QueryClient();
 
 function ProtectedAppRoute() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
   return isAuthenticated ? <AppLayout /> : <Navigate to="/login" replace />;
 }
 
 function GuestLoginRoute() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
   return isAuthenticated ? <Navigate to="/app" replace /> : <LoginPage />;
 }
 
 function GuestSignUpRoute() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
   return isAuthenticated ? <Navigate to="/app" replace /> : <SignUpPage />;
 }
 
