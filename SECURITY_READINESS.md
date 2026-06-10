@@ -41,6 +41,12 @@ system.
   Notification email is best-effort: if the email transport is not
   configured, the lead is still saved and visible to platform
   superadmins. The forms reject obvious PHI / medical data.
+- **Superadmin Leads console** at `/app/admin/leads`. Access is enforced
+  by Row Level Security on `public.lead_submissions` — only authenticated
+  users with the `superadmin` role can `SELECT` or `UPDATE` leads.
+  Operators can review, change pipeline status (`new`, `contacted`,
+  `qualified`, `unqualified`, `converted`), add internal notes, and
+  export CSV. `reviewed_at` / `reviewed_by` are recorded for traceability.
 - Static demo of the product UI for sales conversations.
 
 ## 3. What is NOT safe today
@@ -88,6 +94,18 @@ system.
 - **Done (2026-06-10):** server-side validation, honeypot, dwell-time
   check, per-IP in-memory rate limit (5 / 10 min), PHI keyword block,
   and durable storage in `public.lead_submissions`.
+- **Done (2026-06-10):** Superadmin Leads review console with RLS-enforced
+  access, lead pipeline status, internal notes, mark-as-reviewed, and CSV
+  export. Email notification templates (`lead-demo-notification`,
+  `lead-contact-notification`) are pre-authored as React Email components
+  in `supabase/functions/_shared/transactional-email-templates/`, ready to
+  be registered when the sender domain is provisioned.
+- **Pending (operator action):** configure the Lovable Emails sender
+  domain so notifications send automatically. Until then the
+  `demo-request` edge function records `notification_status='skipped'`
+  with reason `email_infra_not_configured` — leads are still saved.
+  Optional `LEAD_NOTIFY_CC` / `LEAD_NOTIFY_BCC` environment variables
+  may be added once email is live.
 - **Still needed:** edge-level rate limiting (Cloudflare WAF / Turnstile)
   — the in-memory limiter is per Deno instance and can be bypassed
   under scale.
