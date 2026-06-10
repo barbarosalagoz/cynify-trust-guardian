@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
 
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section className="relative bg-hero-gradient overflow-hidden">

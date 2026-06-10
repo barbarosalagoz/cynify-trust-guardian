@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 const PricingPreviewSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section id="pricing-preview" className="section-padding bg-background">
       <div className="container">
