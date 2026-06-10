@@ -64,7 +64,7 @@ const BlogPage = () => {
                         {post.readMinutes} {t("blog.minRead")}
                       </span>
                       <Button variant="ghost" size="sm" className="text-primary hover:text-primary -mr-2" asChild>
-                        <Link to={lang === "tr" ? "/tr/iletisim" : "/contact"}>
+                        <Link to={`${lang === "tr" ? "/tr/blog" : "/blog"}#${post.slug}`}>
                           {t("blog.readMore")}
                           <ArrowRight className="ml-1 h-4 w-4" />
                         </Link>
