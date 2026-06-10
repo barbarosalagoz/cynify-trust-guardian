@@ -11,9 +11,16 @@ data until the items in `SECURITY_READINESS.md` are completed.
 ## What can be safely shown as a demo today
 
 - Public marketing site (landing, pricing, blog, legal pages, contact).
-- Demo / Request Demo flow (form goes to `info@cynify.io`).
+- **Demo / Contact lead capture is production-ready** for marketing use:
+  every submission is server-validated, anti-bot screened, rate-limited,
+  and persisted to the `lead_submissions` table. No lead is lost even
+  if email delivery is offline.
 - Product UI walkthrough using built-in demo data only.
 - Pricing and feature conversations.
+
+> Operator note: until the Lovable Emails sender domain is set up, no
+> notification email is sent. Pull leads from `lead_submissions` (visible
+> to platform superadmins in the app, or directly via SQL) until then.
 
 ## Must be completed before storing real customer (non-clinical) data
 
