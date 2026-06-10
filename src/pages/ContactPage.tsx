@@ -30,6 +30,9 @@ const ContactPage = () => {
     subject: "",
     message: "",
   });
+  // Honeypot — must remain empty. Real users never see/fill this.
+  const [website, setWebsite] = useState("");
+  const [mountedAt] = useState<number>(() => Date.now());
   const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -64,6 +67,7 @@ const ContactPage = () => {
     try {
       const { error: fnError } = await supabase.functions.invoke("demo-request", {
         body: {
+          formType: "contact",
           fullName: formData.fullName.trim(),
           workEmail: formData.workEmail.trim(),
           company: formData.company.trim(),
@@ -71,17 +75,22 @@ const ContactPage = () => {
           subject: formData.subject.trim(),
           message: formData.message.trim(),
           consent: true,
+          website, // honeypot
+          dwellMs: Date.now() - mountedAt,
+          sourceLang: typeof navigator !== "undefined" ? navigator.language?.slice(0, 5) : null,
+          sourceUrl: typeof window !== "undefined" ? window.location.href : null,
         },
       });
 
       if (fnError) {
-        const subject = encodeURIComponent(
-          `Inquiry from ${formData.fullName} — ${formData.company || "N/A"}`
-        );
-        const body = encodeURIComponent(
-          `Name: ${formData.fullName}\nCompany: ${formData.company}\nEmail: ${formData.workEmail}\nService Interest: ${formData.serviceInterest}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`
-        );
-        window.open(`mailto:info@cynify.io?subject=${subject}&body=${body}`, "_self");
+        // Surface the server's user-safe error if available; otherwise generic.
+        const ctx = fnError.context as { body?: string } | undefined;
+        let serverMsg = "";
+        try {
+          serverMsg = ctx?.body ? (JSON.parse(ctx.body)?.error ?? "") : "";
+        } catch { /* ignore */ }
+        setError(serverMsg || t("contact.errorGeneral"));
+        return;
       }
 
       setSuccess(true);
@@ -177,6 +186,19 @@ const ContactPage = () => {
                   </div>
                 )}
                 <form className="space-y-5" onSubmit={handleSubmit} noValidate>
+                  {/* Honeypot — hidden from real users, bots will fill it. */}
+                  <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+                    <label>
+                      Website
+                      <input
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </label>
+                  </div>
                   <div>
                     <label className="text-sm font-medium text-foreground mb-1.5 block">{t("contact.formName")} *</label>
                     <Input

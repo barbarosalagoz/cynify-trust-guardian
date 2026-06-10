@@ -35,9 +35,12 @@ system.
 ## 2. What IS safe today
 
 - Public marketing website (landing, blog, pricing, legal pages).
-- Lead collection via the demo / contact forms — provided we accept that
-  submissions are emailed via the edge function and there is no PII
-  database. The forms must never request medical data.
+- **Lead collection via the demo / contact forms** — submissions are
+  server-side validated, anti-bot screened (honeypot + dwell time),
+  rate-limited per IP, and durably persisted to `public.lead_submissions`.
+  Notification email is best-effort: if the email transport is not
+  configured, the lead is still saved and visible to platform
+  superadmins. The forms reject obvious PHI / medical data.
 - Static demo of the product UI for sales conversations.
 
 ## 3. What is NOT safe today
@@ -82,12 +85,16 @@ system.
 
 - Tighten the CSP in `public/_headers` to remove `'unsafe-inline'`
   (requires removing inline GTM bootstrap or moving to a nonce strategy).
-- Add rate limiting and bot protection (Cloudflare Turnstile / hCaptcha)
-  in front of the demo and contact forms.
-- Add server-side validation (zod or equivalent) inside the
-  `demo-request` edge function (today it only checks presence).
-- Configure the edge function to actually send email via a transactional
-  provider with SPF/DKIM/DMARC; the current implementation only logs.
+- **Done (2026-06-10):** server-side validation, honeypot, dwell-time
+  check, per-IP in-memory rate limit (5 / 10 min), PHI keyword block,
+  and durable storage in `public.lead_submissions`.
+- **Still needed:** edge-level rate limiting (Cloudflare WAF / Turnstile)
+  — the in-memory limiter is per Deno instance and can be bypassed
+  under scale.
+- **Still needed:** configure Lovable Emails (sender domain + DKIM/SPF)
+  so `lead-demo-notification` and `lead-contact-notification` templates
+  can be scaffolded and the operator inbox receives real notifications.
+  Until then, leads must be pulled from the `lead_submissions` table.
 - Add automated dependency scanning (`bun audit` / Dependabot) to CI.
 - Add `noopener noreferrer` to every new `target="_blank"` link as the
   blog gains real outbound links.
