@@ -58,6 +58,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       requestDemo: "Request Demo",
       features: "Features",
       howItWorks: "How It Works",
+      blog: "Blog",
     },
     hero: {
       badge: "Patient Data Trust Platform for Health Tourism & Medical Assistance",
@@ -314,6 +315,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       corporate: "Corporate",
       aboutUs: "About Us",
       contact: "Contact",
+      blog: "Blog",
       legal: "Legal",
       privacyPolicy: "Privacy Policy",
       deliveryRefund: "Delivery and Refund Terms",
@@ -329,6 +331,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       platformReports: "Executive Reports",
       tagline: "Patient Data Trust Platform for health tourism, clinics and medical assistance teams.",
       disclaimer: "Cynify provides patient data governance, evidence management and controlled workflows that support KVKK, GDPR and NIS2 readiness. It does not provide legal advice, official certification or guarantees of regulatory compliance.",
+      solutionsTitle: "Solutions & Popular Searches",
     },
     about: {
       title: "About Cynify",
@@ -602,6 +605,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       requestDemo: "Demo Talep Et",
       features: "Özellikler",
       howItWorks: "Nasıl Çalışır",
+      blog: "Blog",
     },
     hero: {
       badge: "Sağlık Turizmi ve Medikal Asistans için Hasta Verisi Güven Platformu",
@@ -858,6 +862,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       corporate: "Kurumsal",
       aboutUs: "Hakkımızda",
       contact: "İletişim",
+      blog: "Blog",
       legal: "Yasal",
       privacyPolicy: "Gizlilik Politikası",
       deliveryRefund: "Teslimat ve İade Koşulları",
@@ -873,6 +878,7 @@ const translations: Record<Language, Record<string, unknown>> = {
       platformReports: "Yönetici Raporları",
       tagline: "Sağlık turizmi, klinikler ve medikal asistans ekipleri için Hasta Verisi Güven Platformu.",
       disclaimer: "Cynify; KVKK, GDPR ve NIS2 hazırlığını destekleyen hasta verisi yönetişimi, kanıt yönetimi ve kontrollü iş akışları sağlar. Hukuki danışmanlık, resmi sertifikasyon veya garanti edilmiş yasal uyum hizmeti vermez.",
+      solutionsTitle: "Çözümler ve Popüler Aramalar",
     },
     about: {
       title: "Hakkımızda",
