@@ -15,12 +15,20 @@ data until the items in `SECURITY_READINESS.md` are completed.
   every submission is server-validated, anti-bot screened, rate-limited,
   and persisted to the `lead_submissions` table. No lead is lost even
   if email delivery is offline.
+- **Superadmin Leads console** (`/app/admin/leads`) is available to
+  authorized platform superadmins. It enforces access via Row Level
+  Security in the database — non-superadmins cannot read or update
+  leads even if they reach the route. Operators can search, filter,
+  mark reviewed, add internal notes, change pipeline status, and
+  export CSV.
 - Product UI walkthrough using built-in demo data only.
 - Pricing and feature conversations.
 
 > Operator note: until the Lovable Emails sender domain is set up, no
-> notification email is sent. Pull leads from `lead_submissions` (visible
-> to platform superadmins in the app, or directly via SQL) until then.
+> notification email is sent. The lead is still persisted and visible
+> in `/app/admin/leads`. Once the sender domain is configured and the
+> `lead-demo-notification` / `lead-contact-notification` templates are
+> registered, notifications resume automatically.
 
 ## Must be completed before storing real customer (non-clinical) data
 
