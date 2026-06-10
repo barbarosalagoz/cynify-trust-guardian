@@ -14,6 +14,81 @@ export type Database = {
   }
   public: {
     Tables: {
+      lead_submissions: {
+        Row: {
+          company: string | null
+          consent: boolean
+          created_at: string
+          form_type: string
+          full_name: string
+          id: string
+          ip_address: string | null
+          main_interest: string | null
+          message: string | null
+          notification_error: string | null
+          notification_status: string
+          organization_type: string | null
+          phone: string | null
+          role: string | null
+          service_interest: string | null
+          source_lang: string | null
+          source_url: string | null
+          subject: string | null
+          updated_at: string
+          user_agent: string | null
+          user_count: string | null
+          work_email: string
+        }
+        Insert: {
+          company?: string | null
+          consent?: boolean
+          created_at?: string
+          form_type: string
+          full_name: string
+          id?: string
+          ip_address?: string | null
+          main_interest?: string | null
+          message?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          organization_type?: string | null
+          phone?: string | null
+          role?: string | null
+          service_interest?: string | null
+          source_lang?: string | null
+          source_url?: string | null
+          subject?: string | null
+          updated_at?: string
+          user_agent?: string | null
+          user_count?: string | null
+          work_email: string
+        }
+        Update: {
+          company?: string | null
+          consent?: boolean
+          created_at?: string
+          form_type?: string
+          full_name?: string
+          id?: string
+          ip_address?: string | null
+          main_interest?: string | null
+          message?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          organization_type?: string | null
+          phone?: string | null
+          role?: string | null
+          service_interest?: string | null
+          source_lang?: string | null
+          source_url?: string | null
+          subject?: string | null
+          updated_at?: string
+          user_agent?: string | null
+          user_count?: string | null
+          work_email?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
