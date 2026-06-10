@@ -20,6 +20,7 @@ const LandingNav = () => {
           <a href="/#modules" className="hover:text-foreground transition-colors">{t("nav.modules")}</a>
           <a href="/#sectors" className="hover:text-foreground transition-colors">{t("nav.sectors")}</a>
           <Link to="/pricing" className="hover:text-foreground transition-colors">{t("nav.pricing")}</Link>
+          <Link to="/blog" className="hover:text-foreground transition-colors">{t("nav.blog")}</Link>
           <Link to="/contact" className="hover:text-foreground transition-colors">{t("nav.contact")}</Link>
         </div>
 
