@@ -281,6 +281,7 @@ Deno.serve(async (req) => {
       ip_address: ip,
       user_agent: userAgent,
       notification_status: "pending",
+      correlation_id: correlationId,
     })
     .select("id")
     .single();
