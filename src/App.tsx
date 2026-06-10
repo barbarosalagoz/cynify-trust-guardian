@@ -33,6 +33,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import ContactPage from "./pages/ContactPage";
+import DemoPage from "./pages/DemoPage";
 
 const queryClient = new QueryClient();
 
@@ -66,6 +67,8 @@ function AppRoutes() {
       <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
       <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
       <Route path="/contact" element={<ContactPage />} />
+      <Route path="/demo" element={<DemoPage />} />
+      <Route path="/tr/demo" element={<DemoPage />} />
 
       {/* Legal / Info pages — Turkish */}
       <Route path="/tr/hakkimizda" element={<AboutPage />} />
