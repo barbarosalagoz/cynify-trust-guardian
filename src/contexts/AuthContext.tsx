@@ -20,19 +20,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
-    try {
-      await api.auth.login(email, password);
-      try { await api.auth.me(); } catch { /* me() optional in demo */ }
-      setIsAuthenticated(true);
-    } catch {
-      // Backend unreachable — allow demo credentials
-      if (email === "demo@cynify.io" && password === "demo1234") {
-        localStorage.setItem("cynify_token", "demo-token");
-        setIsAuthenticated(true);
-        return;
-      }
-      throw new Error("Sign in failed. Please check your credentials.");
-    }
+    // Authentication is always delegated to the backend.
+    // Demo / bypass credentials have been removed for production safety —
+    // a missing or unreachable backend MUST fail closed.
+    await api.auth.login(email, password);
+    try { await api.auth.me(); } catch { /* me() is optional */ }
+    setIsAuthenticated(true);
   }, []);
 
   const logout = useCallback(() => {
