@@ -42,6 +42,7 @@ const BlogPage = () => {
               return (
                 <Card
                   key={post.slug}
+                  id={post.slug}
                   className="group flex flex-col border-border/60 bg-card hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <CardContent className="p-6 flex flex-col flex-1">
@@ -64,7 +65,7 @@ const BlogPage = () => {
                         {post.readMinutes} {t("blog.minRead")}
                       </span>
                       <Button variant="ghost" size="sm" className="text-primary hover:text-primary -mr-2" asChild>
-                        <Link to={lang === "tr" ? "/tr/iletisim" : "/contact"}>
+                        <Link to={`${lang === "tr" ? "/tr/blog" : "/blog"}#${post.slug}`}>
                           {t("blog.readMore")}
                           <ArrowRight className="ml-1 h-4 w-4" />
                         </Link>
