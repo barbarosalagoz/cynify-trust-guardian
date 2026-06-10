@@ -50,7 +50,7 @@ const ComplianceFooter = () => {
     { label: t("solutions.internationalTransfer"), to: blogBase },
     { label: t("solutions.agencyOps"), to: blogBase },
     { label: t("solutions.freePilot"), to: contactBase },
-    { label: t("solutions.complianceDemo"), to: "/demo" },
+    { label: t("solutions.complianceDemo"), to: lang === "tr" ? "/tr/demo" : "/demo" },
     { label: t("solutions.autoEvidence"), to: blogBase },
   ];
 

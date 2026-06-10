@@ -30,7 +30,7 @@ const LandingNav = () => {
             <Link to="/login">{t("nav.signIn")}</Link>
           </Button>
           <Button size="sm" asChild>
-            <Link to="/demo">{t("nav.requestDemo")}</Link>
+            <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>{t("nav.requestDemo")}</Link>
           </Button>
         </div>
       </div>
