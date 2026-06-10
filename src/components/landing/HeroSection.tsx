@@ -5,7 +5,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
 
 const HeroSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section className="relative bg-hero-gradient overflow-hidden">
@@ -38,7 +38,7 @@ const HeroSection = () => {
 
             <div className="flex flex-col sm:flex-row items-start gap-3 animate-fade-in" style={{ animationDelay: "0.3s" }}>
               <Button variant="hero" size="lg" asChild>
-                <Link to="/demo">
+                <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>
                   {t("hero.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" />
                 </Link>
               </Button>

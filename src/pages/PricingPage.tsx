@@ -369,7 +369,7 @@ const PricingPage = () => {
           </h2>
           <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
             <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-              <Link to="/demo">{t("pricing.finalCtaPrimary")}</Link>
+              <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>{t("pricing.finalCtaPrimary")}</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
               <Link to={lang === "tr" ? "/tr/iletisim" : "/contact"}>{t("pricing.finalCtaSecondary")}</Link>

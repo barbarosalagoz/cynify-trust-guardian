@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const CTASection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <section className="bg-hero-gradient section-padding relative overflow-hidden">
@@ -20,7 +20,7 @@ const CTASection = () => {
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button variant="hero" size="lg" asChild>
-            <Link to="/demo">{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
+            <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>{t("cta.ctaPrimary")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
           </Button>
           <Button variant="hero-outline" size="lg" asChild>
             <Link to="/contact">{t("cta.ctaSecondary")}</Link>

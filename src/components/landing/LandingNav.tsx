@@ -5,7 +5,7 @@ import LanguageSwitcher from "@/components/landing/LanguageSwitcher";
 import logoCynify from "@/assets/logo-cynify.svg";
 
 const LandingNav = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
@@ -30,7 +30,7 @@ const LandingNav = () => {
             <Link to="/login">{t("nav.signIn")}</Link>
           </Button>
           <Button size="sm" asChild>
-            <Link to="/demo">{t("nav.requestDemo")}</Link>
+            <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>{t("nav.requestDemo")}</Link>
           </Button>
         </div>
       </div>

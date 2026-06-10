@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 
 const PricingPreviewSection = () => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   return (
     <section id="pricing-preview" className="section-padding bg-background">
       <div className="container">
@@ -60,7 +60,7 @@ const PricingPreviewSection = () => {
                 <Link to="/pricing">{t("pricingPreview.seePricing")} <ArrowRight className="ml-1 h-4 w-4" /></Link>
               </Button>
               <Button variant="outline" asChild className="flex-1">
-                <Link to="/demo">{t("pricingPreview.requestDemo")}</Link>
+                <Link to={lang === "tr" ? "/tr/demo" : "/demo"}>{t("pricingPreview.requestDemo")}</Link>
               </Button>
             </div>
           </div>
