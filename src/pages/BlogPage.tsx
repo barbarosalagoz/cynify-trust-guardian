@@ -42,6 +42,7 @@ const BlogPage = () => {
               return (
                 <Card
                   key={post.slug}
+                  id={post.slug}
                   className="group flex flex-col border-border/60 bg-card hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <CardContent className="p-6 flex flex-col flex-1">
