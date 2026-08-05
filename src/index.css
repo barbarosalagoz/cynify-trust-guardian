@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -15,14 +15,14 @@
     --popover: 0 0% 100%;
     --popover-foreground: 226 37% 14%;
 
-    --primary: 231 62% 34%;
+    --primary: 228 71% 13%;
     --primary-foreground: 0 0% 100%;
 
     --secondary: 210 30% 95%;
     --secondary-foreground: 224 28% 22%;
 
     --muted: 210 28% 96%;
-    --muted-foreground: 221 13% 43%;
+    --muted-foreground: 222 24% 47%;
 
     --accent: 199 89% 60%;
     --accent-foreground: 230 71% 13%;
@@ -45,7 +45,9 @@
     --sidebar-border: 225 26% 23%;
     --sidebar-ring: 190 73% 57%;
 
-    --cynify-navy: 230 71% 13%;
+    --cynify-navy: 228 71% 13%;
+    --cynify-panel: 227 56% 20%;
+    --cynify-muted-on-navy: 221 35% 74%;
     --cynify-teal: 199 89% 60%;
     --cynify-sky: 231 56% 42%;
     --cynify-light: 210 38% 98%;
@@ -53,8 +55,8 @@
     --cynify-warning: 38 92% 55%;
     --cynify-info: 210 80% 55%;
 
-    --hero-gradient-start: 231 58% 22%;
-    --hero-gradient-end: 230 71% 11%;
+    --hero-gradient-start: 228 71% 13%;
+    --hero-gradient-end: 228 71% 13%;
 
     --shadow-card: 0 1px 2px hsl(226 37% 14% / 0.04), 0 8px 24px -12px hsl(226 37% 14% / 0.12);
     --shadow-card-hover: 0 2px 4px hsl(226 37% 14% / 0.05), 0 18px 40px -18px hsl(226 37% 14% / 0.20);
@@ -99,11 +101,11 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', Georgia, serif;
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
     @apply tracking-tight;
   }
 
@@ -137,10 +139,7 @@
   .hero-surface {
     position: relative;
     isolation: isolate;
-    background:
-      radial-gradient(70% 90% at 85% 10%, hsl(var(--cynify-teal) / 0.16), transparent 60%),
-      radial-gradient(60% 80% at 5% 90%, hsl(var(--cynify-sky) / 0.18), transparent 65%),
-      linear-gradient(150deg, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)));
+    background: hsl(var(--cynify-navy));
   }
   .hero-surface::before {
     content: "";
@@ -156,9 +155,7 @@
   }
 
   .surface-muted {
-    background:
-      radial-gradient(60% 60% at 50% 0%, hsl(var(--cynify-sky) / 0.05), transparent 70%),
-      hsl(210 33% 97%);
+    background: hsl(0 0% 100%);
   }
 
   .eyebrow {
@@ -205,7 +202,7 @@
   .section-dark .border-border\/40,
   .section-dark .border-border\/60 { border-color: hsl(0 0% 100% / 0.12); }
   .section-dark .card-elevated {
-    background-color: hsl(229 50% 22%);
+    background-color: hsl(var(--cynify-panel));
     border-color: hsl(0 0% 100% / 0.10);
     box-shadow: 0 1px 2px rgba(0,0,0,0.3);
   }
@@ -222,5 +219,44 @@
 
   .section-padding {
     @apply py-20 md:py-28 lg:py-32;
+  }
+}
+
+@layer utilities {
+  /* Cyan is the only accent: primary action buttons */
+  .btn-cyan {
+    background-color: hsl(var(--accent));
+    color: hsl(var(--cynify-navy));
+  }
+  .btn-cyan:hover {
+    background-color: hsl(var(--accent) / 0.88);
+    color: hsl(var(--cynify-navy));
+  }
+
+  .panel-navy {
+    background-color: hsl(var(--cynify-panel));
+    border-color: hsl(0 0% 100% / 0.10);
+  }
+
+  .text-on-navy-muted { color: hsl(var(--cynify-muted-on-navy)); }
+
+  /* Viewfinder bracket frame from the logo mark — one element per page */
+  .bracket-frame { position: relative; }
+  .bracket-frame::before,
+  .bracket-frame::after {
+    content: "";
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 2px solid hsl(var(--accent));
+    pointer-events: none;
+  }
+  .bracket-frame::before {
+    top: -10px; left: -10px;
+    border-right: 0; border-bottom: 0; border-top-left-radius: 8px;
+  }
+  .bracket-frame::after {
+    bottom: -10px; right: -10px;
+    border-left: 0; border-top: 0; border-bottom-right-radius: 8px;
   }
 }

@@ -18,8 +18,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Fraunces"', 'Georgia', 'serif'],
-        sans: ['"Inter Tight"', '"Inter"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', '"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -67,6 +67,7 @@ export default {
         },
         cynify: {
           navy: "hsl(var(--cynify-navy))",
+          panel: "hsl(var(--cynify-panel))",
           teal: "hsl(var(--cynify-teal))",
           sky: "hsl(var(--cynify-sky))",
           light: "hsl(var(--cynify-light))",
