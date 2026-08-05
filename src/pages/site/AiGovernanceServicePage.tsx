@@ -6,6 +6,12 @@ import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
+// FAQ index -> related article slug (internal links to the blog).
+const FAQ_ARTICLES: Record<number, string> = {
+  0: "eu-ai-act-turkish-companies",
+  1: "kvkk-ai-every-prompt-data-processing",
+};
+
 const AiGovernanceServicePage = () => {
   const { c, lang } = useSiteCopy();
   useSeo(c.seo.ai.title, c.seo.ai.desc, lang);
@@ -84,7 +90,17 @@ const AiGovernanceServicePage = () => {
                   <AccordionTrigger className="py-5 text-left font-display text-base text-primary-foreground transition-colors hover:text-accent hover:no-underline">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-[15px] leading-[1.75] text-primary-foreground/70">{f.a}</AccordionContent>
+                  <AccordionContent className="text-[15px] leading-[1.75] text-primary-foreground/70">
+                    {f.a}
+                    {FAQ_ARTICLES[i] && (
+                      <Link
+                        to={`/blog/${FAQ_ARTICLES[i]}`}
+                        className="mt-3 inline-block rounded-sm font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        {lang === "tr" ? "İlgili yazıyı okuyun" : "Read the related article"}
+                      </Link>
+                    )}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>

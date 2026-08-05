@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.seed-superadmin]
 verify_jwt = false
+
+[functions.site-chat]
+verify_jwt = false

@@ -1,0 +1,210 @@
+import { useEffect, useRef, useState } from "react";
+import { X, Send, Loader2 } from "lucide-react";
+import { supabase } from "@/integrations/supabase/client";
+import { useLanguage } from "@/contexts/LanguageContext";
+import markWhite from "@/assets/cynify_mark_white.png.asset.json";
+import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
+
+type Msg = { role: "user" | "assistant"; content: string };
+type Mode = "company" | "individual" | null;
+
+const MAX_USER_MESSAGES = 20;
+
+const copy = {
+  tr: {
+    open: "Cynify Asistanı'nı aç",
+    close: "Kapat",
+    title: "Cynify Asistanı",
+    intro: "Merhaba. Cynify hakkında sorularınızı yanıtlayabilirim. Önce şunu netleştirelim:",
+    company: "Şirketim için soruyorum",
+    individual: "Kendim için soruyorum",
+    placeholder: "Sorunuzu yazın…",
+    send: "Gönder",
+    notice: "Bu asistan genel bilgi verir; hukuki danışmanlık değildir. Lütfen kişisel veri paylaşmayın.",
+    limit: "Bu oturumdaki mesaj sınırına ulaştınız. Devamı için hello@cynify.io adresine yazabilirsiniz.",
+    error: "Şu anda yanıt veremiyorum. Lütfen tekrar deneyin veya hello@cynify.io adresine yazın.",
+  },
+  en: {
+    open: "Open the Cynify Assistant",
+    close: "Close",
+    title: "Cynify Assistant",
+    intro: "Hello. I can answer questions about Cynify. First, let's clarify one thing:",
+    company: "Asking for my company",
+    individual: "Asking for myself",
+    placeholder: "Type your question…",
+    send: "Send",
+    notice: "This assistant gives general information, not legal advice. Please do not share personal data.",
+    limit: "You have reached the message limit for this session. Write to hello@cynify.io to continue.",
+    error: "I can't answer right now. Please try again or write to hello@cynify.io.",
+  },
+} as const;
+
+const ChatAssistant = () => {
+  const { lang } = useLanguage();
+  const t = copy[lang === "en" ? "en" : "tr"];
+  const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<Mode>(null);
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const userCount = messages.filter((m) => m.role === "user").length;
+  const limited = userCount >= MAX_USER_MESSAGES;
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
+  }, [messages, loading, mode]);
+
+  useEffect(() => {
+    if (open && mode) inputRef.current?.focus();
+  }, [open, mode, loading]);
+
+  const send = async (text: string) => {
+    const clean = text.trim();
+    if (!clean || loading || limited) return;
+    const next: Msg[] = [...messages, { role: "user", content: clean }];
+    setMessages(next);
+    setInput("");
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.functions.invoke("site-chat", {
+        body: { messages: next, mode, lang },
+      });
+      if (error || !data?.reply) throw new Error("failed");
+      setMessages([...next, { role: "assistant", content: data.reply as string }]);
+    } catch {
+      setMessages([...next, { role: "assistant", content: t.error }]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={open ? t.close : t.open}
+        aria-expanded={open}
+        className="fixed bottom-5 right-4 z-[70] inline-flex h-14 w-14 items-center justify-center rounded-full bg-accent shadow-lg shadow-[hsl(var(--cynify-navy)/0.35)] transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:bottom-6 md:right-6"
+      >
+        {open ? (
+          <X className="h-6 w-6 text-[hsl(var(--cynify-navy))]" />
+        ) : (
+          <img src={markWhite.url} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+        )}
+      </button>
+
+      {open && (
+        <div
+          role="dialog"
+          aria-label={t.title}
+          className="fixed inset-x-0 bottom-0 z-[65] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl"
+        >
+          <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
+            <img src={lockupWhite.url} alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
+            <div className="flex items-center gap-2">
+              <span className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/80">
+                {lang}
+              </span>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label={t.close}
+                className="rounded-full p-1 text-white/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+
+          <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+            <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
+            {!mode && (
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMode("company")}
+                  className="rounded-xl border border-border px-3 py-2.5 text-left text-sm font-medium transition-colors hover:border-accent hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t.company}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("individual")}
+                  className="rounded-xl border border-border px-3 py-2.5 text-left text-sm font-medium transition-colors hover:border-accent hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {t.individual}
+                </button>
+              </div>
+            )}
+            {mode && messages.length === 0 && (
+              <p className="text-xs font-medium text-foreground">
+                {mode === "company" ? t.company : t.individual}
+              </p>
+            )}
+            {messages.map((m, i) => (
+              <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
+                <div
+                  className={
+                    m.role === "user"
+                      ? "max-w-[85%] whitespace-pre-wrap rounded-2xl bg-[hsl(var(--cynify-navy))] px-3.5 py-2.5 text-sm leading-relaxed text-white"
+                      : "max-w-full whitespace-pre-wrap text-sm leading-relaxed text-foreground"
+                  }
+                >
+                  {m.content}
+                </div>
+              </div>
+            ))}
+            {loading && (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Loader2 className="h-3.5 w-3.5 animate-spin" /> …
+              </div>
+            )}
+            {limited && <p className="text-sm text-muted-foreground">{t.limit}</p>}
+          </div>
+
+          <div className="border-t border-border px-3 pb-3 pt-2">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void send(input);
+              }}
+              className="flex items-end gap-2"
+            >
+              <textarea
+                ref={inputRef}
+                rows={1}
+                value={input}
+                disabled={!mode || limited}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void send(input);
+                  }
+                }}
+                placeholder={t.placeholder}
+                aria-label={t.placeholder}
+                className="max-h-28 min-h-[42px] flex-1 resize-none rounded-xl border border-input bg-background px-3 py-2.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                aria-label={t.send}
+                disabled={!mode || limited || loading || !input.trim()}
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-[hsl(var(--cynify-navy))] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+              >
+                <Send className="h-4 w-4" />
+              </button>
+            </form>
+            <p className="mt-2 text-[11px] leading-snug text-muted-foreground">{t.notice}</p>
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default ChatAssistant;

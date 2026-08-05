@@ -7,6 +7,7 @@ import { useSiteCopy } from "@/hooks/useSite";
 import lockupNavy from "@/assets/cynify_lockup_navy.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
+import ChatAssistant from "@/components/site/ChatAssistant";
 import sampleReport from "@/assets/sample_report.pdf.asset.json";
 
 const SAMPLE_REPORT = sampleReport.url;
@@ -58,6 +59,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   const links = [
     { to: "/ai-governance", label: c.nav.aiGovernance },
     { to: "/compliance", label: c.nav.compliance },
+    { to: "/blog", label: c.nav.blog },
     { to: "/about", label: c.nav.about },
     { to: "/contact", label: c.nav.contact },
   ];
@@ -180,6 +182,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <div>
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">{c.footer.company}</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+                <li><Link className="transition-colors hover:text-foreground" to="/blog">{c.nav.blog}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/about">{c.nav.about}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/contact">{c.nav.contact}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/privacy-policy">KVKK / GDPR</Link></li>
@@ -192,6 +195,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
           </div>
         </div>
       </footer>
+
+      <ChatAssistant />
     </div>
   );
 };
