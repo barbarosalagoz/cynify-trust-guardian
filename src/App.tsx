@@ -5,11 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
-import PricingPage from "./pages/PricingPage";
 import OnboardingPage from "./pages/OnboardingPage";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
@@ -29,14 +27,14 @@ import LeadsPage from "./pages/app/LeadsPage";
 import DocumentsPage from "./pages/app/DocumentsPage";
 import ConsentsPage from "./pages/app/ConsentsPage";
 import ReportsPage from "./pages/app/ReportsPage";
-import AboutPage from "./pages/AboutPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
-import ContactPage from "./pages/ContactPage";
-import DemoPage from "./pages/DemoPage";
-import BlogPage from "./pages/BlogPage";
-import AiGovernancePage from "./pages/AiGovernancePage";
+import HomePage from "./pages/site/HomePage";
+import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
+import CompliancePage from "./pages/site/CompliancePage";
+import AboutUsPage from "./pages/site/AboutUsPage";
+import ContactUsPage from "./pages/site/ContactUsPage";
 
 const queryClient = new QueryClient();
 
@@ -61,31 +59,30 @@ function GuestSignUpRoute() {
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Index />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
+      <Route path="/compliance" element={<CompliancePage />} />
+      <Route path="/about" element={<AboutUsPage />} />
+      <Route path="/contact" element={<ContactUsPage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
-      <Route path="/pricing" element={<PricingPage />} />
       <Route path="/onboarding" element={<OnboardingPage />} />
 
-      {/* Legal / Info pages — English */}
-      <Route path="/about" element={<AboutPage />} />
+      {/* Legal pages */}
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
       <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
-      <Route path="/contact" element={<ContactPage />} />
-      <Route path="/demo" element={<DemoPage />} />
-      <Route path="/tr/demo" element={<DemoPage />} />
-      <Route path="/blog" element={<BlogPage />} />
-      <Route path="/tr/blog" element={<BlogPage />} />
-      <Route path="/ai-governance" element={<AiGovernancePage />} />
-      <Route path="/tr/ai-yonetisimi" element={<AiGovernancePage />} />
-
-      {/* Legal / Info pages — Turkish */}
-      <Route path="/tr/hakkimizda" element={<AboutPage />} />
       <Route path="/tr/gizlilik-politikasi" element={<PrivacyPolicyPage />} />
       <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
       <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
-      <Route path="/tr/iletisim" element={<ContactPage />} />
+
+      {/* Legacy marketing URLs */}
+      <Route path="/demo" element={<Navigate to="/contact" replace />} />
+      <Route path="/tr/demo" element={<Navigate to="/contact" replace />} />
+      <Route path="/pricing" element={<Navigate to="/ai-governance#pricing" replace />} />
+      <Route path="/tr/ai-yonetisimi" element={<Navigate to="/ai-governance" replace />} />
+      <Route path="/tr/hakkimizda" element={<Navigate to="/about" replace />} />
+      <Route path="/tr/iletisim" element={<Navigate to="/contact" replace />} />
 
       {/* App routes */}
       <Route path="/app" element={<ProtectedAppRoute />}>

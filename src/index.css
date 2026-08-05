@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -24,8 +24,8 @@
     --muted: 210 28% 96%;
     --muted-foreground: 221 13% 43%;
 
-    --accent: 190 73% 57%;
-    --accent-foreground: 226 37% 14%;
+    --accent: 199 89% 60%;
+    --accent-foreground: 230 71% 13%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
@@ -45,16 +45,16 @@
     --sidebar-border: 225 26% 23%;
     --sidebar-ring: 190 73% 57%;
 
-    --cynify-navy: 229 58% 18%;
-    --cynify-teal: 190 73% 57%;
+    --cynify-navy: 230 71% 13%;
+    --cynify-teal: 199 89% 60%;
     --cynify-sky: 231 56% 42%;
     --cynify-light: 210 38% 98%;
     --cynify-success: 152 60% 42%;
     --cynify-warning: 38 92% 55%;
     --cynify-info: 210 80% 55%;
 
-    --hero-gradient-start: 230 56% 34%;
-    --hero-gradient-end: 229 57% 14%;
+    --hero-gradient-start: 231 58% 22%;
+    --hero-gradient-end: 230 71% 11%;
   }
 
   .dark {
@@ -95,12 +95,16 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: 'Inter Tight', 'Inter', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    font-family: 'Fraunces', Georgia, serif;
     @apply tracking-tight;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
 }
 

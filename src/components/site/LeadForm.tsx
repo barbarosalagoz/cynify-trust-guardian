@@ -1,0 +1,121 @@
+import { useState } from "react";
+import { Loader2, CheckCircle2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+import { useSiteCopy } from "@/hooks/useSite";
+
+type Props = {
+  interest: string;
+  withMessage?: boolean;
+  submitLabel?: string;
+  dark?: boolean;
+};
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: Props) => {
+  const { c, lang } = useSiteCopy();
+  const [values, setValues] = useState({ fullName: "", workEmail: "", company: "", message: "" });
+  const [website, setWebsite] = useState("");
+  const [mountedAt] = useState(() => Date.now());
+  const [loading, setLoading] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
+
+  const set = (k: string, v: string) => setValues((p) => ({ ...p, [k]: v }));
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    if (values.fullName.trim().length < 2) return setError(c.form.name);
+    if (!EMAIL_RE.test(values.workEmail.trim())) return setError(c.form.email);
+    if (!values.company.trim()) return setError(c.form.company);
+
+    setLoading(true);
+    try {
+      const { error: fnError } = await supabase.functions.invoke("demo-request", {
+        body: {
+          formType: withMessage ? "contact" : "demo",
+          fullName: values.fullName.trim(),
+          workEmail: values.workEmail.trim(),
+          company: values.company.trim(),
+          mainInterest: interest,
+          subject: withMessage ? interest : undefined,
+          message: values.message.trim() || undefined,
+          consent: true,
+          sourceLang: lang,
+          sourceUrl: window.location.href,
+          website,
+          dwellMs: Date.now() - mountedAt,
+        },
+      });
+      if (fnError) throw fnError;
+      setDone(true);
+    } catch {
+      setError(c.form.error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const labelCls = dark ? "text-primary-foreground/80" : "text-foreground";
+  const inputCls = dark
+    ? "bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/40"
+    : "";
+
+  if (done) {
+    return (
+      <div className={`flex items-start gap-3 rounded-xl border p-5 ${dark ? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground" : "border-border bg-card"}`}>
+        <CheckCircle2 className="mt-0.5 h-5 w-5 text-accent" aria-hidden="true" />
+        <p className="text-sm">{withMessage ? c.contact.success : c.form.success}</p>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor={`${interest}-name`} className={labelCls}>{c.form.name}</Label>
+          <Input id={`${interest}-name`} className={inputCls} value={values.fullName} onChange={(e) => set("fullName", e.target.value)} autoComplete="name" required />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor={`${interest}-email`} className={labelCls}>{c.form.email}</Label>
+          <Input id={`${interest}-email`} type="email" className={inputCls} value={values.workEmail} onChange={(e) => set("workEmail", e.target.value)} autoComplete="email" required />
+        </div>
+      </div>
+      <div className="space-y-1.5">
+        <Label htmlFor={`${interest}-company`} className={labelCls}>{c.form.company}</Label>
+        <Input id={`${interest}-company`} className={inputCls} value={values.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" required />
+      </div>
+      {withMessage && (
+        <div className="space-y-1.5">
+          <Label htmlFor={`${interest}-message`} className={labelCls}>{c.contact.fields.message}</Label>
+          <Textarea id={`${interest}-message`} rows={5} className={inputCls} value={values.message} onChange={(e) => set("message", e.target.value)} />
+        </div>
+      )}
+
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor={`${interest}-website`}>Website</label>
+        <input id={`${interest}-website`} tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      </div>
+
+      {error && (
+        <p role="alert" className={`text-sm ${dark ? "text-red-300" : "text-destructive"}`}>
+          {error}
+        </p>
+      )}
+
+      <Button type="submit" disabled={loading} variant={dark ? "secondary" : "default"}>
+        {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+        {loading ? c.form.sending : submitLabel ?? c.form.submit}
+      </Button>
+      <p className={`text-xs ${dark ? "text-primary-foreground/55" : "text-muted-foreground"}`}>{c.form.consent}</p>
+    </form>
+  );
+};
+
+export default LeadForm;

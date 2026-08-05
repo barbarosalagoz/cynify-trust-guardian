@@ -13,7 +13,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     const stored = localStorage.getItem("cynify_lang");
-    return stored === "tr" ? "tr" : "en";
+    return stored === "en" ? "en" : "tr";
   });
 
   const setLang = useCallback((l: Language) => {
