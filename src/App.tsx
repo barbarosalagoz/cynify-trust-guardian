@@ -31,6 +31,11 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import HomePage from "./pages/site/HomePage";
+import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
+import { CookieConsentProvider } from "@/components/consent/CookieConsentProvider";
+import CookieConsentBanner from "@/components/consent/CookieConsentBanner";
+import CookiePreferencesModal from "@/components/consent/CookiePreferencesModal";
+import ConsentScriptLoader from "@/components/consent/ConsentScriptLoader";
 import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
 import CompliancePage from "./pages/site/CompliancePage";
 import AboutUsPage from "./pages/site/AboutUsPage";
@@ -80,6 +85,16 @@ function AppRoutes() {
       <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
       <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
 
+      {/* Cookie policy (tr / en / fr) */}
+      <Route path="/tr/cerez-politikasi" element={<CookiePolicyPage lang="tr" />} />
+      <Route path="/en/cookie-policy" element={<CookiePolicyPage lang="en" />} />
+      <Route path="/fr/politique-de-cookies" element={<CookiePolicyPage lang="fr" />} />
+
+      {/* Privacy notice (tr / en / fr) */}
+      <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyPolicyPage />} />
+      <Route path="/en/privacy-notice" element={<PrivacyPolicyPage />} />
+      <Route path="/fr/politique-de-confidentialite" element={<PrivacyPolicyPage />} />
+
       {/* Legacy marketing URLs */}
       <Route path="/demo" element={<Navigate to="/contact" replace />} />
       <Route path="/tr/demo" element={<Navigate to="/contact" replace />} />
@@ -121,7 +136,12 @@ const App = () => (
       <LanguageProvider>
         <AuthProvider>
           <BrowserRouter>
-            <AppRoutes />
+            <CookieConsentProvider>
+              <ConsentScriptLoader />
+              <AppRoutes />
+              <CookieConsentBanner />
+              <CookiePreferencesModal />
+            </CookieConsentProvider>
           </BrowserRouter>
         </AuthProvider>
       </LanguageProvider>
