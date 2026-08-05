@@ -5,7 +5,7 @@ import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
 import RedactedLine from "@/components/site/RedactedLine";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
-import reportMockup from "@/assets/report-gauge-mockup.jpg";
+import reportMockup from "@/assets/report_preview.png.asset.json";
 
 const icons = [AlertTriangle, Scale, FileX];
 
@@ -102,14 +102,14 @@ const HomePage = () => {
                 ))}
               </ol>
             </div>
-            <figure className="lg:col-span-6">
+            <figure className="bracket-frame lg:col-span-6">
               <img
-                src={reportMockup}
+                src={reportMockup.url}
                 alt={c.home.reportCaption}
-                width={1024}
-                height={768}
+                width={1046}
+                height={1300}
                 loading="lazy"
-                className="w-full rounded-2xl border border-primary-foreground/10 shadow-glow"
+                className="w-full rounded-2xl border border-primary-foreground/10 bg-white p-3"
               />
               <figcaption className="mt-3 text-xs text-primary-foreground/55">{c.home.reportCaption}</figcaption>
             </figure>
