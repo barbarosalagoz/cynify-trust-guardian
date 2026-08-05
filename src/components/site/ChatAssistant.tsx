@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Send, Loader2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
 import markWhite from "@/assets/cynify_mark_white.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 
@@ -9,6 +11,40 @@ type Msg = { role: "user" | "assistant"; content: string };
 type Mode = "company" | "individual" | null;
 
 const MAX_USER_MESSAGES = 20;
+const MAX_INPUT_CHARS = 1500;
+
+const ALLOWED_PATHS = ["/", "/ai-governance", "/compliance", "/about", "/contact", "/blog"];
+
+const isAllowedPath = (href: string) => {
+  if (!href.startsWith("/")) return false;
+  const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
+  return ALLOWED_PATHS.includes(path) || path.startsWith("/blog/");
+};
+
+/** Renders plain text plus markdown links, restricted to whitelisted internal paths. */
+const RichText = ({ text }: { text: string }) => {
+  const nodes: React.ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let last = 0;
+  let m: RegExpExecArray | null;
+  let i = 0;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) nodes.push(text.slice(last, m.index));
+    const [, label, href] = m;
+    if (isAllowedPath(href)) {
+      nodes.push(
+        <Link key={`l${i++}`} to={href} className="font-medium text-accent underline underline-offset-2">
+          {label}
+        </Link>,
+      );
+    } else {
+      nodes.push(label);
+    }
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) nodes.push(text.slice(last));
+  return <>{nodes}</>;
+};
 
 const copy = {
   tr: {
@@ -62,8 +98,12 @@ const ChatAssistant = () => {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [degraded, setDegraded] = useState(false);
+  const [tooLong, setTooLong] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const fallbackLang: FallbackLang = lang === "en" || lang === "fr" ? lang : "tr";
 
   const userCount = messages.filter((m) => m.role === "user").length;
   const limited = userCount >= MAX_USER_MESSAGES;
@@ -73,15 +113,31 @@ const ChatAssistant = () => {
   }, [messages, loading, mode]);
 
   useEffect(() => {
+    if (open && messages.length === 0) setDegraded(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  useEffect(() => {
     if (open && mode) inputRef.current?.focus();
   }, [open, mode, loading]);
 
   const send = async (text: string) => {
     const clean = text.trim();
     if (!clean || loading || limited) return;
+    if (clean.length > MAX_INPUT_CHARS) {
+      setTooLong(true);
+      return;
+    }
+    setTooLong(false);
     const next: Msg[] = [...messages, { role: "user", content: clean }];
     setMessages(next);
     setInput("");
+
+    if (degraded) {
+      setMessages([...next, { role: "assistant", content: fallbackAnswer(clean, fallbackLang) }]);
+      return;
+    }
+
     setLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke("site-chat", {
@@ -90,7 +146,8 @@ const ChatAssistant = () => {
       if (error || !data?.reply) throw new Error("failed");
       setMessages([...next, { role: "assistant", content: data.reply as string }]);
     } catch {
-      setMessages([...next, { role: "assistant", content: t.error }]);
+      setDegraded(true);
+      setMessages([...next, { role: "assistant", content: fallbackAnswer(clean, fallbackLang) }]);
     } finally {
       setLoading(false);
     }
@@ -135,6 +192,12 @@ const ChatAssistant = () => {
             </div>
           </div>
 
+          {degraded && (
+            <p className="border-b border-border bg-muted px-4 py-2 text-xs text-muted-foreground">
+              {DEGRADED_NOTICE[fallbackLang]}
+            </p>
+          )}
+
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
             <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
             {!mode && (
@@ -169,7 +232,7 @@ const ChatAssistant = () => {
                       : "max-w-full whitespace-pre-wrap text-sm leading-relaxed text-foreground"
                   }
                 >
-                  {m.content}
+                  <RichText text={m.content} />
                 </div>
               </div>
             ))}
@@ -178,6 +241,7 @@ const ChatAssistant = () => {
                 <Loader2 className="h-3.5 w-3.5 animate-spin" /> …
               </div>
             )}
+            {tooLong && <p className="text-sm text-muted-foreground">{TOO_LONG[fallbackLang]}</p>}
             {limited && <p className="text-sm text-muted-foreground">{t.limit}</p>}
           </div>
 
@@ -194,7 +258,10 @@ const ChatAssistant = () => {
                 rows={1}
                 value={input}
                 disabled={!mode || limited}
-                onChange={(e) => setInput(e.target.value)}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  if (tooLong) setTooLong(false);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault();
