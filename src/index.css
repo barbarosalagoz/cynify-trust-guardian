@@ -55,6 +55,10 @@
 
     --hero-gradient-start: 231 58% 22%;
     --hero-gradient-end: 230 71% 11%;
+
+    --shadow-card: 0 1px 2px hsl(226 37% 14% / 0.04), 0 8px 24px -12px hsl(226 37% 14% / 0.12);
+    --shadow-card-hover: 0 2px 4px hsl(226 37% 14% / 0.05), 0 18px 40px -18px hsl(226 37% 14% / 0.20);
+    --shadow-glow: 0 30px 90px -40px hsl(var(--cynify-teal) / 0.55);
   }
 
   .dark {
@@ -106,6 +110,17 @@
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer utilities {
@@ -116,6 +131,53 @@
 
   .bg-hero-gradient {
     background: linear-gradient(135deg, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)));
+  }
+
+  /* Premium hero surface: navy gradient + hairline grid + soft radial halo */
+  .hero-surface {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(70% 90% at 85% 10%, hsl(var(--cynify-teal) / 0.16), transparent 60%),
+      radial-gradient(60% 80% at 5% 90%, hsl(var(--cynify-sky) / 0.18), transparent 65%),
+      linear-gradient(150deg, hsl(var(--hero-gradient-start)), hsl(var(--hero-gradient-end)));
+  }
+  .hero-surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, hsl(0 0% 100% / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(0 0% 100% / 0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(110% 90% at 50% 0%, black, transparent 75%);
+    -webkit-mask-image: radial-gradient(110% 90% at 50% 0%, black, transparent 75%);
+  }
+
+  .surface-muted {
+    background:
+      radial-gradient(60% 60% at 50% 0%, hsl(var(--cynify-sky) / 0.05), transparent 70%),
+      hsl(210 33% 97%);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em];
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-border bg-card shadow-card transition-all duration-300;
+  }
+  .card-surface:hover {
+    @apply -translate-y-0.5 border-accent/45 shadow-card-hover;
+  }
+
+  .reveal {
+    animation: fade-in 0.5s ease-out both;
+  }
+
+  .text-balance {
+    text-wrap: balance;
   }
 
   .bg-glass {
@@ -159,6 +221,6 @@
   }
 
   .section-padding {
-    @apply py-20 md:py-28;
+    @apply py-20 md:py-28 lg:py-32;
   }
 }

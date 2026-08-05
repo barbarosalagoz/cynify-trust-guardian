@@ -76,17 +76,21 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
   const line = lines[index];
 
   return (
-    <figure className="rounded-2xl border border-primary-foreground/12 bg-primary-foreground/[0.05] p-5 backdrop-blur-sm sm:p-6">
-      <figcaption className="mb-4 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-primary-foreground/45">
+    <figure className="relative rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.06] p-5 shadow-glow backdrop-blur-md sm:p-6">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
+      />
+      <figcaption className="mb-4 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-primary-foreground/50">
         <span>{lang === "tr" ? "Kurumsal sohbet asistanı" : "Company chat assistant"}</span>
-        <span className="flex items-center gap-1.5 normal-case tracking-normal text-accent">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+        <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 normal-case tracking-normal text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {lang === "tr" ? "izleniyor" : "monitored"}
         </span>
       </figcaption>
 
-      <div className="min-h-[96px] rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.06] p-4">
-        <p className="text-[15px] leading-relaxed text-primary-foreground/90 md:text-base">
+      <div className="min-h-[112px] rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.08] p-4 shadow-[inset_0_1px_0_hsl(0_0%_100%/0.06)] sm:p-5">
+        <p className="text-[15px] leading-[1.8] text-primary-foreground/90 md:text-base">
           {line.map((tok, i) =>
             tok.redact ? (
               <span key={i} className="relative inline-block rounded-[3px] px-0.5 align-baseline">
@@ -104,7 +108,7 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
         </p>
       </div>
 
-      <p className="mt-3 text-xs text-primary-foreground/55">
+      <p className="mt-4 text-xs leading-relaxed text-primary-foreground/60">
         {lang === "tr"
           ? "Kişisel veri isteme girdiği anda bir işleme faaliyeti başlar."
           : "The moment personal data enters a prompt, processing has started."}
