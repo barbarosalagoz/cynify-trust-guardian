@@ -101,15 +101,17 @@ const HomePage = () => {
                 ))}
               </ol>
             </div>
-            <figure className="bracket-frame lg:col-span-6">
-              <img
-                src={reportMockup.url}
-                alt={c.home.reportCaption}
-                width={1046}
-                height={1300}
-                loading="lazy"
-                className="w-full rounded-2xl border border-primary-foreground/10 bg-white p-3"
-              />
+            <figure className="lg:col-span-6">
+              <div className="rounded-2xl border border-cynify-panel bg-cynify-panel/40 p-2 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.75)] sm:p-3">
+                <img
+                  src={reportMockup.url}
+                  alt={c.home.reportAlt}
+                  width={1920}
+                  height={975}
+                  loading="lazy"
+                  className="block h-auto w-full rounded-xl border border-cynify-panel"
+                />
+              </div>
               <figcaption className="mt-3 text-xs text-primary-foreground/55">{c.home.reportCaption}</figcaption>
             </figure>
           </div>
