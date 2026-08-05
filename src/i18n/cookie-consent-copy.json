@@ -1,0 +1,131 @@
+{
+  "tr": {
+    "banner": {
+      "title": "Çerez tercihleriniz",
+      "body": "Web sitemizin güvenli çalışması için yalnızca kesinlikle gerekli çerezleri kullanıyoruz. İşlevsel, analiz ve pazarlama çerezleri, siz açıkça onay vermeden çalıştırılmaz.",
+      "policyLink": "Çerez Politikası",
+      "acceptAll": "Tümünü kabul et",
+      "rejectOptional": "İsteğe bağlıları reddet",
+      "customise": "Tercihleri özelleştir",
+      "regionLabel": "Çerez bildirimi"
+    },
+    "modal": {
+      "title": "Çerez tercihleri",
+      "description": "Kategori bazında seçim yapabilirsiniz. Kesinlikle gerekli çerezler sitenin çalışması için zorunludur ve kapatılamaz.",
+      "save": "Tercihleri kaydet",
+      "acceptAll": "Tümünü kabul et",
+      "rejectOptional": "İsteğe bağlıları reddet",
+      "close": "Kapat",
+      "on": "Açık",
+      "off": "Kapalı",
+      "required": "Zorunlu",
+      "versionNote": "Politika sürümü: 2026-08-05. Tercihiniz 6 ay saklanır ve dilediğiniz zaman geri çekebilirsiniz.",
+      "categories": {
+        "necessary": {
+          "title": "Kesinlikle gerekli",
+          "desc": "Güvenlik, temel işlevler ve çerez tercihinizin saklanması için gereklidir. Pazarlama veya profilleme amacıyla kullanılmaz."
+        },
+        "functional": {
+          "title": "İşlevsel",
+          "desc": "Dil, görünüm veya gömülü içerik gibi isteğe bağlı tercihleri hatırlar. Varsayılan olarak kapalıdır."
+        },
+        "analytics": {
+          "title": "Analiz ve performans",
+          "desc": "Sitenin toplu olarak nasıl kullanıldığını anlamamıza yardımcı olur. Varsayılan olarak kapalıdır."
+        },
+        "marketing": {
+          "title": "Pazarlama",
+          "desc": "Reklam ölçümü, kişiselleştirme veya yeniden pazarlama için kullanılabilir. Varsayılan olarak kapalıdır."
+        }
+      },
+      "inactiveNote": "Yayın tarihinde analiz, işlevsel ve pazarlama araçları aktif değildir; teknik kimlik tanımlanana kadar onay verilse dahi yüklenmez."
+    },
+    "settingsLink": "Çerez Ayarları"
+  },
+  "en": {
+    "banner": {
+      "title": "Your cookie choices",
+      "body": "We only use strictly necessary cookies to keep the website secure and working. Functional, analytics and marketing cookies are never activated without your explicit consent.",
+      "policyLink": "Cookie Policy",
+      "acceptAll": "Accept all",
+      "rejectOptional": "Reject optional",
+      "customise": "Customise choices",
+      "regionLabel": "Cookie notice"
+    },
+    "modal": {
+      "title": "Cookie preferences",
+      "description": "Choose per category. Strictly necessary cookies are required for the website to work and cannot be switched off.",
+      "save": "Save preferences",
+      "acceptAll": "Accept all",
+      "rejectOptional": "Reject optional",
+      "close": "Close",
+      "on": "On",
+      "off": "Off",
+      "required": "Required",
+      "versionNote": "Policy version: 2026-08-05. Your choice is stored for 6 months and can be withdrawn at any time.",
+      "categories": {
+        "necessary": {
+          "title": "Strictly necessary",
+          "desc": "Needed for security, core functionality and storing your cookie choice. Never used for marketing or profiling."
+        },
+        "functional": {
+          "title": "Functional",
+          "desc": "Remembers optional preferences such as language, appearance or embedded content. Off by default."
+        },
+        "analytics": {
+          "title": "Analytics and performance",
+          "desc": "Helps us understand in aggregate how the website is used. Off by default."
+        },
+        "marketing": {
+          "title": "Marketing",
+          "desc": "May be used for ad measurement, personalisation or remarketing. Off by default."
+        }
+      },
+      "inactiveNote": "At launch, analytics, functional and marketing tools are not active; without a configured technical ID nothing is loaded, even with consent."
+    },
+    "settingsLink": "Cookie Settings"
+  },
+  "fr": {
+    "banner": {
+      "title": "Vos choix en matière de cookies",
+      "body": "Nous utilisons uniquement des cookies strictement nécessaires au fonctionnement et à la sécurité du site. Les cookies fonctionnels, de mesure d’audience et marketing ne sont jamais activés sans votre consentement explicite.",
+      "policyLink": "Politique de cookies",
+      "acceptAll": "Tout accepter",
+      "rejectOptional": "Refuser les cookies optionnels",
+      "customise": "Personnaliser mes choix",
+      "regionLabel": "Avis relatif aux cookies"
+    },
+    "modal": {
+      "title": "Préférences relatives aux cookies",
+      "description": "Choisissez catégorie par catégorie. Les cookies strictement nécessaires sont indispensables au fonctionnement du site et ne peuvent pas être désactivés.",
+      "save": "Enregistrer mes préférences",
+      "acceptAll": "Tout accepter",
+      "rejectOptional": "Refuser les cookies optionnels",
+      "close": "Fermer",
+      "on": "Activé",
+      "off": "Désactivé",
+      "required": "Obligatoire",
+      "versionNote": "Version de la politique : 2026-08-05. Votre choix est conservé six mois et peut être retiré à tout moment.",
+      "categories": {
+        "necessary": {
+          "title": "Strictement nécessaires",
+          "desc": "Nécessaires à la sécurité, aux fonctions essentielles et à la conservation de votre choix. Jamais utilisés à des fins marketing ou de profilage."
+        },
+        "functional": {
+          "title": "Fonctionnels",
+          "desc": "Mémorisent des préférences optionnelles telles que la langue, l’affichage ou les contenus intégrés. Désactivés par défaut."
+        },
+        "analytics": {
+          "title": "Mesure d’audience et performance",
+          "desc": "Nous aident à comprendre de manière agrégée l’utilisation du site. Désactivés par défaut."
+        },
+        "marketing": {
+          "title": "Marketing",
+          "desc": "Peuvent servir à la mesure publicitaire, à la personnalisation ou au reciblage. Désactivés par défaut."
+        }
+      },
+      "inactiveNote": "À la mise en ligne, les outils de mesure d’audience, fonctionnels et marketing ne sont pas actifs : sans identifiant technique configuré, rien n’est chargé, même avec consentement."
+    },
+    "settingsLink": "Paramètres des cookies"
+  }
+}
