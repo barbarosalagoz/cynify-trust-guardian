@@ -109,7 +109,12 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
         </p>
       )}
 
-      <Button type="submit" disabled={loading} variant={dark ? "secondary" : "default"}>
+      <Button
+        type="submit"
+        disabled={loading}
+        variant={dark ? "secondary" : "default"}
+        className="h-11 w-full rounded-full px-6 sm:w-auto"
+      >
         {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
         {loading ? c.form.sending : submitLabel ?? c.form.submit}
       </Button>
