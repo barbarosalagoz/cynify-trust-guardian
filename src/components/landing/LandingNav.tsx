@@ -15,6 +15,12 @@ const LandingNav = () => {
         </Link>
 
         <div className="hidden lg:flex items-center gap-7 text-sm font-medium text-muted-foreground">
+          <Link
+            to={lang === "tr" ? "/tr/ai-yonetisimi" : "/ai-governance"}
+            className="text-foreground font-semibold hover:text-primary transition-colors"
+          >
+            {lang === "tr" ? "Yapay zekâ yönetişimi" : "AI governance"}
+          </Link>
           <a href="/#solution" className="hover:text-foreground transition-colors">{t("nav.platform")}</a>
           <a href="/#how-it-works" className="hover:text-foreground transition-colors">{t("nav.readiness")}</a>
           <a href="/#modules" className="hover:text-foreground transition-colors">{t("nav.modules")}</a>
