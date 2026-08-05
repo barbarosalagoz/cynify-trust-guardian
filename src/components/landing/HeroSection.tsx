@@ -23,9 +23,18 @@ const HeroSection = () => {
               className="h-[56px] md:h-[68px] w-auto object-contain animate-fade-in"
             />
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-3.5 py-1 text-xs font-medium tracking-wide text-primary-foreground/75 mt-5 mb-6 animate-fade-in">
-              <Zap className="h-3 w-3" />
-              <span>{t("hero.badge")}</span>
+            <div className="flex flex-wrap items-center gap-2 mt-5 mb-6 animate-fade-in">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.07] px-3.5 py-1 text-xs font-medium tracking-wide text-primary-foreground/75">
+                <Zap className="h-3 w-3" />
+                <span>{t("hero.badge")}</span>
+              </span>
+              <Link
+                to={lang === "tr" ? "/tr/ai-yonetisimi" : "/ai-governance"}
+                className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-accent/15 px-3.5 py-1 text-xs font-semibold tracking-wide text-accent transition-colors hover:bg-accent/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {lang === "tr" ? "Yeni: Yapay zekâ yönetişimi" : "New: AI governance"}
+                <ArrowRight className="h-3 w-3" />
+              </Link>
             </div>
 
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-extrabold text-primary-foreground leading-[1.05] mb-6 animate-fade-in" style={{ animationDelay: "0.1s" }}>
