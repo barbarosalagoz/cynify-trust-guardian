@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useSiteCopy } from "@/hooks/useSite";
+import { useHreflang, useSiteCopy } from "@/hooks/useSite";
 import lockupNavy from "@/assets/cynify_lockup_navy.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
@@ -20,7 +20,7 @@ function LangToggle() {
       aria-label="Language"
       className="inline-flex items-center rounded-full border border-border bg-muted/60 p-0.5 text-xs font-medium"
     >
-      {(["tr", "en"] as const).map((l) => (
+      {(["tr", "en", "fr"] as const).map((l) => (
         <button
           key={l}
           type="button"
@@ -41,6 +41,7 @@ function LangToggle() {
 
 const SiteLayout = ({ children }: { children: ReactNode }) => {
   const { c } = useSiteCopy();
+  useHreflang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();

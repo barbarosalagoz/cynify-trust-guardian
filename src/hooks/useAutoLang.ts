@@ -13,6 +13,6 @@ export function useAutoLang() {
   useEffect(() => {
     const shouldBeTr = pathname.startsWith("/tr/") || pathname === "/tr";
     if (shouldBeTr && lang !== "tr") setLang("tr");
-    else if (!shouldBeTr && lang !== "en") setLang("en");
+    else if (!shouldBeTr && lang === "tr") setLang("en");
   }, [pathname, lang, setLang]);
 }

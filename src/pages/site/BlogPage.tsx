@@ -31,7 +31,9 @@ const BlogPage = () => {
                   className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   <p className="text-xs text-muted-foreground">
-                    {new Date(a.date).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", {
+                    {new Date(a.date).toLocaleDateString(
+                      lang === "tr" ? "tr-TR" : lang === "fr" ? "fr-FR" : "en-GB",
+                      {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
@@ -48,7 +50,7 @@ const BlogPage = () => {
                     to={`/blog/${a.slug}`}
                     className="mt-5 inline-flex items-center gap-1.5 rounded-sm text-sm font-medium text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {lang === "tr" ? "Yazıyı oku" : "Read the article"}
+                    {lang === "tr" ? "Yazıyı oku" : lang === "fr" ? "Lire l'article" : "Read the article"}
                     <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </article>
