@@ -20,7 +20,7 @@ function LangToggle() {
       aria-label="Language"
       className="inline-flex items-center rounded-full border border-border bg-muted/60 p-0.5 text-xs font-medium"
     >
-      {(["tr", "en"] as const).map((l) => (
+      {(["tr", "en", "fr"] as const).map((l) => (
         <button
           key={l}
           type="button"

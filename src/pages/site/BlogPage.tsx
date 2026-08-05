@@ -31,7 +31,9 @@ const BlogPage = () => {
                   className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   <p className="text-xs text-muted-foreground">
-                    {new Date(a.date).toLocaleDateString(lang === "tr" ? "tr-TR" : "en-GB", {
+                    {new Date(a.date).toLocaleDateString(
+                      lang === "tr" ? "tr-TR" : lang === "fr" ? "fr-FR" : "en-GB",
+                      {
                       year: "numeric",
                       month: "short",
                       day: "numeric",
