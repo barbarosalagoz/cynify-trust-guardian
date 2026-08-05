@@ -8,6 +8,7 @@ export const siteCopy = {
       compliance: "Uyumluluk",
       about: "Hakkımızda",
       contact: "İletişim",
+      blog: "Blog",
       cta: "Denetim talep et",
     },
     seo: {
@@ -26,6 +27,10 @@ export const siteCopy = {
       about: {
         title: "Hakkımızda — Cynify",
         desc: "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: üç çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
+      },
+      blog: {
+        title: "Blog — Yapay zekâ yönetişimi ve uyumluluk yazıları | Cynify",
+        desc: "AB Yapay Zekâ Yasası, KVKK ve GDPR'ın Türkiye'deki şirketler için ne anlama geldiğini anlatan kısa, uygulamaya dönük yazılar.",
       },
       contact: {
         title: "İletişim — Cynify",
@@ -204,6 +209,19 @@ export const siteCopy = {
       error: "Gönderilemedi. Lütfen tekrar deneyin.",
       consent: "Bu formu göndererek Cynify'ın bana bu talep hakkında dönüş yapmasını kabul ediyorum.",
     },
+    blog: {
+      eyebrow: "Blog",
+      title: "Yapay zekâ yönetişimi üzerine notlar",
+      sub: "AB Yapay Zekâ Yasası, KVKK ve GDPR'ın pratikte ne anlama geldiğini anlatan kısa yazılar.",
+      minRead: "dk okuma",
+      author: "Cynify",
+      back: "Tüm yazılar",
+      langLabel: "Yazının dili",
+      ctaTitle: "Şirketiniz bu tabloda nerede?",
+      ctaBody: "Yapay zekâ kullanım riski denetimi envanterinizi, politikalarınızı ve eğitim durumunuzu 45 madde üzerinden puanlar.",
+      ctaButton: "Denetimi incele",
+      disclaimer: "Bu içerik genel bilgilendirme amaçlıdır ve hukuki danışmanlık değildir.",
+    },
     footer: {
       tagline: "Türkiye ve AB'deki şirketler için yapay zekâ yönetişimi ve uyumluluk danışmanlığı.",
       services: "Hizmetler",
@@ -221,6 +239,7 @@ export const siteCopy = {
       compliance: "Compliance",
       about: "About",
       contact: "Contact",
+      blog: "Blog",
       cta: "Request audit",
     },
     seo: {
@@ -239,6 +258,10 @@ export const siteCopy = {
       about: {
         title: "About — Cynify",
         desc: "An educator turned technologist: three working languages, an IT infrastructure background, and tooling built with AI every day.",
+      },
+      blog: {
+        title: "Blog — Notes on AI governance and compliance | Cynify",
+        desc: "Short, practical notes on what the EU AI Act, KVKK and the GDPR mean for companies in Türkiye and the EU.",
       },
       contact: { title: "Contact — Cynify", desc: "Talk to us about AI governance, audits and training. hello@cynify.io" },
     },
@@ -379,6 +402,19 @@ export const siteCopy = {
       success: "You're registered. We'll email the details.",
       error: "Could not send. Please try again.",
       consent: "By submitting this form I agree that Cynify may contact me about this request.",
+    },
+    blog: {
+      eyebrow: "Blog",
+      title: "Notes on AI governance",
+      sub: "Short pieces on what the EU AI Act, KVKK and the GDPR mean in practice.",
+      minRead: "min read",
+      author: "Cynify",
+      back: "All articles",
+      langLabel: "Article language",
+      ctaTitle: "Where does your company stand?",
+      ctaBody: "The AI usage risk audit scores your inventory, policies and training across 45 points.",
+      ctaButton: "See the audit",
+      disclaimer: "This content is general information and does not constitute legal advice.",
     },
     footer: {
       tagline: "AI governance and compliance consultancy for companies in Türkiye and the EU.",
