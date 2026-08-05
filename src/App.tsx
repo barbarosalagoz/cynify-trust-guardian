@@ -32,6 +32,7 @@ import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import HomePage from "./pages/site/HomePage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
+import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
 import { CookieConsentProvider } from "@/components/consent/CookieConsentProvider";
 import CookieConsentBanner from "@/components/consent/CookieConsentBanner";
 import CookiePreferencesModal from "@/components/consent/CookiePreferencesModal";
@@ -91,9 +92,9 @@ function AppRoutes() {
       <Route path="/fr/politique-de-cookies" element={<CookiePolicyPage lang="fr" />} />
 
       {/* Privacy notice (tr / en / fr) */}
-      <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyPolicyPage />} />
-      <Route path="/en/privacy-notice" element={<PrivacyPolicyPage />} />
-      <Route path="/fr/politique-de-confidentialite" element={<PrivacyPolicyPage />} />
+      <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyNoticePage lang="tr" />} />
+      <Route path="/en/privacy-notice" element={<PrivacyNoticePage lang="en" />} />
+      <Route path="/fr/politique-de-confidentialite" element={<PrivacyNoticePage lang="fr" />} />
 
       {/* Legacy marketing URLs */}
       <Route path="/demo" element={<Navigate to="/contact" replace />} />
