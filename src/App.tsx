@@ -35,6 +35,8 @@ import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
 import CompliancePage from "./pages/site/CompliancePage";
 import AboutUsPage from "./pages/site/AboutUsPage";
 import ContactUsPage from "./pages/site/ContactUsPage";
+import SiteBlogPage from "./pages/site/BlogPage";
+import BlogArticlePage from "./pages/site/BlogArticlePage";
 
 const queryClient = new QueryClient();
 
@@ -64,6 +66,8 @@ function AppRoutes() {
       <Route path="/compliance" element={<CompliancePage />} />
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactUsPage />} />
+      <Route path="/blog" element={<SiteBlogPage />} />
+      <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
       <Route path="/onboarding" element={<OnboardingPage />} />

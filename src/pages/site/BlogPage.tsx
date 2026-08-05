@@ -40,7 +40,6 @@ const BlogPage = () => {
                   </p>
                   <h2 className="mt-3 font-display text-lg font-semibold leading-snug text-foreground">
                     <Link to={`/blog/${a.slug}`} className="rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                      <span className="absolute inset-0" aria-hidden="true" style={{ position: "static" }} />
                       {v.title}
                     </Link>
                   </h2>
