@@ -99,7 +99,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
 
           <div className="hidden md:flex items-center gap-3.5">
             <LangToggle />
-            <Button size="sm" className="h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
+            <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
               <Link to="/ai-governance#pricing">{c.nav.cta}</Link>
             </Button>
           </div>
@@ -136,7 +136,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 </li>
               ))}
               <li className="py-4">
-                <Button className="h-11 w-full rounded-full" asChild>
+                <Button className="btn-cyan h-11 w-full rounded-full" asChild>
                   <Link to="/ai-governance#pricing" onClick={() => setOpen(false)}>
                     {c.nav.cta}
                   </Link>

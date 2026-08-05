@@ -32,8 +32,7 @@ const HomePage = () => {
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
-                variant="secondary"
-                className="h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
+                className="btn-cyan h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
                 asChild
               >
                 <Link to="/ai-governance#pricing">

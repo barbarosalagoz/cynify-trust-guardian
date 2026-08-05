@@ -77,6 +77,7 @@ export const siteCopy = {
       heroSub:
         "Denetimden politikaya ve eğitime kadar tek bir program. Her bulgu, dayandığı yükümlülüğü açıkça gösterir: AB Yapay Zekâ Yasası Madde 4 ve KVKK Madde 8, 9, 12.",
       download: "Örnek raporu indir (PDF)",
+      popular: "En çok tercih edilen",
       pricingTitle: "Hizmetler ve ücretler",
       pricingSub: "Sabit fiyat, sürpriz kalem yok.",
       plans: [
@@ -276,6 +277,7 @@ export const siteCopy = {
       heroSub:
         "One programme from audit to policy and training. Every finding names the obligation behind it: EU AI Act Article 4 and KVKK Articles 8, 9 and 12.",
       download: "Download sample report (PDF)",
+      popular: "Most popular",
       pricingTitle: "Services and fees",
       pricingSub: "Fixed prices, no surprise line items.",
       plans: [
