@@ -176,6 +176,10 @@
     animation: fade-in 0.5s ease-out both;
   }
 
+  .text-balance {
+    text-wrap: balance;
+  }
+
   .bg-glass {
     @apply bg-background/88 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80;
   }
