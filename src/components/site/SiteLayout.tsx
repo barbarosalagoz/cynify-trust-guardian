@@ -9,6 +9,8 @@ import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
 import ChatAssistant from "@/components/site/ChatAssistant";
 import sampleReport from "@/assets/sample_report.pdf.asset.json";
+import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
+import { cookiePolicyPath, legalFooterLabels, privacyNoticePath } from "@/lib/legalRoutes";
 
 const SAMPLE_REPORT = sampleReport.url;
 
@@ -41,6 +43,7 @@ function LangToggle() {
 
 const SiteLayout = ({ children }: { children: ReactNode }) => {
   const { c } = useSiteCopy();
+  const { lang } = useLanguage();
   useHreflang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -186,7 +189,19 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 <li><Link className="transition-colors hover:text-foreground" to="/blog">{c.nav.blog}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/about">{c.nav.about}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/contact">{c.nav.contact}</Link></li>
-                <li><Link className="transition-colors hover:text-foreground" to="/privacy-policy">KVKK / GDPR</Link></li>
+                <li>
+                  <Link className="transition-colors hover:text-foreground" to={privacyNoticePath(lang)}>
+                    {legalFooterLabels[lang].privacyNotice}
+                  </Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-foreground" to={cookiePolicyPath(lang)}>
+                    {legalFooterLabels[lang].cookiePolicy}
+                  </Link>
+                </li>
+                <li>
+                  <CookieSettingsLink />
+                </li>
               </ul>
             </div>
           </div>
