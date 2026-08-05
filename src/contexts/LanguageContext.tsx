@@ -44,7 +44,7 @@ export function useLanguage() {
   return ctx;
 }
 
-const translations: Record<Language, Record<string, unknown>> = {
+const translations: Partial<Record<Language, Record<string, unknown>>> = {
   en: {
     nav: {
       platform: "Platform",

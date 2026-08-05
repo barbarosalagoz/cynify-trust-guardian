@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { siteCopy, type SiteCopy } from "@/i18n/site";
+import { siteCopy, type SiteCopy, type Lang } from "@/i18n/site";
 
-export function useSiteCopy(): { c: SiteCopy; lang: "tr" | "en" } {
+export function useSiteCopy(): { c: SiteCopy; lang: Lang } {
   const { lang } = useLanguage();
   return { c: siteCopy[lang] as unknown as SiteCopy, lang };
 }
