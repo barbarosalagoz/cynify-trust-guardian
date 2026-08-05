@@ -36,6 +36,7 @@ import DistanceSalesPage from "./pages/DistanceSalesPage";
 import ContactPage from "./pages/ContactPage";
 import DemoPage from "./pages/DemoPage";
 import BlogPage from "./pages/BlogPage";
+import AiGovernancePage from "./pages/AiGovernancePage";
 
 const queryClient = new QueryClient();
 
@@ -76,6 +77,8 @@ function AppRoutes() {
       <Route path="/tr/demo" element={<DemoPage />} />
       <Route path="/blog" element={<BlogPage />} />
       <Route path="/tr/blog" element={<BlogPage />} />
+      <Route path="/ai-governance" element={<AiGovernancePage />} />
+      <Route path="/tr/ai-yonetisimi" element={<AiGovernancePage />} />
 
       {/* Legal / Info pages — Turkish */}
       <Route path="/tr/hakkimizda" element={<AboutPage />} />
