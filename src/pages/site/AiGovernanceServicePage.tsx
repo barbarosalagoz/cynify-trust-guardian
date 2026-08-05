@@ -44,8 +44,13 @@ const AiGovernanceServicePage = () => {
             {c.ai.plans.map((p, i) => (
               <article
                 key={p.name}
-                className={`card-surface flex h-full flex-col p-7 md:p-8 ${i === 0 ? "border-accent/60 ring-1 ring-accent/20" : ""}`}
+                className={`card-surface relative flex h-full flex-col p-7 md:p-8 ${i === 0 ? "border-accent/60 ring-1 ring-accent/20" : ""}`}
               >
+                {i === 0 && (
+                  <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-cynify-navy">
+                    {c.ai.popular}
+                  </span>
+                )}
                 <h3 className="font-display text-lg font-semibold text-foreground">{p.name}</h3>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="font-display text-[2rem] font-semibold leading-none text-foreground">{p.price}</span>
@@ -59,7 +64,7 @@ const AiGovernanceServicePage = () => {
                     </li>
                   ))}
                 </ul>
-                <Button className="mt-8 h-11 w-full rounded-full" variant={i === 0 ? "default" : "outline"} asChild>
+                <Button className={`mt-8 h-11 w-full rounded-full ${i === 0 ? "btn-cyan" : ""}`} variant={i === 0 ? "default" : "outline"} asChild>
                   <Link to="/contact">{p.cta}</Link>
                 </Button>
               </article>

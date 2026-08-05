@@ -4,9 +4,12 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useSiteCopy } from "@/hooks/useSite";
-import logoCynify from "@/assets/logo-cynify.svg";
+import lockupNavy from "@/assets/cynify_lockup_navy.png.asset.json";
+import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
+import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
+import sampleReport from "@/assets/sample_report.pdf.asset.json";
 
-const SAMPLE_REPORT = "/cynify-ai-risk-audit-sample-report.pdf";
+const SAMPLE_REPORT = sampleReport.url;
 
 function LangToggle() {
   const { lang, setLang } = useLanguage();
@@ -82,7 +85,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
       >
         <div className="container flex h-16 items-center justify-between gap-6">
           <Link to="/" className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <img src={logoCynify} alt="Cynify" width={132} height={32} className="h-8 w-auto object-contain" />
+            <img src={lockupNavy.url} alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
+            <img src={markNavy.url} alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
           <nav aria-label="Main" className="hidden md:flex items-center gap-8 text-[15px]">
@@ -95,7 +99,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
 
           <div className="hidden md:flex items-center gap-3.5">
             <LangToggle />
-            <Button size="sm" className="h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
+            <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
               <Link to="/ai-governance#pricing">{c.nav.cta}</Link>
             </Button>
           </div>
@@ -132,7 +136,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 </li>
               ))}
               <li className="py-4">
-                <Button className="h-11 w-full rounded-full" asChild>
+                <Button className="btn-cyan h-11 w-full rounded-full" asChild>
                   <Link to="/ai-governance#pricing" onClick={() => setOpen(false)}>
                     {c.nav.cta}
                   </Link>
@@ -147,11 +151,12 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         {children}
       </main>
 
-      <footer className="border-t border-border surface-muted">
+      <footer className="section-dark">
         <div className="container py-16">
           <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
             <div className="md:col-span-2">
-              <img src={logoCynify} alt="Cynify" width={132} height={32} className="h-8 w-auto object-contain" />
+              <img src={lockupNavy.url} alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
+            <img src={markNavy.url} alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{c.footer.tagline}</p>
               <a
                 href="mailto:hello@cynify.io"
