@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/client";
 import { useSiteCopy } from "@/hooks/useSite";
+import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 type Props = {
   interest: string;
@@ -24,6 +25,8 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const set = (k: string, v: string) => setValues((p) => ({ ...p, [k]: v }));
 
@@ -34,6 +37,13 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
     if (!EMAIL_RE.test(values.workEmail.trim())) return setError(c.form.email);
     if (!values.company.trim()) return setError(c.form.company);
 
+    if (!turnstileToken) {
+      setError(getTurnstileMessage(lang));
+      return;
+    }
+
+    const tokenForRequest = turnstileToken;
+    setTurnstileToken(null);
     setLoading(true);
     try {
       const { error: fnError } = await supabase.functions.invoke("demo-request", {
@@ -50,6 +60,7 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
           sourceUrl: window.location.href,
           website,
           dwellMs: Date.now() - mountedAt,
+          turnstileToken: tokenForRequest,
         },
       });
       if (fnError) throw fnError;
@@ -58,6 +69,7 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
       setError(c.form.error);
     } finally {
       setLoading(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -103,6 +115,14 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
         <input id={`${interest}-website`} tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
+      <TurnstileWidget
+        action="demo_request"
+        onTokenChange={setTurnstileToken}
+        resetKey={turnstileResetKey}
+        theme={dark ? "dark" : "auto"}
+        lang={lang}
+      />
+
       {error && (
         <p role="alert" className={`text-sm ${dark ? "text-red-300" : "text-destructive"}`}>
           {error}
@@ -111,7 +131,7 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
 
       <Button
         type="submit"
-        disabled={loading}
+        disabled={loading || !turnstileToken}
         variant={dark ? "secondary" : "default"}
         className="h-11 w-full rounded-full px-6 sm:w-auto"
       >

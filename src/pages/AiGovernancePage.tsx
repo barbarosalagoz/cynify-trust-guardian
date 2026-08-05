@@ -21,6 +21,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useAutoLang } from "@/hooks/useAutoLang";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 const EN_PATH = "/ai-governance";
 const TR_PATH = "/tr/ai-yonetisimi";
@@ -239,6 +240,8 @@ const AiGovernancePage = () => {
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   useEffect(() => {
     document.title = c.metaTitle;
@@ -258,6 +261,17 @@ const AiGovernancePage = () => {
       toast({ title: c.errorTitle, description: c.fillAll, variant: "destructive" });
       return;
     }
+    if (!turnstileToken) {
+      toast({
+        title: c.errorTitle,
+        description: getTurnstileMessage(lang),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const tokenForRequest = turnstileToken;
+    setTurnstileToken(null);
     setSubmitting(true);
     try {
       const { error } = await supabase.functions.invoke("demo-request", {
@@ -274,6 +288,7 @@ const AiGovernancePage = () => {
           dwellMs: Date.now() - mountedAt.current,
           sourceLang: lang,
           sourceUrl: typeof window !== "undefined" ? window.location.href : null,
+          turnstileToken: tokenForRequest,
         },
       });
       if (error) throw error;
@@ -290,6 +305,7 @@ const AiGovernancePage = () => {
       });
     } finally {
       setSubmitting(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -511,8 +527,19 @@ const AiGovernancePage = () => {
                   />
                 </div>
               </div>
+              <TurnstileWidget
+                action="demo_request"
+                onTokenChange={setTurnstileToken}
+                resetKey={turnstileResetKey}
+                lang={lang}
+              />
               <p className="text-xs text-muted-foreground">{c.consentNote}</p>
-              <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
+              <Button
+                type="submit"
+                size="lg"
+                disabled={submitting || !turnstileToken}
+                className="w-full sm:w-auto"
+              >
                 {submitting ? c.submitting : c.submit}
               </Button>
             </form>

@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Mail, Loader2, CheckCircle2 } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { supabase } from "@/integrations/supabase/client";
+import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 const ContactSection = () => {
   const { t } = useLanguage();
@@ -18,6 +19,9 @@ const ContactSection = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const [mountedAt] = useState(() => Date.now());
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -40,28 +44,49 @@ const ContactSection = () => {
       return;
     }
 
+    if (!turnstileToken) {
+      setError(getTurnstileMessage());
+      return;
+    }
+
+    const tokenForRequest = turnstileToken;
+    setTurnstileToken(null);
     setLoading(true);
     try {
-      // Try edge function first
       const { error: fnError } = await supabase.functions.invoke("demo-request", {
         body: {
+          formType: "contact",
           fullName: formData.fullName.trim(),
           organization: formData.organization.trim(),
+          company: formData.organization.trim(),
           email: formData.email.trim(),
+          workEmail: formData.email.trim(),
           role: formData.role.trim(),
           message: formData.message.trim(),
+          consent: true,
+          dwellMs: Date.now() - mountedAt,
+          sourceLang:
+            typeof navigator !== "undefined"
+              ? navigator.language?.slice(0, 5)
+              : null,
+          sourceUrl:
+            typeof window !== "undefined" ? window.location.href : null,
+          turnstileToken: tokenForRequest,
         },
       });
 
       if (fnError) {
-        // Fallback to mailto
-        const subject = encodeURIComponent(
-          `Demo Request from ${formData.fullName} — ${formData.organization || "N/A"}`
-        );
-        const body = encodeURIComponent(
-          `Name: ${formData.fullName}\nOrganization: ${formData.organization}\nEmail: ${formData.email}\nRole: ${formData.role}\n\nMessage:\n${formData.message}`
-        );
-        window.open(`mailto:info@cynify.io?subject=${subject}&body=${body}`, "_self");
+        const context = fnError.context as { body?: string } | undefined;
+        let serverMessage = "";
+        try {
+          serverMessage = context?.body
+            ? (JSON.parse(context.body)?.error ?? "")
+            : "";
+        } catch {
+          // Keep the translated generic error below.
+        }
+        setError(serverMessage || t("contactForm.errorGeneral"));
+        return;
       }
 
       setSuccess(true);
@@ -69,6 +94,7 @@ const ContactSection = () => {
       setError(t("contactForm.errorGeneral"));
     } finally {
       setLoading(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -163,7 +189,17 @@ const ContactSection = () => {
                   maxLength={1000}
                 />
               </div>
-              <Button className="w-full" size="lg" type="submit" disabled={loading}>
+              <TurnstileWidget
+                action="demo_request"
+                onTokenChange={setTurnstileToken}
+                resetKey={turnstileResetKey}
+              />
+              <Button
+                className="w-full"
+                size="lg"
+                type="submit"
+                disabled={loading || !turnstileToken}
+              >
                 {loading ? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("contactForm.sending")}</>
                 ) : (
