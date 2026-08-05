@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
 
-export type Language = "en" | "tr";
+export type Language = "en" | "tr" | "fr";
 
 interface LanguageContextValue {
   lang: Language;
@@ -13,7 +13,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Language>(() => {
     const stored = localStorage.getItem("cynify_lang");
-    return stored === "en" ? "en" : "tr";
+    return stored === "en" || stored === "fr" ? stored : "tr";
   });
 
   const setLang = useCallback((l: Language) => {
@@ -23,7 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const t = useCallback((key: string): string => {
     const parts = key.split(".");
-    let val: unknown = translations[lang];
+    let val: unknown = translations[lang] ?? translations.en;
     for (const p of parts) {
       if (val && typeof val === "object") val = (val as Record<string, unknown>)[p];
       else return key;
