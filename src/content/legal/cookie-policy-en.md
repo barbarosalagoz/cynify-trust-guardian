@@ -110,7 +110,13 @@ Session cookies are generally deleted when the browser session ends. Security an
 
 You can delete or block cookies through your browser settings. Blocking strictly necessary cookies may prevent parts of the Website from working properly.
 
-For current instructions, consult the official support pages of your browser, including Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge or Opera.
+For current instructions, consult the official support pages below. Links open in a new tab:
+
+- [Clear, enable and manage cookies in Google Chrome](https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DDesktop&hl=en)
+- [Clear the cache and cookies in Apple Safari](https://support.apple.com/en-gb/guide/safari/sfri11471/mac)
+- [Clear cookies and site data in Mozilla Firefox](https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox)
+- [View, allow, block and delete cookies in Microsoft Edge](https://support.microsoft.com/en-us/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use)
+- [Manage cookie preferences in Opera](https://help.opera.com/en/latest/web-preferences/#cookies)
 
 ## 10. Your rights
 

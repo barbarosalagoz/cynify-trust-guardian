@@ -57,6 +57,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
           <a
             key={key}
             href={href}
+            target={/^https?:/i.test(href) ? "_blank" : undefined}
             rel="noopener noreferrer"
             className="rounded-sm font-medium text-foreground underline decoration-accent/60 underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >

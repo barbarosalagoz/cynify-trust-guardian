@@ -110,13 +110,13 @@ Oturum çerezleri, kural olarak tarayıcı oturumu sona erdiğinde silinir. Güv
 
 Çerezleri tarayıcı ayarlarınızdan silebilir veya engelleyebilirsiniz. Ancak kesinlikle gerekli çerezlerin engellenmesi, Web Sitesi’nin bazı özelliklerinin düzgün çalışmamasına neden olabilir.
 
-Güncel yönlendirmeler için kullandığınız tarayıcının resmi destek sayfasını ziyaret edebilirsiniz:
+Güncel yönlendirmeler için aşağıdaki resmî destek sayfalarını ziyaret edebilirsiniz. Bağlantılar yeni bir sekmede açılmalıdır:
 
-- Google Chrome
-- Apple Safari
-- Mozilla Firefox
-- Microsoft Edge
-- Opera
+- [Google Chrome’da çerezleri silme, etkinleştirme ve yönetme](https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DDesktop&hl=tr)
+- [Apple Safari’de önbelleği boşaltma ve çerezleri silme](https://support.apple.com/tr-tr/guide/safari/sfri11471/mac)
+- [Mozilla Firefox’ta çerezleri ve site verilerini temizleme](https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox)
+- [Microsoft Edge’de çerezleri görüntüleme, engelleme ve silme](https://support.microsoft.com/tr-tr/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use)
+- [Opera’da çerez tercihlerini yönetme](https://help.opera.com/en/latest/web-preferences/#cookies)
 
 ## 10. Haklarınız
 

@@ -110,7 +110,13 @@ Les cookies de session sont généralement supprimés à la fin de la session du
 
 Vous pouvez supprimer ou bloquer les cookies dans les paramètres de votre navigateur. Le blocage des cookies strictement nécessaires peut toutefois empêcher le bon fonctionnement de certaines parties du Site.
 
-Pour obtenir des instructions à jour, consultez les pages d’assistance officielles de Google Chrome, Apple Safari, Mozilla Firefox, Microsoft Edge ou Opera.
+Pour obtenir des instructions à jour, consultez les pages d’assistance officielles ci-dessous. Les liens s’ouvrent dans un nouvel onglet :
+
+- [Effacer, activer et gérer les cookies dans Google Chrome](https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DDesktop&hl=fr)
+- [Effacer le cache et les cookies dans Apple Safari](https://support.apple.com/fr-fr/guide/safari/sfri11471/mac)
+- [Effacer les cookies et les données de site dans Mozilla Firefox](https://support.mozilla.org/fr/kb/effacer-cookies-donnees-site-firefox)
+- [Afficher, autoriser, bloquer et supprimer les cookies dans Microsoft Edge](https://support.microsoft.com/fr-fr/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use)
+- [Gérer les préférences de cookies dans Opera](https://help.opera.com/en/latest/web-preferences/#cookies)
 
 ## 10. Vos droits
 
