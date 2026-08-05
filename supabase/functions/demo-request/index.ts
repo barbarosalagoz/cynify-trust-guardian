@@ -1,61 +1,23 @@
-// Public Demo & Contact form endpoint.
-//
-// Responsibilities:
-//   1. Server-side validate every field — never trust the client.
-//   2. Persist every valid submission to `public.lead_submissions`
-//      so leads are NEVER lost, even when email delivery fails.
-//   3. Best-effort spam protection (honeypot + minimum dwell time).
-//   4. Best-effort per-IP rate limiting (in-memory, per instance).
-//   5. Send notification email via Lovable Emails when an email
-//      domain is configured; otherwise mark notification as `pending`
-//      so an operator can pull leads from the database directly.
-//
-// Hard rules:
-//   - No secrets in the response body or logs.
-//   - No PII in console logs (only correlation id + form type).
-//   - No patient / medical data is accepted (rejected if detected).
+// Public demo/contact endpoint.
+// Public by design: verify_jwt=false is compensated by exact CORS,
+// Turnstile validation, bounded request bodies, durable rate limiting,
+// strict validation and a server-only Supabase service-role client.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
+import {
+  consumeRateLimit,
+  corsHeaders,
+  getClientIp,
+  isOriginAllowed,
+  json,
+  readJsonObject,
+  subjectHash,
+  verifyTurnstile,
+} from "../_shared/public-endpoint-security.ts";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "X-Content-Type-Options": "nosniff",
-};
-
-const json = (status: number, body: Record<string, unknown>) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" },
-  });
-
-// ─── Rate limiter (in-memory, best-effort) ──────────────────────────
-// 5 requests / 10 minutes per IP per instance. Edge runtime may spawn
-// multiple instances, so this is a soft cap — real protection requires
-// a CDN/WAF layer (Cloudflare Turnstile / rate-limit rules).
-const RATE_LIMIT = 5;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const ipHits = new Map<string, number[]>();
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now();
-  const hits = (ipHits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  if (hits.length >= RATE_LIMIT) {
-    ipHits.set(ip, hits);
-    return true;
-  }
-  hits.push(now);
-  ipHits.set(ip, hits);
-  return false;
-}
-
-// ─── Validation ─────────────────────────────────────────────────────
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+0-9 ()\-.]{6,32}$/;
 
-// Words that strongly suggest patient / medical data has been pasted
-// into a public form. We reject these to protect the customer and us.
 const PHI_BLOCKLIST = [
   /\bdiagnos(is|ed)\b/i,
   /\bICD[- ]?10\b/i,
@@ -73,7 +35,7 @@ interface NormalizedPayload {
   formType: FormType;
   fullName: string;
   workEmail: string;
-  company: string | null;
+  company: string;
   phone: string | null;
   role: string | null;
   organizationType: string | null;
@@ -87,10 +49,10 @@ interface NormalizedPayload {
   sourceUrl: string | null;
 }
 
-const trimOrNull = (v: unknown, max = 500): string | null => {
-  if (typeof v !== "string") return null;
-  const t = v.trim().slice(0, max);
-  return t.length ? t : null;
+const trimOrNull = (value: unknown, max = 500): string | null => {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim().slice(0, max);
+  return trimmed.length ? trimmed : null;
 };
 
 function validateAndNormalize(raw: Record<string, unknown>): {
@@ -98,19 +60,19 @@ function validateAndNormalize(raw: Record<string, unknown>): {
   error?: string;
   field?: string;
 } {
-  // Honeypot: form ships a hidden `website` field; bots fill it.
   if (typeof raw.website === "string" && raw.website.trim() !== "") {
     return { error: "Submission rejected.", field: "website" };
   }
 
-  // Minimum dwell time on page (anti-bot). Default 2s if missing.
   const dwell = Number(raw.dwellMs ?? 0);
   if (Number.isFinite(dwell) && dwell > 0 && dwell < 1500) {
     return { error: "Submission rejected.", field: "dwellMs" };
   }
 
   const formType: FormType =
-    raw.formType === "contact" || raw.subject || raw.serviceInterest ? "contact" : "demo";
+    raw.formType === "contact" || raw.subject || raw.serviceInterest
+      ? "contact"
+      : "demo";
 
   const fullName = trimOrNull(raw.fullName, 120);
   if (!fullName || fullName.length < 2) {
@@ -123,9 +85,11 @@ function validateAndNormalize(raw: Record<string, unknown>): {
   }
 
   const company = trimOrNull(raw.company ?? raw.organization, 200);
-  // Demo form requires company; contact form requires company too per current UI.
   if (!company) {
-    return { error: "Please enter your company or organization.", field: "company" };
+    return {
+      error: "Please enter your company or organization.",
+      field: "company",
+    };
   }
 
   const phone = trimOrNull(raw.phone, 32);
@@ -135,15 +99,26 @@ function validateAndNormalize(raw: Record<string, unknown>): {
 
   const message = trimOrNull(raw.message, 4000);
   const subject = trimOrNull(raw.subject, 200);
-
-  // Block obvious PHI / medical data in public forms.
   const combined = `${subject ?? ""}\n${message ?? ""}`;
-  if (PHI_BLOCKLIST.some((re) => re.test(combined))) {
+
+  if (PHI_BLOCKLIST.some((pattern) => pattern.test(combined))) {
     return {
       error:
         "Please do not include patient or medical details in this public form. We'll set up a secure channel after first contact.",
       field: "message",
     };
+  }
+
+  let sourceUrl = trimOrNull(raw.sourceUrl, 500);
+  if (sourceUrl) {
+    try {
+      const parsed = new URL(sourceUrl);
+      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+        sourceUrl = null;
+      }
+    } catch {
+      sourceUrl = null;
+    }
   }
 
   return {
@@ -162,108 +137,189 @@ function validateAndNormalize(raw: Record<string, unknown>): {
       message,
       consent: raw.consent === true,
       sourceLang: trimOrNull(raw.sourceLang, 8),
-      sourceUrl: trimOrNull(raw.sourceUrl, 500),
+      sourceUrl,
     },
   };
 }
 
-// ─── Notification email (best-effort) ───────────────────────────────
-async function tryNotify(
-  supabase: ReturnType<typeof createClient>,
+async function notifyViaResend(
   payload: NormalizedPayload,
   correlationId: string,
 ): Promise<{ status: "sent" | "failed" | "skipped"; error?: string }> {
-  const templateName = payload.formType === "demo"
-    ? "lead-demo-notification"
-    : "lead-contact-notification";
+  const apiKey = Deno.env.get("RESEND_API_KEY");
+  const from = Deno.env.get("LEAD_FROM_EMAIL");
+  const to = Deno.env.get("LEAD_NOTIFY_TO") ?? "info@cynify.io";
+
+  if (!apiKey || !from) {
+    return { status: "skipped", error: "email_infra_not_configured" };
+  }
+
+  const cc = (Deno.env.get("LEAD_NOTIFY_CC") ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const bcc = (Deno.env.get("LEAD_NOTIFY_BCC") ?? "")
+    .split(",")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  const text = [
+    `Form: ${payload.formType}`,
+    `Name: ${payload.fullName}`,
+    `Email: ${payload.workEmail}`,
+    `Company: ${payload.company}`,
+    `Phone: ${payload.phone ?? "-"}`,
+    `Role: ${payload.role ?? "-"}`,
+    `Organization type: ${payload.organizationType ?? "-"}`,
+    `User count: ${payload.userCount ?? "-"}`,
+    `Main interest: ${payload.mainInterest ?? "-"}`,
+    `Service interest: ${payload.serviceInterest ?? "-"}`,
+    `Subject: ${payload.subject ?? "-"}`,
+    `Message: ${payload.message ?? "-"}`,
+    `Language: ${payload.sourceLang ?? "-"}`,
+    `Source: ${payload.sourceUrl ?? "-"}`,
+    `Correlation ID: ${correlationId}`,
+  ].join("\n");
+
   try {
-    const { error } = await supabase.functions.invoke("send-transactional-email", {
-      body: {
-        templateName,
-        recipientEmail: "info@cynify.io",
-        cc: Deno.env.get("LEAD_NOTIFY_CC")?.split(",").map((s) => s.trim()).filter(Boolean),
-        bcc: Deno.env.get("LEAD_NOTIFY_BCC")?.split(",").map((s) => s.trim()).filter(Boolean),
-        idempotencyKey: `${templateName}-${correlationId}`,
-        templateData: {
-          fullName: payload.fullName,
-          workEmail: payload.workEmail,
-          company: payload.company,
-          phone: payload.phone,
-          role: payload.role,
-          organizationType: payload.organizationType,
-          userCount: payload.userCount,
-          mainInterest: payload.mainInterest,
-          serviceInterest: payload.serviceInterest,
-          subject: payload.subject,
-          message: payload.message,
-          sourceLang: payload.sourceLang,
-          sourceUrl: payload.sourceUrl,
-          submittedAt: new Date().toISOString(),
-          correlationId,
-        },
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": `lead-${correlationId}`,
       },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        cc: cc.length ? cc : undefined,
+        bcc: bcc.length ? bcc : undefined,
+        reply_to: payload.workEmail,
+        subject:
+          payload.formType === "demo"
+            ? "New Cynify demo request"
+            : "New Cynify contact request",
+        text,
+      }),
     });
-    if (error) {
-      const msg = String(error.message ?? error);
-      // Lovable Emails not yet provisioned for this project — leads
-      // are still persisted; operators can pull them from the DB.
-      if (msg.includes("Function not found") || msg.includes("404")) {
-        return { status: "skipped", error: "email_infra_not_configured" };
-      }
-      return { status: "failed", error: msg.slice(0, 500) };
+
+    if (!response.ok) {
+      return {
+        status: "failed",
+        error: `resend_http_${response.status}`,
+      };
     }
+
     return { status: "sent" };
-  } catch (e) {
-    return { status: "failed", error: String(e).slice(0, 500) };
+  } catch {
+    return { status: "failed", error: "resend_network_error" };
   }
 }
 
-// ─── Handler ────────────────────────────────────────────────────────
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
-  if (req.method !== "POST") return json(405, { error: "Method not allowed" });
-
-  const correlationId = crypto.randomUUID();
-  const ip =
-    req.headers.get("cf-connecting-ip") ??
-    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "unknown";
-  const userAgent = req.headers.get("user-agent")?.slice(0, 500) ?? null;
-
-  if (rateLimited(ip)) {
-    return json(429, {
-      error: "Too many submissions. Please try again in a few minutes.",
-      correlationId,
+  if (req.method === "OPTIONS") {
+    return new Response(null, {
+      status: isOriginAllowed(req) ? 204 : 403,
+      headers: corsHeaders(req),
     });
   }
+  if (!isOriginAllowed(req)) return json(req, 403, { error: "origin_not_allowed" });
+  if (req.method !== "POST") return json(req, 405, { error: "method_not_allowed" });
 
-  let raw: Record<string, unknown>;
-  try {
-    raw = await req.json();
-  } catch {
-    return json(400, { error: "Invalid JSON payload.", correlationId });
-  }
-
-  const result = validateAndNormalize(raw);
-  if (!result.payload) {
-    return json(400, { error: result.error, field: result.field, correlationId });
-  }
-  const payload = result.payload;
+  const correlationId = crypto.randomUUID();
+  const ip = getClientIp(req);
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   if (!supabaseUrl || !serviceKey) {
-    // Misconfiguration — never silently drop a lead. Tell the user to retry.
-    return json(503, {
-      error: "Lead capture is temporarily unavailable. Please email info@cynify.io.",
+    return json(req, 503, {
+      error: "lead_capture_unavailable",
       correlationId,
     });
   }
+
   const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { persistSession: false },
+    auth: { autoRefreshToken: false, persistSession: false },
   });
 
-  // 1. Persist the lead FIRST so it cannot be lost.
+  let raw: Record<string, unknown>;
+  try {
+    raw = await readJsonObject(req, 64 * 1024);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "invalid_json";
+    return json(req, code === "payload_too_large" ? 413 : 400, {
+      error: code,
+      correlationId,
+    });
+  }
+
+  try {
+    const turnstile = await verifyTurnstile(
+      raw.turnstileToken,
+      ip,
+      "demo_request",
+    );
+    if (!turnstile.ok) {
+      return json(req, 400, {
+        error: "bot_verification_failed",
+        correlationId,
+      });
+    }
+
+    const allowedByIp = await consumeRateLimit(
+      supabase,
+      "demo-request:ip",
+      ip,
+      5,
+      10 * 60,
+    );
+    if (!allowedByIp) {
+      return json(req, 429, {
+        error: "too_many_submissions",
+        correlationId,
+      });
+    }
+  } catch {
+    return json(req, 503, {
+      error: "abuse_protection_unavailable",
+      correlationId,
+    });
+  }
+
+  const result = validateAndNormalize(raw);
+  if (!result.payload) {
+    return json(req, 400, {
+      error: result.error,
+      field: result.field,
+      correlationId,
+    });
+  }
+  const payload = result.payload;
+
+  try {
+    const allowedByEmail = await consumeRateLimit(
+      supabase,
+      "demo-request:email",
+      payload.workEmail,
+      3,
+      60 * 60,
+    );
+    if (!allowedByEmail) {
+      return json(req, 429, {
+        error: "too_many_submissions",
+        correlationId,
+      });
+    }
+  } catch {
+    return json(req, 503, {
+      error: "abuse_protection_unavailable",
+      correlationId,
+    });
+  }
+
+  const ipHash = await subjectHash(ip);
+  const userAgent = req.headers.get("user-agent")?.slice(0, 500) ?? null;
+
   const { data: inserted, error: insertError } = await supabase
     .from("lead_submissions")
     .insert({
@@ -282,7 +338,8 @@ Deno.serve(async (req) => {
       consent: payload.consent,
       source_lang: payload.sourceLang,
       source_url: payload.sourceUrl,
-      ip_address: ip,
+      ip_hash: ipHash,
+      ip_address: null,
       user_agent: userAgent,
       notification_status: "pending",
       correlation_id: correlationId,
@@ -291,31 +348,30 @@ Deno.serve(async (req) => {
     .single();
 
   if (insertError || !inserted) {
-    console.error(`[${correlationId}] lead insert failed`, insertError?.message);
-    return json(500, {
-      error: "We couldn't record your submission. Please email info@cynify.io.",
+    console.error(`[${correlationId}] lead_insert_failed`, insertError?.code);
+    return json(req, 500, {
+      error: "submission_not_recorded",
       correlationId,
     });
   }
 
-  // 2. Best-effort notify (does not block success — lead is already stored).
-  const notify = await tryNotify(supabase, payload, correlationId);
+  const notification = await notifyViaResend(payload, correlationId);
   await supabase
     .from("lead_submissions")
     .update({
-      notification_status: notify.status,
-      notification_error: notify.error ?? null,
+      notification_status: notification.status,
+      notification_error: notification.error ?? null,
+      updated_at: new Date().toISOString(),
     })
     .eq("id", inserted.id);
 
-  // Minimal, PII-free server log for ops visibility.
   console.log(
-    `[${correlationId}] lead form=${payload.formType} notify=${notify.status}`,
+    `[${correlationId}] lead form=${payload.formType} notify=${notification.status}`,
   );
 
-  return json(200, {
+  return json(req, 200, {
     ok: true,
     correlationId,
-    notification: notify.status,
+    notification: notification.status,
   });
 });
