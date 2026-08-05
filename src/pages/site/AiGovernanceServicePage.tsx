@@ -6,6 +6,12 @@ import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
+// FAQ index -> related article slug (internal links to the blog).
+const FAQ_ARTICLES: Record<number, string> = {
+  0: "eu-ai-act-turkish-companies",
+  1: "kvkk-ai-every-prompt-data-processing",
+};
+
 const AiGovernanceServicePage = () => {
   const { c, lang } = useSiteCopy();
   useSeo(c.seo.ai.title, c.seo.ai.desc, lang);
