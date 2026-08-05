@@ -29,3 +29,25 @@ export function useSeo(title: string, description: string, lang: string) {
     set('meta[name="twitter:description"]', "name", "twitter:description", description);
   }, [title, description, lang]);
 }
+/** Adds tr / en / fr (+ x-default) hreflang alternates for the current URL. */
+export function useHreflang() {
+  const { pathname } = typeof window === "undefined" ? { pathname: "/" } : window.location;
+  useEffect(() => {
+    const url = `${window.location.origin}${window.location.pathname}`;
+    const created: HTMLLinkElement[] = [];
+    for (const hl of ["tr", "en", "fr", "x-default"]) {
+      const el = document.createElement("link");
+      el.rel = "alternate";
+      el.hreflang = hl;
+      el.href = url;
+      document.head.appendChild(el);
+      created.push(el);
+    }
+    const canonical = document.createElement("link");
+    canonical.rel = "canonical";
+    canonical.href = url;
+    document.head.appendChild(canonical);
+    created.push(canonical);
+    return () => created.forEach((el) => el.remove());
+  }, [pathname]);
+}

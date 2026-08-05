@@ -19,22 +19,6 @@ const BlogArticlePage = () => {
   const version = article?.versions[articleLang];
   useSeo(version ? `${version.title} — Cynify` : c.seo.blog.title, version?.summary ?? c.seo.blog.desc, articleLang);
 
-  // hreflang alternates: one URL per article, content switches with language.
-  useEffect(() => {
-    if (!article) return;
-    const created: HTMLLinkElement[] = [];
-    const url = `${window.location.origin}/blog/${article.slug}`;
-    for (const l of [...LANGS, "x-default"]) {
-      const el = document.createElement("link");
-      el.rel = "alternate";
-      el.hreflang = l;
-      el.href = url;
-      document.head.appendChild(el);
-      created.push(el);
-    }
-    return () => created.forEach((el) => el.remove());
-  }, [article]);
-
   if (!article || !version) return <Navigate to="/blog" replace />;
 
   const pullIndex = version.blocks.findIndex((b) => b.type === "h2");
