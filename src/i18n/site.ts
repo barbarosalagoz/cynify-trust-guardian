@@ -1,4 +1,4 @@
-export type Lang = "tr" | "en";
+export type Lang = "tr" | "en" | "fr";
 
 export const siteCopy = {
   tr: {
@@ -423,6 +423,237 @@ export const siteCopy = {
       legal: "BlockForge Akademi Eğitim Ltd. Şti.",
       rights: "All rights reserved.",
       sample: "Sample report (PDF)",
+    },
+  },
+
+  fr: {
+    nav: {
+      home: "Accueil",
+      aiGovernance: "Gouvernance de l'IA",
+      compliance: "Conformité",
+      about: "À propos",
+      contact: "Contact",
+      blog: "Blog",
+      cta: "Demander un audit",
+    },
+    seo: {
+      home: {
+        title: "Cynify — Conseil en gouvernance et conformité de l'IA",
+        desc: "Vos équipes utilisent déjà l'IA. Cynify transforme les obligations du règlement européen sur l'IA et de la loi turque KVKK en un audit noté, un plan d'action clair et une formation certifiante.",
+      },
+      ai: {
+        title: "Audit des risques d'usage de l'IA — Cynify",
+        desc: "Un questionnaire de 45 points, un rapport PDF noté, un plan de 10 actions priorisées, un atelier dirigeants et une formation à la maîtrise de l'IA conforme à l'article 4.",
+      },
+      compliance: {
+        title: "Préparation NIS2 et SOC 2 — Cynify",
+        desc: "Diagnostic de préparation et accompagnement continu pour les éditeurs de logiciels qui vendent en Europe et aux États-Unis.",
+      },
+      about: {
+        title: "À propos — Cynify",
+        desc: "Un formateur devenu technologue : trois langues de travail, une expérience en infrastructure informatique et des outils construits chaque jour avec l'IA.",
+      },
+      blog: {
+        title: "Blog — Notes sur la gouvernance de l'IA et la conformité | Cynify",
+        desc: "Des analyses courtes et opérationnelles sur ce que le règlement européen sur l'IA, la KVKK et le RGPD impliquent concrètement pour les entreprises.",
+      },
+      contact: {
+        title: "Contact — Cynify",
+        desc: "Parlons gouvernance de l'IA, audits et formation. hello@cynify.io",
+      },
+    },
+    home: {
+      heroEyebrow: "Conseil en gouvernance et conformité de l'IA",
+      heroTitle: "Vos équipes utilisent déjà l'IA. Votre entreprise est-elle prête ?",
+      heroSub:
+        "L'article 4 du règlement européen sur l'IA rend la formation à la maîtrise de l'IA obligatoire. La loi turque KVKK s'applique à chaque requête contenant des données personnelles. Cynify transforme ces obligations en un audit noté, un plan d'action clair et une formation certifiante.",
+      ctaPrimary: "Demander un audit des risques IA — 1 500 €",
+      ctaSecondary: "Télécharger un rapport type",
+      problemsTitle: "Trois constats que nous faisons dans presque toutes les entreprises",
+      problems: [
+        {
+          title: "IA fantôme",
+          body: "Les collaborateurs collent des données clients dans des agents conversationnels via des comptes personnels. Personne ne l'a autorisé et rien n'est tracé.",
+        },
+        {
+          title: "Exposition juridique",
+          body: "Les obligations du règlement sur l'IA et de la KVKK sont déjà en vigueur. « Nous n'avons pas encore commencé » n'est pas une défense le jour où l'on vous interroge.",
+        },
+        {
+          title: "Aucune règle écrite",
+          body: "La plupart des entreprises n'ont aucune règle d'usage de l'IA formalisée, ni de responsable clairement désigné.",
+        },
+      ],
+      howTitle: "Comment cela se déroule",
+      howSub: "Quatre étapes, environ trois semaines.",
+      steps: [
+        { n: "01", title: "Questionnaire de 45 points", body: "Des questions fondées sur des preuves, réparties en six catégories. Environ 90 minutes pour vos équipes." },
+        { n: "02", title: "Rapport noté", body: "Un PDF avec un score de gouvernance, un niveau de risque et une analyse catégorie par catégorie." },
+        { n: "03", title: "Séance de conseil individuelle", body: "Nous relisons les constats avec votre direction et décidons ensemble des priorités." },
+        { n: "04", title: "Politique et formation", body: "Une politique d'usage écrite et une formation à la maîtrise de l'IA pour toutes les personnes concernées." },
+      ],
+      reportCaption: "Exemple de livrable d'audit : score de gouvernance et analyse par catégorie.",
+      reportAlt: "Exemple de rapport d'audit Cynify — score de gouvernance 23/100 avec graphique par catégorie",
+      founderEyebrow: "Qui réalise la mission",
+      founderTitle: "La personne qui mène l'audit assure aussi la formation.",
+      founderBody:
+        "Plus de 16 ans comme formateur professionnel, une expérience en infrastructure informatique et des outils que je construis chaque jour avec l'IA. Audits, ateliers et formations sont assurés en turc, en anglais et en français.",
+      founderLink: "Lire le parcours du fondateur",
+      webinarTitle: "Webinaire gratuit de 45 minutes : que tape votre équipe dans ChatGPT ?",
+      webinarSub: "Des cas réels, les obligations déjà applicables et trois mesures à mettre en place dès lundi.",
+    },
+    ai: {
+      heroEyebrow: "Service principal",
+      heroTitle: "Mesurez l'usage de l'IA, fixez les règles, apportez la preuve.",
+      heroSub:
+        "Un programme unique, de l'audit à la politique interne et à la formation. Chaque constat cite l'obligation qui le fonde : article 4 du règlement européen sur l'IA et articles 8, 9 et 12 de la KVKK.",
+      download: "Télécharger le rapport type (PDF)",
+      popular: "Le plus demandé",
+      pricingTitle: "Prestations et tarifs",
+      pricingSub: "Des prix fixes, sans ligne surprise.",
+      plans: [
+        {
+          name: "Audit des risques d'usage de l'IA",
+          price: "1 500 €",
+          period: "forfait unique",
+          features: [
+            "Questionnaire de 45 points réparti en 6 catégories",
+            "Rapport PDF noté avec score de gouvernance et niveau de risque",
+            "Plan de 10 actions priorisées référençant l'article 4 du règlement IA et les articles 8/9/12 de la KVKK",
+            "1 séance de conseil",
+          ],
+          cta: "Demander un audit",
+        },
+        {
+          name: "Atelier dirigeants",
+          price: "900 €",
+          period: "demi-journée",
+          features: [
+            "Les obligations du règlement IA et de la KVKK expliquées à la direction",
+            "Des décisions de sanction réelles, analysées pas à pas",
+            "Un cadre de décision : ce qui est autorisé, ce qui ne l'est pas",
+          ],
+          cta: "Réserver l'atelier",
+        },
+        {
+          name: "Programme de formation à la maîtrise de l'IA",
+          price: "Sur devis",
+          period: "adapté à votre organisation",
+          features: [
+            "Formation du personnel répondant à l'article 4 du règlement IA",
+            "Attestations de fin de formation",
+            "Animation en turc, en anglais ou en français",
+            "Suivi des complétions pour le reporting de direction",
+          ],
+          cta: "Nous contacter",
+        },
+      ],
+      faqTitle: "Questions fréquentes",
+      faqs: [
+        {
+          q: "Le règlement européen sur l'IA s'applique-t-il aux entreprises turques ?",
+          a: "Sa portée dépasse l'Union européenne dès lors que le résultat d'un système est utilisé sur son territoire. Si vous avez des clients, des utilisateurs ou une filiale dans l'UE, les obligations vous concernent. Les acheteurs européens posent d'ailleurs déjà ces questions dans leurs évaluations fournisseurs.",
+        },
+        {
+          q: "Que dit la KVKK au sujet des outils d'IA ?",
+          a: "La KVKK ne mentionne jamais l'« intelligence artificielle », mais dès qu'une donnée personnelle entre dans une requête, il y a traitement. Base légale (art. 5-6), transfert hors du pays (art. 9), sécurité des données (art. 12) et obligation d'information s'appliquent sans changement.",
+        },
+        { q: "Combien de temps dure l'audit ?", a: "Le questionnaire mobilise vos équipes environ 90 minutes. Nous livrons le rapport sous 5 jours ouvrés et tenons la séance de conseil la semaine suivante." },
+        { q: "Que devons-nous préparer ?", a: "La liste des outils utilisés, vos éventuels projets de politique interne, votre registre des traitements et une vision d'ensemble des accès. Si rien de tout cela n'existe, nous pouvons commencer quand même : les manques sont déjà des constats." },
+        { q: "Nos données sont-elles en sécurité ?", a: "Nous ne demandons ni données personnelles ni données clients pendant l'audit ; nous ne collectons que des informations de processus. Les documents partagés sont supprimés à la fin de la mission et un accord de confidentialité est signé systématiquement." },
+        { q: "Que se passe-t-il après l'audit ?", a: "Le plan d'action vous appartient. Nous pouvons prendre en charge la rédaction de la politique et la formation si vous le souhaitez. Au bout de 90 jours, nous refaisons la notation afin de documenter les progrès." },
+      ],
+      disclaimer:
+        "Cynify fournit un accompagnement opérationnel. Nous ne délivrons ni conseil juridique, ni certification officielle, ni garantie de conformité.",
+    },
+    compliance: {
+      eyebrow: "Également chez Cynify",
+      title: "Préparation NIS2 et SOC 2",
+      sub: "Pour les éditeurs de logiciels qui vendent en Europe et aux États-Unis, là où les questionnaires sécurité bloquent les affaires.",
+      body: "La gouvernance de l'IA reste notre service principal. En complément, nous aidons les équipes techniques à se préparer à NIS2 et SOC 2 lorsque les grands comptes commencent à poser leurs questions.",
+      plans: [
+        {
+          name: "Préparation NIS2 / SOC 2",
+          price: "1 500 €",
+          period: "forfait unique",
+          features: [
+            "Analyse d'écarts au regard des exigences NIS2 et SOC 2",
+            "Inventaire des preuves et liste des documents manquants",
+            "Feuille de route priorisée",
+          ],
+        },
+        {
+          name: "Accompagnement conformité",
+          price: "650 €",
+          period: "par mois",
+          features: [
+            "Point d'avancement mensuel",
+            "Revue des politiques et des preuves",
+            "Assistance sur les questionnaires sécurité clients",
+          ],
+        },
+      ],
+      cta: "Demander un échange sur votre préparation",
+      note: "Cynify n'est pas un cabinet d'audit. Un rapport SOC 2 officiel doit être émis par un auditeur indépendant et habilité.",
+    },
+    about: {
+      eyebrow: "À propos",
+      title: "Seize ans en salle de formation, autant en salle serveurs.",
+      paragraphs: [
+        "J'ai commencé par des études de traduction. La langue n'est pas pour moi un ornement : c'est la manière de savoir si une phrase crée une obligation ou non. C'est aussi pourquoi les rapports d'audit peuvent être rédigés en turc, en anglais ou en français.",
+        "Ont suivi plus de 16 ans comme formateur professionnel. J'y ai appris la différence entre maîtriser un sujet et savoir l'expliquer à la personne la moins motivée de la salle. C'est la raison pour laquelle nos formations à la maîtrise de l'IA ne se réduisent jamais à un diaporama.",
+        "En parallèle, j'ai travaillé en infrastructure informatique : réseaux, gestion des accès, sauvegardes, réponse aux incidents. Je sais donc pourquoi une règle élégante sur le papier s'effondre sur le terrain.",
+        "Je développe moi-même le moteur d'audit derrière Cynify. J'écris du code avec l'IA tous les jours : je peux donc décrire ce que ces outils font réellement — et ce qu'une simple requête fait sortir de votre entreprise — par expérience et non par supposition.",
+      ],
+      valuesTitle: "Notre façon de travailler",
+      values: [
+        { title: "Langage clair", body: "Le rapport est rédigé pour qu'un dirigeant non juriste le comprenne en une seule lecture." },
+        { title: "Adossé aux preuves", body: "Chaque constat renvoie à une question, chaque action à un article de texte." },
+        { title: "Sans promesses excessives", body: "Nous écrivons noir sur blanc ce que nous ne pouvons pas résoudre. Nous ne vendons pas de certificats." },
+      ],
+      cta: "Planifier un échange",
+    },
+    contact: {
+      title: "Contact",
+      sub: "Écrivez-nous au sujet d'un audit, d'un atelier ou d'une formation. Nous répondons généralement sous un jour ouvré.",
+      email: "hello@cynify.io",
+      linkedin: "LinkedIn",
+      fields: { name: "Nom et prénom", email: "E-mail", company: "Entreprise", message: "Votre message" },
+      submit: "Envoyer le message",
+      sending: "Envoi en cours…",
+      success: "Merci, votre message nous est bien parvenu.",
+      error: "L'envoi a échoué. Merci de réessayer ou d'écrire à hello@cynify.io.",
+    },
+    form: {
+      name: "Nom et prénom",
+      email: "E-mail professionnel",
+      company: "Entreprise",
+      submit: "Je m'inscris",
+      sending: "Envoi en cours…",
+      success: "Votre inscription est enregistrée. Nous vous enverrons les détails par e-mail.",
+      error: "L'envoi a échoué. Merci de réessayer.",
+      consent: "En envoyant ce formulaire, j'accepte que Cynify me recontacte au sujet de cette demande.",
+    },
+    blog: {
+      eyebrow: "Blog",
+      title: "Notes sur la gouvernance de l'IA",
+      sub: "Des textes courts sur ce que le règlement européen sur l'IA, la KVKK et le RGPD signifient en pratique.",
+      minRead: "min de lecture",
+      author: "Cynify",
+      back: "Tous les articles",
+      langLabel: "Langue de l'article",
+      ctaTitle: "Où en est votre entreprise ?",
+      ctaBody: "L'audit des risques d'usage de l'IA évalue votre inventaire, vos politiques et vos formations sur 45 points.",
+      ctaButton: "Découvrir l'audit",
+      disclaimer: "Ce contenu est fourni à titre d'information générale et ne constitue pas un conseil juridique.",
+    },
+    footer: {
+      tagline: "Conseil en gouvernance et conformité de l'IA pour les entreprises en Türkiye et dans l'Union européenne.",
+      services: "Prestations",
+      company: "Entreprise",
+      legal: "BlockForge Akademi Eğitim Ltd. Şti.",
+      rights: "Tous droits réservés.",
+      sample: "Rapport type (PDF)",
     },
   },
 } as const;
