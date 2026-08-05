@@ -14,7 +14,7 @@ const CookieConsentBanner = () => {
     <div
       role="region"
       aria-label={copy.banner.regionLabel}
-      className="fixed inset-x-0 bottom-0 z-[90] border-t border-border bg-background/98 backdrop-blur-md shadow-[0_-8px_30px_-20px_hsl(226_37%_14%/0.6)]"
+      className="fixed inset-x-0 bottom-0 z-[90] border-t border-border bg-background shadow-[0_-8px_30px_-12px_hsl(226_37%_14%/0.45)]"
     >
       <div className="container flex flex-col gap-4 py-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
