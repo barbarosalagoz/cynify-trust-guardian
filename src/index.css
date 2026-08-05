@@ -260,3 +260,20 @@
     border-left: 0; border-top: 0; border-bottom-right-radius: 8px;
   }
 }
+
+/* Print styles for legal documents */
+@media print {
+  header, footer, nav[aria-label="Main"], .legal-toc,
+  [role="region"][aria-label*="ookie"], [role="region"][aria-label*="erez"],
+  [role="region"][aria-label*="Avis"], [role="dialog"] {
+    display: none !important;
+  }
+  .legal-doc {
+    max-width: 100% !important;
+    padding: 0 !important;
+    color: #000;
+  }
+  .legal-doc a { text-decoration: underline; color: #000; }
+  .legal-doc table { page-break-inside: avoid; }
+  .legal-doc h1, .legal-doc h2, .legal-doc h3 { page-break-after: avoid; }
+}
