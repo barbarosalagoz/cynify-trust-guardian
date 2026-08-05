@@ -403,7 +403,15 @@ const AiGovernancePage = () => {
                     </li>
                   ))}
                 </ul>
-                <Button asChild variant={plan.featured ? "default" : "outline"} className="w-full">
+                <Button
+                  asChild
+                  variant={plan.featured ? "default" : "outline"}
+                  className={
+                    plan.featured
+                      ? "w-full"
+                      : "w-full bg-transparent border-primary/40 text-foreground hover:bg-primary/15 hover:text-foreground"
+                  }
+                >
                   <Link to={planCtaPath[i]}>{plan.cta}</Link>
                 </Button>
               </div>
