@@ -62,7 +62,8 @@ export const siteCopy = {
         { n: "03", title: "Birebir danışmanlık", body: "Bulguları yönetimle birlikte okuyoruz, öncelikleri birlikte belirliyoruz." },
         { n: "04", title: "Politika ve eğitim", body: "Yazılı kullanım politikası ve tüm personele okuryazarlık eğitimi." },
       ],
-      reportCaption: "Örnek rapordan bir sayfa: yönetişim puanı göstergesi ve kategori kırılımı.",
+      reportCaption: "Örnek denetim çıktısı: yönetişim skoru ve kategori analizi",
+      reportAlt: "Cynify denetim raporu örneği — yönetişim skoru 23/100 ve kategori grafiği",
       founderEyebrow: "Bu işi kim yapıyor",
       founderTitle: "Denetimi yapan kişi, eğitimi de veriyor.",
       founderBody:
@@ -262,7 +263,8 @@ export const siteCopy = {
         { n: "03", title: "1:1 advisory session", body: "We read the findings with your leadership and agree what gets fixed first." },
         { n: "04", title: "Policy and training rollout", body: "A written usage policy plus AI literacy training for everyone who uses the tools." },
       ],
-      reportCaption: "A page from the sample report: governance score gauge and category breakdown.",
+      reportCaption: "Sample audit output: governance score and category breakdown.",
+      reportAlt: "Cynify sample audit report — governance score 23/100 with category chart",
       founderEyebrow: "Who does the work",
       founderTitle: "The person who runs the audit also delivers the training.",
       founderBody:
