@@ -217,6 +217,6 @@
   }
 
   .section-padding {
-    @apply py-20 md:py-28;
+    @apply py-20 md:py-28 lg:py-32;
   }
 }
