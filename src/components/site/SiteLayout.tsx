@@ -61,9 +61,9 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   const links = [
-    { to: "/ai-governance", label: c.nav.aiGovernance },
-    { to: "/compliance", label: c.nav.compliance },
-    { to: "/blog", label: c.nav.blog },
+    { to: "/ai-governance", label: c.nav.product },
+    { to: "/compliance", label: c.nav.frameworks },
+    { to: "/blog", label: c.nav.resources },
     { to: "/about", label: c.nav.about },
     { to: "/contact", label: c.nav.contact },
   ];
@@ -95,18 +95,29 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <img src={markNavy.url} alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-8 text-[15px]">
+          <nav aria-label="Main" className="hidden md:flex items-center gap-7 text-[15px]">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass}>
                 {l.label}
               </NavLink>
             ))}
+            <a href="/ai-governance#pricing" className="rounded-sm px-1 py-1.5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              {c.nav.pricing}
+            </a>
           </nav>
 
-          <div className="hidden md:flex items-center gap-3.5">
+          <div className="hidden md:flex items-center gap-3">
             <LangToggle />
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-9 rounded-full px-3 text-[14px] font-medium focus-visible:ring-2 focus-visible:ring-ring"
+              asChild
+            >
+              <Link to="/login">{c.nav.signIn}</Link>
+            </Button>
             <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
-              <Link to="/ai-governance#pricing">{c.nav.cta}</Link>
+              <Link to="/signup">{c.nav.createWorkspace}</Link>
             </Button>
           </div>
 
@@ -141,10 +152,24 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                   </Link>
                 </li>
               ))}
-              <li className="py-4">
-                <Button className="btn-cyan h-11 w-full rounded-full" asChild>
-                  <Link to="/ai-governance#pricing" onClick={() => setOpen(false)}>
-                    {c.nav.cta}
+              <li className="border-b border-border/60">
+                <a
+                  href="/ai-governance#pricing"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-sm py-3.5 text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {c.nav.pricing}
+                </a>
+              </li>
+              <li className="flex flex-col gap-3 py-4">
+                <Button variant="outline" className="h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
+                  <Link to="/login" onClick={() => setOpen(false)}>
+                    {c.nav.signIn}
+                  </Link>
+                </Button>
+                <Button className="btn-cyan h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
+                  <Link to="/signup" onClick={() => setOpen(false)}>
+                    {c.nav.createWorkspace}
                   </Link>
                 </Button>
               </li>
