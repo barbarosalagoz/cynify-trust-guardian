@@ -1758,6 +1758,16 @@ export type Database = {
         }[]
       }
       storage_path_org_id: { Args: { p_name: string }; Returns: string }
+      submit_assessment_for_current_user: {
+        Args: { p_assessment_id: string; p_expected_lock_version?: number }
+        Returns: {
+          answered_count: number
+          assessment_id: string
+          assessment_status: Database["public"]["Enums"]["assessment_status"]
+          submitted_at: string
+          total_question_count: number
+        }[]
+      }
     }
     Enums: {
       action_status:
