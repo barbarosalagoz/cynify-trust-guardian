@@ -1,232 +1,144 @@
-import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Eye, EyeOff, Shield, ArrowRight, ArrowLeft, Crown, Settings, CheckCircle2 } from "lucide-react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { CheckCircle2, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynify from "@/assets/logo-cynify.svg";
 
-const businessTypeKeys = [
-  "healthTourism", "dental", "hair", "aesthetic", "hospital", "coordinator", "other",
-];
-
-const planDetails = {
-  standard: {
-    icon: Settings,
-    colorClass: "text-primary",
-    bgClass: "bg-primary/10 border-primary/20",
-    badgeClass: "bg-primary/10 text-primary",
+const copy = {
+  en: {
+    sideHeadline: "Build evidence-backed AI governance from one workspace",
+    sideDescription:
+      "Inventory AI systems, run governance assessments, collect evidence, manage findings and prepare defensible reports mapped to the EU AI Act, KVKK and GDPR.",
+    bullets: [
+      "AI systems inventory and ownership",
+      "Governance assessments and control mapping",
+      "Evidence, findings and remediation",
+      "Versioned reports and audit trail",
+    ],
+    title: "Create your Cynify Workspace",
+    message:
+      "Workspace self-registration is being prepared. During early access, new workspaces are created by invitation.",
+    cta: "Request Workspace Access",
+    haveAccount: "Already have an account?",
+    signIn: "Sign in",
+    backHome: "← Back to homepage",
   },
-  premium: {
-    icon: Crown,
-    colorClass: "text-accent",
-    bgClass: "bg-accent/5 border-accent/20",
-    badgeClass: "bg-accent/10 text-accent",
+  tr: {
+    sideHeadline: "Kanıta dayalı AI yönetişimini tek çalışma alanından kurun",
+    sideDescription:
+      "AI sistemlerinizi envanterleyin, yönetişim değerlendirmeleri yürütün, kanıt toplayın, bulguları yönetin ve AB AI Yasası, KVKK ve GDPR ile eşleştirilmiş savunulabilir raporlar hazırlayın.",
+    bullets: [
+      "AI sistem envanteri ve sahiplik",
+      "Yönetişim değerlendirmeleri ve kontrol eşleştirme",
+      "Kanıt, bulgular ve düzeltici aksiyonlar",
+      "Sürümlenmiş raporlar ve denetim izi",
+    ],
+    title: "Cynify Çalışma Alanınızı Oluşturun",
+    message:
+      "Çalışma alanı için self-servis kayıt hazırlanıyor. Erken erişim döneminde yeni çalışma alanları davet ile oluşturulmaktadır.",
+    cta: "Çalışma Alanı Erişimi Talep Edin",
+    haveAccount: "Zaten hesabınız var mı?",
+    signIn: "Giriş yapın",
+    backHome: "← Ana sayfaya dön",
   },
-};
+  fr: {
+    sideHeadline: "Construisez une gouvernance de l'IA fondée sur des preuves, depuis un seul espace de travail",
+    sideDescription:
+      "Inventoriez vos systèmes d'IA, réalisez des évaluations de gouvernance, collectez des preuves, gérez les constats et préparez des rapports défendables alignés sur le règlement européen sur l'IA, la KVKK et le RGPD.",
+    bullets: [
+      "Inventaire des systèmes d'IA et responsabilités",
+      "Évaluations de gouvernance et cartographie des contrôles",
+      "Preuves, constats et remédiation",
+      "Rapports versionnés et piste d'audit",
+    ],
+    title: "Créez votre espace de travail Cynify",
+    message:
+      "L'inscription autonome à un espace de travail est en préparation. Pendant l'accès anticipé, les nouveaux espaces de travail sont créés sur invitation.",
+    cta: "Demander l'accès à un espace de travail",
+    haveAccount: "Vous avez déjà un compte ?",
+    signIn: "Se connecter",
+    backHome: "← Retour à l'accueil",
+  },
+} as const;
 
 const SignUpPage = () => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [step, setStep] = useState(1);
-  const [loading, setLoading] = useState(false);
-  const navigate = useNavigate();
-  const { t } = useLanguage();
-  const [searchParams] = useSearchParams();
-  const plan = (searchParams.get("plan") as "standard" | "premium") || "standard";
-  const pd = planDetails[plan] || planDetails.standard;
-  const PlanIcon = pd.icon;
-
-  const handleCreateOrg = async () => {
-    setLoading(true);
-    // TODO: integrate with backend auth
-    await new Promise(r => setTimeout(r, 600));
-    navigate("/onboarding");
-    setLoading(false);
-  };
+  const { lang } = useLanguage();
+  const c = copy[lang] ?? copy.en;
 
   return (
     <div className="min-h-screen flex bg-background">
-      {/* Left panel */}
-      <div className="hidden lg:flex lg:w-[45%] bg-hero-gradient relative overflow-hidden items-center justify-center p-12">
-        <div className="absolute inset-0 opacity-10">
+      <div className="hidden lg:flex lg:w-1/2 bg-hero-gradient relative overflow-hidden items-center justify-center p-16">
+        <div className="absolute inset-0 opacity-10" aria-hidden="true">
           <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-accent blur-3xl" />
-          <div className="absolute bottom-20 right-10 w-56 h-56 rounded-full bg-primary blur-3xl" />
+          <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-primary blur-3xl" />
         </div>
-        <div className="relative text-center max-w-md">
-          <img src={logoCynify} alt="Cynify" className="h-16 w-auto mx-auto mb-8 object-contain" />
-          <h2 className="font-display text-2xl font-bold text-primary-foreground mb-4">
-            {t("signup.sideHeadline")}
-          </h2>
-          <p className="text-primary-foreground/65 text-sm leading-relaxed">
-            {t("signup.sideDescription")}
-          </p>
-          <div className="mt-8 space-y-3 text-left">
-            {(["b1", "b2", "b3", "b4"] as const).map((key) => (
-              <div key={key} className="flex items-center gap-2 text-primary-foreground/70 text-sm">
-                <Shield className="h-4 w-4 text-accent shrink-0" />
-                <span>{t(`signup.sideBullets.${key}`)}</span>
-              </div>
+
+        <div className="relative max-w-md">
+          <img src={logoCynify} alt="Cynify" className="h-[72px] w-auto mb-10 object-contain" />
+          <h1 className="font-display text-3xl font-bold text-primary-foreground leading-tight mb-4">
+            {c.sideHeadline}
+          </h1>
+          <p className="text-primary-foreground/70 leading-relaxed">{c.sideDescription}</p>
+          <ul className="mt-10 space-y-3">
+            {c.bullets.map((b) => (
+              <li key={b} className="flex items-start gap-3 text-sm text-primary-foreground/80">
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-primary-foreground/60" aria-hidden="true" />
+                <span>{b}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </div>
 
-      {/* Right panel */}
-      <div className="flex-1 flex items-center justify-center p-8 overflow-auto">
-        <div className="w-full max-w-md">
-          <div className="mb-6 lg:hidden">
-            <img src={logoCynify} alt="Cynify" className="h-10 w-auto object-contain" />
+      <main className="flex-1 flex items-center justify-center p-8">
+        <div className="w-full max-w-sm">
+          <div className="mb-10 lg:hidden">
+            <img src={logoCynify} alt="Cynify" className="h-[52px] w-auto object-contain" />
           </div>
 
-          {/* Selected plan banner */}
-          <div className={`rounded-xl border p-4 mb-6 ${pd.bgClass}`}>
-            <div className="flex items-center gap-3">
-              <div className={`h-9 w-9 rounded-lg flex items-center justify-center ${pd.badgeClass}`}>
-                <PlanIcon className={`h-4 w-4 ${pd.colorClass}`} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-foreground">
-                  {t(`pricing.${plan}.title`)}
-                </p>
-                <p className="text-xs text-muted-foreground">
-                  {plan === "standard"
-                    ? "€6,500 " + t("pricing.standard.once") + " + €150" + t("pricing.standard.perMonth")
-                    : "€8,000 " + t("pricing.premium.once") + " + €250" + t("pricing.premium.perMonth")}
-                </p>
-              </div>
-              <Link to="/pricing" className="text-xs text-primary hover:underline shrink-0">
-                {t("signup.changePlan")}
-              </Link>
-            </div>
+          <div className="h-11 w-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
+            <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
           </div>
 
-          {/* Step indicator */}
-          <div className="flex items-center gap-2 mb-6">
-            <div className={`h-1.5 flex-1 rounded-full ${step >= 1 ? "bg-primary" : "bg-muted"}`} />
-            <div className={`h-1.5 flex-1 rounded-full ${step >= 2 ? "bg-primary" : "bg-muted"}`} />
-          </div>
+          <h2 className="font-display text-2xl font-bold text-foreground mb-2">{c.title}</h2>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-8">{c.message}</p>
 
-          {step === 1 ? (
-            <>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-1">{t("signup.step1Title")}</h2>
-              <p className="text-sm text-muted-foreground mb-6">{t("signup.step1Desc")}</p>
+          <Button asChild className="w-full" size="lg">
+            <Link to="/contact" className="focus-visible:outline-none">
+              {c.cta}
+            </Link>
+          </Button>
 
-              <div className="space-y-4">
-                <div>
-                  <Label>{t("signup.companyName")}</Label>
-                  <Input placeholder={t("signup.companyPlaceholder")} className="mt-1.5" />
-                </div>
-                <div>
-                  <Label>{t("signup.businessType")}</Label>
-                  <Select>
-                    <SelectTrigger className="mt-1.5">
-                      <SelectValue placeholder={t("signup.businessTypePlaceholder")} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {businessTypeKeys.map((key) => (
-                        <SelectItem key={key} value={key}>{t(`signup.businessTypes.${key}`)}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div>
-                  <Label>{t("signup.country")}</Label>
-                  <Input placeholder={t("signup.countryPlaceholder")} className="mt-1.5" />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label>{t("signup.website")}</Label>
-                    <Input placeholder={t("signup.websitePlaceholder")} className="mt-1.5" />
-                  </div>
-                  <div>
-                    <Label>{t("signup.locations")}</Label>
-                    <Input type="number" placeholder="1" className="mt-1.5" />
-                  </div>
-                </div>
-                <Button className="w-full" size="lg" onClick={() => setStep(2)}>
-                  {t("signup.continue")} <ArrowRight className="h-4 w-4 ml-1" />
-                </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              <h2 className="font-display text-2xl font-bold text-foreground mb-1">{t("signup.step2Title")}</h2>
-              <p className="text-sm text-muted-foreground mb-6">{t("signup.step2DescClean")}</p>
-
-              <div className="space-y-4">
-                <div>
-                  <Label>{t("signup.fullName")}</Label>
-                  <Input placeholder={t("signup.fullNamePlaceholder")} className="mt-1.5" />
-                </div>
-                <div>
-                  <Label>{t("signup.workEmail")}</Label>
-                  <Input type="email" placeholder={t("signup.workEmailPlaceholder")} className="mt-1.5" />
-                </div>
-                <div>
-                  <Label>{t("signup.phone")}</Label>
-                  <Input type="tel" placeholder="+49 ..." className="mt-1.5" />
-                </div>
-                <div>
-                  <Label>{t("signup.passwordLabel")}</Label>
-                  <div className="relative mt-1.5">
-                    <Input type={showPassword ? "text" : "password"} placeholder={t("signup.passwordPlaceholder")} />
-                    <button
-                      type="button"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                      onClick={() => setShowPassword(!showPassword)}
-                    >
-                      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                    </button>
-                  </div>
-                  <p className="text-[10px] text-muted-foreground mt-1">{t("signup.passwordHint")}</p>
-                </div>
-
-                {/* Billing reminder for standard plan */}
-                {plan === "standard" && (
-                  <div className="rounded-lg bg-muted/50 border border-border/40 p-3">
-                    <div className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {t("signup.trialReminder")}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {plan === "premium" && (
-                  <div className="rounded-lg bg-accent/5 border border-accent/20 p-3">
-                    <div className="flex items-start gap-2">
-                      <Crown className="h-4 w-4 text-accent mt-0.5 shrink-0" />
-                      <p className="text-xs text-accent leading-relaxed font-medium">
-                        {t("signup.premiumReminder")}
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex gap-3">
-                  <Button variant="outline" className="flex-1" onClick={() => setStep(1)}>
-                    <ArrowLeft className="h-4 w-4 mr-1" /> {t("signup.back")}
-                  </Button>
-                  <Button className="flex-1" size="lg" onClick={handleCreateOrg} disabled={loading}>
-                    {loading ? t("signup.creating") : t("signup.createOrganization")}
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
-
-          <p className="text-xs text-muted-foreground text-center mt-6">
-            {t("signup.alreadyHaveAccount")}{" "}
-            <Link to="/login" className="text-primary hover:underline font-medium">{t("signup.signInLink")}</Link>
+          <p className="text-xs text-center mt-6 text-muted-foreground">
+            {c.haveAccount}{" "}
+            <Link
+              to="/login"
+              className="text-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {c.signIn}
+            </Link>
           </p>
-          <p className="text-[10px] text-muted-foreground text-center mt-3">
-            {t("signup.termsNotice")}
+          <p className="text-xs text-center mt-2">
+            <Link
+              to="/"
+              className="text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {c.backHome}
+            </Link>
           </p>
+
+          <div className="mt-10 lg:hidden">
+            <ul className="space-y-2">
+              {c.bullets.map((b) => (
+                <li key={b} className="flex items-start gap-2 text-xs text-muted-foreground">
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 };
