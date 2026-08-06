@@ -1741,6 +1741,22 @@ export type Database = {
       }
       is_org_member: { Args: { p_organization_id: string }; Returns: boolean }
       is_superadmin: { Args: { _user_id: string }; Returns: boolean }
+      save_assessment_response_for_current_user: {
+        Args: {
+          p_assessment_id: string
+          p_expected_version?: number
+          p_not_applicable_reason?: string
+          p_notes?: string
+          p_response: Database["public"]["Enums"]["response_value"]
+          p_response_id: string
+        }
+        Returns: {
+          current_assessment_status: Database["public"]["Enums"]["assessment_status"]
+          response_id: string
+          response_updated_at: string
+          response_version: number
+        }[]
+      }
       storage_path_org_id: { Args: { p_name: string }; Returns: string }
     }
     Enums: {
