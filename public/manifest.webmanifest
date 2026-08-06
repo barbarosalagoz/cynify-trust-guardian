@@ -1,7 +1,7 @@
 {
-  "name": "Cynify — Patient Data Trust Platform",
+  "name": "Cynify AI Governance Workspace",
   "short_name": "Cynify",
-  "description": "Secure patient data, build trust, stay audit-ready.",
+  "description": "Inventory AI systems, assess governance controls, manage evidence and remediation, and produce defensible reports.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

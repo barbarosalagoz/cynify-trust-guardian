@@ -41,22 +41,54 @@ const AiGovernanceServicePage = () => {
         </div>
       </section>
 
+      <section className="section-padding">
+        <div className="container">
+          <h2 className="text-balance font-display text-[1.75rem] font-semibold leading-tight text-foreground md:text-4xl">{c.ai.modulesTitle}</h2>
+          <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{c.ai.modulesSub}</p>
+          <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {c.ai.modules.map((m) => (
+              <article key={m.title} className="card-surface flex h-full flex-col p-6">
+                <h3 className="font-display text-base font-semibold text-foreground">{m.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-[1.7] text-muted-foreground">{m.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="surface-muted section-padding scroll-mt-20">
         <div className="container">
           <h2 className="text-balance font-display text-[1.75rem] font-semibold leading-tight text-foreground md:text-4xl">{c.ai.pricingTitle}</h2>
           <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{c.ai.pricingSub}</p>
 
-          <div className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-12 card-surface border-accent/60 p-7 ring-1 ring-accent/20 md:p-8">
+            <p className="eyebrow text-accent">{c.ai.workspaceEyebrow}</p>
+            <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{c.ai.workspaceTitle}</h3>
+            <p className="mt-2.5 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.ai.workspaceSub}</p>
+            <p className="mt-6 font-display text-[1.6rem] font-semibold leading-none text-foreground">{c.ai.workspacePrice}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{c.ai.workspacePriceNote}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Button className="btn-cyan h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
+                <Link to="/contact">{c.ai.workspaceCta}</Link>
+              </Button>
+              <Button variant="outline" className="h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
+                <Link to="/signup">{c.nav.createWorkspace}</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="mt-16 border-t border-border pt-12">
+            <p className="eyebrow text-muted-foreground">{c.ai.servicesEyebrow}</p>
+            <h3 className="mt-3 font-display text-xl font-semibold text-foreground md:text-2xl">{c.ai.servicesTitle}</h3>
+            <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-muted-foreground">{c.ai.servicesSub}</p>
+          </div>
+
+          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {c.ai.plans.map((p, i) => (
               <article
                 key={p.name}
-                className={`card-surface relative flex h-full flex-col p-7 md:p-8 ${i === 0 ? "border-accent/60 ring-1 ring-accent/20" : ""}`}
+                className="card-surface relative flex h-full flex-col p-7 md:p-8"
               >
-                {i === 0 && (
-                  <span className="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-cynify-navy">
-                    {c.ai.popular}
-                  </span>
-                )}
                 <h3 className="font-display text-lg font-semibold text-foreground">{p.name}</h3>
                 <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                   <span className="font-display text-[2rem] font-semibold leading-none text-foreground">{p.price}</span>
