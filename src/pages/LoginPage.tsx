@@ -85,7 +85,7 @@ const LoginPage = () => {
           <form className="space-y-4" onSubmit={handleSubmit}>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.email")}</label>
-              <Input type="email" placeholder="you@clinic.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <Input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
               <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.password")}</label>
@@ -105,7 +105,7 @@ const LoginPage = () => {
             {t("login.orgCredentials")}
           </p>
           <p className="text-xs text-center mt-4">
-            {t("login.newToCynify")} <Link to="/pricing" className="text-primary hover:underline font-medium">{t("login.signUp")}</Link>
+            {t("login.newToCynify")} <Link to="/signup" className="text-primary hover:underline font-medium">{t("login.signUp")}</Link>
           </p>
           <p className="text-xs text-center mt-2">
             <Link to="/" className="text-muted-foreground hover:underline">{t("login.backToHomepage")}</Link>

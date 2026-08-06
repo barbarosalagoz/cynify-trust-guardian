@@ -19,30 +19,38 @@ const CompliancePage = () => {
       </section>
 
       <section className="section-padding">
-        <div className="container grid max-w-4xl items-stretch gap-6 md:grid-cols-2">
-          {c.compliance.plans.map((p) => (
-            <article key={p.name} className="card-surface flex h-full flex-col p-7 md:p-8">
-              <h2 className="font-display text-lg font-semibold text-foreground">{p.name}</h2>
-              <p className="mt-4 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="font-display text-[2rem] font-semibold leading-none text-foreground">{p.price}</span>
-                <span className="text-sm text-muted-foreground">{p.period}</span>
-              </p>
-              <ul className="mt-7 space-y-3 border-t border-border pt-6">
-                {p.features.map((f) => (
-                  <li key={f} className="flex gap-2.5 text-[15px] leading-[1.65] text-muted-foreground">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+        <div className="container max-w-4xl">
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{c.compliance.frameworksTitle}</h2>
+          <div className="mt-8 grid items-stretch gap-6 md:grid-cols-2">
+            {c.compliance.frameworks.map((f) => (
+              <article key={f.name} className="card-surface flex h-full flex-col p-7 md:p-8">
+                <h3 className="flex gap-2.5 font-display text-lg font-semibold text-foreground">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                  <span>{f.name}</span>
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.7] text-muted-foreground">{f.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="container mt-16 max-w-4xl border-t border-border pt-12">
+          <h2 className="font-display text-xl font-semibold text-foreground md:text-2xl">{c.compliance.adjacentTitle}</h2>
+          <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.compliance.adjacentBody}</p>
+          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+            {c.compliance.adjacent.map((a) => (
+              <div key={a.name}>
+                <dt className="font-display text-base font-semibold text-foreground">{a.name}</dt>
+                <dd className="mt-1.5 text-sm leading-[1.7] text-muted-foreground">{a.body}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         <div className="container mt-16 max-w-2xl">
           <h2 className="font-display text-2xl font-semibold text-foreground">{c.compliance.cta}</h2>
           <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card md:p-8">
-            <LeadForm interest="NIS2 / SOC 2 readiness" withMessage submitLabel={c.compliance.cta} />
+            <LeadForm interest="Framework mapping" withMessage submitLabel={c.compliance.cta} />
           </div>
           <p className="mt-6 text-xs leading-relaxed text-muted-foreground">{c.compliance.note}</p>
         </div>
