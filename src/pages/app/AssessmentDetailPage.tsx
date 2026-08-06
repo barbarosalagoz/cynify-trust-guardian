@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  AlertTriangle,
   ArrowLeft,
   CheckCircle2,
   ChevronLeft,
@@ -8,12 +9,21 @@ import {
   ClipboardCheck,
   Loader2,
   Save,
+  Send,
   ShieldCheck,
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import {
@@ -49,6 +59,7 @@ interface AssessmentDetailData {
 const copy = {
   tr: {
     back: "Değerlendirmelere dön",
+    cancel: "Vazgeç",
     live: "Canlı kurum verisi",
     progress: "Genel ilerleme",
     answered: "yanıtlandı",
@@ -80,6 +91,17 @@ const copy = {
       "Bu değerlendirme artık düzenlenebilir durumda değil. Yanıtlar salt okunur gösteriliyor.",
     required: "Zorunlu",
     optional: "İsteğe bağlı",
+    submit: "Değerlendirmeyi gönder",
+    submitTitle: "Değerlendirmeyi göndermek üzeresiniz",
+    submitDescription:
+      "Gönderim sırasında tüm zorunlu sorular kontrol edilir. Başarılı gönderimden sonra yanıtlar kilitlenir ve değerlendirme salt okunur olur.",
+    submitConfirm: "Gönder ve kilitle",
+    submitting: "Gönderiliyor...",
+    submittedSuccess:
+      "Değerlendirme başarıyla gönderildi ve salt okunur duruma geçti.",
+    submissionError: "Değerlendirme gönderilemedi.",
+    remainingRequired:
+      "Gönderim için tüm zorunlu sorular yanıtlanmalıdır.",
     status: {
       draft: "Taslak",
       in_progress: "Devam ediyor",
@@ -99,6 +121,7 @@ const copy = {
   },
   en: {
     back: "Back to assessments",
+    cancel: "Cancel",
     live: "Live organization data",
     progress: "Overall progress",
     answered: "answered",
@@ -131,6 +154,17 @@ const copy = {
       "This assessment is no longer editable. Responses are shown as read-only.",
     required: "Required",
     optional: "Optional",
+    submit: "Submit assessment",
+    submitTitle: "You are about to submit this assessment",
+    submitDescription:
+      "All required questions are validated during submission. After a successful submission, responses are locked and become read-only.",
+    submitConfirm: "Submit and lock",
+    submitting: "Submitting...",
+    submittedSuccess:
+      "The assessment was submitted successfully and is now read-only.",
+    submissionError: "The assessment could not be submitted.",
+    remainingRequired:
+      "All required questions must be answered before submission.",
     status: {
       draft: "Draft",
       in_progress: "In progress",
@@ -150,6 +184,7 @@ const copy = {
   },
   fr: {
     back: "Retour aux évaluations",
+    cancel: "Annuler",
     live: "Données réelles de l’organisation",
     progress: "Progression globale",
     answered: "répondues",
@@ -182,6 +217,17 @@ const copy = {
       "Cette évaluation n’est plus modifiable. Les réponses sont affichées en lecture seule.",
     required: "Obligatoire",
     optional: "Facultative",
+    submit: "Soumettre l’évaluation",
+    submitTitle: "Vous êtes sur le point de soumettre cette évaluation",
+    submitDescription:
+      "Toutes les questions obligatoires sont vérifiées. Après l’envoi, les réponses sont verrouillées et passent en lecture seule.",
+    submitConfirm: "Soumettre et verrouiller",
+    submitting: "Envoi...",
+    submittedSuccess:
+      "L’évaluation a été soumise et est maintenant en lecture seule.",
+    submissionError: "Impossible de soumettre l’évaluation.",
+    remainingRequired:
+      "Toutes les questions obligatoires doivent être renseignées avant l’envoi.",
     status: {
       draft: "Brouillon",
       in_progress: "En cours",
@@ -514,6 +560,9 @@ export default function AssessmentDetailPage() {
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
     null,
   );
+  const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
+  const [submissionMessage, setSubmissionMessage] = useState("");
+  const [submissionError, setSubmissionError] = useState("");
 
   const detailQuery = useQuery({
     queryKey: [
@@ -579,6 +628,81 @@ export default function AssessmentDetailPage() {
   });
 
   const data = detailQuery.data;
+
+  const submitMutation = useMutation({
+    mutationFn: async () => {
+      const assessment = detailQuery.data?.assessment;
+
+      if (!assessment) {
+        throw new Error(c.notFound);
+      }
+
+      const result = await supabase.rpc(
+        "submit_assessment_for_current_user",
+        {
+          p_assessment_id: assessment.id,
+          p_expected_lock_version: assessment.lock_version,
+        },
+      );
+
+      if (result.error) throw result.error;
+      return result.data;
+    },
+    onSuccess: async () => {
+      setSubmitDialogOpen(false);
+      setSubmissionError("");
+      setSubmissionMessage(c.submittedSuccess);
+
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: [
+            "assessment-detail",
+            workspace?.organizationId,
+            assessmentId,
+          ],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: ["assessments", workspace?.organizationId],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [
+            "governance-dashboard",
+            workspace?.organizationId,
+          ],
+        }),
+      ]);
+    },
+    onError: (error) => {
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : typeof error === "object" &&
+              error !== null &&
+              "message" in error &&
+              typeof (error as { message?: unknown }).message === "string"
+            ? (error as { message: string }).message
+            : c.submissionError;
+
+      const remainingMatch = message.match(/Remaining:\s*(\d+)/i);
+      const remainingCount = remainingMatch?.[1];
+
+      setSubmitDialogOpen(false);
+      setSubmissionMessage("");
+      setSubmissionError(
+        message.includes("Complete all required questions")
+          ? `${c.remainingRequired}${
+              remainingCount
+                ? lang === "tr"
+                  ? ` Kalan: ${remainingCount}.`
+                  : lang === "fr"
+                    ? ` Restantes : ${remainingCount}.`
+                    : ` Remaining: ${remainingCount}.`
+                : ""
+            }`
+          : message,
+      );
+    },
+  });
 
   useEffect(() => {
     if (!data?.categories.length) return;
@@ -708,6 +832,20 @@ export default function AssessmentDetailPage() {
         </Link>
       </Button>
 
+      {submissionMessage ? (
+        <div className="flex items-start gap-3 rounded-xl border border-[hsl(var(--cynify-success))]/20 bg-[hsl(var(--cynify-success))]/10 p-4 text-sm text-[hsl(var(--cynify-success))]">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>{submissionMessage}</p>
+        </div>
+      ) : null}
+
+      {submissionError ? (
+        <div className="flex items-start gap-3 rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+          <p>{submissionError}</p>
+        </div>
+      ) : null}
+
       <header className="card-elevated p-5">
         <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
           <div className="min-w-0">
@@ -734,17 +872,34 @@ export default function AssessmentDetailPage() {
             </h1>
           </div>
 
-          <div className="min-w-[240px] rounded-xl bg-muted/30 p-4">
-            <div className="mb-2 flex items-center justify-between gap-4 text-xs">
-              <span className="font-medium text-foreground">
-                {c.progress}
-              </span>
-              <span className="text-muted-foreground">
-                {answeredCount}/{totalCount} {c.answered} ·{" "}
-                {overallProgress}%
-              </span>
+          <div className="min-w-[260px] space-y-3">
+            <div className="rounded-xl bg-muted/30 p-4">
+              <div className="mb-2 flex items-center justify-between gap-4 text-xs">
+                <span className="font-medium text-foreground">
+                  {c.progress}
+                </span>
+                <span className="text-muted-foreground">
+                  {answeredCount}/{totalCount} {c.answered} ·{" "}
+                  {overallProgress}%
+                </span>
+              </div>
+              <Progress value={overallProgress} className="h-2" />
             </div>
-            <Progress value={overallProgress} className="h-2" />
+
+            {isEditable(data.assessment.status) ? (
+              <Button
+                type="button"
+                className="w-full"
+                onClick={() => {
+                  setSubmissionMessage("");
+                  setSubmissionError("");
+                  setSubmitDialogOpen(true);
+                }}
+              >
+                <Send className="mr-2 h-4 w-4" />
+                {c.submit}
+              </Button>
+            ) : null}
           </div>
         </div>
 
@@ -755,6 +910,62 @@ export default function AssessmentDetailPage() {
           </div>
         ) : null}
       </header>
+
+      <Dialog
+        open={submitDialogOpen}
+        onOpenChange={(open) => {
+          if (!submitMutation.isPending) {
+            setSubmitDialogOpen(open);
+          }
+        }}
+      >
+        <DialogContent className="sm:max-w-lg">
+          <DialogHeader>
+            <DialogTitle>{c.submitTitle}</DialogTitle>
+            <DialogDescription>{c.submitDescription}</DialogDescription>
+          </DialogHeader>
+
+          <div className="rounded-xl border bg-muted/25 p-4">
+            <div className="flex items-center justify-between gap-4 text-sm">
+              <span className="font-medium text-foreground">
+                {c.progress}
+              </span>
+              <span className="text-muted-foreground">
+                {answeredCount}/{totalCount} · {overallProgress}%
+              </span>
+            </div>
+            <Progress value={overallProgress} className="mt-3 h-2" />
+          </div>
+
+          <DialogFooter>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={submitMutation.isPending}
+              onClick={() => setSubmitDialogOpen(false)}
+            >
+              {c.cancel ?? "Vazgeç"}
+            </Button>
+            <Button
+              type="button"
+              disabled={submitMutation.isPending}
+              onClick={() => submitMutation.mutate()}
+            >
+              {submitMutation.isPending ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  {c.submitting}
+                </>
+              ) : (
+                <>
+                  <Send className="mr-2 h-4 w-4" />
+                  {c.submitConfirm}
+                </>
+              )}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
         <aside className="h-fit space-y-3 lg:sticky lg:top-24">
