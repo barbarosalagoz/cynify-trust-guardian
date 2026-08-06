@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 /* ----------------------------- Static content ----------------------------- */
 
@@ -156,6 +157,8 @@ const DemoPage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
   const [mountedAt] = useState<number>(() => Date.now());
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const update = (k: keyof DemoForm, v: string) =>
     setForm((f) => ({ ...f, [k]: v }));
@@ -177,6 +180,17 @@ const DemoPage = () => {
       toast({ title: "Check your details", description: err, variant: "destructive" });
       return;
     }
+    if (!turnstileToken) {
+      toast({
+        title: "Security check",
+        description: getTurnstileMessage(),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const tokenForRequest = turnstileToken;
+    setTurnstileToken(null);
     setSubmitting(true);
     try {
       const message = [
@@ -204,6 +218,7 @@ const DemoPage = () => {
           dwellMs: Date.now() - mountedAt,
           sourceLang: typeof navigator !== "undefined" ? navigator.language?.slice(0, 5) : null,
           sourceUrl: typeof window !== "undefined" ? window.location.href : null,
+          turnstileToken: tokenForRequest,
         },
       });
       if (error) {
@@ -232,6 +247,7 @@ const DemoPage = () => {
       });
     } finally {
       setSubmitting(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -501,7 +517,18 @@ const DemoPage = () => {
               </div>
             </div>
 
-            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+            <TurnstileWidget
+              action="demo_request"
+              onTokenChange={setTurnstileToken}
+              resetKey={turnstileResetKey}
+            />
+
+            <Button
+              type="submit"
+              className="w-full"
+              size="lg"
+              disabled={submitting || !turnstileToken}
+            >
               {submitting ? "Sending…" : "Request Guided Demo"} <ArrowRight className="ml-1 h-4 w-4" />
             </Button>
             <p className="text-xs text-muted-foreground text-center">

@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/select";
 import { Mail, Phone, MapPin, Loader2, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 const ContactPage = () => {
   const { t } = useLanguage();
@@ -37,6 +38,8 @@ const ContactPage = () => {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
 
   const handleChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -63,6 +66,13 @@ const ContactPage = () => {
       return;
     }
 
+    if (!turnstileToken) {
+      setError(getTurnstileMessage());
+      return;
+    }
+
+    const tokenForRequest = turnstileToken;
+    setTurnstileToken(null);
     setLoading(true);
     try {
       const { error: fnError } = await supabase.functions.invoke("demo-request", {
@@ -79,6 +89,7 @@ const ContactPage = () => {
           dwellMs: Date.now() - mountedAt,
           sourceLang: typeof navigator !== "undefined" ? navigator.language?.slice(0, 5) : null,
           sourceUrl: typeof window !== "undefined" ? window.location.href : null,
+          turnstileToken: tokenForRequest,
         },
       });
 
@@ -98,6 +109,7 @@ const ContactPage = () => {
       setError(t("contact.errorGeneral"));
     } finally {
       setLoading(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -282,7 +294,18 @@ const ContactPage = () => {
                     </Label>
                   </div>
 
-                  <Button className="w-full" size="lg" type="submit" disabled={loading}>
+                  <TurnstileWidget
+                    action="demo_request"
+                    onTokenChange={setTurnstileToken}
+                    resetKey={turnstileResetKey}
+                  />
+
+                  <Button
+                    className="w-full"
+                    size="lg"
+                    type="submit"
+                    disabled={loading || !turnstileToken}
+                  >
                     {loading ? (
                       <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> {t("contact.sending")}</>
                     ) : (

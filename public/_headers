@@ -1,5 +1,6 @@
 # Security headers for static hosting (Netlify / Lovable / Cloudflare Pages syntax).
-# If deploying behind nginx/Cloudfront, replicate these at the edge instead.
+# If deploying behind nginx/CloudFront, replicate these at the edge instead.
+
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -8,9 +9,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  # CSP is intentionally conservative. Tighten further before storing patient data.
-  # Adjust connect-src to include the real API origin (e.g. https://api.cynify.io).
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com; frame-src https://www.googletagmanager.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html

@@ -6,6 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
 import markWhite from "@/assets/cynify_mark_white.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
+import TurnstileWidget from "@/components/security/TurnstileWidget";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Mode = "company" | "individual" | null;
@@ -59,6 +60,7 @@ const copy = {
     notice: "Bu asistan genel bilgi verir; hukuki danışmanlık değildir. Lütfen kişisel veri paylaşmayın.",
     limit: "Bu oturumdaki mesaj sınırına ulaştınız. Devamı için hello@cynify.io adresine yazabilirsiniz.",
     error: "Şu anda yanıt veremiyorum. Lütfen tekrar deneyin veya hello@cynify.io adresine yazın.",
+    verification: "Lütfen güvenlik doğrulamasının tamamlanmasını bekleyin.",
   },
   en: {
     open: "Open the Cynify Assistant",
@@ -72,6 +74,7 @@ const copy = {
     notice: "This assistant gives general information, not legal advice. Please do not share personal data.",
     limit: "You have reached the message limit for this session. Write to hello@cynify.io to continue.",
     error: "I can't answer right now. Please try again or write to hello@cynify.io.",
+    verification: "Please wait for the security verification to complete.",
   },
   fr: {
     open: "Ouvrir l'assistant Cynify",
@@ -87,6 +90,7 @@ const copy = {
     limit:
       "Vous avez atteint la limite de messages pour cette session. Écrivez à hello@cynify.io pour poursuivre l'échange.",
     error: "Je ne peux pas répondre pour le moment. Merci de réessayer ou d'écrire à hello@cynify.io.",
+    verification: "Veuillez attendre la fin de la vérification de sécurité.",
   },
 } as const;
 
@@ -100,6 +104,9 @@ const ChatAssistant = () => {
   const [loading, setLoading] = useState(false);
   const [degraded, setDegraded] = useState(false);
   const [tooLong, setTooLong] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+  const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  const [verificationError, setVerificationError] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -129,6 +136,14 @@ const ChatAssistant = () => {
       return;
     }
     setTooLong(false);
+
+    if (!degraded && !turnstileToken) {
+      setVerificationError(t.verification);
+      return;
+    }
+
+    setVerificationError("");
+    const tokenForRequest = turnstileToken;
     const next: Msg[] = [...messages, { role: "user", content: clean }];
     setMessages(next);
     setInput("");
@@ -140,8 +155,14 @@ const ChatAssistant = () => {
 
     setLoading(true);
     try {
+      setTurnstileToken(null);
       const { data, error } = await supabase.functions.invoke("site-chat", {
-        body: { messages: next, mode, lang },
+        body: {
+          messages: next,
+          mode,
+          lang,
+          turnstileToken: tokenForRequest,
+        },
       });
       if (error || !data?.reply) throw new Error("failed");
       setMessages([...next, { role: "assistant", content: data.reply as string }]);
@@ -150,6 +171,7 @@ const ChatAssistant = () => {
       setMessages([...next, { role: "assistant", content: fallbackAnswer(clean, fallbackLang) }]);
     } finally {
       setLoading(false);
+      setTurnstileResetKey((value) => value + 1);
     }
   };
 
@@ -246,6 +268,24 @@ const ChatAssistant = () => {
           </div>
 
           <div className="border-t border-border px-3 pb-3 pt-2">
+            {mode && !degraded && (
+              <TurnstileWidget
+                action="site_chat"
+                onTokenChange={(token) => {
+                  setTurnstileToken(token);
+                  if (token) setVerificationError("");
+                }}
+                resetKey={turnstileResetKey}
+                compact
+                lang={lang}
+                className="mb-2 overflow-hidden"
+              />
+            )}
+            {verificationError && (
+              <p className="mb-2 text-xs text-destructive" role="alert">
+                {verificationError}
+              </p>
+            )}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -275,7 +315,7 @@ const ChatAssistant = () => {
               <button
                 type="submit"
                 aria-label={t.send}
-                disabled={!mode || limited || loading || !input.trim()}
+                disabled={!mode || limited || loading || !input.trim() || (!degraded && !turnstileToken)}
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-[hsl(var(--cynify-navy))] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
               >
                 <Send className="h-4 w-4" />
