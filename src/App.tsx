@@ -21,6 +21,7 @@ import ContactUsPage from "./pages/site/ContactUsPage";
 import HomePage from "./pages/site/HomePage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
 import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
+import AiSystemsPage from "./pages/app/AiSystemsPage";
 import DashboardPage from "./pages/app/DashboardPage";
 import GovernanceModulePage from "./pages/app/GovernanceModulePage";
 import LeadsPage from "./pages/app/LeadsPage";
@@ -108,10 +109,7 @@ function AppRoutes() {
 
       <Route path="/app" element={<ProtectedAppRoute />}>
         <Route index element={<DashboardPage />} />
-        <Route
-          path="ai-systems"
-          element={<GovernanceModulePage module="ai-systems" />}
-        />
+        <Route path="ai-systems" element={<AiSystemsPage />} />
         <Route
           path="assessments"
           element={<GovernanceModulePage module="assessments" />}
