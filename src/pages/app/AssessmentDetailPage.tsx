@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
+import QuestionEvidencePanel from "@/components/governance/QuestionEvidencePanel";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -527,6 +528,13 @@ function QuestionEditor({
         </div>
       ) : null}
 
+      <QuestionEvidencePanel
+        organizationId={assessment.organization_id}
+        assessmentId={assessment.id}
+        responseId={response.id}
+        editable={editable}
+        uiLang={uiLang}
+      />
       <div className="mt-5 grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
         <div className="space-y-2">
           <Label>{c.response}</Label>
