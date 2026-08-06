@@ -818,6 +818,90 @@ export type Database = {
           },
         ]
       }
+      evidence_scan_jobs: {
+        Row: {
+          attempts: number
+          available_at: string
+          completed_at: string | null
+          created_at: string
+          detected_mime_type: string | null
+          evidence_id: string
+          id: string
+          last_error_code: string | null
+          lease_expires_at: string | null
+          lease_token: string | null
+          malware_signature: string | null
+          max_attempts: number
+          organization_id: string
+          outcome: string | null
+          scanner_engine: string | null
+          scanner_version: string | null
+          sha256: string | null
+          status: string
+          updated_at: string
+          worker_id: string | null
+        }
+        Insert: {
+          attempts?: number
+          available_at?: string
+          completed_at?: string | null
+          created_at?: string
+          detected_mime_type?: string | null
+          evidence_id: string
+          id?: string
+          last_error_code?: string | null
+          lease_expires_at?: string | null
+          lease_token?: string | null
+          malware_signature?: string | null
+          max_attempts?: number
+          organization_id: string
+          outcome?: string | null
+          scanner_engine?: string | null
+          scanner_version?: string | null
+          sha256?: string | null
+          status?: string
+          updated_at?: string
+          worker_id?: string | null
+        }
+        Update: {
+          attempts?: number
+          available_at?: string
+          completed_at?: string | null
+          created_at?: string
+          detected_mime_type?: string | null
+          evidence_id?: string
+          id?: string
+          last_error_code?: string | null
+          lease_expires_at?: string | null
+          lease_token?: string | null
+          malware_signature?: string | null
+          max_attempts?: number
+          organization_id?: string
+          outcome?: string | null
+          scanner_engine?: string | null
+          scanner_version?: string | null
+          sha256?: string | null
+          status?: string
+          updated_at?: string
+          worker_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_scan_jobs_evidence_id_fkey"
+            columns: ["evidence_id"]
+            isOneToOne: true
+            referencedRelation: "evidence_files"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "evidence_scan_jobs_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       findings: {
         Row: {
           ai_system_id: string | null
@@ -1707,6 +1791,24 @@ export type Database = {
         Args: { p_evidence_id: string }
         Returns: boolean
       }
+      claim_next_evidence_scan_job: {
+        Args: { p_lease_seconds?: number; p_worker_id: string }
+        Returns: Json
+      }
+      complete_evidence_scan_job: {
+        Args: {
+          p_detected_mime_type?: string
+          p_error_code?: string
+          p_job_id: string
+          p_lease_token: string
+          p_malware_signature?: string
+          p_outcome: string
+          p_scanner_engine?: string
+          p_scanner_version?: string
+          p_sha256?: string
+        }
+        Returns: Json
+      }
       consume_edge_rate_limit: {
         Args: {
           p_limit: number
@@ -1753,6 +1855,10 @@ export type Database = {
         }
         Returns: string
       }
+      enqueue_evidence_scan_for_current_user: {
+        Args: { p_evidence_id: string }
+        Returns: Json
+      }
       has_org_role: {
         Args: {
           p_organization_id: string
@@ -1769,6 +1875,14 @@ export type Database = {
       }
       is_org_member: { Args: { p_organization_id: string }; Returns: boolean }
       is_superadmin: { Args: { _user_id: string }; Returns: boolean }
+      renew_evidence_scan_job_lease: {
+        Args: {
+          p_job_id: string
+          p_lease_seconds?: number
+          p_lease_token: string
+        }
+        Returns: string
+      }
       save_assessment_response_for_current_user: {
         Args: {
           p_assessment_id: string
