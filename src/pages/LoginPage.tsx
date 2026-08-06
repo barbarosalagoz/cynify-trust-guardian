@@ -5,7 +5,7 @@ import { Eye, EyeOff, Shield, Lock, ScrollText } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
-import logoCynify from "@/assets/logo-cynify.svg";
+import logoCynify from "@/assets/logo-cynify-ai.png";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);

@@ -64,6 +64,11 @@ function GuestSignUpRoute() {
   return isAuthenticated ? <Navigate to="/app" replace /> : <SignUpPage />;
 }
 
+function AuthenticatedOnboardingRoute() {
+  const { isAuthenticated, loading } = useAuth();
+  if (loading) return null;
+  return isAuthenticated ? <OnboardingPage /> : <Navigate to="/login" replace />;
+}
 function AppRoutes() {
   return (
     <Routes>
@@ -76,7 +81,7 @@ function AppRoutes() {
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
-      <Route path="/onboarding" element={<OnboardingPage />} />
+      <Route path="/onboarding" element={<AuthenticatedOnboardingRoute />} />
 
       {/* Legal pages */}
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
