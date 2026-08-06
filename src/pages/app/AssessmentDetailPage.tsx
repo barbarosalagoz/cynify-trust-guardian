@@ -1,0 +1,916 @@
+import { useEffect, useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  ClipboardCheck,
+  Loader2,
+  Save,
+  ShieldCheck,
+} from "lucide-react";
+import { Link, useParams } from "react-router-dom";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Progress } from "@/components/ui/progress";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { useLanguage, type Language } from "@/contexts/LanguageContext";
+import { useCurrentWorkspace } from "@/hooks/useCurrentWorkspace";
+import { supabase } from "@/integrations/supabase/client";
+import type { Database } from "@/integrations/supabase/types";
+
+type Assessment = Database["public"]["Tables"]["assessments"]["Row"];
+type AssessmentCategory =
+  Database["public"]["Tables"]["assessment_categories"]["Row"];
+type AssessmentQuestion =
+  Database["public"]["Tables"]["assessment_questions"]["Row"];
+type AssessmentResponse =
+  Database["public"]["Tables"]["assessment_responses"]["Row"];
+type ResponseValue = Database["public"]["Enums"]["response_value"];
+type AssessmentStatus = Database["public"]["Enums"]["assessment_status"];
+
+interface AssessmentDetailData {
+  assessment: Assessment;
+  categories: AssessmentCategory[];
+  questions: AssessmentQuestion[];
+  responses: AssessmentResponse[];
+}
+
+const copy = {
+  tr: {
+    back: "Değerlendirmelere dön",
+    live: "Canlı kurum verisi",
+    progress: "Genel ilerleme",
+    answered: "yanıtlandı",
+    categories: "Kategoriler",
+    categoryProgress: "kategori ilerlemesi",
+    question: "Soru",
+    guidance: "Değerlendirme rehberi",
+    evidence: "Önerilen kanıt",
+    response: "Yanıt",
+    notes: "Notlar",
+    notesPlaceholder:
+      "Mevcut uygulamayı, eksikleri veya planlanan iyileştirmeyi açıklayın...",
+    naReason: "Uygulanamaz gerekçesi",
+    naPlaceholder:
+      "Bu kontrolün neden uygulanabilir olmadığını en az 10 karakterle açıklayın...",
+    naHelp: "Uygulanamaz yanıtı için en az 10 karakterlik gerekçe zorunludur.",
+    save: "Yanıtı kaydet",
+    saving: "Kaydediliyor...",
+    saved: "Kaydedildi",
+    noChanges: "Kaydedilmemiş değişiklik yok",
+    saveError: "Yanıt kaydedilemedi.",
+    conflict:
+      "Bu yanıt başka bir yerde değiştirilmiş olabilir. Sayfayı yenileyip yeniden deneyin.",
+    previous: "Önceki kategori",
+    next: "Sonraki kategori",
+    loadError: "Değerlendirme soruları yüklenemedi.",
+    notFound: "Değerlendirme bulunamadı.",
+    locked:
+      "Bu değerlendirme artık düzenlenebilir durumda değil. Yanıtlar salt okunur gösteriliyor.",
+    required: "Zorunlu",
+    optional: "İsteğe bağlı",
+    status: {
+      draft: "Taslak",
+      in_progress: "Devam ediyor",
+      submitted: "Gönderildi",
+      under_review: "İncelemede",
+      approved: "Onaylandı",
+      closed: "Kapandı",
+      archived: "Arşivlendi",
+    },
+    responseLabels: {
+      implemented: "Uygulandı",
+      partial: "Kısmen uygulandı",
+      not_implemented: "Uygulanmadı",
+      not_assessed: "Değerlendirilmedi",
+      not_applicable: "Uygulanamaz",
+    },
+  },
+  en: {
+    back: "Back to assessments",
+    live: "Live organization data",
+    progress: "Overall progress",
+    answered: "answered",
+    categories: "Categories",
+    categoryProgress: "category progress",
+    question: "Question",
+    guidance: "Assessment guidance",
+    evidence: "Suggested evidence",
+    response: "Response",
+    notes: "Notes",
+    notesPlaceholder:
+      "Describe the current practice, gaps, or planned improvement...",
+    naReason: "Not-applicable justification",
+    naPlaceholder:
+      "Explain in at least 10 characters why this control is not applicable...",
+    naHelp:
+      "A justification of at least 10 characters is required for not-applicable responses.",
+    save: "Save response",
+    saving: "Saving...",
+    saved: "Saved",
+    noChanges: "No unsaved changes",
+    saveError: "The response could not be saved.",
+    conflict:
+      "This response may have changed elsewhere. Refresh the page and try again.",
+    previous: "Previous category",
+    next: "Next category",
+    loadError: "Assessment questions could not be loaded.",
+    notFound: "Assessment not found.",
+    locked:
+      "This assessment is no longer editable. Responses are shown as read-only.",
+    required: "Required",
+    optional: "Optional",
+    status: {
+      draft: "Draft",
+      in_progress: "In progress",
+      submitted: "Submitted",
+      under_review: "Under review",
+      approved: "Approved",
+      closed: "Closed",
+      archived: "Archived",
+    },
+    responseLabels: {
+      implemented: "Implemented",
+      partial: "Partially implemented",
+      not_implemented: "Not implemented",
+      not_assessed: "Not assessed",
+      not_applicable: "Not applicable",
+    },
+  },
+  fr: {
+    back: "Retour aux évaluations",
+    live: "Données réelles de l’organisation",
+    progress: "Progression globale",
+    answered: "répondues",
+    categories: "Catégories",
+    categoryProgress: "progression de la catégorie",
+    question: "Question",
+    guidance: "Guide d’évaluation",
+    evidence: "Preuve suggérée",
+    response: "Réponse",
+    notes: "Notes",
+    notesPlaceholder:
+      "Décrivez la pratique actuelle, les lacunes ou l’amélioration prévue...",
+    naReason: "Justification de non-applicabilité",
+    naPlaceholder:
+      "Expliquez en au moins 10 caractères pourquoi ce contrôle ne s’applique pas...",
+    naHelp:
+      "Une justification d’au moins 10 caractères est obligatoire pour une réponse non applicable.",
+    save: "Enregistrer la réponse",
+    saving: "Enregistrement...",
+    saved: "Enregistrée",
+    noChanges: "Aucune modification non enregistrée",
+    saveError: "Impossible d’enregistrer la réponse.",
+    conflict:
+      "Cette réponse a peut-être été modifiée ailleurs. Actualisez la page et réessayez.",
+    previous: "Catégorie précédente",
+    next: "Catégorie suivante",
+    loadError: "Impossible de charger les questions.",
+    notFound: "Évaluation introuvable.",
+    locked:
+      "Cette évaluation n’est plus modifiable. Les réponses sont affichées en lecture seule.",
+    required: "Obligatoire",
+    optional: "Facultative",
+    status: {
+      draft: "Brouillon",
+      in_progress: "En cours",
+      submitted: "Soumise",
+      under_review: "En revue",
+      approved: "Approuvée",
+      closed: "Clôturée",
+      archived: "Archivée",
+    },
+    responseLabels: {
+      implemented: "Mis en œuvre",
+      partial: "Partiellement mis en œuvre",
+      not_implemented: "Non mis en œuvre",
+      not_assessed: "Non évalué",
+      not_applicable: "Non applicable",
+    },
+  },
+} as const;
+
+const responseValues: ResponseValue[] = [
+  "implemented",
+  "partial",
+  "not_implemented",
+  "not_assessed",
+  "not_applicable",
+];
+
+function localizedText(
+  value: unknown,
+  locale: "tr" | "en" | "fr",
+): string {
+  if (typeof value === "string") return value;
+
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    const record = value as Record<string, unknown>;
+
+    for (const key of [locale, "tr", "en", "fr"]) {
+      const candidate = record[key];
+      if (typeof candidate === "string" && candidate.trim()) {
+        return candidate;
+      }
+    }
+  }
+
+  return "";
+}
+
+function isEditable(status: AssessmentStatus): boolean {
+  return status === "draft" || status === "in_progress";
+}
+
+function statusClass(status: AssessmentStatus): string {
+  if (status === "approved" || status === "closed") {
+    return "border-[hsl(var(--cynify-success))]/30 bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))]";
+  }
+
+  if (status === "submitted" || status === "under_review") {
+    return "border-[hsl(var(--cynify-warning))]/30 bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))]";
+  }
+
+  return "border-primary/25 bg-primary/5 text-primary";
+}
+
+function QuestionEditor({
+  assessment,
+  question,
+  response,
+  displayLocale,
+  uiLang,
+  questionNumber,
+  onSaved,
+}: {
+  assessment: Assessment;
+  question: AssessmentQuestion;
+  response: AssessmentResponse;
+  displayLocale: "tr" | "en" | "fr";
+  uiLang: Language;
+  questionNumber: number;
+  onSaved: () => Promise<void>;
+}) {
+  const c = copy[uiLang];
+  const editable = isEditable(assessment.status);
+
+  const [selectedResponse, setSelectedResponse] = useState<ResponseValue>(
+    response.response,
+  );
+  const [notes, setNotes] = useState(response.notes);
+  const [naReason, setNaReason] = useState(
+    response.not_applicable_reason ?? "",
+  );
+  const [savedMessage, setSavedMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    setSelectedResponse(response.response);
+    setNotes(response.notes);
+    setNaReason(response.not_applicable_reason ?? "");
+  }, [
+    response.id,
+    response.response,
+    response.notes,
+    response.not_applicable_reason,
+    response.version,
+  ]);
+
+  const cleanNaReason =
+    selectedResponse === "not_applicable" ? naReason.trim() : "";
+
+  const dirty =
+    selectedResponse !== response.response ||
+    notes !== response.notes ||
+    cleanNaReason !== (response.not_applicable_reason ?? "");
+
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      if (
+        selectedResponse === "not_applicable" &&
+        cleanNaReason.length < 10
+      ) {
+        throw new Error(c.naHelp);
+      }
+
+      const result = await supabase.rpc(
+        "save_assessment_response_for_current_user",
+        {
+          p_assessment_id: assessment.id,
+          p_response_id: response.id,
+          p_response: selectedResponse,
+          p_notes: notes,
+          p_not_applicable_reason:
+            selectedResponse === "not_applicable" ? cleanNaReason : null,
+          p_expected_version: response.version,
+        },
+      );
+
+      if (result.error) throw result.error;
+      return result.data;
+    },
+    onSuccess: async () => {
+      setErrorMessage("");
+      setSavedMessage(c.saved);
+      await onSaved();
+    },
+    onError: (error) => {
+      setSavedMessage("");
+      const message =
+        error instanceof Error && error.message
+          ? error.message
+          : c.saveError;
+
+      setErrorMessage(
+        message.toLowerCase().includes("changed elsewhere")
+          ? c.conflict
+          : message,
+      );
+    },
+  });
+
+  useEffect(() => {
+    if (!savedMessage) return;
+
+    const timer = window.setTimeout(() => {
+      setSavedMessage("");
+    }, 2500);
+
+    return () => window.clearTimeout(timer);
+  }, [savedMessage]);
+
+  return (
+    <article className="card-elevated p-5">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="mb-2 flex flex-wrap items-center gap-2">
+            <Badge variant="outline" className="text-[10px]">
+              {c.question} {questionNumber}
+            </Badge>
+            <Badge
+              variant="outline"
+              className={
+                question.required
+                  ? "border-primary/20 text-primary"
+                  : "text-muted-foreground"
+              }
+            >
+              {question.required ? c.required : c.optional}
+            </Badge>
+          </div>
+
+          <h3 className="text-sm font-semibold leading-relaxed text-foreground">
+            {localizedText(question.prompt, displayLocale)}
+          </h3>
+        </div>
+      </div>
+
+      {localizedText(question.guidance, displayLocale) ? (
+        <div className="mt-4 rounded-xl bg-muted/30 p-4">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-primary">
+            {c.guidance}
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {localizedText(question.guidance, displayLocale)}
+          </p>
+        </div>
+      ) : null}
+
+      {localizedText(question.evidence_guidance, displayLocale) ? (
+        <div className="mt-3 rounded-xl border border-dashed p-4">
+          <p className="mb-1 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+            {c.evidence}
+          </p>
+          <p className="text-xs leading-relaxed text-muted-foreground">
+            {localizedText(question.evidence_guidance, displayLocale)}
+          </p>
+        </div>
+      ) : null}
+
+      <div className="mt-5 grid gap-4 xl:grid-cols-[260px_minmax(0,1fr)]">
+        <div className="space-y-2">
+          <Label>{c.response}</Label>
+          <Select
+            value={selectedResponse}
+            disabled={!editable || saveMutation.isPending}
+            onValueChange={(value) => {
+              setSelectedResponse(value as ResponseValue);
+              setSavedMessage("");
+              setErrorMessage("");
+            }}
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {responseValues.map((value) => (
+                <SelectItem key={value} value={value}>
+                  {c.responseLabels[value]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="space-y-2">
+          <Label htmlFor={`notes-${response.id}`}>{c.notes}</Label>
+          <Textarea
+            id={`notes-${response.id}`}
+            value={notes}
+            maxLength={5000}
+            disabled={!editable || saveMutation.isPending}
+            placeholder={c.notesPlaceholder}
+            className="min-h-[96px]"
+            onChange={(event) => {
+              setNotes(event.target.value);
+              setSavedMessage("");
+              setErrorMessage("");
+            }}
+          />
+        </div>
+      </div>
+
+      {selectedResponse === "not_applicable" ? (
+        <div className="mt-4 space-y-2">
+          <Label htmlFor={`na-${response.id}`}>{c.naReason}</Label>
+          <Textarea
+            id={`na-${response.id}`}
+            value={naReason}
+            maxLength={1000}
+            disabled={!editable || saveMutation.isPending}
+            placeholder={c.naPlaceholder}
+            className="min-h-[82px]"
+            onChange={(event) => {
+              setNaReason(event.target.value);
+              setSavedMessage("");
+              setErrorMessage("");
+            }}
+          />
+          <p className="text-[11px] text-muted-foreground">{c.naHelp}</p>
+        </div>
+      ) : null}
+
+      <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-h-5 text-xs">
+          {errorMessage ? (
+            <span className="text-destructive">{errorMessage}</span>
+          ) : savedMessage ? (
+            <span className="inline-flex items-center gap-1 text-[hsl(var(--cynify-success))]">
+              <CheckCircle2 className="h-3.5 w-3.5" />
+              {savedMessage}
+            </span>
+          ) : !dirty ? (
+            <span className="text-muted-foreground">{c.noChanges}</span>
+          ) : null}
+        </div>
+
+        <Button
+          type="button"
+          size="sm"
+          disabled={
+            !editable ||
+            !dirty ||
+            saveMutation.isPending ||
+            (selectedResponse === "not_applicable" &&
+              cleanNaReason.length < 10)
+          }
+          onClick={() => saveMutation.mutate()}
+        >
+          {saveMutation.isPending ? (
+            <>
+              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              {c.saving}
+            </>
+          ) : (
+            <>
+              <Save className="mr-2 h-4 w-4" />
+              {c.save}
+            </>
+          )}
+        </Button>
+      </div>
+    </article>
+  );
+}
+
+export default function AssessmentDetailPage() {
+  const { assessmentId } = useParams<{ assessmentId: string }>();
+  const { lang } = useLanguage();
+  const { data: workspace } = useCurrentWorkspace();
+  const queryClient = useQueryClient();
+  const c = copy[lang];
+
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(
+    null,
+  );
+
+  const detailQuery = useQuery({
+    queryKey: [
+      "assessment-detail",
+      workspace?.organizationId,
+      assessmentId,
+    ],
+    enabled: Boolean(workspace?.organizationId && assessmentId),
+    staleTime: 0,
+    refetchOnMount: "always",
+    queryFn: async (): Promise<AssessmentDetailData> => {
+      if (!workspace || !assessmentId) {
+        throw new Error(c.notFound);
+      }
+
+      const assessmentResult = await supabase
+        .from("assessments")
+        .select("*")
+        .eq("id", assessmentId)
+        .eq("organization_id", workspace.organizationId)
+        .is("archived_at", null)
+        .maybeSingle();
+
+      if (assessmentResult.error) throw assessmentResult.error;
+      if (!assessmentResult.data) throw new Error(c.notFound);
+
+      const assessment = assessmentResult.data;
+
+      const [categoriesResult, questionsResult, responsesResult] =
+        await Promise.all([
+          supabase
+            .from("assessment_categories")
+            .select("*")
+            .eq("template_id", assessment.template_id)
+            .order("position", { ascending: true }),
+          supabase
+            .from("assessment_questions")
+            .select("*")
+            .eq("template_id", assessment.template_id)
+            .eq("active", true)
+            .order("position", { ascending: true }),
+          supabase
+            .from("assessment_responses")
+            .select("*")
+            .eq("organization_id", workspace.organizationId)
+            .eq("assessment_id", assessment.id),
+        ]);
+
+      const firstError =
+        categoriesResult.error ??
+        questionsResult.error ??
+        responsesResult.error;
+
+      if (firstError) throw firstError;
+
+      return {
+        assessment,
+        categories: categoriesResult.data ?? [],
+        questions: questionsResult.data ?? [],
+        responses: responsesResult.data ?? [],
+      };
+    },
+  });
+
+  const data = detailQuery.data;
+
+  useEffect(() => {
+    if (!data?.categories.length) return;
+
+    const stillExists = data.categories.some(
+      (category) => category.id === selectedCategoryId,
+    );
+
+    if (!stillExists) {
+      setSelectedCategoryId(data.categories[0].id);
+    }
+  }, [data?.categories, selectedCategoryId]);
+
+  const responseMap = useMemo(() => {
+    const map = new Map<string, AssessmentResponse>();
+
+    for (const response of data?.responses ?? []) {
+      map.set(response.question_id, response);
+    }
+
+    return map;
+  }, [data?.responses]);
+
+  const orderedQuestions = useMemo(() => {
+    if (!data) return [];
+
+    const categoryPosition = new Map(
+      data.categories.map((category) => [
+        category.id,
+        category.position,
+      ]),
+    );
+
+    return [...data.questions].sort((first, second) => {
+      const categoryDifference =
+        (categoryPosition.get(first.category_id) ?? 0) -
+        (categoryPosition.get(second.category_id) ?? 0);
+
+      if (categoryDifference !== 0) return categoryDifference;
+      return first.position - second.position;
+    });
+  }, [data]);
+
+  if (detailQuery.isLoading) {
+    return (
+      <div className="flex min-h-[480px] items-center justify-center">
+        <Loader2 className="h-7 w-7 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (detailQuery.error || !data) {
+    return (
+      <div className="space-y-4">
+        <Button asChild variant="ghost" className="px-0">
+          <Link to="/app/assessments">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            {c.back}
+          </Link>
+        </Button>
+
+        <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive">
+          {detailQuery.error instanceof Error
+            ? detailQuery.error.message
+            : c.loadError}
+        </div>
+      </div>
+    );
+  }
+
+  const answeredCount = data.responses.filter(
+    (response) => response.response !== "not_assessed",
+  ).length;
+  const totalCount = data.responses.length || data.questions.length;
+  const overallProgress =
+    totalCount === 0
+      ? 0
+      : Math.round((answeredCount / totalCount) * 100);
+
+  const selectedCategory =
+    data.categories.find(
+      (category) => category.id === selectedCategoryId,
+    ) ?? data.categories[0];
+
+  const selectedCategoryIndex = data.categories.findIndex(
+    (category) => category.id === selectedCategory?.id,
+  );
+
+  const selectedQuestions = orderedQuestions.filter(
+    (question) => question.category_id === selectedCategory?.id,
+  );
+
+  const displayLocale =
+    data.assessment.locale === "tr" ||
+    data.assessment.locale === "en" ||
+    data.assessment.locale === "fr"
+      ? data.assessment.locale
+      : lang;
+
+  const refreshAfterSave = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({
+        queryKey: [
+          "assessment-detail",
+          workspace?.organizationId,
+          assessmentId,
+        ],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: ["assessments", workspace?.organizationId],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: [
+          "governance-dashboard",
+          workspace?.organizationId,
+        ],
+      }),
+    ]);
+  };
+
+  return (
+    <div className="space-y-6">
+      <Button asChild variant="ghost" className="px-0">
+        <Link to="/app/assessments">
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          {c.back}
+        </Link>
+      </Button>
+
+      <header className="card-elevated p-5">
+        <div className="flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between">
+          <div className="min-w-0">
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <Badge
+                variant="outline"
+                className="border-primary/20 bg-primary/5 text-primary"
+              >
+                {c.live}
+              </Badge>
+              <Badge
+                variant="outline"
+                className={statusClass(data.assessment.status)}
+              >
+                {c.status[data.assessment.status]}
+              </Badge>
+              <Badge variant="outline">
+                {displayLocale.toUpperCase()}
+              </Badge>
+            </div>
+
+            <h1 className="font-display text-2xl font-bold text-foreground">
+              {data.assessment.name}
+            </h1>
+          </div>
+
+          <div className="min-w-[240px] rounded-xl bg-muted/30 p-4">
+            <div className="mb-2 flex items-center justify-between gap-4 text-xs">
+              <span className="font-medium text-foreground">
+                {c.progress}
+              </span>
+              <span className="text-muted-foreground">
+                {answeredCount}/{totalCount} {c.answered} ·{" "}
+                {overallProgress}%
+              </span>
+            </div>
+            <Progress value={overallProgress} className="h-2" />
+          </div>
+        </div>
+
+        {!isEditable(data.assessment.status) ? (
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-[hsl(var(--cynify-warning))]/20 bg-[hsl(var(--cynify-warning))]/10 p-4 text-xs text-[hsl(var(--cynify-warning))]">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+            {c.locked}
+          </div>
+        ) : null}
+      </header>
+
+      <div className="grid gap-5 lg:grid-cols-[280px_minmax(0,1fr)]">
+        <aside className="h-fit space-y-3 lg:sticky lg:top-24">
+          <div className="card-elevated p-4">
+            <div className="mb-3 flex items-center gap-2">
+              <ClipboardCheck className="h-4 w-4 text-primary" />
+              <h2 className="text-sm font-semibold text-foreground">
+                {c.categories}
+              </h2>
+            </div>
+
+            <div className="space-y-2">
+              {data.categories.map((category) => {
+                const categoryQuestions = orderedQuestions.filter(
+                  (question) => question.category_id === category.id,
+                );
+                const categoryAnswered = categoryQuestions.filter(
+                  (question) =>
+                    responseMap.get(question.id)?.response !==
+                    "not_assessed",
+                ).length;
+                const categoryProgress =
+                  categoryQuestions.length === 0
+                    ? 0
+                    : Math.round(
+                        (categoryAnswered / categoryQuestions.length) *
+                          100,
+                      );
+                const active = category.id === selectedCategory?.id;
+
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => setSelectedCategoryId(category.id)}
+                    className={`w-full rounded-xl border p-3 text-left transition-colors ${
+                      active
+                        ? "border-primary/30 bg-primary/5"
+                        : "border-transparent bg-muted/25 hover:border-border hover:bg-muted/40"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className="text-xs font-medium leading-relaxed text-foreground">
+                        {category.position}.{" "}
+                        {localizedText(category.title, displayLocale)}
+                      </span>
+                      <span className="shrink-0 text-[10px] text-muted-foreground">
+                        {categoryAnswered}/{categoryQuestions.length}
+                      </span>
+                    </div>
+                    <Progress
+                      value={categoryProgress}
+                      className="mt-2 h-1.5"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+
+        <main className="min-w-0 space-y-4">
+          {selectedCategory ? (
+            <section className="card-elevated p-5">
+              <div className="flex items-start gap-3">
+                <div className="rounded-xl bg-primary/10 p-2.5">
+                  <ClipboardCheck className="h-5 w-5 text-primary" />
+                </div>
+                <div>
+                  <p className="text-xs text-primary">
+                    {selectedCategory.position}/{data.categories.length}
+                  </p>
+                  <h2 className="font-display text-lg font-semibold text-foreground">
+                    {localizedText(
+                      selectedCategory.title,
+                      displayLocale,
+                    )}
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                    {localizedText(
+                      selectedCategory.description,
+                      displayLocale,
+                    )}
+                  </p>
+                </div>
+              </div>
+            </section>
+          ) : null}
+
+          {selectedQuestions.map((question) => {
+            const response = responseMap.get(question.id);
+            const questionNumber =
+              orderedQuestions.findIndex(
+                (item) => item.id === question.id,
+              ) + 1;
+
+            if (!response) {
+              return (
+                <div
+                  key={question.id}
+                  className="rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-xs text-destructive"
+                >
+                  {c.loadError}
+                </div>
+              );
+            }
+
+            return (
+              <QuestionEditor
+                key={question.id}
+                assessment={data.assessment}
+                question={question}
+                response={response}
+                displayLocale={displayLocale}
+                uiLang={lang}
+                questionNumber={questionNumber}
+                onSaved={refreshAfterSave}
+              />
+            );
+          })}
+
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={selectedCategoryIndex <= 0}
+              onClick={() => {
+                const previous =
+                  data.categories[selectedCategoryIndex - 1];
+                if (previous) setSelectedCategoryId(previous.id);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              <ChevronLeft className="mr-2 h-4 w-4" />
+              {c.previous}
+            </Button>
+
+            <Button
+              type="button"
+              variant="outline"
+              disabled={
+                selectedCategoryIndex < 0 ||
+                selectedCategoryIndex >= data.categories.length - 1
+              }
+              onClick={() => {
+                const next = data.categories[selectedCategoryIndex + 1];
+                if (next) setSelectedCategoryId(next.id);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+            >
+              {c.next}
+              <ChevronRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

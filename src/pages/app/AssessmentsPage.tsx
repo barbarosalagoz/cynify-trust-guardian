@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import {
   CalendarDays,
   CheckCircle2,
@@ -83,7 +84,8 @@ const copy = {
     createError: "Değerlendirme oluşturulamadı.",
     loadError: "Değerlendirmeler yüklenemedi.",
     nextStep:
-      "Taslak hazır. Soru yanıtlama ekranı bir sonraki geliştirme adımında bu kayda bağlanacak.",
+      "6 kategori ve 45 soru yanıtlanmaya hazır. Kaydedilen her yanıt ilerleme oranını canlı günceller.",
+    openAssessment: "Soruları yanıtla",
     status: {
       draft: "Taslak",
       in_progress: "Devam ediyor",
@@ -129,7 +131,8 @@ const copy = {
     createError: "The assessment could not be created.",
     loadError: "Assessments could not be loaded.",
     nextStep:
-      "The draft is ready. The questionnaire screen will be connected to this record in the next development step.",
+      "All 6 categories and 45 questions are ready. Each saved response updates progress live.",
+    openAssessment: "Answer questions",
     status: {
       draft: "Draft",
       in_progress: "In progress",
@@ -175,7 +178,8 @@ const copy = {
     createError: "Impossible de créer l’évaluation.",
     loadError: "Impossible de charger les évaluations.",
     nextStep:
-      "Le brouillon est prêt. L’écran du questionnaire sera relié à cet enregistrement lors de la prochaine étape.",
+      "Les 6 catégories et 45 questions sont prêtes. Chaque réponse enregistrée met à jour la progression.",
+    openAssessment: "Répondre aux questions",
     status: {
       draft: "Brouillon",
       in_progress: "En cours",
@@ -658,8 +662,20 @@ export default function AssessmentsPage() {
                   <Progress value={progress} className="h-2" />
                 </div>
 
-                <div className="mt-4 rounded-xl border border-dashed bg-muted/20 px-4 py-3 text-xs leading-relaxed text-muted-foreground">
-                  {c.nextStep}
+                <div className="mt-4 flex flex-col gap-3 rounded-xl border border-dashed bg-muted/20 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-xs leading-relaxed text-muted-foreground">
+                    {c.nextStep}
+                  </p>
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="shrink-0"
+                  >
+                    <Link to={`/app/assessments/${assessment.id}`}>
+                      {c.openAssessment}
+                    </Link>
+                  </Button>
                 </div>
               </article>
             );
