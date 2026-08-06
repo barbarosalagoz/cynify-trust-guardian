@@ -27,6 +27,7 @@ import AssessmentsPage from "./pages/app/AssessmentsPage";
 
 import AssessmentDetailPage from "./pages/app/AssessmentDetailPage";
 import DashboardPage from "./pages/app/DashboardPage";
+import GovernanceEvidencePage from "./pages/app/GovernanceEvidencePage";
 import GovernanceModulePage from "./pages/app/GovernanceModulePage";
 import LeadsPage from "./pages/app/LeadsPage";
 import SuperadminPage from "./pages/app/SuperadminPage";
@@ -121,10 +122,7 @@ function AppRoutes() {
           path="frameworks"
           element={<GovernanceModulePage module="frameworks" />}
         />
-        <Route
-          path="evidence"
-          element={<GovernanceModulePage module="evidence" />}
-        />
+        <Route path="evidence" element={<GovernanceEvidencePage />} />
         <Route path="risks" element={<GovernanceModulePage module="risks" />} />
         <Route path="actions" element={<GovernanceModulePage module="actions" />} />
         <Route path="reviews" element={<GovernanceModulePage module="reviews" />} />

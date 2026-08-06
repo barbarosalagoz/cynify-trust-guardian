@@ -1703,6 +1703,10 @@ export type Database = {
         Args: { p_organization_id: string }
         Returns: Json
       }
+      cancel_evidence_upload_for_current_user: {
+        Args: { p_evidence_id: string }
+        Returns: boolean
+      }
       consume_edge_rate_limit: {
         Args: {
           p_limit: number
@@ -1722,6 +1726,22 @@ export type Database = {
           p_template_version: string
         }
         Returns: string
+      }
+      create_evidence_upload_for_current_user: {
+        Args: {
+          p_assessment_id?: string
+          p_confidentiality?: string
+          p_declared_mime_type: string
+          p_document_type?: string
+          p_expires_at?: string
+          p_issued_at?: string
+          p_organization_id: string
+          p_original_name: string
+          p_response_id?: string
+          p_review_due_at?: string
+          p_size_bytes: number
+        }
+        Returns: Json
       }
       create_organization_for_current_user: {
         Args: {
