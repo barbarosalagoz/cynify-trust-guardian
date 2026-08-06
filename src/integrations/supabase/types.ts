@@ -1695,6 +1695,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      calculate_assessment_score_for_current_user: {
+        Args: { p_assessment_id: string }
+        Returns: Json
+      }
       consume_edge_rate_limit: {
         Args: {
           p_limit: number

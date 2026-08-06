@@ -56,6 +56,38 @@ interface AssessmentDetailData {
   responses: AssessmentResponse[];
 }
 
+interface AssessmentCategoryScore {
+  category_id: string;
+  key: string;
+  position: number;
+  weight: number;
+  title: unknown;
+  maturity: number;
+  coverage: number;
+  total_question_count: number;
+  applicable_question_count: number;
+  answered_count: number;
+  not_assessed_count: number;
+  not_applicable_count: number;
+}
+
+interface AssessmentScore {
+  assessment_id: string;
+  organization_id: string;
+  assessment_status: AssessmentStatus;
+  template_key: string;
+  template_version: string;
+  scoring_engine_version: string;
+  overall_maturity: number;
+  overall_coverage: number;
+  inherent_exposure: "high" | "medium" | "low";
+  total_question_count: number;
+  answered_count: number;
+  not_assessed_count: number;
+  not_applicable_count: number;
+  categories: AssessmentCategoryScore[];
+}
+
 const copy = {
   tr: {
     back: "Değerlendirmelere dön",
@@ -102,6 +134,23 @@ const copy = {
     submissionError: "Değerlendirme gönderilemedi.",
     remainingRequired:
       "Gönderim için tüm zorunlu sorular yanıtlanmalıdır.",
+    scorePanelTitle: "Canlı yönetişim skoru",
+    scorePanelDescription:
+      "Puanlar yanıtlarınız ve yayınlanmış şablon ağırlıkları kullanılarak sunucu tarafında hesaplanır.",
+    maturity: "Yönetişim olgunluğu",
+    coverage: "Değerlendirme kapsamı",
+    inherentExposure: "Doğal risk",
+    categoryScores: "Kategori puanları",
+    notAssessed: "Değerlendirilmedi",
+    notApplicable: "Uygulanamaz",
+    scoreLoading: "Puanlar hesaplanıyor...",
+    scoreError: "Puanlama sonucu yüklenemedi.",
+    scoreVersion: "Puanlama motoru",
+    risk: {
+      high: "Yüksek",
+      medium: "Orta",
+      low: "Düşük",
+    },
     status: {
       draft: "Taslak",
       in_progress: "Devam ediyor",
@@ -165,6 +214,23 @@ const copy = {
     submissionError: "The assessment could not be submitted.",
     remainingRequired:
       "All required questions must be answered before submission.",
+    scorePanelTitle: "Live governance score",
+    scorePanelDescription:
+      "Scores are calculated server-side from your responses and the published template weights.",
+    maturity: "Governance maturity",
+    coverage: "Assessment coverage",
+    inherentExposure: "Inherent exposure",
+    categoryScores: "Category scores",
+    notAssessed: "Not assessed",
+    notApplicable: "Not applicable",
+    scoreLoading: "Calculating scores...",
+    scoreError: "The scoring result could not be loaded.",
+    scoreVersion: "Scoring engine",
+    risk: {
+      high: "High",
+      medium: "Medium",
+      low: "Low",
+    },
     status: {
       draft: "Draft",
       in_progress: "In progress",
@@ -228,6 +294,23 @@ const copy = {
     submissionError: "Impossible de soumettre l’évaluation.",
     remainingRequired:
       "Toutes les questions obligatoires doivent être renseignées avant l’envoi.",
+    scorePanelTitle: "Score de gouvernance en direct",
+    scorePanelDescription:
+      "Les scores sont calculés côté serveur à partir des réponses et des pondérations du modèle publié.",
+    maturity: "Maturité de gouvernance",
+    coverage: "Couverture de l’évaluation",
+    inherentExposure: "Exposition inhérente",
+    categoryScores: "Scores par catégorie",
+    notAssessed: "Non évalué",
+    notApplicable: "Non applicable",
+    scoreLoading: "Calcul des scores...",
+    scoreError: "Le résultat de notation n’a pas pu être chargé.",
+    scoreVersion: "Moteur de notation",
+    risk: {
+      high: "Élevé",
+      medium: "Moyen",
+      low: "Faible",
+    },
     status: {
       draft: "Brouillon",
       in_progress: "En cours",
@@ -629,6 +712,39 @@ export default function AssessmentDetailPage() {
 
   const data = detailQuery.data;
 
+  const scoreQuery = useQuery({
+    queryKey: [
+      "assessment-score",
+      workspace?.organizationId,
+      assessmentId,
+    ],
+    enabled: Boolean(workspace?.organizationId && assessmentId),
+    queryFn: async (): Promise<AssessmentScore> => {
+      if (!assessmentId) {
+        throw new Error(c.notFound);
+      }
+
+      const result = await supabase.rpc(
+        "calculate_assessment_score_for_current_user",
+        {
+          p_assessment_id: assessmentId,
+        },
+      );
+
+      if (result.error) throw result.error;
+
+      if (
+        !result.data ||
+        typeof result.data !== "object" ||
+        Array.isArray(result.data)
+      ) {
+        throw new Error(c.scoreError);
+      }
+
+      return result.data as unknown as AssessmentScore;
+    },
+  });
+
   const submitMutation = useMutation({
     mutationFn: async () => {
       const assessment = detailQuery.data?.assessment;
@@ -657,6 +773,13 @@ export default function AssessmentDetailPage() {
         queryClient.invalidateQueries({
           queryKey: [
             "assessment-detail",
+            workspace?.organizationId,
+            assessmentId,
+          ],
+        }),
+        queryClient.invalidateQueries({
+          queryKey: [
+            "assessment-score",
             workspace?.organizationId,
             assessmentId,
           ],
@@ -781,6 +904,7 @@ export default function AssessmentDetailPage() {
     totalCount === 0
       ? 0
       : Math.round((answeredCount / totalCount) * 100);
+  const score = scoreQuery.data;
 
   const selectedCategory =
     data.categories.find(
@@ -807,6 +931,13 @@ export default function AssessmentDetailPage() {
       queryClient.invalidateQueries({
         queryKey: [
           "assessment-detail",
+          workspace?.organizationId,
+          assessmentId,
+        ],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: [
+          "assessment-score",
           workspace?.organizationId,
           assessmentId,
         ],
@@ -910,6 +1041,148 @@ export default function AssessmentDetailPage() {
           </div>
         ) : null}
       </header>
+
+      <section className="card-elevated p-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-foreground">
+              {c.scorePanelTitle}
+            </h2>
+            <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
+              {c.scorePanelDescription}
+            </p>
+          </div>
+
+          {score ? (
+            <Badge
+              variant="outline"
+              className={
+                score.inherent_exposure === "high"
+                  ? "border-destructive/25 bg-destructive/10 text-destructive"
+                  : score.inherent_exposure === "medium"
+                    ? "border-[hsl(var(--cynify-warning))]/30 bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))]"
+                    : "border-[hsl(var(--cynify-success))]/30 bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))]"
+              }
+            >
+              {c.inherentExposure}: {c.risk[score.inherent_exposure]}
+            </Badge>
+          ) : null}
+        </div>
+
+        {scoreQuery.isLoading ? (
+          <div className="mt-5 flex items-center gap-2 rounded-xl bg-muted/30 p-4 text-sm text-muted-foreground">
+            <Loader2 className="h-4 w-4 animate-spin" />
+            {c.scoreLoading}
+          </div>
+        ) : scoreQuery.isError ? (
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-destructive/20 bg-destructive/10 p-4 text-sm text-destructive">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            <p>
+              {scoreQuery.error instanceof Error
+                ? scoreQuery.error.message
+                : c.scoreError}
+            </p>
+          </div>
+        ) : score ? (
+          <div className="mt-5 space-y-5">
+            <div className="grid gap-3 md:grid-cols-3">
+              <div className="rounded-xl border bg-muted/20 p-4">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {c.maturity}
+                </p>
+                <p className="mt-2 text-3xl font-semibold text-foreground">
+                  {score.overall_maturity.toFixed(1)}%
+                </p>
+                <Progress
+                  value={score.overall_maturity}
+                  className="mt-3 h-2"
+                />
+              </div>
+
+              <div className="rounded-xl border bg-muted/20 p-4">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {c.coverage}
+                </p>
+                <p className="mt-2 text-3xl font-semibold text-foreground">
+                  {score.overall_coverage.toFixed(1)}%
+                </p>
+                <Progress
+                  value={score.overall_coverage}
+                  className="mt-3 h-2"
+                />
+              </div>
+
+              <div className="rounded-xl border bg-muted/20 p-4">
+                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                  {c.inherentExposure}
+                </p>
+                <p className="mt-2 text-2xl font-semibold text-foreground">
+                  {c.risk[score.inherent_exposure]}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                  <span>
+                    {c.notAssessed}: {score.not_assessed_count}
+                  </span>
+                  <span>·</span>
+                  <span>
+                    {c.notApplicable}: {score.not_applicable_count}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <h3 className="text-sm font-semibold text-foreground">
+                  {c.categoryScores}
+                </h3>
+                <span className="text-xs text-muted-foreground">
+                  {c.scoreVersion}: {score.scoring_engine_version}
+                </span>
+              </div>
+
+              <div className="grid gap-3 lg:grid-cols-2">
+                {score.categories.map((category) => (
+                  <div
+                    key={category.category_id}
+                    className="rounded-xl border bg-background/70 p-4"
+                  >
+                    <div className="flex items-center justify-between gap-4">
+                      <p className="min-w-0 truncate text-sm font-medium text-foreground">
+                        {localizedText(category.title, displayLocale) ||
+                          category.key}
+                      </p>
+                      <span className="shrink-0 text-sm font-semibold text-foreground">
+                        {category.maturity.toFixed(1)}%
+                      </span>
+                    </div>
+
+                    <Progress
+                      value={category.maturity}
+                      className="mt-3 h-2"
+                    />
+
+                    <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+                      <span>
+                        {c.coverage}: {category.coverage.toFixed(1)}%
+                      </span>
+                      <span>
+                        {category.answered_count}/
+                        {category.applicable_question_count}
+                      </span>
+                      {category.not_applicable_count > 0 ? (
+                        <span>
+                          {c.notApplicable}: {category.not_applicable_count}
+                        </span>
+                      ) : null}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
+      </section>
 
       <Dialog
         open={submitDialogOpen}
