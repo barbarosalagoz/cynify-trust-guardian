@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.15"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       action_comments: {
@@ -1679,6 +1704,17 @@ export type Database = {
         }
         Returns: boolean
       }
+      create_assessment_for_current_user: {
+        Args: {
+          p_due_at?: string
+          p_locale?: string
+          p_name: string
+          p_organization_id: string
+          p_template_key: string
+          p_template_version: string
+        }
+        Returns: string
+      }
       create_organization_for_current_user: {
         Args: {
           p_country_code?: string
@@ -1909,6 +1945,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {
       action_status: [
