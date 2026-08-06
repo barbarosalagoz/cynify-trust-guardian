@@ -1,7 +1,7 @@
 // Public demo/contact endpoint.
 // Public by design: verify_jwt=false is compensated by exact CORS,
 // Turnstile validation, bounded request bodies, durable rate limiting,
-// strict validation and a server-only Supabase service-role client.
+// strict validation and a server-only Supabase secret-key client.
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
@@ -17,6 +17,42 @@ import {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+0-9 ()\-.]{6,32}$/;
+function getSupabaseAdminConfig(): { url: string; key: string } | null {
+  const url = Deno.env.get("SUPABASE_URL")?.trim();
+  const key = Deno.env.get("CYNIFY_EDGE_SUPABASE_KEY")?.trim();
+
+  if (!url || !key || !key.startsWith("sb_secret_")) {
+    return null;
+  }
+
+  return { url, key };
+}
+
+// New sb_secret_ keys must be sent through the apikey header, not as a
+// Bearer token. This admin-only transport removes the Bearer header while
+// preserving the apikey header and all other request headers.
+function createApiKeyOnlyFetch(apiKey: string) {
+  return async (
+    input: Request | URL | string,
+    init?: RequestInit,
+  ): Promise<Response> => {
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+
+    new Headers(init?.headers).forEach((value, name) => {
+      headers.set(name, value);
+    });
+
+    const authorization = headers.get("authorization");
+    if (authorization === `Bearer ${apiKey}`) {
+      headers.delete("authorization");
+    }
+
+    return await fetch(input, {
+      ...init,
+      headers,
+    });
+  };
+}
 
 const PHI_BLOCKLIST = [
   /\bdiagnos(is|ed)\b/i,
@@ -229,17 +265,23 @@ Deno.serve(async (req) => {
   const correlationId = crypto.randomUUID();
   const ip = getClientIp(req);
 
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!supabaseUrl || !serviceKey) {
+  const supabaseConfig = getSupabaseAdminConfig();
+  if (!supabaseConfig) {
+    console.error(`[${correlationId}] supabase_admin_config_unavailable`);
     return json(req, 503, {
       error: "lead_capture_unavailable",
       correlationId,
     });
   }
 
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
+  const supabase = createClient(supabaseConfig.url, supabaseConfig.key, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+    global: {
+      fetch: createApiKeyOnlyFetch(supabaseConfig.key),
+    },
   });
 
   let raw: Record<string, unknown>;
@@ -279,7 +321,11 @@ Deno.serve(async (req) => {
         correlationId,
       });
     }
-  } catch {
+  } catch (error) {
+    console.error(
+      `[${correlationId}] initial_abuse_protection_failed`,
+      error instanceof Error ? error.message : "unknown_error",
+    );
     return json(req, 503, {
       error: "abuse_protection_unavailable",
       correlationId,
@@ -310,7 +356,11 @@ Deno.serve(async (req) => {
         correlationId,
       });
     }
-  } catch {
+  } catch (error) {
+    console.error(
+      `[${correlationId}] email_abuse_protection_failed`,
+      error instanceof Error ? error.message : "unknown_error",
+    );
     return json(req, 503, {
       error: "abuse_protection_unavailable",
       correlationId,
@@ -356,7 +406,7 @@ Deno.serve(async (req) => {
   }
 
   const notification = await notifyViaResend(payload, correlationId);
-  await supabase
+  const { error: notificationUpdateError } = await supabase
     .from("lead_submissions")
     .update({
       notification_status: notification.status,
@@ -364,6 +414,13 @@ Deno.serve(async (req) => {
       updated_at: new Date().toISOString(),
     })
     .eq("id", inserted.id);
+
+  if (notificationUpdateError) {
+    console.error(
+      `[${correlationId}] notification_status_update_failed`,
+      notificationUpdateError.code,
+    );
+  }
 
   console.log(
     `[${correlationId}] lead form=${payload.formType} notify=${notification.status}`,

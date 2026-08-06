@@ -20,6 +20,54 @@ const MAX_MESSAGE_LENGTH = 1500;
 const MAX_TOTAL_CHARS = 12000;
 const HISTORY_LIMIT = 12;
 const TIMEOUT_MS = 30000;
+type ChatRole = "user" | "assistant";
+
+interface ChatMessage {
+  role: ChatRole;
+  content: string;
+}
+
+interface SupabaseAdminConfig {
+  url: string;
+  key: string;
+}
+
+function getSupabaseAdminConfig(): SupabaseAdminConfig | null {
+  const url = Deno.env.get("SUPABASE_URL")?.trim();
+  const key = Deno.env.get("CYNIFY_EDGE_SUPABASE_KEY")?.trim();
+
+  if (!url || !key || !key.startsWith("sb_secret_")) {
+    return null;
+  }
+
+  return { url, key };
+}
+
+// New sb_secret_ keys must be sent through the apikey header, not as a
+// Bearer token. supabase-js may add an Authorization header by default,
+// so this admin-only transport removes it while preserving all other headers.
+function createApiKeyOnlyFetch(apiKey: string) {
+  return async (
+    input: Request | URL | string,
+    init?: RequestInit,
+  ): Promise<Response> => {
+    const headers = new Headers(input instanceof Request ? input.headers : undefined);
+
+    new Headers(init?.headers).forEach((value, name) => {
+      headers.set(name, value);
+    });
+
+    const authorization = headers.get("authorization");
+    if (authorization === `Bearer ${apiKey}`) {
+      headers.delete("authorization");
+    }
+
+    return await fetch(input, {
+      ...init,
+      headers,
+    });
+  };
+}
 
 function systemPrompt(mode: string, lang: string): string {
   const audience =
@@ -51,7 +99,7 @@ ${KNOWLEDGE}`;
 async function callAnthropic(
   apiKey: string,
   system: string,
-  messages: { role: "user" | "assistant"; content: string }[],
+  messages: ChatMessage[],
 ): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
@@ -78,6 +126,49 @@ async function callAnthropic(
   }
 }
 
+function cleanMessages(value: unknown): ChatMessage[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > MAX_MESSAGES) {
+    return null;
+  }
+
+  const cleaned = value
+    .filter(
+      (message): message is ChatMessage =>
+        !!message &&
+        typeof message === "object" &&
+        "role" in message &&
+        "content" in message &&
+        (message.role === "user" || message.role === "assistant") &&
+        typeof message.content === "string",
+    )
+    .map((message) => ({
+      role: message.role,
+      content: message.content.trim().slice(0, MAX_MESSAGE_LENGTH),
+    }))
+    .filter((message) => message.content.length > 0);
+
+  const totalChars = cleaned.reduce(
+    (total, message) => total + message.content.length,
+    0,
+  );
+
+  if (cleaned.length === 0 || totalChars > MAX_TOTAL_CHARS) {
+    return null;
+  }
+
+  let messages = cleaned.slice(-HISTORY_LIMIT);
+
+  while (messages.length > 0 && messages[0].role !== "user") {
+    messages = messages.slice(1);
+  }
+
+  if (messages.length === 0 || messages.at(-1)?.role !== "user") {
+    return null;
+  }
+
+  return messages;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, {
@@ -85,16 +176,25 @@ Deno.serve(async (req) => {
       headers: corsHeaders(req),
     });
   }
-  if (!isOriginAllowed(req)) return json(req, 403, { error: "origin_not_allowed" });
-  if (req.method !== "POST") return json(req, 405, { error: "method_not_allowed" });
+
+  if (!isOriginAllowed(req)) {
+    return json(req, 403, { error: "origin_not_allowed" });
+  }
+
+  if (req.method !== "POST") {
+    return json(req, 405, { error: "method_not_allowed" });
+  }
 
   const correlationId = crypto.randomUUID();
   const ip = getClientIp(req);
+  const anthropicApiKey = Deno.env.get("ANTHROPIC_API_KEY")?.trim();
+  const supabaseConfig = getSupabaseAdminConfig();
 
-  const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
-  const supabaseUrl = Deno.env.get("SUPABASE_URL");
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!apiKey || !supabaseUrl || !serviceKey) {
+  if (!anthropicApiKey || !supabaseConfig) {
+    console.error(
+      `[${correlationId}] assistant_configuration_unavailable ` +
+        `anthropic=${Boolean(anthropicApiKey)} supabase=${Boolean(supabaseConfig)}`,
+    );
     return json(req, 503, {
       error: "assistant_unavailable",
       degraded: true,
@@ -102,8 +202,14 @@ Deno.serve(async (req) => {
     });
   }
 
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
+  const supabase = createClient(supabaseConfig.url, supabaseConfig.key, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+    global: {
+      fetch: createApiKeyOnlyFetch(supabaseConfig.key),
+    },
   });
 
   let body: Record<string, unknown>;
@@ -123,6 +229,7 @@ Deno.serve(async (req) => {
       ip,
       "site_chat",
     );
+
     if (!turnstile.ok) {
       return json(req, 400, {
         error: "bot_verification_failed",
@@ -137,6 +244,15 @@ Deno.serve(async (req) => {
       12,
       10 * 60,
     );
+
+    if (!shortWindowAllowed) {
+      return json(req, 429, {
+        error: "rate_limited",
+        degraded: true,
+        correlationId,
+      });
+    }
+
     const dailyAllowed = await consumeRateLimit(
       supabase,
       "site-chat:day",
@@ -145,14 +261,18 @@ Deno.serve(async (req) => {
       24 * 60 * 60,
     );
 
-    if (!shortWindowAllowed || !dailyAllowed) {
+    if (!dailyAllowed) {
       return json(req, 429, {
         error: "rate_limited",
         degraded: true,
         correlationId,
       });
     }
-  } catch {
+  } catch (error) {
+    console.error(
+      `[${correlationId}] abuse_protection_failed`,
+      error instanceof Error ? error.message : "unknown_error",
+    );
     return json(req, 503, {
       error: "abuse_protection_unavailable",
       degraded: true,
@@ -160,44 +280,12 @@ Deno.serve(async (req) => {
     });
   }
 
-  const incoming = Array.isArray(body.messages) ? body.messages : [];
-  if (incoming.length === 0) {
-    return json(req, 400, { error: "invalid_body", correlationId });
-  }
-  if (incoming.length > MAX_MESSAGES) {
-    return json(req, 429, { error: "session_limit", correlationId });
-  }
-
-  const cleaned = incoming
-    .filter(
-      (message): message is { role: "user" | "assistant"; content: string } =>
-        !!message &&
-        typeof message === "object" &&
-        ("role" in message) &&
-        ("content" in message) &&
-        (message.role === "user" || message.role === "assistant") &&
-        typeof message.content === "string",
-    )
-    .map((message) => ({
-      role: message.role,
-      content: message.content.trim().slice(0, MAX_MESSAGE_LENGTH),
-    }))
-    .filter((message) => message.content.length > 0);
-
-  if (
-    cleaned.length === 0 ||
-    cleaned.reduce((total, message) => total + message.content.length, 0) >
-      MAX_TOTAL_CHARS
-  ) {
-    return json(req, 400, { error: "invalid_body", correlationId });
-  }
-
-  let messages = cleaned.slice(-HISTORY_LIMIT);
-  while (messages.length && messages[0].role !== "user") {
-    messages = messages.slice(1);
-  }
-  if (messages.length === 0) {
-    return json(req, 400, { error: "invalid_body", correlationId });
+  const messages = cleanMessages(body.messages);
+  if (!messages) {
+    return json(req, 400, {
+      error: "invalid_body",
+      correlationId,
+    });
   }
 
   const mode = body.mode === "individual" ? "individual" : "company";
@@ -206,10 +294,20 @@ Deno.serve(async (req) => {
 
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const response = await callAnthropic(apiKey, system, messages);
+      const response = await callAnthropic(
+        anthropicApiKey,
+        system,
+        messages,
+      );
 
       if (response.status === 429 || response.status >= 500) {
-        if (attempt === 0) continue;
+        if (attempt === 0) {
+          continue;
+        }
+
+        console.error(
+          `[${correlationId}] anthropic_upstream_error status=${response.status}`,
+        );
         return json(req, response.status === 429 ? 429 : 502, {
           error: response.status === 429 ? "rate_limited" : "assistant_error",
           degraded: true,
@@ -218,6 +316,9 @@ Deno.serve(async (req) => {
       }
 
       if (!response.ok) {
+        console.error(
+          `[${correlationId}] anthropic_request_rejected status=${response.status}`,
+        );
         return json(req, 502, {
           error: "assistant_error",
           degraded: true,
@@ -235,7 +336,11 @@ Deno.serve(async (req) => {
         : "";
 
       if (!reply) {
-        if (attempt === 0) continue;
+        if (attempt === 0) {
+          continue;
+        }
+
+        console.error(`[${correlationId}] anthropic_empty_reply`);
         return json(req, 502, {
           error: "assistant_error",
           degraded: true,
@@ -250,10 +355,20 @@ Deno.serve(async (req) => {
         truncated: data?.stop_reason === "max_tokens",
         correlationId,
       });
-    } catch {
-      if (attempt === 0) continue;
-      return json(req, 504, {
-        error: "assistant_timeout",
+    } catch (error) {
+      if (attempt === 0) {
+        continue;
+      }
+
+      const timedOut =
+        error instanceof DOMException && error.name === "AbortError";
+
+      console.error(
+        `[${correlationId}] anthropic_network_failure type=${timedOut ? "timeout" : "network"}`,
+      );
+
+      return json(req, timedOut ? 504 : 502, {
+        error: timedOut ? "assistant_timeout" : "assistant_error",
         degraded: true,
         correlationId,
       });
