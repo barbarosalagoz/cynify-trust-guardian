@@ -663,7 +663,7 @@ export default function GovernanceEvidencePage() {
   const summary = {
     total: evidenceFiles.length,
     waiting: evidenceFiles.filter((evidence) =>
-      ["pending", "quarantined", "scanning"].includes(
+      ["pending", "scanning"].includes(
         evidence.scan_status,
       ),
     ).length,
