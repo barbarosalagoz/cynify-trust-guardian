@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { Building2, Loader2, LockKeyhole, LogOut, ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -116,6 +117,7 @@ function metadataString(metadata: Record<string, unknown>, key: string): string 
 
 const OnboardingPage = () => {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { user, logout } = useAuth();
   const { lang, setLang } = useLanguage();
   const c = copy[lang];
@@ -222,6 +224,10 @@ const OnboardingPage = () => {
       );
 
       if (rpcError) throw rpcError;
+
+      await queryClient.invalidateQueries({
+        queryKey: ["current-workspace", user?.id],
+      });
 
       const { error: metadataError } = await supabase.auth.updateUser({
         data: {

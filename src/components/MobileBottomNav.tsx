@@ -1,42 +1,66 @@
-import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, ShieldAlert, User } from "lucide-react";
+import { AlertTriangle, Bot, ClipboardCheck, LayoutDashboard, Settings } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
-const items = [
-  { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/app/patients", label: "Patients", icon: Users },
-  { to: "/app/documents", label: "Documents", icon: FileText },
-  { to: "/app/security-incidents", label: "Risks", icon: ShieldAlert },
-  { to: "/app/settings", label: "Profile", icon: User },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
+
+const copy = {
+  tr: {
+    dashboard: "Ana Sayfa",
+    systems: "AI Sistemleri",
+    assessments: "Değerlendirme",
+    risks: "Riskler",
+    settings: "Ayarlar",
+  },
+  en: {
+    dashboard: "Dashboard",
+    systems: "AI Systems",
+    assessments: "Assessments",
+    risks: "Risks",
+    settings: "Settings",
+  },
+  fr: {
+    dashboard: "Accueil",
+    systems: "Systèmes IA",
+    assessments: "Évaluations",
+    risks: "Risques",
+    settings: "Paramètres",
+  },
+} as const;
 
 export function MobileBottomNav() {
-  const { pathname } = useLocation();
+  const { lang } = useLanguage();
+  const c = copy[lang];
+
+  const items = [
+    { label: c.dashboard, to: "/app", icon: LayoutDashboard, end: true },
+    { label: c.systems, to: "/app/ai-systems", icon: Bot },
+    { label: c.assessments, to: "/app/assessments", icon: ClipboardCheck },
+    { label: c.risks, to: "/app/risks", icon: AlertTriangle },
+    { label: c.settings, to: "/app/settings", icon: Settings },
+  ];
+
   return (
-    <nav
-      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-border/60 pb-[env(safe-area-inset-bottom)]"
-      aria-label="Primary"
-    >
-      <ul className="grid grid-cols-5">
-        {items.map(({ to, label, icon: Icon, end }) => {
-          const active = end ? pathname === to : pathname === to || pathname.startsWith(to + "/");
-          return (
-            <li key={to}>
-              <NavLink
-                to={to}
-                end={end}
-                className={`flex flex-col items-center justify-center gap-0.5 py-2 min-h-[56px] text-[10px] font-medium transition-colors ${
-                  active ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Icon className={`h-5 w-5 ${active ? "text-primary" : ""}`} />
-                <span>{label}</span>
-              </NavLink>
-            </li>
-          );
-        })}
+    <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur md:hidden">
+      <ul className="grid grid-cols-5 gap-1">
+        {items.map((item) => (
+          <li key={item.to}>
+            <NavLink
+              to={item.to}
+              end={item.end}
+              className={({ isActive }) =>
+                `flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg px-1 text-[10px] transition-colors ${
+                  isActive
+                    ? "bg-primary/10 font-medium text-primary"
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                }`
+              }
+            >
+              <item.icon className="h-4 w-4" />
+              <span className="max-w-full truncate">{item.label}</span>
+            </NavLink>
+          </li>
+        ))}
       </ul>
     </nav>
   );
 }
-
-export default MobileBottomNav;
