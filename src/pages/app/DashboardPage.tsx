@@ -25,6 +25,7 @@ import {
   useGovernanceDashboard,
 } from "@/hooks/useGovernanceDashboard";
 import { useCurrentWorkspace } from "@/hooks/useCurrentWorkspace";
+import { useOrganizationAssessmentScores } from "@/hooks/useOrganizationAssessmentScores";
 
 const copy = {
   tr: {
@@ -36,6 +37,18 @@ const copy = {
     ready: "Organizasyon kapsamlı RLS aktif",
     loading: "Yönetişim verileri yükleniyor...",
     loadError: "Dashboard verileri yüklenemedi.",
+    scoreOverview: "Son değerlendirme skoru",
+    scoreOverviewDescription:
+      "En son güncellenen değerlendirmeden alınan sunucu taraflı, deterministik sonuçlar.",
+    maturity: "Yönetişim olgunluğu",
+    coverage: "Değerlendirme kapsamı",
+    inherentExposure: "Doğal risk",
+    noScore: "Henüz puanlanmış değerlendirme bulunmuyor.",
+    risk: {
+      high: "Yüksek",
+      medium: "Orta",
+      low: "Düşük",
+    },
     aiSystems: "AI Sistemleri",
     openAssessments: "Açık Değerlendirme",
     openFindings: "Açık Bulgu",
@@ -99,6 +112,18 @@ const copy = {
     ready: "Organization-scoped RLS active",
     loading: "Loading governance data...",
     loadError: "Dashboard data could not be loaded.",
+    scoreOverview: "Latest assessment score",
+    scoreOverviewDescription:
+      "Server-side deterministic results from the most recently updated assessment.",
+    maturity: "Governance maturity",
+    coverage: "Assessment coverage",
+    inherentExposure: "Inherent exposure",
+    noScore: "No scored assessment is available yet.",
+    risk: {
+      high: "High",
+      medium: "Medium",
+      low: "Low",
+    },
     aiSystems: "AI Systems",
     openAssessments: "Open Assessments",
     openFindings: "Open Findings",
@@ -162,6 +187,18 @@ const copy = {
     ready: "RLS par organisation actif",
     loading: "Chargement des données de gouvernance...",
     loadError: "Impossible de charger le tableau de bord.",
+    scoreOverview: "Dernier score d’évaluation",
+    scoreOverviewDescription:
+      "Résultats déterministes calculés côté serveur pour l’évaluation la plus récemment mise à jour.",
+    maturity: "Maturité de gouvernance",
+    coverage: "Couverture de l’évaluation",
+    inherentExposure: "Exposition inhérente",
+    noScore: "Aucune évaluation notée n’est disponible.",
+    risk: {
+      high: "Élevé",
+      medium: "Moyen",
+      low: "Faible",
+    },
     aiSystems: "Systèmes d’IA",
     openAssessments: "Évaluations ouvertes",
     openFindings: "Constats ouverts",
@@ -415,6 +452,18 @@ function requiresSystemReview(system: DashboardAiSystem): boolean {
   return reviewTimestamp <= Date.now() + 30 * 24 * 60 * 60 * 1000;
 }
 
+function exposureClass(exposure: "high" | "medium" | "low"): string {
+  if (exposure === "high") {
+    return "border-destructive/25 bg-destructive/10 text-destructive";
+  }
+
+  if (exposure === "medium") {
+    return "border-[hsl(var(--cynify-warning))]/30 bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))]";
+  }
+
+  return "border-[hsl(var(--cynify-success))]/30 bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))]";
+}
+
 function severityClass(severity: DashboardFinding["severity"]): string {
   if (severity === "critical" || severity === "high") {
     return "border-destructive/30 text-destructive";
@@ -474,9 +523,10 @@ export default function DashboardPage() {
   const { lang } = useLanguage();
   const { data: workspace } = useCurrentWorkspace();
   const dashboardQuery = useGovernanceDashboard();
+  const scoresQuery = useOrganizationAssessmentScores();
   const c = copy[lang];
 
-  if (dashboardQuery.isLoading) {
+  if (dashboardQuery.isLoading || scoresQuery.isLoading) {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
         <div className="flex items-center gap-3 text-sm text-muted-foreground">
@@ -487,7 +537,7 @@ export default function DashboardPage() {
     );
   }
 
-  if (dashboardQuery.error) {
+  if (dashboardQuery.error || scoresQuery.error) {
     return (
       <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-6 text-destructive">
         <div className="flex items-center gap-3">
@@ -505,6 +555,18 @@ export default function DashboardPage() {
     evidence: [],
     actions: [],
   };
+
+  const assessmentScores = scoresQuery.data ?? [];
+  const scoreMap = new Map(
+    assessmentScores.map((score) => [score.assessment_id, score]),
+  );
+  const latestAssessmentScore = assessmentScores[0];
+  const latestScoredAssessment = latestAssessmentScore
+    ? data.assessments.find(
+        (assessment) =>
+          assessment.id === latestAssessmentScore.assessment_id,
+      )
+    : undefined;
 
   const reviewSystems = data.aiSystems
     .filter(requiresSystemReview)
@@ -651,6 +713,74 @@ export default function DashboardPage() {
         </div>
       </header>
 
+      <section className="card-elevated p-5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h2 className="font-display text-base font-semibold text-foreground">
+              {c.scoreOverview}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+              {c.scoreOverviewDescription}
+            </p>
+            {latestScoredAssessment ? (
+              <Link
+                to={`/app/assessments/${latestScoredAssessment.id}`}
+                className="mt-2 inline-flex text-xs font-medium text-primary hover:underline"
+              >
+                {latestScoredAssessment.name}
+              </Link>
+            ) : null}
+          </div>
+
+          {latestAssessmentScore ? (
+            <Badge
+              variant="outline"
+              className={exposureClass(
+                latestAssessmentScore.inherent_exposure,
+              )}
+            >
+              {c.inherentExposure}:{" "}
+              {c.risk[latestAssessmentScore.inherent_exposure]}
+            </Badge>
+          ) : null}
+        </div>
+
+        {latestAssessmentScore ? (
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border bg-muted/20 p-4">
+              <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                {c.maturity}
+              </p>
+              <p className="mt-2 font-display text-3xl font-bold text-foreground">
+                {latestAssessmentScore.overall_maturity.toFixed(1)}%
+              </p>
+            </div>
+
+            <div className="rounded-xl border bg-muted/20 p-4">
+              <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                {c.coverage}
+              </p>
+              <p className="mt-2 font-display text-3xl font-bold text-foreground">
+                {latestAssessmentScore.overall_coverage.toFixed(1)}%
+              </p>
+            </div>
+
+            <div className="rounded-xl border bg-muted/20 p-4">
+              <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                {c.inherentExposure}
+              </p>
+              <p className="mt-2 font-display text-2xl font-bold text-foreground">
+                {c.risk[latestAssessmentScore.inherent_exposure]}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="mt-5 rounded-xl border border-dashed bg-muted/20 p-5 text-center text-xs text-muted-foreground">
+            {c.noScore}
+          </div>
+        )}
+      </section>
+
       <section className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
         {kpis.map((kpi) => (
           <div key={kpi.label} className="card-stat">
@@ -767,22 +897,47 @@ export default function DashboardPage() {
         >
           {recentAssessments.length > 0 ? (
             <ul className="space-y-2">
-              {recentAssessments.map((assessment) => (
-                <li key={assessment.id} className="rounded-xl bg-muted/30 p-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <p className="min-w-0 truncate text-sm font-medium text-foreground">
-                      {assessment.name}
-                    </p>
-                    <Badge variant="outline" className="shrink-0 text-[10px]">
-                      {assessmentStatusLabels[lang][assessment.status]}
-                    </Badge>
-                  </div>
-                  <div className="mt-2 flex items-center gap-1 text-[10px] text-muted-foreground">
-                    <Clock className="h-3 w-3" />
-                    {c.updated}: {formatDate(assessment.updated_at, lang)}
-                  </div>
-                </li>
-              ))}
+              {recentAssessments.map((assessment) => {
+                const score = scoreMap.get(assessment.id);
+
+                return (
+                  <li
+                    key={assessment.id}
+                    className="rounded-xl bg-muted/30 p-3"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <Link
+                        to={`/app/assessments/${assessment.id}`}
+                        className="min-w-0 truncate text-sm font-medium text-foreground hover:text-primary"
+                      >
+                        {assessment.name}
+                      </Link>
+                      <Badge
+                        variant="outline"
+                        className="shrink-0 text-[10px]"
+                      >
+                        {assessmentStatusLabels[lang][assessment.status]}
+                      </Badge>
+                    </div>
+
+                    {score ? (
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+                        <span>
+                          {c.maturity}: {score.overall_maturity.toFixed(1)}%
+                        </span>
+                        <span>
+                          {c.coverage}: {score.overall_coverage.toFixed(1)}%
+                        </span>
+                      </div>
+                    ) : null}
+
+                    <div className="mt-2 flex items-center gap-1 text-[10px] text-muted-foreground">
+                      <Clock className="h-3 w-3" />
+                      {c.updated}: {formatDate(assessment.updated_at, lang)}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           ) : undefined}
         </Section>

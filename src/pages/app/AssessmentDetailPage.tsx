@@ -785,6 +785,9 @@ export default function AssessmentDetailPage() {
           ],
         }),
         queryClient.invalidateQueries({
+          queryKey: ["assessment-scores", workspace?.organizationId],
+        }),
+        queryClient.invalidateQueries({
           queryKey: ["assessments", workspace?.organizationId],
         }),
         queryClient.invalidateQueries({
@@ -941,6 +944,9 @@ export default function AssessmentDetailPage() {
           workspace?.organizationId,
           assessmentId,
         ],
+      }),
+      queryClient.invalidateQueries({
+        queryKey: ["assessment-scores", workspace?.organizationId],
       }),
       queryClient.invalidateQueries({
         queryKey: ["assessments", workspace?.organizationId],

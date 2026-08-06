@@ -34,6 +34,7 @@ import {
 } from "@/components/ui/select";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useCurrentWorkspace } from "@/hooks/useCurrentWorkspace";
+import { useOrganizationAssessmentScores } from "@/hooks/useOrganizationAssessmentScores";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 
@@ -73,8 +74,17 @@ const copy = {
     total: "Toplam değerlendirme",
     open: "Açık çalışma",
     completed: "Tamamlanan",
-    average: "Ortalama ilerleme",
+    average: "Ortalama kapsam",
     progress: "İlerleme",
+    maturity: "Olgunluk",
+    coverage: "Kapsam",
+    inherentExposure: "Doğal risk",
+    scoreUnavailable: "Puan henüz kullanılamıyor",
+    risk: {
+      high: "Yüksek",
+      medium: "Orta",
+      low: "Düşük",
+    },
     answered: "yanıtlandı",
     updated: "Güncellendi",
     noDueDate: "Son tarih belirlenmedi",
@@ -120,8 +130,17 @@ const copy = {
     total: "Total assessments",
     open: "Open work",
     completed: "Completed",
-    average: "Average progress",
+    average: "Average coverage",
     progress: "Progress",
+    maturity: "Maturity",
+    coverage: "Coverage",
+    inherentExposure: "Inherent exposure",
+    scoreUnavailable: "Score is not available yet",
+    risk: {
+      high: "High",
+      medium: "Medium",
+      low: "Low",
+    },
     answered: "answered",
     updated: "Updated",
     noDueDate: "No due date",
@@ -167,8 +186,17 @@ const copy = {
     total: "Total des évaluations",
     open: "Travail ouvert",
     completed: "Terminées",
-    average: "Progression moyenne",
+    average: "Couverture moyenne",
     progress: "Progression",
+    maturity: "Maturité",
+    coverage: "Couverture",
+    inherentExposure: "Exposition inhérente",
+    scoreUnavailable: "Score indisponible pour le moment",
+    risk: {
+      high: "Élevé",
+      medium: "Moyen",
+      low: "Faible",
+    },
     answered: "répondues",
     updated: "Mis à jour",
     noDueDate: "Aucune échéance",
@@ -200,6 +228,18 @@ function isCompleted(status: AssessmentStatus): boolean {
   return ["approved", "closed"].includes(status);
 }
 
+function exposureClass(exposure: "high" | "medium" | "low"): string {
+  if (exposure === "high") {
+    return "border-destructive/25 bg-destructive/10 text-destructive";
+  }
+
+  if (exposure === "medium") {
+    return "border-[hsl(var(--cynify-warning))]/30 bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))]";
+  }
+
+  return "border-[hsl(var(--cynify-success))]/30 bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))]";
+}
+
 function statusClass(status: AssessmentStatus): string {
   if (status === "approved" || status === "closed") {
     return "border-[hsl(var(--cynify-success))]/30 bg-[hsl(var(--cynify-success))]/10 text-[hsl(var(--cynify-success))]";
@@ -224,6 +264,8 @@ export default function AssessmentsPage() {
   const [locale, setLocale] = useState<"tr" | "en" | "fr">(lang);
   const [successMessage, setSuccessMessage] = useState("");
   const [formError, setFormError] = useState("");
+
+  const scoresQuery = useOrganizationAssessmentScores();
 
   const assessmentsQuery = useQuery({
     queryKey: ["assessments", workspace?.organizationId],
@@ -318,6 +360,9 @@ export default function AssessmentsPage() {
           queryKey: ["assessments", workspace?.organizationId],
         }),
         queryClient.invalidateQueries({
+          queryKey: ["assessment-scores", workspace?.organizationId],
+        }),
+        queryClient.invalidateQueries({
           queryKey: ["governance-dashboard", workspace?.organizationId],
         }),
       ]);
@@ -336,6 +381,17 @@ export default function AssessmentsPage() {
     assessments: [] as Assessment[],
     responses: [] as AssessmentResponse[],
   };
+
+  const scoreMap = useMemo(
+    () =>
+      new Map(
+        (scoresQuery.data ?? []).map((score) => [
+          score.assessment_id,
+          score,
+        ]),
+      ),
+    [scoresQuery.data],
+  );
 
   const responseCounts = useMemo(() => {
     const counts = new Map<
@@ -367,11 +423,14 @@ export default function AssessmentsPage() {
     isCompleted(assessment.status),
   );
 
-  const averageProgress =
+  const averageCoverage =
     data.assessments.length === 0
       ? 0
       : Math.round(
           data.assessments.reduce((sum, assessment) => {
+            const score = scoreMap.get(assessment.id);
+            if (score) return sum + score.overall_coverage;
+
             const counts = responseCounts.get(assessment.id);
             const total = counts?.total || TEMPLATE_QUESTION_COUNT;
             const answered = counts?.answered || 0;
@@ -382,7 +441,7 @@ export default function AssessmentsPage() {
   const dateLocale =
     lang === "tr" ? "tr-TR" : lang === "fr" ? "fr-FR" : "en-GB";
 
-  if (assessmentsQuery.isLoading) {
+  if (assessmentsQuery.isLoading || scoresQuery.isLoading) {
     return (
       <div className="flex min-h-[420px] items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -390,7 +449,7 @@ export default function AssessmentsPage() {
     );
   }
 
-  if (assessmentsQuery.error) {
+  if (assessmentsQuery.error || scoresQuery.error) {
     return (
       <div className="rounded-2xl border border-destructive/20 bg-destructive/10 p-6 text-sm text-destructive">
         {c.loadError}
@@ -569,7 +628,7 @@ export default function AssessmentsPage() {
           },
           {
             label: c.average,
-            value: `${averageProgress}%`,
+            value: `${averageCoverage}%`,
             icon: ShieldCheck,
           },
         ].map((item) => (
@@ -598,12 +657,22 @@ export default function AssessmentsPage() {
       ) : (
         <section className="space-y-3">
           {data.assessments.map((assessment) => {
-            const counts = responseCounts.get(assessment.id) ?? {
+            const score = scoreMap.get(assessment.id);
+            const fallbackCounts = responseCounts.get(assessment.id) ?? {
               total: TEMPLATE_QUESTION_COUNT,
               answered: 0,
             };
-            const progress =
-              counts.total === 0
+            const counts = score
+              ? {
+                  total:
+                    score.total_question_count -
+                    score.not_applicable_count,
+                  answered: score.answered_count,
+                }
+              : fallbackCounts;
+            const progress = score
+              ? score.overall_coverage
+              : counts.total === 0
                 ? 0
                 : Math.round((counts.answered / counts.total) * 100);
 
@@ -650,7 +719,49 @@ export default function AssessmentsPage() {
                   </div>
                 </div>
 
-                <div className="mt-5">
+                <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-xl border bg-muted/20 px-4 py-3">
+                    <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {c.maturity}
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-foreground">
+                      {score
+                        ? `${score.overall_maturity.toFixed(1)}%`
+                        : "—"}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border bg-muted/20 px-4 py-3">
+                    <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {c.coverage}
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-foreground">
+                      {score
+                        ? `${score.overall_coverage.toFixed(1)}%`
+                        : `${progress}%`}
+                    </p>
+                  </div>
+
+                  <div className="rounded-xl border bg-muted/20 px-4 py-3">
+                    <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {c.inherentExposure}
+                    </p>
+                    {score ? (
+                      <Badge
+                        variant="outline"
+                        className={`mt-1 ${exposureClass(score.inherent_exposure)}`}
+                      >
+                        {c.risk[score.inherent_exposure]}
+                      </Badge>
+                    ) : (
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        {c.scoreUnavailable}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="mt-4">
                   <div className="mb-2 flex items-center justify-between gap-4 text-xs">
                     <span className="font-medium text-foreground">
                       {c.progress}

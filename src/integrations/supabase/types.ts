@@ -1699,6 +1699,10 @@ export type Database = {
         Args: { p_assessment_id: string }
         Returns: Json
       }
+      calculate_organization_assessment_scores_for_current_user: {
+        Args: { p_organization_id: string }
+        Returns: Json
+      }
       consume_edge_rate_limit: {
         Args: {
           p_limit: number
