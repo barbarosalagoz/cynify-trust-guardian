@@ -1,11 +1,40 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Eye, EyeOff, Shield, Lock, ScrollText } from "lucide-react";
+import { Eye, EyeOff, Boxes, ShieldCheck, FileCheck2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynify from "@/assets/logo-cynify.svg";
+
+const GovernanceBackdrop = () => (
+  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      className="absolute inset-0 opacity-[0.10]"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, hsl(var(--primary-foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary-foreground)) 1px, transparent 1px)",
+        backgroundSize: "56px 56px",
+        maskImage: "radial-gradient(ellipse at 30% 20%, black, transparent 75%)",
+        WebkitMaskImage: "radial-gradient(ellipse at 30% 20%, black, transparent 75%)",
+      }}
+    />
+    <div className="absolute -top-24 -left-16 h-80 w-80 rounded-full bg-cynify-teal/20 blur-3xl" />
+    <div className="absolute bottom-[-6rem] right-[-4rem] h-72 w-72 rounded-full bg-cynify-sky/30 blur-3xl" />
+    <svg className="absolute inset-0 h-full w-full opacity-[0.18]" viewBox="0 0 400 400" fill="none" preserveAspectRatio="xMidYMid slice">
+      <g stroke="hsl(var(--cynify-teal))" strokeWidth="0.6">
+        <path d="M60 300 L140 220 L240 260 L330 170" />
+        <path d="M140 220 L170 110 L280 90" />
+        <path d="M240 260 L280 90" />
+      </g>
+      <g fill="hsl(var(--cynify-teal))">
+        {[[60,300],[140,220],[240,260],[330,170],[170,110],[280,90]].map(([cx, cy]) => (
+          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="3.2" />
+        ))}
+      </g>
+    </svg>
+  </div>
+);
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -38,80 +67,140 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex bg-background">
-      <div className="hidden lg:flex lg:w-1/2 bg-hero-gradient relative overflow-hidden items-center justify-center p-16">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-accent blur-3xl" />
-          <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-primary blur-3xl" />
-        </div>
+    <div className="min-h-screen flex flex-col lg:flex-row bg-background overflow-x-hidden">
+      {/* Value panel */}
+      <section className="relative bg-cynify-navy lg:w-1/2 px-6 py-10 sm:px-10 lg:px-14 lg:py-16 flex items-center">
+        <GovernanceBackdrop />
+        <div className="relative w-full max-w-lg mx-auto lg:mx-0">
+          <div className="flex items-center gap-3">
+            <img src={logoCynify} alt="Cynify" className="h-8 sm:h-10 w-auto object-contain brightness-0 invert" />
+            <span className="text-[11px] uppercase tracking-[0.16em] text-primary-foreground/60 border-l border-primary-foreground/20 pl-3">
+              AI Governance Workspace
+            </span>
+          </div>
 
-        <div className="relative text-center max-w-md">
-          <img src={logoCynify} alt="Cynify" className="h-[80px] w-auto mx-auto mb-10 object-contain" />
-          <p className="text-primary-foreground/70 text-lg leading-relaxed">
+          <p className="mt-6 lg:mt-10 text-sm sm:text-base lg:text-lg leading-relaxed text-primary-foreground/75">
             {t("login.sideText")}
           </p>
-          <div className="mt-12 grid grid-cols-3 gap-6">
+
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Frameworks">
+            {["EU AI Act", "KVKK", "GDPR", "Evidence-backed"].map((f) => (
+              <li
+                key={f}
+                className="rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1 text-[11px] font-medium text-primary-foreground/70"
+              >
+                {f}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 hidden lg:grid gap-3">
             {[
-              { icon: Shield, label: t("login.protectedRecords") },
-              { icon: Lock, label: t("login.secureAccess") },
-              { icon: ScrollText, label: t("login.auditReady") },
+              { icon: Boxes, label: t("login.protectedRecords"), desc: "Know which AI systems are in use, who owns them and where risk sits." },
+              { icon: ShieldCheck, label: t("login.secureAccess"), desc: "Link governance claims to policies, reviews, contracts and evidence." },
+              { icon: FileCheck2, label: t("login.auditReady"), desc: "Turn assessments, findings and remediation into versioned reports." },
             ].map((item) => (
-              <div key={item.label} className="flex flex-col items-center gap-2.5">
-                <div className="h-11 w-11 rounded-xl bg-primary-foreground/10 flex items-center justify-center">
-                  <item.icon className="h-5 w-5 text-primary-foreground/60" />
+              <div
+                key={item.label}
+                className="flex items-start gap-4 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.05] p-4 backdrop-blur-[2px]"
+              >
+                <div className="h-10 w-10 shrink-0 rounded-xl bg-cynify-teal/15 border border-cynify-teal/25 flex items-center justify-center">
+                  <item.icon className="h-5 w-5 text-cynify-teal" aria-hidden="true" />
                 </div>
-                <span className="text-xs text-primary-foreground/50">{item.label}</span>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-primary-foreground">{item.label}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-primary-foreground/60">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="w-full max-w-sm">
-          <div className="mb-10 lg:hidden">
-            <img src={logoCynify} alt="Cynify" className="h-[52px] w-auto object-contain" />
+      {/* Access card */}
+      <main className="flex-1 flex items-center justify-center px-5 py-10 sm:px-8 lg:py-16">
+        <div className="w-full max-w-md">
+          <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-[0_24px_60px_-32px_hsl(var(--cynify-navy)/0.45)]">
+            <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              Cynify AI Governance Workspace
+            </p>
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground mt-2">{t("login.welcomeBack")}</h1>
+            <p className="text-sm text-muted-foreground mt-1.5 mb-7">{t("login.signInToWorkspace")}</p>
+
+            {error && (
+              <div role="alert" className="mb-4 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm">
+                {error}
+              </div>
+            )}
+
+            <form className="space-y-4" onSubmit={handleSubmit}>
+              <div>
+                <label htmlFor="login-email" className="text-sm font-medium text-foreground mb-1.5 block">
+                  {t("login.email")}
+                </label>
+                <Input
+                  id="login-email"
+                  type="email"
+                  autoComplete="email"
+                  className="h-11 rounded-xl"
+                  placeholder="you@company.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+              <div>
+                <label htmlFor="login-password" className="text-sm font-medium text-foreground mb-1.5 block">
+                  {t("login.password")}
+                </label>
+                <div className="relative">
+                  <Input
+                    id="login-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    className="h-11 rounded-xl pr-11"
+                    placeholder="••••••••"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    onClick={() => setShowPassword(!showPassword)}
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
+                </div>
+              </div>
+              <Button className="w-full h-11 rounded-xl" size="lg" type="submit" disabled={loading}>
+                {loading ? t("login.signingIn") : t("login.signIn")}
+              </Button>
+            </form>
+
+            <p className="text-xs leading-relaxed text-muted-foreground text-center mt-6">
+              {t("login.orgCredentials")}
+            </p>
           </div>
 
-          <h2 className="font-display text-2xl font-bold text-foreground mb-1">{t("login.welcomeBack")}</h2>
-          <p className="text-sm text-muted-foreground mb-8">{t("login.signInToWorkspace")}</p>
-
-          {error && (
-            <div className="mb-4 p-3 rounded-lg bg-destructive/10 border border-destructive/20 text-destructive text-sm">
-              {error}
-            </div>
-          )}
-
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.email")}</label>
-              <Input type="email" placeholder="you@company.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-            </div>
-            <div>
-              <label className="text-sm font-medium text-foreground mb-1.5 block">{t("login.password")}</label>
-              <div className="relative">
-                <Input type={showPassword ? "text" : "password"} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} />
-                <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword(!showPassword)}>
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                </button>
-              </div>
-            </div>
-            <Button className="w-full" size="lg" type="submit" disabled={loading}>
-              {loading ? t("login.signingIn") : t("login.signIn")}
-            </Button>
-          </form>
-
-          <p className="text-xs text-muted-foreground text-center mt-6">
-            {t("login.orgCredentials")}
-          </p>
-          <p className="text-xs text-center mt-4">
-            {t("login.newToCynify")} <Link to="/signup" className="text-primary hover:underline font-medium">{t("login.signUp")}</Link>
+          <p className="text-xs text-center mt-5 text-muted-foreground">
+            {t("login.newToCynify")}{" "}
+            <Link
+              to="/signup"
+              className="text-primary font-medium hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {t("login.signUp")}
+            </Link>
           </p>
           <p className="text-xs text-center mt-2">
-            <Link to="/" className="text-muted-foreground hover:underline">{t("login.backToHomepage")}</Link>
+            <Link
+              to="/"
+              className="text-muted-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              {t("login.backToHomepage")}
+            </Link>
           </p>
         </div>
-      </div>
+      </main>
     </div>
   );
 };
