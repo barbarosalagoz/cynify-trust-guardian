@@ -12,31 +12,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "14.15"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       action_comments: {
@@ -1192,6 +1167,35 @@ export type Database = {
           },
         ]
       }
+      organization_onboarding_state: {
+        Row: {
+          completed_at: string
+          completed_by: string | null
+          onboarding_version: number
+          organization_id: string
+        }
+        Insert: {
+          completed_at?: string
+          completed_by?: string | null
+          onboarding_version?: number
+          organization_id: string
+        }
+        Update: {
+          completed_at?: string
+          completed_by?: string | null
+          onboarding_version?: number
+          organization_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_onboarding_state_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_settings: {
         Row: {
           allowed_email_domains: string[]
@@ -1809,6 +1813,10 @@ export type Database = {
         }
         Returns: Json
       }
+      complete_organization_onboarding_for_current_user: {
+        Args: { p_organization_id: string }
+        Returns: string
+      }
       consume_edge_rate_limit: {
         Args: {
           p_limit: number
@@ -2113,9 +2121,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {
       action_status: [
