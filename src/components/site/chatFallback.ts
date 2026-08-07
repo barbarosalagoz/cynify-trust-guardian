@@ -23,32 +23,42 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["ne yapiyor", "nedir", "kimsiniz", "cynify", "hakkinda"],
       answer:
-        "Cynify, Türkiye ve AB'deki şirketler için yapay zekâ yönetişimi ve uyum danışmanlığı yapar. Yapay zekâ kullanımınızı ölçer, eksikleri raporlar ve politika ile eğitim adımlarını kurgular. Detay: [AI Governance](/ai-governance)",
+        "Cynify, Türkiye ve AB'deki şirketler için AI yönetişimi çalışması yürütür: yapay zekâ kullanımınızın yönetişim hazırlığını inceler, öncelikli açıkları ve ilgili mevzuat eşleştirmesini raporlar, iyileştirme yol haritası önerir. Cynify hukuki danışmanlık veya sertifikasyon sunmaz ve resmî bir uyum tespiti yapmaz. Detay: [AI Governance](/ai-governance)",
     },
     {
       keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif"],
       answer:
-        "Fiyatlar: AI Kullanım Risk Denetimi 1.500 € (tek seferlik), Yönetici Atölyesi 900 € (yarım gün), AI Okuryazarlığı Eğitim Programı özel fiyatlı. NIS2 / SOC 2 Hazırlık kontrolü 1.500 €, sürekli danışmanlık aylık 650 €. Detay: [AI Governance](/ai-governance)",
+        "Cynify'ın üç ana başlangıç seçeneği var:\n\n• AI Yönetişimi Hızlı Taraması — Ücretsiz\n• Uzman AI Yönetişimi Raporu — Erken Erişim 1.490 €; standart fiyat 2.490 €\n• Genişletilmiş Yönetişim İncelemesi — 4.900 €'dan başlayan\n\nUzman Raporu insan incelemesiyle hazırlanır; 1 kuruluş, en fazla 3 AI sistemi ve en fazla 10 kanıt öğesini kapsar. İlk talep aşamasında belge yüklemeniz gerekmez. Detay: [AI Governance](/ai-governance)",
     },
     {
-      keys: ["denetim", "audit", "rapor", "nasil isliyor", "sure", "kac gun"],
+      keys: ["uzman rapor", "rapor", "nasil isliyor", "sure", "kac gun", "kapsam"],
       answer:
-        "Denetim dört adımda ilerler: anket (ekibinizden yaklaşık 90 dakika), 5 iş günü içinde puanlı rapor, ertesi hafta danışmanlık oturumu, ardından politika ve eğitim uygulaması. Detay: [AI Governance](/ai-governance)",
+        "Uzman AI Yönetişimi Raporu insan incelemesiyle hazırlanır (anlık, otomatik üretilen bir çıktı değildir). Kapsam: 1 kuruluş, en fazla 3 AI sistemi, en fazla 10 kanıt öğesi; yönetişim hazırlığı incelemesi, öncelikli açık analizi, ilgili mevzuat eşleştirmesi, önceliklendirilmiş iyileştirme yol haritası, yönetici raporu, bir sonuç değerlendirme oturumu ve bir revizyon turu. Talep: [Uzman Raporu](/expert-report)",
     },
     {
-      keys: ["egitim", "atolye", "workshop", "okuryazarlik"],
+      keys: ["genisletilmis", "buyuk kurulus", "birden fazla", "atolye", "workshop", "daha fazla sistem"],
       answer:
-        "Yönetici Atölyesi 900 € (yarım gün), AI Okuryazarlığı Eğitim Programı ise özel fiyatlıdır ve AI Act Madde 4 kapsamındaki eğitim yükümlülüğünü karşılar; Türkçe, İngilizce ve Fransızca verilir. Detay: [AI Governance](/ai-governance)",
+        "Daha geniş kapsamlar (3'ten fazla AI sistemi, birden fazla iş birimi, daha büyük kanıt setleri, derinlemesine tedarikçi incelemesi, ek paydaş oturumları veya yönetişim atölyeleri) için Genişletilmiş Yönetişim İncelemesi 4.900 €'dan başlar. Nihai kapsam ve fiyat karmaşıklığa göre belirlenir. Detay: [İletişim](/contact)",
     },
     {
-      keys: ["nis2", "soc 2", "soc2", "uyum", "hazirlik"],
+      keys: ["ucretsiz", "deneme", "hizli tarama", "quick scan", "dene"],
       answer:
-        "NIS2 / SOC 2 Hazırlık kontrolü 1.500 € (tek seferlik): kontrol bazlı boşluk analizi, kanıt envanteri ve önceliklendirilmiş yol haritası. Sürekli danışmanlık aylık 650 €. Detay: [Uyum](/compliance)",
+        "AI Yönetişimi Hızlı Taraması ücretsizdir: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Hızlı Tarama](/quick-scan)",
+    },
+    {
+      keys: ["cerceve", "nis2", "soc 2", "soc2", "uyum", "nist", "hangi mevzuat"],
+      answer:
+        "Birincil çerçeveler: EU AI Act, KVKK ve GDPR. NIST AI RMF / GenAI Profile gönüllü rehberlik olarak kullanılır. NIS2, DORA ve SOC 2 yalnızca bağlam gerektirdiğinde komşu güvenlik/uyum çerçeveleri olarak ele alınır; Cynify'ın ayrı bir ticari paketi değildir. Detay: [Uyum](/compliance)",
     },
     {
       keys: ["kvkk", "kisisel veri"],
       answer:
-        "KVKK yapay zekâdan bahsetmez; ancak bir istem içine kişisel veri girdiğiniz anda veri işliyorsunuz. Hukuki sebep, yurt dışına aktarım, veri güvenliği ve aydınlatma yükümlülükleri aynen geçerlidir. Detay: [AI Governance](/ai-governance)",
+        "KVKK yapay zekâdan bahsetmez; ancak bir istem içine kişisel veri girdiğiniz anda veri işliyorsunuz. Hukuki sebep, yurt dışına aktarım, veri güvenliği ve aydınlatma yükümlülükleri aynen geçerlidir. Lütfen kişisel veri, çalışan kaydı, kimlik bilgisi veya gizli sözleşmeleri bu sohbete yazmayın. Detay: [AI Governance](/ai-governance)",
+    },
+    {
+      keys: ["kanit", "belge", "dosya", "yukleme"],
+      answer:
+        "Hassas kanıtları herkese açık sohbet veya herkese açık formlar üzerinden paylaşmayın. İlk talep aşamasında belge gerekmez; kanıt paylaşımı gerektiğinde uygun kanal birlikte belirlenir. İletişim: [İletişim](/contact)",
     },
     {
       keys: ["gdpr", "ai act", "yapay zeka tuzugu", "ab"],
@@ -69,32 +79,42 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["what do you do", "what is cynify", "about", "who are you", "cynify"],
       answer:
-        "Cynify is an AI governance and compliance consultancy for companies in Türkiye and the EU. We measure how AI is used in your company, report the gaps and set up the policy and training steps. More: [AI Governance](/ai-governance)",
+        "Cynify works on AI governance for companies in Türkiye and the EU: we review how AI is used, surface priority governance gaps, map them to relevant regulation and propose a remediation roadmap. Cynify does not provide legal advice or certification and does not make a formal regulatory compliance determination. More: [AI Governance](/ai-governance)",
     },
     {
       keys: ["price", "pricing", "cost", "how much", "package", "quote"],
       answer:
-        "Pricing: AI Usage Risk Audit EUR 1,500 one-time, Executive Workshop EUR 900 half-day, AI Literacy Training Program custom. NIS2 / SOC 2 Readiness check EUR 1,500, ongoing advisory EUR 650 per month. More: [AI Governance](/ai-governance)",
+        "Cynify has three public entry points:\n\n• AI Governance Quick Scan — Free\n• Expert AI Governance Report — Early Access €1,490; standard price €2,490\n• Extended Governance Review — from €4,900\n\nThe Expert Report is human-reviewed and covers one organisation, up to 3 AI systems and up to 10 evidence items, plus governance readiness review, priority gaps, regulatory mapping and a remediation roadmap. The public request form does not require document uploads. More: [AI Governance](/ai-governance)",
     },
     {
-      keys: ["audit", "report", "how does it work", "how long", "steps", "timeline"],
+      keys: ["expert report", "report", "how does it work", "steps", "scope", "included"],
       answer:
-        "The audit runs in four steps: questionnaire (about 90 minutes of your team's time), a scored report within 5 working days, an advisory session the following week, then policy and training rollout. More: [AI Governance](/ai-governance)",
+        "The Expert AI Governance Report is human-reviewed (not an instant AI-generated output). Scope: 1 organisation, up to 3 AI systems, up to 10 evidence items, a governance readiness review, priority gap analysis, regulatory mapping where relevant, a prioritized remediation roadmap, an executive report, one results review session and one revision round. Request it: [Expert Report](/expert-report)",
     },
     {
-      keys: ["training", "workshop", "literacy", "course"],
+      keys: ["extended", "larger", "more ai systems", "workshop", "business units", "broader"],
       answer:
-        "The Executive Workshop is EUR 900 for a half-day; the AI Literacy Training Program is custom priced, satisfies EU AI Act Article 4 and is delivered in Turkish, English and French. More: [AI Governance](/ai-governance)",
+        "For broader scopes — more than 3 AI systems, multiple business units, larger evidence sets, deeper vendor review, extra stakeholder sessions or governance workshops — the Extended Governance Review starts from €4,900. Final scope and price depend on complexity. More: [Contact](/contact)",
     },
     {
-      keys: ["nis2", "soc 2", "soc2", "readiness", "compliance"],
+      keys: ["free", "try", "quick scan", "free scan", "free assessment"],
       answer:
-        "The NIS2 / SOC 2 Readiness check is EUR 1,500 one-time: gap analysis against the controls, an evidence inventory and a prioritised roadmap. Ongoing advisory is EUR 650 per month. More: [Compliance](/compliance)",
+        "The AI Governance Quick Scan is free: 10 fixed-choice questions, no account and no documents required. It gives an indicative readiness view only — not legal advice or a compliance determination. Start here: [Quick Scan](/quick-scan)",
+    },
+    {
+      keys: ["frameworks", "nis2", "soc 2", "soc2", "nist", "compliance", "which regulations"],
+      answer:
+        "Primary frameworks are the EU AI Act, KVKK and GDPR. NIST AI RMF / GenAI Profile is used as voluntary guidance. NIS2, DORA and SOC 2 are only referenced as adjacent security and compliance frameworks where contextually relevant — they are not a separate Cynify package. More: [Compliance](/compliance)",
     },
     {
       keys: ["kvkk", "personal data"],
       answer:
-        "KVKK never mentions AI, but the moment personal data goes into a prompt you are processing it — lawful basis, cross-border transfer, data security and disclosure duties all apply. More: [AI Governance](/ai-governance)",
+        "KVKK never mentions AI, but the moment personal data goes into a prompt you are processing it — lawful basis, cross-border transfer, data security and disclosure duties all apply. Please do not paste personal data, employee records, credentials or confidential contracts into this chat. More: [AI Governance](/ai-governance)",
+    },
+    {
+      keys: ["evidence", "upload", "documents", "send files"],
+      answer:
+        "Sensitive evidence should not be submitted through public chat or public forms. No documents are needed at the request stage; if evidence review is relevant, we agree an appropriate channel first. More: [Contact](/contact)",
     },
     {
       keys: ["gdpr", "ai act", "eu"],
@@ -111,32 +131,42 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["que faites", "qui etes", "c'est quoi", "cynify", "a propos"],
       answer:
-        "Cynify est un cabinet de conseil en gouvernance et conformité de l'IA pour les entreprises en Turquie et dans l'UE. Nous mesurons vos usages de l'IA, documentons les écarts et mettons en place les politiques et les formations. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Cynify accompagne la gouvernance de l'IA des entreprises en Turquie et dans l'UE : nous examinons la maturité de vos usages de l'IA, identifions les lacunes prioritaires, les rattachons aux réglementations pertinentes et proposons une feuille de route de remédiation. Cynify ne fournit ni conseil juridique ni certification et n'établit aucune détermination formelle de conformité. En savoir plus : [Gouvernance IA](/ai-governance)",
     },
     {
       keys: ["prix", "tarif", "cout", "combien", "devis", "offre"],
       answer:
-        "Tarifs : Audit des risques IA 1 500 € (unique), Atelier dirigeants 900 € (demi-journée), Programme de formation à la littératie IA sur devis. Diagnostic NIS2 / SOC 2 1 500 €, accompagnement continu 650 € par mois. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Cynify propose trois points d'entrée :\n\n• Diagnostic rapide de gouvernance de l'IA — Gratuit\n• Rapport Expert en Gouvernance de l'IA — Early Access 1 490 € ; prix standard 2 490 €\n• Revue Étendue de Gouvernance — à partir de 4 900 €\n\nLe Rapport Expert est examiné par un humain et couvre une organisation, jusqu'à 3 systèmes d'IA et jusqu'à 10 éléments de preuve, avec analyse de maturité, lacunes prioritaires, cartographie réglementaire et feuille de route de remédiation. Aucun document n'est requis dans le formulaire public initial. En savoir plus : [Gouvernance IA](/ai-governance)",
     },
     {
-      keys: ["audit", "rapport", "comment", "delai", "etapes", "duree"],
+      keys: ["rapport expert", "rapport", "comment", "etapes", "perimetre", "contenu"],
       answer:
-        "L'audit se déroule en quatre étapes : questionnaire (environ 90 minutes pour vos équipes), rapport noté sous 5 jours ouvrés, séance de conseil la semaine suivante, puis déploiement des politiques et des formations. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Le Rapport Expert en Gouvernance de l'IA est examiné par un humain (ce n'est pas une production instantanée par IA). Périmètre : 1 organisation, jusqu'à 3 systèmes d'IA, jusqu'à 10 éléments de preuve, revue de maturité de gouvernance, analyse des lacunes prioritaires, cartographie réglementaire pertinente, feuille de route de remédiation priorisée, rapport pour la direction, une séance de restitution et un cycle de révision. Demande : [Rapport Expert](/expert-report)",
     },
     {
-      keys: ["formation", "atelier", "litteratie"],
+      keys: ["etendue", "plus de systemes", "atelier", "grande organisation", "unites"],
       answer:
-        "L'Atelier dirigeants coûte 900 € (demi-journée) ; le Programme de formation à la littératie IA est sur devis, répond à l'article 4 du règlement IA et est dispensé en turc, en anglais et en français. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Pour des périmètres plus larges — plus de 3 systèmes d'IA, plusieurs unités opérationnelles, ensembles de preuves plus volumineux, revue fournisseurs approfondie, séances supplémentaires ou ateliers de gouvernance — la Revue Étendue de Gouvernance démarre à 4 900 €. Le périmètre et le prix final dépendent de la complexité. En savoir plus : [Contact](/contact)",
     },
     {
-      keys: ["nis2", "soc 2", "soc2", "conformite", "diagnostic"],
+      keys: ["gratuit", "essayer", "diagnostic rapide", "diagnostic gratuit"],
       answer:
-        "Le diagnostic NIS2 / SOC 2 coûte 1 500 € (unique) : analyse des écarts, inventaire des preuves et feuille de route priorisée. L'accompagnement continu est de 650 € par mois. En savoir plus : [Conformité](/compliance)",
+        "Le Diagnostic rapide de gouvernance de l'IA est gratuit : 10 questions à choix fixes, sans compte et sans document. Il donne uniquement une vision indicative de la maturité — ce n'est ni un conseil juridique ni une détermination de conformité. Commencer : [Diagnostic rapide](/quick-scan)",
+    },
+    {
+      keys: ["cadres", "nis2", "soc 2", "soc2", "nist", "conformite", "reglementations"],
+      answer:
+        "Cadres principaux : règlement IA de l'UE, KVKK et RGPD. Le NIST AI RMF / GenAI Profile sert de référentiel volontaire. NIS2, DORA et SOC 2 ne sont évoqués que comme cadres de sécurité et de conformité adjacents, selon le contexte — ce n'est pas une offre commerciale distincte de Cynify. En savoir plus : [Conformité](/compliance)",
     },
     {
       keys: ["kvkk", "donnees personnelles"],
       answer:
-        "La loi turque KVKK ne parle jamais d'IA, mais dès qu'une donnée personnelle entre dans un prompt, vous la traitez : base légale, transfert hors du pays, sécurité et information s'appliquent. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "La loi turque KVKK ne parle jamais d'IA, mais dès qu'une donnée personnelle entre dans un prompt, vous la traitez : base légale, transfert hors du pays, sécurité et information s'appliquent. Merci de ne pas saisir ici de données personnelles, de dossiers salariés, d'identifiants ou de contrats confidentiels. En savoir plus : [Gouvernance IA](/ai-governance)",
+    },
+    {
+      keys: ["preuve", "document", "fichier", "televerser"],
+      answer:
+        "Les preuves sensibles ne doivent pas être transmises via le chat public ni des formulaires publics. Aucun document n'est requis au stade de la demande ; si une revue de preuves est pertinente, nous convenons d'abord d'un canal approprié. En savoir plus : [Contact](/contact)",
     },
     {
       keys: ["gdpr", "rgpd", "ai act", "reglement ia", "ue"],
