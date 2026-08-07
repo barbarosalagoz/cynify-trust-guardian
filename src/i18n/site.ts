@@ -48,7 +48,7 @@ export const siteCopy = {
       heroTitle: "Kurumunuzdaki yapay zekâ kullanımını görünür, yönetilebilir ve kanıtlanabilir hâle getirin.",
       heroSub:
         "Cynify; yapay zekâ sistemlerinizi envanterler, yönetişim kontrollerinizi değerlendirir, kanıtlarınızı düzenler, bulguları ve iyileştirme aksiyonlarını yönetir ve AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirilmiş savunulabilir raporlar oluşturur.",
-      ctaPrimary: "Yapay zekâ risk denetimi talep et — €1.500",
+      ctaPrimary: "Uzman AI Yönetişimi Raporu talep et — Erken Erişim €1.490",
       ctaSecondary: "Örnek raporu indir",
       ctaExplore: "Platformu inceleyin",
       ctaSample: "Örnek Raporu İncele",
@@ -146,18 +146,6 @@ export const siteCopy = {
       servicesTitle: "Uzman değerlendirme ve uygulama desteği",
       servicesSub: "Aşağıdaki ücretler profesyonel hizmetlere aittir ve Cynify Workspace ürün fiyatı değildir.",
       plans: [
-        {
-          name: "Yapay zekâ kullanım risk denetimi",
-          price: "€1.500",
-          period: "tek seferlik",
-          features: [
-            "6 kategoride 45 soruluk envanter",
-            "Yönetişim puanı ve risk seviyesi içeren PDF rapor",
-            "AB Yapay Zekâ Yasası Madde 4 ve KVKK Madde 8/9/12 referanslı 10 maddelik öncelikli eylem planı",
-            "1 danışmanlık oturumu",
-          ],
-          cta: "Denetim talep et",
-        },
         {
           name: "Yönetici çalıştayı",
           price: "€900",
@@ -433,6 +421,63 @@ export const siteCopy = {
       homeTeaser:
         "10 soruluk ücretsiz tarama ile yapay zekâ yönetişimi hazırlığınıza dair gösterge niteliğinde bir görünüm alın. Hesap, belge veya gizli bilgi gerekmez.",
     },
+    offer: {
+      eyebrow: "Güncel ticari teklif",
+      name: "Uzman AI Yönetişimi Raporu",
+      summary:
+        "İnsan tarafından incelenen yönetişim değerlendirmesi, kanıt incelemesi, mevzuat eşleştirmesi ve önceliklendirilmiş iyileştirme yol haritası.",
+      earlyLabel: "Erken Erişim fiyatı",
+      earlyPrice: "€1.490",
+      standardLabel: "Standart fiyat",
+      standardPrice: "€2.490",
+      standardNote: "Erken Erişim dönemi sonrasında standart fiyat €2.490.",
+      taxNote: "uygulanabilir KDV/vergiler hariç",
+      humanReviewed: "İnsan incelemeli rapor",
+      cta: "Uzman Rapor Talep Et",
+      scopeTitle: "Kapsam",
+      scopeChips: ["1 kuruluş", "En fazla 3 yapay zekâ sistemi", "En fazla 10 kanıt öğesi"],
+      includedTitle: "Kapsama dâhil olanlar",
+      includedSub: "Ürünleştirilmiş, sınırları net bir hizmet.",
+      included: [
+        "1 kuruluş veya net tanımlanmış tek bir iş kapsamı",
+        "Kapsamdaki en fazla 3 yapay zekâ sistemi / yapay zekâ destekli aracın incelenmesi",
+        "En fazla 10 yönetişim kanıtı öğesinin (politika, kayıt, sağlayıcı dokümanı, onay kaydı) insan tarafından incelenmesi",
+        "Yönetişim hazırlığı incelemesi",
+        "Öncelikli açık analizi",
+        "EU AI Act, KVKK ve GDPR ile ilgili yönetişim konularının eşleştirilmesi",
+        "Önceliklendirilmiş iyileştirme yol haritası (acil, kısa vadeli, sonraki aşama)",
+        "Yönetici seviyesinde yönetişim raporu",
+        "1 uzaktan sonuç değerlendirme oturumu",
+        "Teslim sonrası olgusal açıklamalar için 1 revizyon turu",
+      ],
+      notIncludedTitle: "Kapsam sınırları",
+      notIncludedIntro:
+        "Daha geniş veya çok sistemli ortamlar için Cynify, Genişletilmiş Yönetişim İncelemesi sunar. Uzman Rapor otomatik olarak şunları içermez:",
+      notIncluded: [
+        "sınırsız yapay zekâ sistemi",
+        "birden fazla iştirak veya iş birimi",
+        "sınırsız doküman incelemesi",
+        "teknik sızma testi, kaynak kod denetimi veya model red teaming",
+        "hukuki temsil veya resmî hukuki görüş",
+        "sertifikasyon ya da düzenleyiciye başvuru",
+        "sürekli izleme veya iyileştirme adımlarının uygulanması",
+      ],
+      evidenceNote:
+        "Kanıtlar bu formda paylaşılmaz; kanıt toplama daha sonra uygun ve güvenli bir süreçle yürütülür.",
+      transparency: [
+        "İnsan incelemeli — anında oluşturulan bir çıktı değildir",
+        "Talep formunda doküman yüklemesi gerekmez",
+        "İlk talep için hesap açmanız gerekmez",
+      ],
+      extended: {
+        eyebrow: "Daha geniş kapsamlar için",
+        name: "Genişletilmiş Yönetişim İncelemesi",
+        price: "€4.900’dan başlayan",
+        body:
+          "3’ten fazla yapay zekâ sistemi, birden fazla iş birimi, daha büyük kanıt setleri, derinlemesine sağlayıcı incelemesi, ek paydaş oturumları, yönetişim çalıştayları ve daha geniş iyileştirme planlaması gereken kuruluşlar için.",
+        cta: "Kapsamınızı görüşün",
+      },
+    },
     expertReport: {
       seoTitle: "Uzman AI Yönetişimi Raporu | Cynify",
       seoDesc:
@@ -534,7 +579,7 @@ export const siteCopy = {
       heroTitle: "Turn your organization's AI use into visible, manageable and evidence-backed governance.",
       heroSub:
         "Cynify helps organizations inventory AI systems, assess governance controls, organize evidence, manage findings and remediation, and generate defensible reports mapped to the EU AI Act, GDPR and Türkiye's KVKK.",
-      ctaPrimary: "Request AI risk audit — €1,500",
+      ctaPrimary: "Request the Expert AI Governance Report — Early Access €1,490",
       ctaSecondary: "Download a sample report",
       ctaExplore: "Explore Platform",
       ctaSample: "View Illustrative Sample Report",
@@ -623,18 +668,6 @@ export const siteCopy = {
       servicesTitle: "Expert assessment and implementation support",
       servicesSub: "The fees below are for professional services. They are not the price of the Cynify Workspace.",
       plans: [
-        {
-          name: "AI usage risk audit",
-          price: "€1,500",
-          period: "one-time",
-          features: [
-            "45-point questionnaire across 6 categories",
-            "Scored PDF report with governance score and risk level",
-            "Prioritised 10-action plan referencing EU AI Act Article 4 and KVKK Articles 8/9/12",
-            "1 advisory session",
-          ],
-          cta: "Request audit",
-        },
         {
           name: "Executive workshop",
           price: "€900",
@@ -885,6 +918,63 @@ export const siteCopy = {
       homeTeaser:
         "Get an indicative view of your AI governance readiness in 10 questions. No account, documents or confidential data required.",
     },
+    offer: {
+      eyebrow: "Current commercial offer",
+      name: "Expert AI Governance Report",
+      summary:
+        "Human-reviewed governance assessment, evidence review, regulatory mapping and prioritized remediation.",
+      earlyLabel: "Early Access pricing",
+      earlyPrice: "€1,490",
+      standardLabel: "Standard price",
+      standardPrice: "€2,490",
+      standardNote: "Standard price €2,490 after Early Access.",
+      taxNote: "excluding applicable VAT/taxes",
+      humanReviewed: "Human-reviewed report",
+      cta: "Request Expert Report",
+      scopeTitle: "Scope",
+      scopeChips: ["1 organisation", "Up to 3 AI systems", "Up to 10 evidence items"],
+      includedTitle: "What's included",
+      includedSub: "A productized, bounded engagement.",
+      included: [
+        "One organisation, or one clearly defined business scope",
+        "Review of up to three AI systems / AI-enabled tools in scope",
+        "Human review of up to ten governance evidence items (policies, records, vendor documentation, approvals)",
+        "Governance readiness review",
+        "Priority gap analysis",
+        "Regulatory mapping to the EU AI Act, KVKK and GDPR where relevant",
+        "Prioritized remediation roadmap (immediate, near-term, next-stage)",
+        "Executive governance report",
+        "One remote results review session",
+        "One revision round for factual clarifications after delivery",
+      ],
+      notIncludedTitle: "Scope boundaries",
+      notIncludedIntro:
+        "For broader or multi-system environments, Cynify offers an Extended Governance Review. The Expert Report does not automatically include:",
+      notIncluded: [
+        "unlimited AI systems",
+        "multiple subsidiaries or business units",
+        "unlimited document review",
+        "technical penetration testing, source-code audit or model red teaming",
+        "legal representation or a formal legal opinion",
+        "certification or regulator submission",
+        "continuous monitoring or implementation of every remediation action",
+      ],
+      evidenceNote:
+        "No evidence is shared through this form; evidence collection happens later through an appropriate secure process.",
+      transparency: [
+        "Human-reviewed — not an instant automated output",
+        "No documents required through the public request form",
+        "No account required for the initial request",
+      ],
+      extended: {
+        eyebrow: "For broader scopes",
+        name: "Extended Governance Review",
+        price: "From €4,900",
+        body:
+          "For organisations with more than three AI systems, multiple business units, larger evidence sets, deeper vendor reviews, additional stakeholder sessions, governance workshops or broader remediation planning.",
+        cta: "Discuss your scope",
+      },
+    },
     expertReport: {
       seoTitle: "Expert AI Governance Report | Cynify",
       seoDesc:
@@ -989,7 +1079,7 @@ export const siteCopy = {
       heroTitle: "Rendez l'usage de l'IA dans votre organisation visible, pilotable et démontrable par les preuves.",
       heroSub:
         "Cynify vous permet d'inventorier vos systèmes d'IA, d'évaluer vos contrôles de gouvernance, d'organiser vos preuves, de piloter constats et actions correctives, et de produire des rapports défendables rattachés au règlement européen sur l'IA, au RGPD et à la KVKK turque.",
-      ctaPrimary: "Demander un audit des risques IA — 1 500 €",
+      ctaPrimary: "Demander le Rapport Expert en Gouvernance de l’IA — Early Access 1 490 €",
       ctaSecondary: "Télécharger un rapport type",
       ctaExplore: "Découvrir la plateforme",
       ctaSample: "Voir un exemple de rapport",
@@ -1087,18 +1177,6 @@ export const siteCopy = {
       servicesTitle: "Évaluation experte et accompagnement à la mise en œuvre",
       servicesSub: "Les tarifs ci-dessous concernent des prestations de conseil. Ils ne correspondent pas au prix de Cynify Workspace.",
       plans: [
-        {
-          name: "Audit des risques d'usage de l'IA",
-          price: "1 500 €",
-          period: "forfait unique",
-          features: [
-            "Questionnaire de 45 points réparti en 6 catégories",
-            "Rapport PDF noté avec score de gouvernance et niveau de risque",
-            "Plan de 10 actions priorisées référençant l'article 4 du règlement IA et les articles 8/9/12 de la KVKK",
-            "1 séance de conseil",
-          ],
-          cta: "Demander un audit",
-        },
         {
           name: "Atelier dirigeants",
           price: "900 €",
@@ -1373,6 +1451,63 @@ export const siteCopy = {
       homeCta: "Faire le diagnostic rapide gratuit",
       homeTeaser:
         "Obtenez une vision indicative de votre maturité en gouvernance de l'IA en 10 questions. Sans compte, sans document et sans information confidentielle.",
+    },
+    offer: {
+      eyebrow: "Offre commerciale actuelle",
+      name: "Rapport Expert en Gouvernance de l’IA",
+      summary:
+        "Évaluation de la gouvernance revue par des experts, revue des preuves, mise en correspondance réglementaire et feuille de route de remédiation priorisée.",
+      earlyLabel: "Tarif Early Access",
+      earlyPrice: "1 490 €",
+      standardLabel: "Prix standard",
+      standardPrice: "2 490 €",
+      standardNote: "Prix standard de 2 490 € après la période Early Access.",
+      taxNote: "hors TVA/taxes applicables",
+      humanReviewed: "Rapport revu par des experts",
+      cta: "Demander le rapport expert",
+      scopeTitle: "Périmètre",
+      scopeChips: ["1 organisation", "Jusqu’à 3 systèmes d’IA", "Jusqu’à 10 éléments de preuve"],
+      includedTitle: "Ce qui est inclus",
+      includedSub: "Une prestation productisée, au périmètre défini.",
+      included: [
+        "Une organisation, ou un périmètre métier clairement défini",
+        "Revue de trois systèmes d’IA / outils dotés d’IA au maximum",
+        "Revue humaine de dix éléments de preuve de gouvernance au maximum (politiques, registres, documentation fournisseur, validations)",
+        "Revue de maturité de la gouvernance",
+        "Analyse des lacunes prioritaires",
+        "Mise en correspondance avec le règlement IA de l’UE, la KVKK et le RGPD lorsque pertinent",
+        "Feuille de route de remédiation priorisée (immédiat, court terme, étape suivante)",
+        "Rapport de gouvernance destiné à la direction",
+        "Une séance de restitution à distance",
+        "Un cycle de révision pour clarifications factuelles après la livraison",
+      ],
+      notIncludedTitle: "Limites du périmètre",
+      notIncludedIntro:
+        "Pour les environnements plus larges ou multi-systèmes, Cynify propose une Revue Étendue de Gouvernance. Le rapport expert n’inclut pas automatiquement :",
+      notIncluded: [
+        "un nombre illimité de systèmes d’IA",
+        "plusieurs filiales ou unités opérationnelles",
+        "une revue documentaire illimitée",
+        "des tests d’intrusion techniques, un audit du code source ou du red teaming de modèles",
+        "une représentation juridique ou un avis juridique formel",
+        "une certification ou une soumission au régulateur",
+        "une surveillance continue ou la mise en œuvre de chaque action de remédiation",
+      ],
+      evidenceNote:
+        "Aucune preuve n’est transmise via ce formulaire ; la collecte des preuves intervient ensuite via un processus sécurisé adapté.",
+      transparency: [
+        "Revu par des experts — ce n’est pas un résultat automatique instantané",
+        "Aucun document requis via le formulaire public",
+        "Aucun compte requis pour la demande initiale",
+      ],
+      extended: {
+        eyebrow: "Pour des périmètres plus larges",
+        name: "Revue Étendue de Gouvernance",
+        price: "À partir de 4 900 €",
+        body:
+          "Pour les organisations comptant plus de trois systèmes d’IA, plusieurs unités opérationnelles, des ensembles de preuves plus vastes, des revues fournisseurs approfondies, des séances supplémentaires avec les parties prenantes, des ateliers de gouvernance ou une planification de remédiation plus large.",
+        cta: "Échanger sur votre périmètre",
+      },
     },
     expertReport: {
       seoTitle: "Rapport expert en gouvernance de l’IA | Cynify",
