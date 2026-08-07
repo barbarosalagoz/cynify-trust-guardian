@@ -165,7 +165,10 @@ const HomePage = () => {
               <p className="mt-8 max-w-[62ch] text-[13px] leading-relaxed text-primary-foreground/55">{c.home.adjacentNote}</p>
             </div>
             <figure className="lg:col-span-6">
-              <div className="rounded-2xl border border-cynify-panel bg-cynify-panel/40 p-2 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.75)] sm:p-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+                {c.home.sampleLabel}
+              </p>
+              <div className="mt-3 rounded-2xl border border-cynify-panel bg-cynify-panel/40 p-2 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.75)] sm:p-3">
                 <img
                   src={reportMockup.url}
                   alt={c.home.reportAlt}
@@ -176,6 +179,17 @@ const HomePage = () => {
                 />
               </div>
               <figcaption className="mt-3 text-xs text-primary-foreground/55">{c.home.reportCaption}</figcaption>
+              <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-primary-foreground/50">
+                {c.home.sampleNote}
+              </p>
+              <a
+                href={SAMPLE_REPORT}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex max-w-full items-center rounded-sm text-[13px] font-medium text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {c.home.ctaSample}
+              </a>
             </figure>
           </div>
         </div>
