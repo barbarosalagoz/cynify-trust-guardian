@@ -58,14 +58,24 @@ const HomePage = () => {
                 className="btn-cyan h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
                 asChild
               >
-                <Link to="/ai-governance">
-                  {c.home.ctaExplore} <ArrowRight className="ml-1.5 h-4 w-4" />
+                <Link to="/quick-scan">
+                  {c.quickScan.homeCta} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
                 className="h-12 w-full rounded-full border-primary-foreground/25 bg-primary-foreground/[0.04] px-6 text-[15px] text-primary-foreground backdrop-blur-sm transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
+                asChild
+              >
+                <Link to="/ai-governance">{c.home.ctaExplore}</Link>
+              </Button>
+            </div>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button
+                size="lg"
+                variant="ghost"
+                className="h-12 w-full rounded-full px-6 text-[15px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
                 asChild
               >
                 <a href={SAMPLE_REPORT} target="_blank" rel="noopener noreferrer">
@@ -81,6 +91,9 @@ const HomePage = () => {
                 <Link to="/signup">{c.home.ctaWorkspace}</Link>
               </Button>
             </div>
+            <p className="mt-4 max-w-[52ch] text-[13px] leading-relaxed text-primary-foreground/60">
+              {c.quickScan.homeTeaser}
+            </p>
           </div>
           <div className="reveal relative lg:col-span-5" style={{ animationDelay: "0.12s" }}>
             <RedactedLine lang={lang} />
