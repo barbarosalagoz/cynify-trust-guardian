@@ -426,6 +426,61 @@ export const siteCopy = {
       homeTeaser:
         "10 soruluk ücretsiz tarama ile yapay zekâ yönetişimi hazırlığınıza dair gösterge niteliğinde bir görünüm alın. Hesap, belge veya gizli bilgi gerekmez.",
     },
+    expertReport: {
+      seoTitle: "Uzman AI Yönetişimi Raporu | Cynify",
+      seoDesc:
+        "Öncelikli yönetişim açıkları, mevzuat eşleştirmesi ve uygulanabilir iyileştirme yol haritası içeren uzman incelemeli AI yönetişimi raporu talep edin.",
+      eyebrow: "UZMAN AI YÖNETİŞİMİ RAPORU",
+      title: "AI yönetişimi açıklarınızı savunulabilir bir aksiyon planına dönüştürün.",
+      intro:
+        "Cynify uzmanları; yönetişim değerlendirmesi, kanıt incelemesi, mevzuat eşleştirmesi, önceliklendirilmiş iyileştirme adımları ve yönetim seviyesinde raporlamayı bir araya getirir.",
+      humanNotice:
+        "Her talep ekibimiz tarafından incelenir ve rapor insan eliyle hazırlanır. Anında oluşturulan otomatik bir çıktı değildir.",
+      frameworksLabel: "İlgili çerçeveler",
+      deliverablesTitle: "Uzman rapor neleri kapsar?",
+      deliverablesSub: "Her rapor kuruluşunuzun kapsamına göre uyarlanır.",
+      deliverables: [
+        {
+          title: "Yönetişim Hazırlığı İncelemesi",
+          desc: "Mevcut yapay zekâ yönetişimi uygulamalarınızın ve kontrol olgunluğunuzun yapılandırılmış incelemesi.",
+        },
+        {
+          title: "Öncelikli Açık Analizi",
+          desc: "En yüksek öncelikli yönetişim açıklarının ve belirsiz alanların tespiti.",
+        },
+        {
+          title: "Mevzuat Eşleştirmesi",
+          desc: "İlgili yönetişim konularının, uygun olduğu ölçüde EU AI Act, KVKK ve GDPR ile ilişkilendirilmesi.",
+        },
+        {
+          title: "İyileştirme Yol Haritası",
+          desc: "Önce neyin ele alınacağını ve hangi kanıtların hazırlanması gerektiğini gösteren önceliklendirilmiş aksiyon planı.",
+        },
+        {
+          title: "Yönetici Raporu",
+          desc: "Yönetim, yönetişim ve inceleme görüşmelerine uygun, karar almaya hazır bir özet.",
+        },
+      ],
+      processTitle: "Nasıl işler?",
+      processSub: "Dört adımlı, şeffaf bir süreç.",
+      process: [
+        { title: "Talebinizi iletin", desc: "Kısa formu doldurun; hesap açmanız veya belge yüklemeniz gerekmez." },
+        { title: "Kapsamı netleştiririz", desc: "Kapsamı, çalışma dilini ve odak alanlarını birlikte netleştirmek için sizinle iletişime geçeriz." },
+        { title: "Yönetişim incelemesi hazırlanır", desc: "Uzmanlarımız hazırlığı değerlendirir, açıkları belirler ve ilgili çerçevelerle eşleştirme yapar." },
+        { title: "Raporu ve sonraki adımları alırsınız", desc: "Önceliklendirilmiş iyileştirme adımlarını içeren yönetici raporunu paylaşırız." },
+      ],
+      safetyTitle: "Genel forma ilişkin veri güvenliği notu",
+      safety:
+        "Bu aşamada herhangi bir belge gerekmez. Lütfen bu genel form üzerinden kişisel veri, çalışan kayıtları, gizli sözleşmeler, kimlik bilgileri, sağlık bilgileri veya hukuken imtiyazlı materyal iletmeyin.",
+      formTitle: "Uzman rapor talebi",
+      formSub:
+        "Mesaj alanını yalnızca üst düzey kapsam bilgisi için kullanın: kapsamdaki ülkeler/pazarlar, yaklaşık kuruluş büyüklüğü, genel yapay zekâ kullanım alanları ve incelenmesini istediğiniz konular.",
+      formWarning: "Lütfen hassas, gizli veya kişisel ayrıntılar paylaşmayın.",
+      submitLabel: "Uzman rapor talebi gönder",
+      subject: "Uzman AI Yönetişimi Raporu Talebi",
+      disclaimer:
+        "Uzman Rapor, yönetişim ve hazırlık çalışmalarını destekler. Hukuki danışmanlık, sertifikasyon veya resmî bir düzenleyici değerlendirme niteliği taşımaz.",
+    },
   },
 
   en: {
@@ -815,6 +870,61 @@ export const siteCopy = {
       homeCta: "Take the Free Quick Scan",
       homeTeaser:
         "Get an indicative view of your AI governance readiness in 10 questions. No account, documents or confidential data required.",
+    },
+    expertReport: {
+      seoTitle: "Expert AI Governance Report | Cynify",
+      seoDesc:
+        "Request a human-reviewed AI governance report with prioritized gaps, regulatory mapping and a practical remediation roadmap.",
+      eyebrow: "EXPERT AI GOVERNANCE REPORT",
+      title: "Turn your AI governance gaps into a defensible action plan.",
+      intro:
+        "Cynify combines governance assessment, evidence review, regulatory mapping, prioritized remediation and executive reporting into a single expert-prepared report.",
+      humanNotice:
+        "Every request is reviewed by our team and the report is prepared by people. It is not generated instantly.",
+      frameworksLabel: "Relevant frameworks",
+      deliverablesTitle: "What the Expert Report includes",
+      deliverablesSub: "Each report is scoped to your organisation.",
+      deliverables: [
+        {
+          title: "Governance Readiness Review",
+          desc: "A structured review of your current AI governance practices and control maturity.",
+        },
+        {
+          title: "Priority Gap Analysis",
+          desc: "Identification of the highest-priority governance gaps and unclear areas.",
+        },
+        {
+          title: "Regulatory Mapping",
+          desc: "Relevant governance considerations mapped to the EU AI Act, KVKK and GDPR where appropriate.",
+        },
+        {
+          title: "Remediation Roadmap",
+          desc: "A prioritized action plan showing what to address first and what evidence should be prepared.",
+        },
+        {
+          title: "Executive Report",
+          desc: "A decision-ready summary suitable for management, governance and review discussions.",
+        },
+      ],
+      processTitle: "How it works",
+      processSub: "A transparent, four-step process.",
+      process: [
+        { title: "Submit your request", desc: "Complete the short form. No account and no document upload are required." },
+        { title: "We clarify scope", desc: "We get in touch to agree the scope, working language and focus areas." },
+        { title: "Governance review is prepared", desc: "Our experts assess readiness, identify gaps and map them to the relevant frameworks." },
+        { title: "You receive the report and prioritized next steps", desc: "We share the executive report together with a prioritized remediation roadmap." },
+      ],
+      safetyTitle: "Public form data safety notice",
+      safety:
+        "No documents are required at this stage. Please do not submit personal data, employee records, confidential contracts, credentials, medical information or legally privileged material through this public form.",
+      formTitle: "Request the Expert Report",
+      formSub:
+        "Use the message field for high-level scope only: markets/countries in scope, approximate organisation size, broad AI use areas and what you would like reviewed.",
+      formWarning: "Please do not include sensitive, confidential or personal details.",
+      submitLabel: "Send expert report request",
+      subject: "Expert AI Governance Report Request",
+      disclaimer:
+        "The Expert Report supports governance and readiness activities. It does not constitute legal advice, certification or a formal regulatory determination.",
     },
   },
 
@@ -1242,6 +1352,61 @@ export const siteCopy = {
       homeCta: "Faire le diagnostic rapide gratuit",
       homeTeaser:
         "Obtenez une vision indicative de votre maturité en gouvernance de l'IA en 10 questions. Sans compte, sans document et sans information confidentielle.",
+    },
+    expertReport: {
+      seoTitle: "Rapport expert en gouvernance de l’IA | Cynify",
+      seoDesc:
+        "Demandez un rapport de gouvernance de l’IA revu par des experts : lacunes priorisées, mise en correspondance réglementaire et feuille de route de remédiation concrète.",
+      eyebrow: "RAPPORT EXPERT EN GOUVERNANCE DE L’IA",
+      title: "Transformez vos lacunes en gouvernance de l’IA en un plan d’action défendable.",
+      intro:
+        "Cynify combine évaluation de la gouvernance, revue des preuves, mise en correspondance réglementaire, remédiation priorisÃ©e et reporting destinÃ© Ã  la direction dans un seul rapport préparé par des experts.",
+      humanNotice:
+        "Chaque demande est examinée par notre équipe et le rapport est préparé par des personnes. Il n’est pas généré instantanément.",
+      frameworksLabel: "Cadres pertinents",
+      deliverablesTitle: "Ce que contient le rapport expert",
+      deliverablesSub: "Chaque rapport est adapté au périmètre de votre organisation.",
+      deliverables: [
+        {
+          title: "Revue de maturité de la gouvernance",
+          desc: "Une revue structurée de vos pratiques actuelles de gouvernance de l’IA et de la maturité de vos contrôles.",
+        },
+        {
+          title: "Analyse des lacunes prioritaires",
+          desc: "Identification des lacunes de gouvernance les plus prioritaires et des zones peu claires.",
+        },
+        {
+          title: "Mise en correspondance réglementaire",
+          desc: "Points de gouvernance pertinents mis en correspondance avec le règlement européen sur l’IA, la KVKK et le RGPD lorsque cela est approprié.",
+        },
+        {
+          title: "Feuille de route de remédiation",
+          desc: "Un plan d’action priorisé indiquant par quoi commencer et quelles preuves préparer.",
+        },
+        {
+          title: "Rapport pour la direction",
+          desc: "Une synthèse prête à la décision, adaptée aux discussions de direction, de gouvernance et de revue.",
+        },
+      ],
+      processTitle: "Comment ça marche",
+      processSub: "Un processus transparent en quatre étapes.",
+      process: [
+        { title: "Envoyez votre demande", desc: "Remplissez le formulaire court. Aucun compte ni téléversement de document n’est requis." },
+        { title: "Nous clarifions le périmètre", desc: "Nous vous contactons pour convenir du périmètre, de la langue de travail et des axes prioritaires." },
+        { title: "La revue de gouvernance est préparée", desc: "Nos experts évaluent la maturité, identifient les lacunes et les rattachent aux cadres pertinents." },
+        { title: "Vous recevez le rapport et les prochaines étapes", desc: "Nous partageons le rapport de direction ainsi qu’une feuille de route de remédiation priorisée." },
+      ],
+      safetyTitle: "Avis de sécurité des données",
+      safety:
+        "Aucun document n’est requis à ce stade. Merci de ne pas transmettre via ce formulaire public de données personnelles, dossiers de salariés, contrats confidentiels, identifiants, informations médicales ou éléments couverts par le secret professionnel.",
+      formTitle: "Demander le rapport expert",
+      formSub:
+        "Utilisez le champ message uniquement pour un périmètre de haut niveau : marchés/pays concernés, taille approximative de l’organisation, grands domaines d’usage de l’IA et ce que vous souhaitez faire examiner.",
+      formWarning: "Merci de ne pas inclure de détails sensibles, confidentiels ou personnels.",
+      submitLabel: "Envoyer la demande de rapport expert",
+      subject: "Demande de rapport expert en gouvernance de l’IA",
+      disclaimer:
+        "Le rapport expert soutient les activités de gouvernance et de préparation. Il ne constitue ni un conseil juridique, ni une certification, ni une détermination réglementaire formelle.",
     },
   },
 } as const;
