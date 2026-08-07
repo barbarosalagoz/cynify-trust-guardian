@@ -296,6 +296,136 @@ export const siteCopy = {
       rights: "Tüm hakları saklıdır.",
       sample: "Örnek rapor (PDF)",
     },
+    quickScan: {
+      seoTitle: "Ücretsiz AI Yönetişimi Hızlı Tarama | Cynify",
+      seoDesc:
+        "Kuruluşunuzun yapay zekâ yönetişimi hazırlığını 10 soruda değerlendirin. Hesap, belge veya gizli bilgi gerekmez.",
+      eyebrow: "YAPAY ZEKÂ YÖNETİŞİMİ HIZLI TARAMA",
+      title: "Kuruluşunuz yapay zekâyı sorumlu biçimde yönetmeye ne kadar hazır?",
+      intro:
+        "Kısa, çoktan seçmeli bir tarama ile yapay zekâ yönetişimi hazırlığınıza dair gösterge niteliğinde bir görünüm elde edin.",
+      facts: [
+        "Yaklaşık 3 dakika sürer",
+        "10 sabit seçenekli soru",
+        "Hesap açmanız gerekmez",
+        "Belge yüklemeniz gerekmez",
+        "Yanıtlarınız tarama boyunca yalnızca tarayıcınızda kalır",
+        "Hukuki bir uyumluluk değerlendirmesi değildir",
+      ],
+      safety:
+        "Bu tarama sizden belge, araç adı, kişisel veri veya gizli bilgi istemez. Serbest metin alanı ve dosya yükleme bulunmaz.",
+      start: "Taramayı başlat",
+      progress: "Soru {current} / {total}",
+      progressLabel: "Tarama ilerlemesi",
+      themeLabel: "Tema",
+      guidanceLabel: "Not",
+      relevantTo: "İlgili olduğu çerçeveler",
+      back: "Geri",
+      next: "İleri",
+      seeResults: "Sonuçları gör",
+      restart: "Taramayı yeniden başlat",
+      answerRequired: "Devam etmek için bir yanıt seçin.",
+      answers: {
+        yes: "Evet",
+        partially: "Kısmen",
+        no: "Hayır",
+        not_sure: "Emin değilim",
+      },
+      questions: {
+        ai_inventory:
+          "Kuruluşunuz genelinde kullanılan yapay zekâ araçları ve AI özellikleri için güncel, yazılı bir listeniz var mı?",
+        approval_process:
+          "Ekiplerin yeni bir yapay zekâ aracını kullanmaya başlamadan önce izlemesi gereken tanımlı bir onay süreci var mı?",
+        shadow_ai_visibility:
+          "Çalışanların onay almadan kullanabileceği yapay zekâ araçlarını görünür hâle getiren bir süreciniz var mı?",
+        data_input_rules:
+          "Yapay zekâ araçlarına hangi tür verilerin girilebileceği veya girilemeyeceği konusunda açık kurallarınız var mı?",
+        acceptable_use_policy:
+          "Çalışanların erişebildiği yazılı bir yapay zekâ kabul edilebilir kullanım politikanız var mı?",
+        governance_owner:
+          "Yapay zekâ yönetişiminden resmî olarak sorumlu belirli bir kişi veya ekip var mı?",
+        vendor_review:
+          "Yapay zekâ sağlayıcılarını ve veri kullanımı, saklama ve alt işleyenler gibi şartlarını kullanıma almadan önce inceliyor musunuz?",
+        human_oversight:
+          "Yapay zekâ çıktılarının kişileri veya önemli kararları etkilediği durumlarda tanımlı bir insan incelemesi adımı var mı?",
+        ai_literacy:
+          "Yapay zekâ araçlarını kullanan çalışanlar güvenli ve uygun AI kullanımı konusunda eğitim veya rehberlik aldı mı?",
+        incident_escalation:
+          "Yapay zekâ ile ilgili bir sorun ortaya çıktığında bunu bildirmek ve gerektiğinde üst seviyeye taşımak için açık bir süreç var mı?",
+      },
+      guidance: {
+        ai_inventory:
+          "Bu soru yalnızca bir envanterin var olup olmadığını sorar. Araçlarınızı burada listelemeyin.",
+        data_input_rules:
+          "Gerçek kişisel, gizli veya hassas verileri burada tanımlamayın ve girmeyin.",
+      },
+      themes: {
+        ai_inventory: "Yapay Zekâ Envanteri",
+        approval_process: "Yapay Zekâ Aracı Yönetişimi",
+        shadow_ai_visibility: "Gölge Yapay Zekâ",
+        data_input_rules: "Veri Girişi Uygulamaları",
+        acceptable_use_policy: "Politika ve Yönetişim",
+        governance_owner: "Yönetişim Sahipliği",
+        vendor_review: "Sağlayıcı Yönetişimi",
+        human_oversight: "İnsan Gözetimi",
+        ai_literacy: "Yapay Zekâ Okuryazarlığı",
+        incident_escalation: "Olay ve Eskalasyon",
+      },
+      result: {
+        title: "Yapay Zekâ Yönetişimi Hazırlığı",
+        scoreLabel: "Gösterge niteliğinde hazırlık göstergesi",
+        bandLabel: "Hazırlık seviyesi",
+        breakdownTitle: "Tema bazında görünüm",
+        breakdownSub: "Her tema yalnızca verdiğiniz yanıta göre gösterilir.",
+      },
+      status: {
+        strong: "Güçlü",
+        partial: "Kısmi",
+        gap: "Boşluk",
+        unclear: "Belirsiz",
+      },
+      bands: {
+        early: {
+          label: "Başlangıç",
+          desc:
+            "Resmî yapay zekâ yönetişimi henüz sınırlı. Önceliği görünürlük, sahiplik ve temel kullanım kurallarına verin.",
+        },
+        developing: {
+          label: "Gelişiyor",
+          desc:
+            "Bazı yönetişim uygulamaları mevcut; ancak bunların bir kısmı gayriresmî veya tutarsız uygulanıyor olabilir.",
+        },
+        established: {
+          label: "Yerleşmiş",
+          desc:
+            "Temel yönetişim uygulamaları yerleşmiş durumda. Sonraki adım tutarlılık, kanıt ve sürekli inceleme olmalı.",
+        },
+        advanced: {
+          label: "İleri",
+          desc:
+            "Yanıtlarınız olgun yönetişim uygulamalarına işaret ediyor. Kanıt kalitesine, sürekli izlemeye ve denetime hazır kayıtların korunmasına odaklanın.",
+        },
+      },
+      disclaimer:
+        "Bu sonuç yalnızca verdiğiniz yanıtlara dayalı gösterge niteliğinde bir hazırlık görünümüdür. Hukuki danışmanlık, mevzuata uyum kararı veya sertifikasyon değildir ve kuruluşunuzun EU AI Act, KVKK, GDPR veya başka herhangi bir düzenlemeye uyumlu olup olmadığını belirlemez. Cynify verilen bilgileri bağımsız olarak doğrulamamıştır.",
+      priorities: {
+        title: "Öncelikli alanlar",
+        sub: "Yanıtlarınıza göre en çok dikkat gerektirebilecek üç tema.",
+        chip: "Öncelikli alan",
+        clarity: "Daha net bir yönetişim gerekebilir",
+        strengthen: "Kanıt veya süreç güçlendirilebilir",
+      },
+      cta: {
+        title: "Sonraki adım",
+        sub: "Sonuçlarınızı konuşalım veya Cynify çalışma alanını inceleyin.",
+        primary: "Sonuçlarınızı Görüşün",
+        secondary: "Çalışma Alanı Erişimi Talep Et",
+        tertiary: "Örnek Raporu İncele",
+      },
+      homeCta: "Ücretsiz Hızlı Taramayı Başlat",
+      homeTeaser:
+        "10 soruluk ücretsiz tarama ile yapay zekâ yönetişimi hazırlığınıza dair gösterge niteliğinde bir görünüm alın. Hesap, belge veya gizli bilgi gerekmez.",
+    },
   },
 
   en: {
