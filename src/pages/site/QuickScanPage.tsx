@@ -314,7 +314,7 @@ const QuickScanPage = () => {
               <p className="mt-2 text-[14px] text-muted-foreground">{q.cta.sub}</p>
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Button className="btn-cyan h-11 rounded-full px-6" asChild>
-                  <Link to="/contact">{q.cta.primary}</Link>
+                  <Link to="/expert-report">{q.cta.primary}</Link>
                 </Button>
                 <Button variant="outline" className="h-11 rounded-full px-6" asChild>
                   <Link to="/signup">{q.cta.secondary}</Link>
