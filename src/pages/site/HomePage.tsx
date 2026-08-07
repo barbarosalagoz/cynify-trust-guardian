@@ -9,13 +9,29 @@ import reportMockup from "@/assets/report_preview.png.asset.json";
 const HomePage = () => {
   const { c, lang } = useSiteCopy();
   useSeo(c.seo.home.title, c.seo.home.desc, lang);
+  const pills = c.home.frameworks.map((f) => f.name).slice(0, 4);
+  const pipeline = c.home.lifecycle.slice(0, 6);
 
   return (
     <SiteLayout>
       {/* Hero */}
-      <section className="hero-surface">
+      <section className="hero-surface relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div
+            className="absolute inset-0 opacity-[0.07]"
+            style={{
+              backgroundImage:
+                "linear-gradient(to right, hsl(var(--primary-foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary-foreground)) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+              maskImage: "radial-gradient(ellipse at 25% 15%, black, transparent 72%)",
+              WebkitMaskImage: "radial-gradient(ellipse at 25% 15%, black, transparent 72%)",
+            }}
+          />
+          <div className="absolute -top-28 left-[-6rem] h-80 w-80 rounded-full bg-cynify-teal/15 blur-3xl" />
+          <div className="absolute bottom-[-8rem] right-[-6rem] h-96 w-96 rounded-full bg-cynify-sky/25 blur-3xl" />
+        </div>
         <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="reveal lg:col-span-7">
+          <div className="reveal relative lg:col-span-7">
             <p className="eyebrow rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {c.home.heroEyebrow}
@@ -26,6 +42,16 @@ const HomePage = () => {
             <p className="mt-6 max-w-[58ch] text-base leading-[1.75] text-primary-foreground/75 md:text-lg">
               {c.home.heroSub}
             </p>
+            <ul className="mt-7 flex flex-wrap gap-2">
+              {pills.map((p) => (
+                <li
+                  key={p}
+                  className="rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1 text-[11px] font-medium text-primary-foreground/70"
+                >
+                  {p}
+                </li>
+              ))}
+            </ul>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
@@ -56,8 +82,26 @@ const HomePage = () => {
               </Button>
             </div>
           </div>
-          <div className="reveal lg:col-span-5" style={{ animationDelay: "0.12s" }}>
+          <div className="reveal relative lg:col-span-5" style={{ animationDelay: "0.12s" }}>
             <RedactedLine lang={lang} />
+            <div className="mt-5 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.05] p-4 backdrop-blur-[2px] sm:p-5">
+              <p className="text-[10px] uppercase tracking-[0.16em] text-primary-foreground/50">
+                {c.home.lifecycleTitle}
+              </p>
+              <ol className="mt-3 space-y-2">
+                {pipeline.map((s, i) => (
+                  <li key={s.n} className="flex items-center gap-3">
+                    <span className="relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-display text-[10px] text-accent">
+                      {s.n}
+                      {i < pipeline.length - 1 && (
+                        <span className="absolute top-full left-1/2 h-2 w-px -translate-x-1/2 bg-primary-foreground/15" aria-hidden="true" />
+                      )}
+                    </span>
+                    <span className="truncate text-[13px] font-medium text-primary-foreground/80">{s.title}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>
@@ -70,11 +114,19 @@ const HomePage = () => {
           </h2>
           <p className="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-muted-foreground">{c.home.lifecycleSub}</p>
           <ol className="mt-12 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {c.home.lifecycle.map((s) => (
-              <li key={s.n} className="card-surface flex h-full flex-col p-7 md:p-8">
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-accent/10 font-display text-xs text-accent">
-                  {s.n}
-                </span>
+            {c.home.lifecycle.map((s, i) => (
+              <li
+                key={s.n}
+                className="card-surface relative flex h-full flex-col rounded-2xl border-border/80 p-7 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-[0_24px_60px_-36px_hsl(var(--cynify-navy)/0.5)] md:p-8"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 font-display text-xs text-accent">
+                    {s.n}
+                  </span>
+                  {i < c.home.lifecycle.length - 1 && (
+                    <span className="hidden h-px flex-1 bg-gradient-to-r from-accent/30 to-transparent lg:block" aria-hidden="true" />
+                  )}
+                </div>
                 <h3 className="mt-5 font-display text-lg font-semibold text-foreground">{s.title}</h3>
                 <p className="mt-2.5 text-[15px] leading-[1.7] text-muted-foreground">{s.body}</p>
               </li>
