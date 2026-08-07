@@ -62,7 +62,6 @@ const QuickScanPage = () => {
   const question = QUICK_SCAN_QUESTIONS[index];
   const current = answers[question.id];
   const isLast = index === QUICK_SCAN_TOTAL_QUESTIONS - 1;
-  const answeredCount = Object.keys(answers).length;
 
   const result = useMemo(() => scoreQuickScan(answers), [answers]);
 
@@ -333,7 +332,6 @@ const QuickScanPage = () => {
               >
                 {q.restart}
               </button>
-              <p className="sr-only">{answeredCount}</p>
             </div>
           </div>
         </section>
