@@ -1,4 +1,5 @@
-import { ArrowRight, ClipboardCheck, FileText, Layers, ShieldAlert, Target, UserCheck } from "lucide-react";
+import { ArrowRight, Check, ClipboardCheck, FileText, Layers, ShieldAlert, Target, UserCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
@@ -124,6 +125,56 @@ const ExpertReportPage = () => {
       <section id="expert-report-form" className="bg-background py-16 sm:py-20">
         <div className="container grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
           <div>
+            <div className="mb-8 rounded-2xl border border-accent/50 bg-card p-6 ring-1 ring-accent/15 sm:p-7">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.offer.eyebrow}</p>
+              <h2 className="mt-3 font-display text-xl font-semibold text-foreground">{c.offer.name}</h2>
+              <div className="mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.offer.earlyLabel}</span>
+                <span className="font-display text-[1.9rem] font-semibold leading-none text-foreground">{c.offer.earlyPrice}</span>
+                <span className="text-sm text-muted-foreground">
+                  <span className="sr-only">{c.offer.standardLabel}: </span>
+                  <span className="line-through">{c.offer.standardPrice}</span>
+                </span>
+              </div>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                {c.offer.standardNote} — {c.offer.taxNote}
+              </p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {c.offer.scopeChips.map((s) => (
+                  <li key={s} className="rounded-full border border-border bg-muted/50 px-3 py-1 text-[12px] font-medium text-muted-foreground">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <h3 className="mt-6 font-display text-base font-semibold text-foreground">{c.offer.includedTitle}</h3>
+              <ul className="mt-3 space-y-2">
+                {c.offer.included.map((f) => (
+                  <li key={f} className="flex gap-2.5 text-[14px] leading-[1.65] text-muted-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-5 space-y-1.5 border-t border-border pt-4 text-[13px] leading-relaxed text-muted-foreground">
+                {c.offer.transparency.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mb-8 rounded-2xl border border-border bg-muted/40 p-6 sm:p-7">
+              <h3 className="font-display text-base font-semibold text-foreground">{c.offer.extended.name}</h3>
+              <p className="mt-2 font-display text-[1.35rem] font-semibold leading-none text-foreground">{c.offer.extended.price}</p>
+              <p className="mt-2 text-[13px] text-muted-foreground">{c.offer.taxNote}</p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{c.offer.extended.body}</p>
+              <Link
+                to="/expert-report"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-sm text-[14px] font-medium text-accent underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {c.offer.extended.cta} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+
             <h2 className="font-display text-2xl font-semibold text-foreground sm:text-3xl">{e.formTitle}</h2>
             <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{e.formSub}</p>
 
@@ -134,6 +185,7 @@ const ExpertReportPage = () => {
                   <h3 className="font-display text-base font-semibold text-foreground">{e.safetyTitle}</h3>
                   <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{e.safety}</p>
                   <p className="mt-3 text-[14px] font-medium text-foreground">{e.formWarning}</p>
+                  <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{c.offer.evidenceNote}</p>
                 </div>
               </div>
             </div>
