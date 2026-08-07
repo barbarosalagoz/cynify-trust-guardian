@@ -38,6 +38,18 @@ const AiGovernanceServicePage = () => {
               <Download className="mr-2 h-4 w-4" /> {c.ai.download}
             </a>
           </Button>
+          <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.ai.sampleLabel}</p>
+          <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-primary-foreground/60">{c.ai.sampleNote}</p>
+          <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.05] p-5">
+            <h2 className="font-display text-base font-semibold text-primary-foreground">{c.ai.quickScanTitle}</h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-primary-foreground/70">{c.ai.quickScanBody}</p>
+            <Link
+              to="/quick-scan"
+              className="mt-3 inline-flex max-w-full items-center rounded-sm text-[14px] font-medium text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {c.ai.quickScanCta}
+            </Link>
+          </div>
         </div>
       </section>
 
