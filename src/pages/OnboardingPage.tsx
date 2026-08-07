@@ -6,6 +6,7 @@ import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Loader2, Building2, ShieldCheck, ClipboardCheck, CheckCircle2, AlertTriangle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/db";
+import type { Database } from "@/integrations/supabase/database.types";
 import { useOrganization } from "@/contexts/OrganizationContext";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 
@@ -157,14 +158,8 @@ function normalizeDomains(raw: string): { domains: string[]; valid: boolean } {
   return { domains, valid };
 }
 
-type SettingsRow = {
-  allowed_email_domains: string[];
-  separation_of_duties: boolean;
-  evidence_allowed_mime_types: string[];
-  evidence_max_file_bytes: number;
-  report_download_ttl_seconds: number;
-  settings: unknown;
-};
+type OrganizationSettingsRow = Database["public"]["Tables"]["organization_settings"]["Row"];
+type OrganizationSettingsInsert = Database["public"]["Tables"]["organization_settings"]["Insert"];
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -203,7 +198,7 @@ const OnboardingPage = () => {
 
   const [settingsLoading, setSettingsLoading] = useState(false);
   const [settingsError, setSettingsError] = useState(false);
-  const [existingSettings, setExistingSettings] = useState<SettingsRow | null>(null);
+  const [existingSettings, setExistingSettings] = useState<OrganizationSettingsRow | null>(null);
   const [retention, setRetention] = useState("");
   const [mfa, setMfa] = useState(false);
   const [llm, setLlm] = useState(false);
@@ -248,7 +243,7 @@ const OnboardingPage = () => {
       }
 
       if (data) {
-        setExistingSettings(data as SettingsRow);
+        setExistingSettings(data);
         setSod(Boolean(data.separation_of_duties));
         setDomainsInput((data.allowed_email_domains ?? []).join(", "));
       } else {
@@ -291,7 +286,7 @@ const OnboardingPage = () => {
         .eq("id", currentOrganization.id);
       if (orgError) throw new Error("save");
 
-      const payload: Record<string, unknown> = {
+      const payload: OrganizationSettingsInsert = {
         organization_id: currentOrganization.id,
         separation_of_duties: sod,
         allowed_email_domains: domainsResult.domains,
@@ -305,7 +300,7 @@ const OnboardingPage = () => {
 
       const { error: settingsUpsertError } = await supabase
         .from("organization_settings")
-        .upsert(payload as never, { onConflict: "organization_id" });
+        .upsert(payload, { onConflict: "organization_id" });
       if (settingsUpsertError) throw new Error("save");
 
       try {
