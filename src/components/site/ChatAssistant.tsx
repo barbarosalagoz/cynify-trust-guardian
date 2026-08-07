@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { X, Send, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/db";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
