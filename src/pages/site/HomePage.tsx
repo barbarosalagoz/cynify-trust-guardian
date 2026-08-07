@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
 import RedactedLine from "@/components/site/RedactedLine";
@@ -191,6 +191,58 @@ const HomePage = () => {
                 {c.home.ctaSample}
               </a>
             </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Commercial offer */}
+      <section className="surface-muted section-padding">
+        <div className="container">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+            <div className="card-surface rounded-2xl border-accent/50 p-7 ring-1 ring-accent/15 md:p-8 lg:col-span-7">
+              <p className="eyebrow text-accent">{c.offer.eyebrow}</p>
+              <h2 className="mt-4 font-display text-xl font-semibold text-foreground md:text-2xl">{c.offer.name}</h2>
+              <p className="mt-2.5 max-w-[62ch] text-[15px] leading-[1.7] text-muted-foreground">{c.offer.summary}</p>
+
+              <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.offer.earlyLabel}</span>
+                <span className="font-display text-[2rem] font-semibold leading-none text-foreground">{c.offer.earlyPrice}</span>
+                <span className="text-sm text-muted-foreground">
+                  <span className="sr-only">{c.offer.standardLabel}: </span>
+                  <span className="line-through">{c.offer.standardPrice}</span>
+                </span>
+              </div>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                {c.offer.standardNote} — {c.offer.taxNote}
+              </p>
+
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {c.offer.scopeChips.map((s) => (
+                  <li key={s} className="rounded-full border border-border bg-background px-3 py-1 text-[12px] font-medium text-muted-foreground">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-foreground">
+                <Check className="h-4 w-4 text-accent" aria-hidden="true" /> {c.offer.humanReviewed}
+              </p>
+
+              <Button className="btn-cyan mt-7 h-11 w-full rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring sm:w-auto" asChild>
+                <Link to="/expert-report">{c.offer.cta}</Link>
+              </Button>
+            </div>
+
+            <div className="card-surface rounded-2xl p-7 md:p-8 lg:col-span-5">
+              <p className="eyebrow text-muted-foreground">{c.offer.extended.eyebrow}</p>
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{c.offer.extended.name}</h3>
+              <p className="mt-3 font-display text-[1.5rem] font-semibold leading-none text-foreground">{c.offer.extended.price}</p>
+              <p className="mt-2 text-[13px] text-muted-foreground">{c.offer.taxNote}</p>
+              <p className="mt-4 text-[15px] leading-[1.7] text-muted-foreground">{c.offer.extended.body}</p>
+              <Button variant="outline" className="mt-7 h-11 w-full rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring sm:w-auto" asChild>
+                <Link to="/expert-report">{c.offer.extended.cta}</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
