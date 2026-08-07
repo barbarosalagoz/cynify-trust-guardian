@@ -30,7 +30,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "@/hooks/use-toast";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/db";
 import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 
 /* ----------------------------- Static content ----------------------------- */
