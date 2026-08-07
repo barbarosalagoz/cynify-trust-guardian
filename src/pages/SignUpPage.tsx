@@ -1,8 +1,25 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, ShieldCheck } from "lucide-react";
+import { Boxes, ClipboardCheck, FileCheck2, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import logoCynify from "@/assets/logo-cynify.svg";
+
+const GovernanceBackdrop = () => (
+  <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div
+      className="absolute inset-0 opacity-[0.10]"
+      style={{
+        backgroundImage:
+          "linear-gradient(to right, hsl(var(--primary-foreground)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary-foreground)) 1px, transparent 1px)",
+        backgroundSize: "56px 56px",
+        maskImage: "radial-gradient(ellipse at 30% 20%, black, transparent 75%)",
+        WebkitMaskImage: "radial-gradient(ellipse at 30% 20%, black, transparent 75%)",
+      }}
+    />
+    <div className="absolute -top-24 -left-16 h-80 w-80 rounded-full bg-cynify-teal/20 blur-3xl" />
+    <div className="absolute bottom-[-6rem] right-[-4rem] h-72 w-72 rounded-full bg-cynify-sky/30 blur-3xl" />
+  </div>
+);
 
 const copy = {
   en: {
@@ -61,53 +78,88 @@ const copy = {
   },
 } as const;
 
+const bulletIcons = [Boxes, ClipboardCheck, ShieldCheck, FileCheck2];
+const frameworks = ["EU AI Act", "KVKK", "GDPR"];
+
+const supportingNote = {
+  en: "Existing customers can continue to sign in normally.",
+  tr: "Mevcut müşteriler normal şekilde giriş yapmaya devam edebilir.",
+  fr: "Les clients existants peuvent continuer à se connecter normalement.",
+} as const;
+
 const SignUpPage = () => {
   const { lang } = useLanguage();
   const c = copy[lang] ?? copy.en;
 
   return (
-    <div className="min-h-screen flex bg-background">
-      <div className="hidden lg:flex lg:w-1/2 bg-hero-gradient relative overflow-hidden items-center justify-center p-16">
-        <div className="absolute inset-0 opacity-10" aria-hidden="true">
-          <div className="absolute top-20 left-10 w-72 h-72 rounded-full bg-accent blur-3xl" />
-          <div className="absolute bottom-20 right-20 w-56 h-56 rounded-full bg-primary blur-3xl" />
-        </div>
+    <div className="min-h-screen flex flex-col lg:flex-row bg-background overflow-x-hidden">
+      <section className="relative bg-cynify-navy lg:w-1/2 px-6 py-10 sm:px-10 lg:px-14 lg:py-16 flex items-center">
+        <GovernanceBackdrop />
+        <div className="relative w-full max-w-lg mx-auto lg:mx-0">
+          <div className="flex items-center gap-3">
+            <img src={logoCynify} alt="Cynify" className="h-8 sm:h-10 w-auto object-contain brightness-0 invert" />
+            <span className="text-[11px] uppercase tracking-[0.16em] text-primary-foreground/60 border-l border-primary-foreground/20 pl-3">
+              AI Governance Workspace
+            </span>
+          </div>
 
-        <div className="relative max-w-md">
-          <img src={logoCynify} alt="Cynify" className="h-[72px] w-auto mb-10 object-contain" />
-          <h1 className="font-display text-3xl font-bold text-primary-foreground leading-tight mb-4">
+          <h1 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-primary-foreground leading-tight mt-6 lg:mt-10">
             {c.sideHeadline}
           </h1>
-          <p className="text-primary-foreground/70 leading-relaxed">{c.sideDescription}</p>
-          <ul className="mt-10 space-y-3">
-            {c.bullets.map((b) => (
-              <li key={b} className="flex items-start gap-3 text-sm text-primary-foreground/80">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-primary-foreground/60" aria-hidden="true" />
-                <span>{b}</span>
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-primary-foreground/70">{c.sideDescription}</p>
+
+          <ul className="mt-5 flex flex-wrap gap-2" aria-label="Frameworks">
+            {frameworks.map((f) => (
+              <li
+                key={f}
+                className="rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-3 py-1 text-[11px] font-medium text-primary-foreground/70"
+              >
+                {f}
               </li>
             ))}
           </ul>
+
+          <ul className="mt-8 hidden lg:grid gap-3">
+            {c.bullets.map((b, i) => {
+              const Icon = bulletIcons[i] ?? ShieldCheck;
+              return (
+                <li
+                  key={b}
+                  className="flex items-center gap-4 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.05] p-4"
+                >
+                  <div className="h-10 w-10 shrink-0 rounded-xl bg-cynify-teal/15 border border-cynify-teal/25 flex items-center justify-center">
+                    <Icon className="h-5 w-5 text-cynify-teal" aria-hidden="true" />
+                  </div>
+                  <span className="text-sm font-medium text-primary-foreground/90">{b}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </div>
+      </section>
 
-      <main className="flex-1 flex items-center justify-center p-8">
-        <div className="w-full max-w-sm">
-          <div className="mb-10 lg:hidden">
-            <img src={logoCynify} alt="Cynify" className="h-[52px] w-auto object-contain" />
+      <main className="flex-1 flex items-center justify-center px-5 py-10 sm:px-8 lg:py-16">
+        <div className="w-full max-w-md">
+          <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-[0_24px_60px_-32px_hsl(var(--cynify-navy)/0.45)]">
+            <div className="h-11 w-11 rounded-xl bg-primary/10 border border-primary/15 flex items-center justify-center mb-5">
+              <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
+            </div>
+
+            <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
+              Cynify AI Governance Workspace
+            </p>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mt-2 mb-3">{c.title}</h2>
+            <p className="text-sm text-muted-foreground leading-relaxed">{c.message}</p>
+            <p className="text-xs text-muted-foreground/80 leading-relaxed mt-3 mb-7">
+              {supportingNote[lang] ?? supportingNote.en}
+            </p>
+
+            <Button asChild className="w-full h-11 rounded-xl" size="lg">
+              <Link to="/contact" className="focus-visible:outline-none">
+                {c.cta}
+              </Link>
+            </Button>
           </div>
-
-          <div className="h-11 w-11 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
-            <ShieldCheck className="h-5 w-5 text-primary" aria-hidden="true" />
-          </div>
-
-          <h2 className="font-display text-2xl font-bold text-foreground mb-2">{c.title}</h2>
-          <p className="text-sm text-muted-foreground leading-relaxed mb-8">{c.message}</p>
-
-          <Button asChild className="w-full" size="lg">
-            <Link to="/contact" className="focus-visible:outline-none">
-              {c.cta}
-            </Link>
-          </Button>
 
           <p className="text-xs text-center mt-6 text-muted-foreground">
             {c.haveAccount}{" "}
@@ -127,11 +179,11 @@ const SignUpPage = () => {
             </Link>
           </p>
 
-          <div className="mt-10 lg:hidden">
+          <div className="mt-8 lg:hidden">
             <ul className="space-y-2">
               {c.bullets.map((b) => (
                 <li key={b} className="flex items-start gap-2 text-xs text-muted-foreground">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-primary/70" aria-hidden="true" />
                   <span>{b}</span>
                 </li>
               ))}
