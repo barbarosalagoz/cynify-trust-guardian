@@ -89,13 +89,79 @@ const AiGovernanceServicePage = () => {
             </div>
           </div>
 
+          {/* Expert AI Governance Report — canonical commercial offer */}
+          <div className="mt-16 border-t border-border pt-12">
+            <div className="card-surface rounded-2xl border-accent/50 p-7 ring-1 ring-accent/15 md:p-8">
+              <p className="eyebrow text-accent">{c.offer.eyebrow}</p>
+              <h3 className="mt-4 font-display text-xl font-semibold text-foreground md:text-2xl">{c.offer.name}</h3>
+              <p className="mt-2.5 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.offer.summary}</p>
+
+              <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span className="text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.offer.earlyLabel}</span>
+                <span className="font-display text-[2rem] font-semibold leading-none text-foreground">{c.offer.earlyPrice}</span>
+                <span className="text-sm text-muted-foreground">
+                  <span className="sr-only">{c.offer.standardLabel}: </span>
+                  <span className="line-through">{c.offer.standardPrice}</span>
+                </span>
+              </div>
+              <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                {c.offer.standardNote} — {c.offer.taxNote}
+              </p>
+
+              <ul className="mt-6 flex flex-wrap gap-2">
+                {c.offer.scopeChips.map((s) => (
+                  <li key={s} className="rounded-full border border-border bg-background px-3 py-1 text-[12px] font-medium text-muted-foreground">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+
+              <h4 className="mt-8 font-display text-base font-semibold text-foreground">{c.offer.includedTitle}</h4>
+              <p className="mt-1.5 text-[14px] text-muted-foreground">{c.offer.includedSub}</p>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {c.offer.included.map((f) => (
+                  <li key={f} className="flex gap-2.5 rounded-xl border border-border bg-background/60 p-3.5 text-[14px] leading-[1.65] text-muted-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 rounded-xl border border-border bg-muted/50 p-5">
+                <h4 className="font-display text-base font-semibold text-foreground">{c.offer.notIncludedTitle}</h4>
+                <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{c.offer.notIncludedIntro}</p>
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-[14px] leading-[1.65] text-muted-foreground">
+                  {c.offer.notIncluded.map((n) => (
+                    <li key={n}>{n}</li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">{c.offer.evidenceNote}</p>
+              </div>
+
+              <Button className="btn-cyan mt-8 h-11 w-full rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring sm:w-auto" asChild>
+                <Link to="/expert-report">{c.offer.cta}</Link>
+              </Button>
+            </div>
+
+            <div className="card-surface mt-6 rounded-2xl p-7 md:p-8">
+              <p className="eyebrow text-muted-foreground">{c.offer.extended.eyebrow}</p>
+              <h3 className="mt-4 font-display text-lg font-semibold text-foreground">{c.offer.extended.name}</h3>
+              <p className="mt-3 font-display text-[1.5rem] font-semibold leading-none text-foreground">{c.offer.extended.price}</p>
+              <p className="mt-2 text-[13px] text-muted-foreground">{c.offer.taxNote}</p>
+              <p className="mt-4 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.offer.extended.body}</p>
+              <Button variant="outline" className="mt-7 h-11 w-full rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring sm:w-auto" asChild>
+                <Link to="/expert-report">{c.offer.extended.cta}</Link>
+              </Button>
+            </div>
+          </div>
+
           <div className="mt-16 border-t border-border pt-12">
             <p className="eyebrow text-muted-foreground">{c.ai.servicesEyebrow}</p>
             <h3 className="mt-3 font-display text-xl font-semibold text-foreground md:text-2xl">{c.ai.servicesTitle}</h3>
             <p className="mt-2.5 max-w-[68ch] text-[15px] leading-relaxed text-muted-foreground">{c.ai.servicesSub}</p>
           </div>
 
-          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-6 sm:grid-cols-2">
             {c.ai.plans.map((p, i) => (
               <article
                 key={p.name}
@@ -154,9 +220,9 @@ const AiGovernanceServicePage = () => {
 
       <section className="surface-muted section-padding">
         <div className="container max-w-2xl">
-          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{c.ai.plans[0].cta}</h2>
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{c.offer.cta}</h2>
           <div className="mt-8 rounded-2xl border border-border bg-card p-6 shadow-card md:p-8">
-            <LeadForm interest="AI usage risk audit" withMessage submitLabel={c.ai.plans[0].cta} />
+            <LeadForm interest="Expert AI Governance Report" withMessage submitLabel={c.offer.cta} />
           </div>
         </div>
       </section>
