@@ -13,11 +13,15 @@ type Props = {
   withMessage?: boolean;
   submitLabel?: string;
   dark?: boolean;
+  /** Optional lead classification sent to the existing demo-request function. */
+  serviceInterest?: string;
+  /** Optional localized subject; falls back to existing behaviour when omitted. */
+  subject?: string;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: Props) => {
+const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, serviceInterest, subject }: Props) => {
   const { c, lang } = useSiteCopy();
   const [values, setValues] = useState({ fullName: "", workEmail: "", company: "", message: "" });
   const [website, setWebsite] = useState("");
@@ -53,7 +57,8 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false }: 
           workEmail: values.workEmail.trim(),
           company: values.company.trim(),
           mainInterest: interest,
-          subject: withMessage ? interest : undefined,
+          ...(serviceInterest ? { serviceInterest } : {}),
+          subject: subject ?? (withMessage ? interest : undefined),
           message: values.message.trim() || undefined,
           consent: true,
           sourceLang: lang,
