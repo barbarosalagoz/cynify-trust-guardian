@@ -686,6 +686,136 @@ export const siteCopy = {
       rights: "All rights reserved.",
       sample: "Sample report (PDF)",
     },
+    quickScan: {
+      seoTitle: "Free AI Governance Quick Scan | Cynify",
+      seoDesc:
+        "Assess your organisation's AI governance readiness in 10 questions. No account, documents or confidential data required.",
+      eyebrow: "AI GOVERNANCE QUICK SCAN",
+      title: "How ready is your organisation to govern AI responsibly?",
+      intro:
+        "A short, fixed-choice scan that gives you an indicative view of your AI governance readiness.",
+      facts: [
+        "Takes approximately 3 minutes",
+        "10 fixed-choice questions",
+        "No account required",
+        "No documents required",
+        "Your answers stay in your browser during the scan",
+        "This is not a legal compliance assessment",
+      ],
+      safety:
+        "This scan does not ask for documents, tool names, personal data or confidential information. There are no free-text fields and no uploads.",
+      start: "Start the scan",
+      progress: "Question {current} of {total}",
+      progressLabel: "Scan progress",
+      themeLabel: "Theme",
+      guidanceLabel: "Note",
+      relevantTo: "Relevant to",
+      back: "Back",
+      next: "Next",
+      seeResults: "See results",
+      restart: "Restart the scan",
+      answerRequired: "Select an answer to continue.",
+      answers: {
+        yes: "Yes",
+        partially: "Partially",
+        no: "No",
+        not_sure: "Not sure",
+      },
+      questions: {
+        ai_inventory:
+          "Do you have a current, written list of the AI tools and AI-enabled features used across your organisation?",
+        approval_process:
+          "Is there a defined process for approving a new AI tool before teams start using it?",
+        shadow_ai_visibility:
+          "Do you have visibility into AI tools that employees may be using without approval?",
+        data_input_rules:
+          "Are there clear rules about what kinds of data may or may not be entered into AI tools?",
+        acceptable_use_policy:
+          "Do you have a written AI acceptable-use policy that employees can access?",
+        governance_owner:
+          "Is a specific person or team formally accountable for AI governance?",
+        vendor_review:
+          "Do you review AI vendors and their terms, including data use, retention and sub-processors, before adoption?",
+        human_oversight:
+          "Where AI output affects people or important decisions, is there a defined human review step?",
+        ai_literacy:
+          "Have staff who use AI tools received training or guidance on safe and appropriate AI use?",
+        incident_escalation:
+          "If an AI-related problem occurred, is there a clear route to report and escalate it?",
+      },
+      guidance: {
+        ai_inventory:
+          "This question asks only whether an inventory exists. Do not list your tools here.",
+        data_input_rules:
+          "Do not describe or enter any actual personal, confidential or sensitive data.",
+      },
+      themes: {
+        ai_inventory: "AI Systems Inventory",
+        approval_process: "AI Tool Governance",
+        shadow_ai_visibility: "Shadow AI",
+        data_input_rules: "Data Input Practices",
+        acceptable_use_policy: "Policy & Governance",
+        governance_owner: "Governance Ownership",
+        vendor_review: "Vendor Governance",
+        human_oversight: "Human Oversight",
+        ai_literacy: "AI Literacy",
+        incident_escalation: "Incident & Escalation",
+      },
+      result: {
+        title: "AI Governance Readiness",
+        scoreLabel: "Indicative readiness indicator",
+        bandLabel: "Readiness band",
+        breakdownTitle: "Theme-by-theme view",
+        breakdownSub: "Each theme reflects only the answer you selected.",
+      },
+      status: {
+        strong: "Strong",
+        partial: "Partial",
+        gap: "Gap",
+        unclear: "Unclear",
+      },
+      bands: {
+        early: {
+          label: "Early",
+          desc:
+            "Formal AI governance is still limited. Start with visibility, ownership and basic usage rules.",
+        },
+        developing: {
+          label: "Developing",
+          desc:
+            "Some governance practices exist, but they are likely informal or inconsistently applied.",
+        },
+        established: {
+          label: "Established",
+          desc:
+            "Core governance practices are in place. The next challenge is consistency, evidence and continuous review.",
+        },
+        advanced: {
+          label: "Advanced",
+          desc:
+            "Your responses indicate mature governance practices. Focus on evidence quality, continuous monitoring and maintaining audit-ready records.",
+        },
+      },
+      disclaimer:
+        "This result is an indicative readiness view based solely on the answers you provided. It is not legal advice, not a compliance determination or certification, and does not state whether your organisation complies with the EU AI Act, KVKK, GDPR or any other regulation. Cynify has not independently verified the information provided.",
+      priorities: {
+        title: "Priority areas",
+        sub: "The three themes your answers suggest may need attention first.",
+        chip: "Priority area",
+        clarity: "Needs clearer governance",
+        strengthen: "Evidence or process may need strengthening",
+      },
+      cta: {
+        title: "Next step",
+        sub: "Talk through your results, or explore the Cynify workspace.",
+        primary: "Discuss Your Results",
+        secondary: "Request Workspace Access",
+        tertiary: "View Illustrative Sample Report",
+      },
+      homeCta: "Take the Free Quick Scan",
+      homeTeaser:
+        "Get an indicative view of your AI governance readiness in 10 questions. No account, documents or confidential data required.",
+    },
   },
 
   fr: {
@@ -982,6 +1112,136 @@ export const siteCopy = {
       legal: "BlockForge Akademi Eğitim Ltd. Şti.",
       rights: "Tous droits réservés.",
       sample: "Rapport type (PDF)",
+    },
+    quickScan: {
+      seoTitle: "Diagnostic rapide gratuit de gouvernance de l'IA | Cynify",
+      seoDesc:
+        "Évaluez la maturité de la gouvernance de l'IA de votre organisation en 10 questions. Sans compte, sans document et sans information confidentielle.",
+      eyebrow: "DIAGNOSTIC RAPIDE — GOUVERNANCE DE L'IA",
+      title: "Dans quelle mesure votre organisation est-elle prête à gouverner l'IA de manière responsable ?",
+      intro:
+        "Un diagnostic court, à choix fermés, qui donne une vision indicative de votre niveau de préparation en gouvernance de l'IA.",
+      facts: [
+        "Environ 3 minutes",
+        "10 questions à choix fermés",
+        "Aucun compte requis",
+        "Aucun document requis",
+        "Vos réponses restent dans votre navigateur pendant le diagnostic",
+        "Il ne s'agit pas d'une évaluation de conformité juridique",
+      ],
+      safety:
+        "Ce diagnostic ne demande ni documents, ni noms d'outils, ni données personnelles, ni informations confidentielles. Aucun champ libre et aucun téléversement.",
+      start: "Commencer le diagnostic",
+      progress: "Question {current} sur {total}",
+      progressLabel: "Progression du diagnostic",
+      themeLabel: "Thème",
+      guidanceLabel: "Remarque",
+      relevantTo: "En lien avec",
+      back: "Retour",
+      next: "Suivant",
+      seeResults: "Voir les résultats",
+      restart: "Recommencer le diagnostic",
+      answerRequired: "Sélectionnez une réponse pour continuer.",
+      answers: {
+        yes: "Oui",
+        partially: "Partiellement",
+        no: "Non",
+        not_sure: "Je ne sais pas",
+      },
+      questions: {
+        ai_inventory:
+          "Disposez-vous d'une liste écrite et à jour des outils et fonctionnalités d'IA utilisés dans votre organisation ?",
+        approval_process:
+          "Existe-t-il un processus défini pour approuver un nouvel outil d'IA avant son utilisation par les équipes ?",
+        shadow_ai_visibility:
+          "Avez-vous une visibilité sur les outils d'IA que les collaborateurs pourraient utiliser sans approbation ?",
+        data_input_rules:
+          "Existe-t-il des règles claires concernant les types de données qui peuvent ou ne peuvent pas être saisis dans des outils d'IA ?",
+        acceptable_use_policy:
+          "Disposez-vous d'une politique écrite d'utilisation acceptable de l'IA accessible aux collaborateurs ?",
+        governance_owner:
+          "Une personne ou une équipe est-elle officiellement responsable de la gouvernance de l'IA ?",
+        vendor_review:
+          "Évaluez-vous les fournisseurs d'IA et leurs conditions, notamment l'utilisation des données, leur conservation et les sous-traitants ultérieurs, avant leur adoption ?",
+        human_oversight:
+          "Lorsque les résultats d'un système d'IA influencent des personnes ou des décisions importantes, une étape de contrôle humain est-elle définie ?",
+        ai_literacy:
+          "Les collaborateurs utilisant des outils d'IA ont-ils reçu une formation ou des orientations sur une utilisation sûre et appropriée de l'IA ?",
+        incident_escalation:
+          "En cas de problème lié à l'IA, existe-t-il un processus clair pour le signaler et l'escalader ?",
+      },
+      guidance: {
+        ai_inventory:
+          "Cette question porte uniquement sur l'existence d'un inventaire. N'indiquez pas vos outils ici.",
+        data_input_rules:
+          "Ne décrivez et ne saisissez aucune donnée personnelle, confidentielle ou sensible réelle.",
+      },
+      themes: {
+        ai_inventory: "Inventaire des systèmes d'IA",
+        approval_process: "Gouvernance des outils d'IA",
+        shadow_ai_visibility: "IA non encadrée",
+        data_input_rules: "Pratiques de saisie des données",
+        acceptable_use_policy: "Politique et gouvernance",
+        governance_owner: "Responsabilité de la gouvernance",
+        vendor_review: "Gouvernance des fournisseurs",
+        human_oversight: "Contrôle humain",
+        ai_literacy: "Culture de l'IA",
+        incident_escalation: "Incidents et escalade",
+      },
+      result: {
+        title: "Maturité de la gouvernance de l'IA",
+        scoreLabel: "Indicateur indicatif de préparation",
+        bandLabel: "Niveau de maturité",
+        breakdownTitle: "Vue par thème",
+        breakdownSub: "Chaque thème reflète uniquement la réponse que vous avez sélectionnée.",
+      },
+      status: {
+        strong: "Solide",
+        partial: "Partiel",
+        gap: "Écart",
+        unclear: "Incertain",
+      },
+      bands: {
+        early: {
+          label: "Initial",
+          desc:
+            "La gouvernance formelle de l'IA reste limitée. Commencez par la visibilité, l'attribution des responsabilités et les règles d'utilisation de base.",
+        },
+        developing: {
+          label: "En développement",
+          desc:
+            "Certaines pratiques de gouvernance existent, mais elles sont probablement encore informelles ou appliquées de manière inégale.",
+        },
+        established: {
+          label: "Établi",
+          desc:
+            "Les principales pratiques de gouvernance sont en place. L'enjeu suivant concerne la cohérence, les preuves et la réévaluation continue.",
+        },
+        advanced: {
+          label: "Avancé",
+          desc:
+            "Vos réponses indiquent des pratiques de gouvernance avancées. Concentrez-vous sur la qualité des preuves, le suivi continu et le maintien de dossiers prêts à être examinés.",
+        },
+      },
+      disclaimer:
+        "Ce résultat constitue uniquement une indication du niveau de préparation fondée sur vos réponses. Il ne constitue ni un conseil juridique, ni une décision de conformité, ni une certification et ne détermine pas si votre organisation est conforme à l'EU AI Act, au KVKK, au RGPD ou à toute autre réglementation. Cynify n'a pas vérifié indépendamment les informations fournies.",
+      priorities: {
+        title: "Axes prioritaires",
+        sub: "Les trois thèmes qui, d'après vos réponses, méritent une attention prioritaire.",
+        chip: "Axe prioritaire",
+        clarity: "Nécessite une gouvernance plus claire",
+        strengthen: "Les preuves ou le processus peuvent être renforcés",
+      },
+      cta: {
+        title: "Prochaine étape",
+        sub: "Échangeons sur vos résultats, ou découvrez l'espace de travail Cynify.",
+        primary: "Échanger sur vos résultats",
+        secondary: "Demander l'accès à l'espace de travail",
+        tertiary: "Voir un exemple de rapport",
+      },
+      homeCta: "Faire le diagnostic rapide gratuit",
+      homeTeaser:
+        "Obtenez une vision indicative de votre maturité en gouvernance de l'IA en 10 questions. Sans compte, sans document et sans information confidentielle.",
     },
   },
 } as const;
