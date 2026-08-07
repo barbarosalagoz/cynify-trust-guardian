@@ -22,6 +22,8 @@ import { useAuth } from "@/contexts/AuthContext";
 export type Organization = Database["public"]["Tables"]["organizations"]["Row"];
 export type OrganizationMembership =
   Database["public"]["Tables"]["organization_memberships"]["Row"];
+export type OrganizationOnboardingState =
+  Database["public"]["Tables"]["organization_onboarding_state"]["Row"];
 export type OrgRole = Database["public"]["Enums"]["org_role"];
 export type MembershipStatus = Database["public"]["Enums"]["membership_status"];
 
@@ -41,13 +43,17 @@ interface OrganizationContextValue {
   currentMembership: OrganizationMembership | null;
   currentOrganization: Organization | null;
   hasOrganization: boolean;
+  onboardingState: OrganizationOnboardingState | null;
+  onboardingCompleted: boolean;
+  canCompleteOnboarding: boolean;
   refreshOrganization: () => Promise<void>;
   createOrganization: (input: CreateOrganizationInput) => Promise<string>;
+  completeOnboarding: () => Promise<string>;
 }
 
 const OrganizationContext = createContext<OrganizationContextValue | null>(null);
 
-type OrgOperation = "load" | "create";
+type OrgOperation = "load" | "create" | "complete";
 
 /** Maps organisation failures to neutral, user-safe messages. Never surfaces raw provider detail. */
 function sanitizeOrgError(message: string | undefined, op: OrgOperation): string {
@@ -67,6 +73,9 @@ function sanitizeOrgError(message: string | undefined, op: OrgOperation): string
       return "These workspace details cannot be used. Please review the name and identifier.";
     }
     return "Unable to create the workspace. Please try again.";
+  }
+  if (op === "complete") {
+    return "Unable to complete organisation onboarding.";
   }
   return "Unable to load the workspace. Please try again.";
 }
@@ -101,6 +110,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
 
   const [memberships, setMemberships] = useState<OrganizationMembership[]>([]);
   const [organizations, setOrganizations] = useState<Organization[]>([]);
+  const [onboardingStates, setOnboardingStates] = useState<OrganizationOnboardingState[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -125,6 +135,7 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
       if (isCurrent()) {
         setMemberships([]);
         setOrganizations([]);
+        setOnboardingStates([]);
         setError(null);
         setLoading(false);
       }
@@ -153,18 +164,22 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
         if (isCurrent()) {
           setMemberships([]);
           setOrganizations([]);
+          setOnboardingStates([]);
           setLoading(false);
         }
         return;
       }
 
-      const { data: orgRows, error: orgError } = await supabase
-        .from("organizations")
-        .select("*")
-        .in("id", orgIds)
-        .is("deleted_at", null);
+      const [
+        { data: orgRows, error: orgError },
+        { data: stateRows, error: stateError },
+      ] = await Promise.all([
+        supabase.from("organizations").select("*").in("id", orgIds).is("deleted_at", null),
+        supabase.from("organization_onboarding_state").select("*").in("organization_id", orgIds),
+      ]);
 
       if (orgError) throw new Error(orgError.message);
+      if (stateError) throw new Error(stateError.message);
       if (!isCurrent()) return;
 
       const activeOrgs = orgRows ?? [];
@@ -172,11 +187,15 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
 
       setOrganizations(activeOrgs);
       setMemberships(activeMemberships.filter((m) => eligibleIds.has(m.organization_id)));
+      setOnboardingStates(
+        (stateRows ?? []).filter((s) => eligibleIds.has(s.organization_id)),
+      );
       setLoading(false);
     } catch (err: unknown) {
       if (!isCurrent()) return;
       setMemberships([]);
       setOrganizations([]);
+      setOnboardingStates([]);
       setError(toSafeError(err, "load"));
       setLoading(false);
     }
@@ -238,6 +257,43 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
     return organizations.find((o) => o.id === currentMembership.organization_id) ?? null;
   }, [currentMembership, organizations]);
 
+  const onboardingState = useMemo(() => {
+    if (!currentOrganization) return null;
+    return onboardingStates.find((s) => s.organization_id === currentOrganization.id) ?? null;
+  }, [currentOrganization, onboardingStates]);
+
+  const onboardingCompleted = currentOrganization !== null && onboardingState !== null;
+
+  const canCompleteOnboarding =
+    currentOrganization !== null &&
+    currentMembership !== null &&
+    !onboardingCompleted &&
+    (currentMembership.role === "owner" || currentMembership.role === "admin");
+
+  const completeOnboarding = useCallback(async (): Promise<string> => {
+    if (!userId || !currentOrganization || !currentMembership) {
+      throw new Error(sanitizeOrgError(undefined, "complete"));
+    }
+    if (onboardingCompleted) {
+      throw new Error(sanitizeOrgError(undefined, "complete"));
+    }
+    if (currentMembership.role !== "owner" && currentMembership.role !== "admin") {
+      throw new Error(sanitizeOrgError(undefined, "complete"));
+    }
+
+    const { data, error: rpcError } = await supabase.rpc(
+      "complete_organization_onboarding_for_current_user",
+      { p_organization_id: currentOrganization.id },
+    );
+
+    if (rpcError || typeof data !== "string" || data.length === 0) {
+      throw new Error(sanitizeOrgError(undefined, "complete"));
+    }
+
+    await refreshOrganization();
+    return data;
+  }, [userId, currentOrganization, currentMembership, onboardingCompleted, refreshOrganization]);
+
   const value = useMemo<OrganizationContextValue>(
     () => ({
       loading,
@@ -247,8 +303,12 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
       currentMembership,
       currentOrganization,
       hasOrganization: currentOrganization !== null,
+      onboardingState,
+      onboardingCompleted,
+      canCompleteOnboarding,
       refreshOrganization,
       createOrganization,
+      completeOnboarding,
     }),
     [
       loading,
@@ -257,8 +317,12 @@ export function OrganizationProvider({ children }: { children: ReactNode }) {
       organizations,
       currentMembership,
       currentOrganization,
+      onboardingState,
+      onboardingCompleted,
+      canCompleteOnboarding,
       refreshOrganization,
       createOrganization,
+      completeOnboarding,
     ],
   );
 
