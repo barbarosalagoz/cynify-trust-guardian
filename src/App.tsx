@@ -35,6 +35,7 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import HomePage from "./pages/site/HomePage";
+import WebinarPage from "./pages/site/WebinarPage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
 import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
 import { CookieConsentProvider } from "@/components/consent/CookieConsentProvider";
@@ -75,6 +76,7 @@ function AppRoutes() {
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactUsPage />} />
       <Route path="/blog" element={<SiteBlogPage />} />
+      <Route path="/webinar" element={<WebinarPage />} />
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
