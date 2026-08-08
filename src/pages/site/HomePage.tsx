@@ -150,6 +150,8 @@ const HomePage = () => {
         </div>
       </section>
 
+      <WebinarHomeSection />
+
       <section className="section-dark section-padding">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
