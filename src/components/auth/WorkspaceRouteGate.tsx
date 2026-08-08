@@ -65,10 +65,11 @@ export function WorkspaceRouteGate() {
 
   if (securityLoading) return <WorkspaceLoading />;
 
-  // Fail-closed: unknown (null) and error states are never treated as false.
-  if (mustChangePassword !== false) {
+  // Fail-closed: error or any non-false mustChangePassword routes to password change.
+  if (securityError || mustChangePassword !== false) {
     return pathname === CHANGE_PASSWORD ? outlet : <Navigate to={CHANGE_PASSWORD} replace />;
   }
+
 
   if (orgLoading) return <WorkspaceLoading />;
 
