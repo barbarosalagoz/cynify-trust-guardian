@@ -8,11 +8,9 @@ import lockupNavy from "@/assets/cynify_lockup_navy.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
 import ChatAssistant from "@/components/site/ChatAssistant";
-import sampleReport from "@/assets/sample_report.pdf.asset.json";
+import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import { cookiePolicyPath, legalFooterLabels, privacyNoticePath } from "@/lib/legalRoutes";
-
-const SAMPLE_REPORT = sampleReport.url;
 
 function LangToggle() {
   const { lang, setLang } = useLanguage();
@@ -202,8 +200,13 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 <li><Link className="transition-colors hover:text-foreground" to="/ai-governance">{c.nav.aiGovernance}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/compliance">{c.nav.compliance}</Link></li>
                 <li>
-                  <a className="transition-colors hover:text-foreground" href={SAMPLE_REPORT} target="_blank" rel="noopener noreferrer">
-                    {c.footer.sample}
+                  <a
+                    className="transition-colors hover:text-foreground"
+                    href={sampleReportPath(lang)}
+                    download
+                    aria-label={sampleReportText(lang).aria}
+                  >
+                    {sampleReportText(lang).footerLink}
                   </a>
                 </li>
               </ul>
@@ -242,5 +245,4 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   );
 };
 
-export { SAMPLE_REPORT };
 export default SiteLayout;
