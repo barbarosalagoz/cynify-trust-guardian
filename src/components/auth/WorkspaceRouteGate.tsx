@@ -11,7 +11,7 @@ import { useProfileSecurityState, type ProfileSecurityState } from "@/hooks/useP
  *   auth loading -> hold
  *   unauthenticated -> /login
  *   profile security loading -> hold
- *   security unknown/error OR mustChangePassword === true -> /change-password
+ *   security error OR mustChangePassword !== false -> /change-password
  *   organization loading -> hold
  *   no active organization -> /organization-setup
  *   onboarding incomplete -> /onboarding
@@ -53,7 +53,8 @@ function WorkspaceLoading() {
 export function WorkspaceRouteGate() {
   const { loading: authLoading, isAuthenticated } = useAuth();
   const profileSecurity = useProfileSecurityState();
-  const { loading: securityLoading, mustChangePassword } = profileSecurity;
+  const { loading: securityLoading, mustChangePassword, error: securityError } = profileSecurity;
+
   const { loading: orgLoading, hasOrganization, onboardingCompleted } = useOrganization();
   const { pathname } = useLocation();
 
@@ -64,12 +65,13 @@ export function WorkspaceRouteGate() {
 
   if (securityLoading) return <WorkspaceLoading />;
 
-  // Fail-closed: unknown (null) and error states are never treated as false.
-  if (mustChangePassword !== false) {
+  // Fail-closed: error or any non-false mustChangePassword routes to password change.
+  if (securityError || mustChangePassword !== false) {
     return pathname === CHANGE_PASSWORD ? outlet : <Navigate to={CHANGE_PASSWORD} replace />;
   }
 
   if (orgLoading) return <WorkspaceLoading />;
+
 
   if (!hasOrganization) {
     return pathname === ORGANIZATION_SETUP ? outlet : <Navigate to={ORGANIZATION_SETUP} replace />;
