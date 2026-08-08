@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
-import { useProfileSecurityState } from "@/hooks/useProfileSecurityState";
+import { useWorkspaceRouteContext } from "@/components/auth/WorkspaceRouteGate";
 import markWhite from "@/assets/cynify_mark_white.png.asset.json";
 
 const MIN_LENGTH = 12;
@@ -33,8 +33,11 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 const ForcedPasswordPage = () => {
   const { loading: authLoading, user, updatePassword } = useAuth();
+  // Canonical security state is owned by WorkspaceRouteGate and shared through
+  // the workspace outlet context, so refresh() updates the gate's own state.
+  const { profileSecurity } = useWorkspaceRouteContext();
   const { loading: securityLoading, mustChangePassword, error: securityError, refresh } =
-    useProfileSecurityState();
+    profileSecurity;
 
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");

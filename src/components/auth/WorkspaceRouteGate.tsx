@@ -1,8 +1,8 @@
-import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation, useOutletContext } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useOrganization } from "@/contexts/OrganizationContext";
-import { useProfileSecurityState } from "@/hooks/useProfileSecurityState";
+import { useProfileSecurityState, type ProfileSecurityState } from "@/hooks/useProfileSecurityState";
 
 /**
  * Canonical workspace route state machine.
@@ -26,6 +26,19 @@ const ORGANIZATION_SETUP = "/organization-setup";
 const ONBOARDING = "/onboarding";
 const APP = "/app";
 
+/**
+ * Shared workspace outlet context. The gate owns the single canonical
+ * profile-security state instance; gated pages consume it from here so that a
+ * page-initiated refresh() updates the exact state the gate routes on.
+ */
+export interface WorkspaceRouteOutletContext {
+  profileSecurity: ProfileSecurityState;
+}
+
+export function useWorkspaceRouteContext(): WorkspaceRouteOutletContext {
+  return useOutletContext<WorkspaceRouteOutletContext>();
+}
+
 function WorkspaceLoading() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
@@ -39,9 +52,12 @@ function WorkspaceLoading() {
 
 export function WorkspaceRouteGate() {
   const { loading: authLoading, isAuthenticated } = useAuth();
-  const { loading: securityLoading, mustChangePassword } = useProfileSecurityState();
+  const profileSecurity = useProfileSecurityState();
+  const { loading: securityLoading, mustChangePassword } = profileSecurity;
   const { loading: orgLoading, hasOrganization, onboardingCompleted } = useOrganization();
   const { pathname } = useLocation();
+
+  const outlet = <Outlet context={{ profileSecurity } satisfies WorkspaceRouteOutletContext} />;
 
   if (authLoading) return <WorkspaceLoading />;
   if (!isAuthenticated) return <Navigate to="/login" replace />;
@@ -50,21 +66,21 @@ export function WorkspaceRouteGate() {
 
   // Fail-closed: unknown (null) and error states are never treated as false.
   if (mustChangePassword !== false) {
-    return pathname === CHANGE_PASSWORD ? <Outlet /> : <Navigate to={CHANGE_PASSWORD} replace />;
+    return pathname === CHANGE_PASSWORD ? outlet : <Navigate to={CHANGE_PASSWORD} replace />;
   }
 
   if (orgLoading) return <WorkspaceLoading />;
 
   if (!hasOrganization) {
-    return pathname === ORGANIZATION_SETUP ? <Outlet /> : <Navigate to={ORGANIZATION_SETUP} replace />;
+    return pathname === ORGANIZATION_SETUP ? outlet : <Navigate to={ORGANIZATION_SETUP} replace />;
   }
 
   if (!onboardingCompleted) {
-    return pathname === ONBOARDING ? <Outlet /> : <Navigate to={ONBOARDING} replace />;
+    return pathname === ONBOARDING ? outlet : <Navigate to={ONBOARDING} replace />;
   }
 
   // Fully resolved workspace state: only /app and its children are canonical.
-  if (pathname === APP || pathname.startsWith(`${APP}/`)) return <Outlet />;
+  if (pathname === APP || pathname.startsWith(`${APP}/`)) return outlet;
   return <Navigate to={APP} replace />;
 }
 
