@@ -8,6 +8,8 @@ import lockupNavy from "@/assets/cynify_lockup_navy.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import markNavy from "@/assets/cynify_mark_navy.png.asset.json";
 import ChatAssistant from "@/components/site/ChatAssistant";
+import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
+import { webinarText } from "@/lib/webinar";
 import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import { cookiePolicyPath, legalFooterLabels, privacyNoticePath } from "@/lib/legalRoutes";
@@ -79,6 +81,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
       >
         Skip to content
       </a>
+
+      <WebinarAnnouncementBar />
 
       <header
         className={`sticky top-0 z-50 border-b transition-all duration-300 ${
@@ -215,6 +219,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">{c.footer.company}</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
                 <li><Link className="transition-colors hover:text-foreground" to="/blog">{c.nav.blog}</Link></li>
+                <li><Link className="transition-colors hover:text-foreground" to="/webinar">{webinarText(lang).footerLink}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/about">{c.nav.about}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/contact">{c.nav.contact}</Link></li>
                 <li>
