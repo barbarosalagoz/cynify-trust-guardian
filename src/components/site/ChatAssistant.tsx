@@ -7,6 +7,7 @@ import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./
 import markWhite from "@/assets/cynify_mark_white.png.asset.json";
 import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
+import { webinarConfig } from "@/lib/webinar";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Mode = "company" | "individual" | null;
@@ -17,7 +18,7 @@ const MAX_INPUT_CHARS = 1500;
 const ALLOWED_PATHS = ["/", "/ai-governance", "/compliance", "/about", "/contact", "/blog", "/webinar"];
 
 /** The single permitted external destination: the webinar registration page. */
-const ALLOWED_EXTERNAL = "https://luma.com/z1vtdcro";
+const ALLOWED_EXTERNAL = webinarConfig.registrationUrl;
 
 const isAllowedPath = (href: string) => {
   if (!href.startsWith("/")) return false;
