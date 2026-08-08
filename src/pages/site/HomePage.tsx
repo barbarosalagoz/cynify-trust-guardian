@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import RedactedLine from "@/components/site/RedactedLine";
+import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
 
