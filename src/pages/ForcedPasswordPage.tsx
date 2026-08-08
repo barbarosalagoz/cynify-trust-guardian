@@ -146,19 +146,23 @@ const ForcedPasswordPage = () => {
       return;
     }
 
-    try {
-      await refresh();
-    } catch {
-      setVerifyWarning(VERIFY_FAILED);
-      setSubmitting(false);
-      return;
-    }
-
+    // Password has been changed on the server. Remember this for the remainder
+    // of the page session so that verification failures surface the right copy.
+    setPasswordUpdated(true);
     setPassword("");
     setConfirm("");
-    setVerifyWarning(VERIFY_FAILED);
-    setSubmitting(false);
+
+    try {
+      await refresh();
+    } finally {
+      // Verification did not confirm completion. Show the post-update warning
+      // if the canonical hook lands back on the form; the error branch above
+      // already uses passwordUpdated for its copy.
+      setVerifyWarning(VERIFY_FAILED);
+      setSubmitting(false);
+    }
   };
+
 
   // E) forced password form
   return (
