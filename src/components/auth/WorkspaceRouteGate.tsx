@@ -70,8 +70,8 @@ export function WorkspaceRouteGate() {
     return pathname === CHANGE_PASSWORD ? outlet : <Navigate to={CHANGE_PASSWORD} replace />;
   }
 
-
   if (orgLoading) return <WorkspaceLoading />;
+
 
   if (!hasOrganization) {
     return pathname === ORGANIZATION_SETUP ? outlet : <Navigate to={ORGANIZATION_SETUP} replace />;
