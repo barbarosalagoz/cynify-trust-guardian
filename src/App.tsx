@@ -10,6 +10,9 @@ import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
 import OnboardingPage from "./pages/OnboardingPage";
+import OrganizationSetupPage from "./pages/OrganizationSetupPage";
+import ForcedPasswordPage from "./pages/ForcedPasswordPage";
+import { WorkspaceRouteGate } from "@/components/auth/WorkspaceRouteGate";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
 import PatientsPage from "./pages/app/PatientsPage";
@@ -49,12 +52,6 @@ import ExpertReportPage from "./pages/site/ExpertReportPage";
 
 const queryClient = new QueryClient();
 
-function ProtectedAppRoute() {
-  const { isAuthenticated, loading } = useAuth();
-  if (loading) return null;
-  return isAuthenticated ? <AppLayout /> : <Navigate to="/login" replace />;
-}
-
 function GuestLoginRoute() {
   const { isAuthenticated, loading } = useAuth();
   if (loading) return null;
@@ -81,7 +78,6 @@ function AppRoutes() {
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
-      <Route path="/onboarding" element={<OnboardingPage />} />
 
       {/* Legal pages */}
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
@@ -109,25 +105,30 @@ function AppRoutes() {
       <Route path="/tr/hakkimizda" element={<Navigate to="/about" replace />} />
       <Route path="/tr/iletisim" element={<Navigate to="/contact" replace />} />
 
-      {/* App routes */}
-      <Route path="/app" element={<ProtectedAppRoute />}>
-        <Route index element={<DashboardPage />} />
-        <Route path="patients" element={<PatientsPage />} />
-        <Route path="patients/:id" element={<PatientDetailPage />} />
-        <Route path="appointments" element={<AppointmentsPage />} />
-        <Route path="treatments" element={<TreatmentsPage />} />
-        <Route path="payments" element={<PaymentsPage />} />
-        <Route path="workflows" element={<WorkflowsPage />} />
-        <Route path="jobs" element={<JobsPage />} />
-        <Route path="evidence" element={<EvidencePage />} />
-        <Route path="audit-logs" element={<AuditLogsPage />} />
-        <Route path="security-incidents" element={<SecurityIncidentsPage />} />
-        <Route path="documents" element={<DocumentsPage />} />
-        <Route path="consents" element={<ConsentsPage />} />
-        <Route path="reports" element={<ReportsPage />} />
-        <Route path="settings" element={<SettingsPage />} />
-        <Route path="superadmin" element={<SuperadminPage />} />
-        <Route path="admin/leads" element={<LeadsPage />} />
+      {/* Workspace routes — governed by the canonical state machine */}
+      <Route element={<WorkspaceRouteGate />}>
+        <Route path="/change-password" element={<ForcedPasswordPage />} />
+        <Route path="/organization-setup" element={<OrganizationSetupPage />} />
+        <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="/app" element={<AppLayout />}>
+          <Route index element={<DashboardPage />} />
+          <Route path="patients" element={<PatientsPage />} />
+          <Route path="patients/:id" element={<PatientDetailPage />} />
+          <Route path="appointments" element={<AppointmentsPage />} />
+          <Route path="treatments" element={<TreatmentsPage />} />
+          <Route path="payments" element={<PaymentsPage />} />
+          <Route path="workflows" element={<WorkflowsPage />} />
+          <Route path="jobs" element={<JobsPage />} />
+          <Route path="evidence" element={<EvidencePage />} />
+          <Route path="audit-logs" element={<AuditLogsPage />} />
+          <Route path="security-incidents" element={<SecurityIncidentsPage />} />
+          <Route path="documents" element={<DocumentsPage />} />
+          <Route path="consents" element={<ConsentsPage />} />
+          <Route path="reports" element={<ReportsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
+          <Route path="superadmin" element={<SuperadminPage />} />
+          <Route path="admin/leads" element={<LeadsPage />} />
+        </Route>
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
