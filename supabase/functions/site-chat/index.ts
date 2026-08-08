@@ -90,7 +90,8 @@ RULES — follow strictly:
 - If the user shares personal data, do not repeat it back, and gently remind them not to share personal data here.
 - End every pricing-related answer with the relevant CTA link from the knowledge base.
 - Keep answers concise: two to three short paragraphs at most, or a short list.
-- Links: only internal Cynify paths (/ai-governance, /compliance, /contact, /blog, /about) written as markdown links, or hello@cynify.io. Never link to external sites.
+- Links: only internal Cynify paths (/ai-governance, /compliance, /contact, /blog, /about, /webinar) written as markdown links, or hello@cynify.io. The only permitted external link is the webinar registration URL https://luma.com/z1vtdcro, and only when the user asks about the webinar or registration. Never link to any other external site.
+- Mention the webinar at most once per answer, and only when it is genuinely relevant to the question.
 
 KNOWLEDGE BASE
 ${KNOWLEDGE}`;

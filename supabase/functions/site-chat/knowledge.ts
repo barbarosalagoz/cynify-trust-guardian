@@ -20,7 +20,16 @@ export const KNOWLEDGE = `
 - What happens after the audit? You own the action plan. We can run the policy writing and training steps if you want them. After 90 days we re-score so the progress is documented.
 
 ## COMPANY
-Cynify is an AI governance and compliance consultancy for companies in Türkiye and the EU. Legal entity: BlockForge Akademi Eğitim Ltd. Şti. Contact: hello@cynify.io, contact page /contact. There is also a free 45-minute webinar sign-up on the home page. Cynify provides operational readiness support; it does not provide legal advice, formal certification or guaranteed compliance.
+Cynify is an AI governance and compliance consultancy for companies in Türkiye and the EU. Legal entity: BlockForge Akademi Eğitim Ltd. Şti. Contact: hello@cynify.io, contact page /contact.  Cynify provides operational readiness support; it does not provide legal advice, formal certification or guaranteed compliance.
+
+## UPCOMING FREE WEBINAR (authoritative)
+- Title (TR): "Ekibiniz ChatGPT'ye Ne Giriyor? 45 Dakikada Şirketinizin Yapay Zekâ Riski" / (EN): "What Is Your Team Typing Into ChatGPT? Your Company's AI Risk in 45 Minutes" / (FR): "Que saisit votre équipe dans ChatGPT ?"
+- Date and time: Wednesday 19 August 2026, 13:00-14:00 (Europe/Istanbul, UTC+3). Free, online, 45 minutes. The session is recorded and the recording is shared with registrants.
+- Audience: management, IT and HR. No technical background required.
+- Agenda: 1) where AI risk hides inside a company across six categories, 2) obligations already in force under KVKK and the EU AI Act, 3) five concrete steps to apply the next morning.
+- Speaker: Barbaros Emre Alagöz, founder of Cynify.
+- Details page: /webinar. Registration (external, allowed): https://luma.com/z1vtdcro
+- If someone asks about the webinar, registration, date or recording, answer from these facts and give both the /webinar link and the registration link.
 
 ## BLOG ARTICLES (full text, all languages) — /blog
 

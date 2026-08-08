@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import RedactedLine from "@/components/site/RedactedLine";
+import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
 
@@ -149,11 +150,14 @@ const HomePage = () => {
         </div>
       </section>
 
+      <WebinarHomeSection />
+
       <section className="section-dark section-padding">
         <div className="container">
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-6">
               <h2 className="font-display text-3xl font-semibold md:text-4xl">{c.home.frameworksTitle}</h2>
+              {/* frameworks */}
               <p className="mt-3 text-primary-foreground/70">{c.home.frameworksSub}</p>
               <ul className="mt-10 space-y-7">
                 {c.home.frameworks.map((f) => (
