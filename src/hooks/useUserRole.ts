@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/db";
+import { useAuth } from "@/contexts/AuthContext";
 
 export type AppRole = "superadmin" | "admin" | "user";
 
@@ -8,7 +9,6 @@ interface UserRoleState {
   roles: AppRole[];
   isSuperadmin: boolean;
   isAdmin: boolean;
-  mustChangePassword: boolean;
   userId: string | null;
   email: string | null;
 }
@@ -18,56 +18,55 @@ const initial: UserRoleState = {
   roles: [],
   isSuperadmin: false,
   isAdmin: false,
-  mustChangePassword: false,
   userId: null,
   email: null,
 };
 
 export function useUserRole(): UserRoleState {
+  const { loading: authLoading, user } = useAuth();
   const [state, setState] = useState<UserRoleState>(initial);
+  const generationRef = useRef(0);
+
+  const userId = user?.id ?? null;
+  const email = user?.email ?? null;
 
   useEffect(() => {
-    let cancelled = false;
+    const generation = ++generationRef.current;
+    const isCurrent = () => generationRef.current === generation;
 
-    const load = async (userId: string | null, email: string | null) => {
-      if (!userId) {
-        if (!cancelled) setState({ ...initial, loading: false });
-        return;
-      }
+    if (authLoading) {
+      setState(initial);
+      return;
+    }
 
-      const [{ data: roleRows }, { data: profile }] = await Promise.all([
-        supabase.from("user_roles").select("role").eq("user_id", userId),
-        supabase.from("profiles").select("must_change_password").eq("user_id", userId).maybeSingle(),
-      ]);
+    if (!userId) {
+      setState({ ...initial, loading: false });
+      return;
+    }
 
-      const roles = (roleRows ?? []).map((r) => r.role as AppRole);
-      if (cancelled) return;
+    setState({ ...initial, loading: true, userId, email });
+
+    (async () => {
+      const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId);
+      if (!isCurrent()) return;
+      const roles = (data ?? []).map((r) => r.role as AppRole);
       setState({
         loading: false,
         roles,
         isSuperadmin: roles.includes("superadmin"),
         isAdmin: roles.includes("admin") || roles.includes("superadmin"),
-        mustChangePassword: !!profile?.must_change_password,
         userId,
         email,
       });
-    };
-
-    // Set up listener BEFORE getSession (Lovable Cloud auth pattern)
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      // Defer Supabase calls to avoid deadlocks inside the callback
-      setTimeout(() => load(session?.user?.id ?? null, session?.user?.email ?? null), 0);
-    });
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      load(session?.user?.id ?? null, session?.user?.email ?? null);
+    })().catch(() => {
+      if (!isCurrent()) return;
+      setState({ ...initial, loading: false, userId, email });
     });
 
     return () => {
-      cancelled = true;
-      sub.subscription.unsubscribe();
+      generationRef.current++;
     };
-  }, []);
+  }, [authLoading, userId, email]);
 
   return state;
 }
