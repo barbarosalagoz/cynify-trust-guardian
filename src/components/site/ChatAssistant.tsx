@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
 import markWhite from "@/assets/cynify_mark_white.png.asset.json";
-import lockupWhite from "@/assets/cynify_lockup_white.png.asset.json";
+import lockupWhite from "@/assets/logo-cynify-hero.svg";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
 import { webinarConfig } from "@/lib/webinar";
 
@@ -214,7 +214,7 @@ const ChatAssistant = () => {
           className="fixed inset-x-0 bottom-0 z-[65] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl"
         >
           <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
-            <img src={lockupWhite.url} alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
+            <img src={lockupWhite} alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
             <div className="flex items-center gap-2">
               <span className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/80">
                 {lang}
