@@ -42,6 +42,8 @@ const ForcedPasswordPage = () => {
   const [formError, setFormError] = useState("");
   const [verifyWarning, setVerifyWarning] = useState("");
   const [retrying, setRetrying] = useState(false);
+  const [passwordUpdated, setPasswordUpdated] = useState(false);
+
 
   const handleRetry = async () => {
     setRetrying(true);
