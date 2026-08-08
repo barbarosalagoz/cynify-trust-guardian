@@ -53,7 +53,8 @@ function WorkspaceLoading() {
 export function WorkspaceRouteGate() {
   const { loading: authLoading, isAuthenticated } = useAuth();
   const profileSecurity = useProfileSecurityState();
-  const { loading: securityLoading, mustChangePassword } = profileSecurity;
+  const { loading: securityLoading, mustChangePassword, error: securityError } = profileSecurity;
+
   const { loading: orgLoading, hasOrganization, onboardingCompleted } = useOrganization();
   const { pathname } = useLocation();
 
