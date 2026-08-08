@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/db";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -6,13 +6,16 @@ export interface ProfileSecurityState {
   loading: boolean;
   mustChangePassword: boolean | null;
   error: Error | null;
+  refresh: () => Promise<void>;
 }
 
 const SECURITY_STATE_ERROR = "Unable to determine profile security state.";
 
+type SecuritySnapshot = Omit<ProfileSecurityState, "refresh">;
+
 export function useProfileSecurityState(): ProfileSecurityState {
   const { loading: authLoading, user } = useAuth();
-  const [state, setState] = useState<ProfileSecurityState>({
+  const [state, setState] = useState<SecuritySnapshot>({
     loading: true,
     mustChangePassword: null,
     error: null,
@@ -21,7 +24,8 @@ export function useProfileSecurityState(): ProfileSecurityState {
 
   const userId = user?.id ?? null;
 
-  useEffect(() => {
+  // Single canonical profile-read implementation, shared by the effect and refresh().
+  const load = useCallback(async () => {
     const generation = ++generationRef.current;
     const isCurrent = () => generationRef.current === generation;
 
@@ -37,7 +41,7 @@ export function useProfileSecurityState(): ProfileSecurityState {
 
     setState({ loading: true, mustChangePassword: null, error: null });
 
-    (async () => {
+    try {
       const { data, error } = await supabase
         .from("profiles")
         .select("must_change_password")
@@ -60,20 +64,23 @@ export function useProfileSecurityState(): ProfileSecurityState {
         mustChangePassword: data[0].must_change_password,
         error: null,
       });
-    })().catch(() => {
+    } catch {
       if (!isCurrent()) return;
       setState({
         loading: false,
         mustChangePassword: null,
         error: new Error(SECURITY_STATE_ERROR),
       });
-    });
-
-    return () => {
-      // Invalidate this generation so a late resolution cannot win.
-      generationRef.current++;
-    };
+    }
   }, [authLoading, userId]);
 
-  return state;
+  useEffect(() => {
+    void load();
+    return () => {
+      // Invalidate the in-flight generation so a late resolution cannot win.
+      generationRef.current++;
+    };
+  }, [load]);
+
+  return { ...state, refresh: load };
 }
