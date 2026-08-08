@@ -12,8 +12,8 @@ const WebinarHomeSection = () => {
   return (
     <section className="section-padding bg-background" aria-labelledby="home-webinar-title">
       <div className="container">
-        <div className="grid overflow-hidden rounded-2xl border border-cynify-panel bg-cynify-panel/40 md:grid-cols-12">
-          <div className="bg-[hsl(var(--cynify-navy))] p-4 md:col-span-5 md:p-6 lg:col-span-4">
+        <div className="grid overflow-hidden rounded-2xl border border-cynify-panel bg-[hsl(var(--cynify-navy))] md:grid-cols-12">
+          <div className="bg-cynify-panel/50 p-4 md:col-span-5 md:p-6 lg:col-span-4">
             <img
               src={WEBINAR_COVER_PATH}
               alt={t.coverAlt}
