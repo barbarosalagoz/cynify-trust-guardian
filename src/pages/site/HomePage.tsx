@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
@@ -80,7 +80,7 @@ const HomePage = () => {
                 asChild
               >
                 <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
-                  {c.home.ctaSample}
+                  <Download className="mr-2 h-4 w-4" aria-hidden="true" /> {sampleReportText(lang).cta}
                 </a>
               </Button>
               <Button
@@ -185,11 +185,11 @@ const HomePage = () => {
               </p>
               <a
                 href={sampleReportPath(lang)}
-                target="_blank"
-                rel="noopener noreferrer"
+                download
+                aria-label={sampleReportText(lang).aria}
                 className="mt-4 inline-flex max-w-full items-center rounded-sm text-[13px] font-medium text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {c.home.ctaSample}
+                {sampleReportText(lang).cta}
               </a>
             </figure>
           </div>
