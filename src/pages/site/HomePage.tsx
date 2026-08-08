@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
+import SiteLayout from "@/components/site/SiteLayout";
+import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import RedactedLine from "@/components/site/RedactedLine";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
@@ -78,7 +79,7 @@ const HomePage = () => {
                 className="h-12 w-full rounded-full px-6 text-[15px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
                 asChild
               >
-                <a href={SAMPLE_REPORT} target="_blank" rel="noopener noreferrer">
+                <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
                   {c.home.ctaSample}
                 </a>
               </Button>
@@ -183,7 +184,7 @@ const HomePage = () => {
                 {c.home.sampleNote}
               </p>
               <a
-                href={SAMPLE_REPORT}
+                href={sampleReportPath(lang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex max-w-full items-center rounded-sm text-[13px] font-medium text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

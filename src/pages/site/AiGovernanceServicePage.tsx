@@ -2,7 +2,8 @@ import { Check, Download } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import SiteLayout, { SAMPLE_REPORT } from "@/components/site/SiteLayout";
+import SiteLayout from "@/components/site/SiteLayout";
+import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
@@ -34,7 +35,7 @@ const AiGovernanceServicePage = () => {
             className="mt-9 h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
             asChild
           >
-            <a href={SAMPLE_REPORT} target="_blank" rel="noopener noreferrer">
+            <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
               <Download className="mr-2 h-4 w-4" /> {c.ai.download}
             </a>
           </Button>
