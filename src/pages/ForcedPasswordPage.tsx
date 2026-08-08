@@ -86,7 +86,9 @@ const ForcedPasswordPage = () => {
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-destructive" aria-hidden="true" />
           <div>
             <h1 className="text-xl font-semibold text-foreground">Security state unavailable</h1>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{STATE_UNKNOWN}</p>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {passwordUpdated ? VERIFY_FAILED : STATE_UNKNOWN}
+            </p>
           </div>
         </div>
         <Button className="mt-6 w-full" onClick={handleRetry} disabled={retrying}>
@@ -96,6 +98,7 @@ const ForcedPasswordPage = () => {
       </Shell>
     );
   }
+
 
   // D) already completed / G) success
   if (mustChangePassword === false) {
