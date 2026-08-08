@@ -11,7 +11,7 @@ import { useProfileSecurityState, type ProfileSecurityState } from "@/hooks/useP
  *   auth loading -> hold
  *   unauthenticated -> /login
  *   profile security loading -> hold
- *   security unknown/error OR mustChangePassword === true -> /change-password
+ *   security error OR mustChangePassword !== false -> /change-password
  *   organization loading -> hold
  *   no active organization -> /organization-setup
  *   onboarding incomplete -> /onboarding
