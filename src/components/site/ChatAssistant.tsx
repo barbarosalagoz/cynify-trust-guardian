@@ -14,7 +14,10 @@ type Mode = "company" | "individual" | null;
 const MAX_USER_MESSAGES = 20;
 const MAX_INPUT_CHARS = 1500;
 
-const ALLOWED_PATHS = ["/", "/ai-governance", "/compliance", "/about", "/contact", "/blog"];
+const ALLOWED_PATHS = ["/", "/ai-governance", "/compliance", "/about", "/contact", "/blog", "/webinar"];
+
+/** The single permitted external destination: the webinar registration page. */
+const ALLOWED_EXTERNAL = "https://luma.com/z1vtdcro";
 
 const isAllowedPath = (href: string) => {
   if (!href.startsWith("/")) return false;
@@ -32,7 +35,19 @@ const RichText = ({ text }: { text: string }) => {
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
     const [, label, href] = m;
-    if (isAllowedPath(href)) {
+    if (href === ALLOWED_EXTERNAL) {
+      nodes.push(
+        <a
+          key={`e${i++}`}
+          href={ALLOWED_EXTERNAL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-accent underline underline-offset-2"
+        >
+          {label}
+        </a>,
+      );
+    } else if (isAllowedPath(href)) {
       nodes.push(
         <Link key={`l${i++}`} to={href} className="font-medium text-accent underline underline-offset-2">
           {label}
