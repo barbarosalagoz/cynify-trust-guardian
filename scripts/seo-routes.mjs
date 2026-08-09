@@ -47,7 +47,6 @@ export const seoRoutes = [
     description:
       "19 Ağustos 2026 saat 13:00'te yönetim, IT ve İnsan Kaynakları ekipleri için ücretsiz online oturum: şirket içindeki yapay zekâ riskini 45 dakikada görünür hâle getirin.",
     image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
-    type: "event",
   },
   {
     path: "/quick-scan",
