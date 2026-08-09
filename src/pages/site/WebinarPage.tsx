@@ -25,7 +25,7 @@ const WebinarPage = () => {
   const phase = getWebinarPhase();
   const isPast = phase === "past" || phase === "cancelled";
 
-  useSeo(t.seoTitle, t.seoDesc, lang, { image: WEBINAR_COVER_PATH, type: "event" });
+  useSeo(t.seoTitle, t.seoDesc, lang, { image: WEBINAR_COVER_PATH, type: "website" });
   useJsonLd(webinarEventJsonLd(lang));
 
   if (isPast) {
