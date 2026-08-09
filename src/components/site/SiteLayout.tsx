@@ -186,8 +186,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         <div className="container py-16">
           <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
             <div className="md:col-span-2">
-              <img src={lockupWhite} role="img" alt="Cynify" role="img" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
-              <img src={markWhite} role="img" alt="Cynify" role="img" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
+              <img src={lockupWhite} role="img" alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
+              <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{c.footer.tagline}</p>
               <a
                 href="mailto:hello@cynify.io"
