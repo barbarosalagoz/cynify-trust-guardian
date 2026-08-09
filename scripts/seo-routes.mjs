@@ -1,0 +1,84 @@
+// Crawler-visible metadata for the public routes, emitted as static HTML at build
+// time by the prerender plugin in vite.config.ts. Values mirror the default (tr)
+// copy in src/i18n/site.ts, src/data/articles.ts and src/lib/webinar.ts; useSeo()
+// still owns in-browser title/meta behaviour for all three languages.
+export const SITE_ORIGIN = "https://cynify.io";
+export const DEFAULT_IMAGE = `${SITE_ORIGIN}/og/cynify-brand.png`;
+
+export const seoRoutes = [
+  {
+    path: "/",
+    title: "Cynify | Yapay zekâ yönetişimi, kanıt ve düzenleyici hazırlık",
+    description:
+      "Yapay zekâ sistemlerinizi envanterleyin, yönetişim kontrollerini değerlendirin, kanıt ve iyileştirme aksiyonlarını yönetin; AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirilmiş savunulabilir raporlar üretin.",
+  },
+  {
+    path: "/ai-governance",
+    title: "Cynify AI Governance Workspace — ürün genel bakışı",
+    description:
+      "Yapay zekâ envanteri, yönetişim değerlendirmeleri, kanıt yönetimi, bulgular, iyileştirme aksiyonları, versiyonlu raporlar, denetim izi ve ekip rolleri tek bir güvenli çalışma alanında.",
+  },
+  {
+    path: "/compliance",
+    title: "Çerçeveler: AB Yapay Zekâ Yasası, KVKK, GDPR ve NIST AI RMF — Cynify",
+    description:
+      "Cynify; kontrolleri ve bulguları AB Yapay Zekâ Yasası, KVKK, GDPR ve gönüllü rehberlik niteliğindeki NIST AI RMF ile ilişkilendirir.",
+  },
+  {
+    path: "/about",
+    title: "Hakkımızda — Cynify",
+    description:
+      "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: üç çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
+  },
+  {
+    path: "/contact",
+    title: "İletişim — Cynify",
+    description: "Yapay zekâ yönetişimi, denetim ve eğitim hakkında konuşalım. hello@cynify.io",
+  },
+  {
+    path: "/blog",
+    title: "Blog — Yapay zekâ yönetişimi ve uyumluluk yazıları | Cynify",
+    description:
+      "AB Yapay Zekâ Yasası, KVKK ve GDPR'ın Türkiye'deki şirketler için ne anlama geldiğini anlatan kısa, uygulamaya dönük yazılar.",
+  },
+  {
+    path: "/webinar",
+    title: "Ücretsiz Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
+    description:
+      "19 Ağustos 2026 saat 13:00'te yönetim, IT ve İnsan Kaynakları ekipleri için ücretsiz online oturum: şirket içindeki yapay zekâ riskini 45 dakikada görünür hâle getirin.",
+    image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
+    type: "event",
+  },
+  {
+    path: "/quick-scan",
+    title: "Ücretsiz AI Yönetişimi Hızlı Tarama | Cynify",
+    description:
+      "10 soruda kuruluşunuzun yapay zekâ yönetişimi hazırlığını ölçün; sonuçları anında görün ve öncelikli adımları öğrenin.",
+  },
+  {
+    path: "/expert-report",
+    title: "Uzman AI Yönetişimi Raporu | Cynify",
+    description:
+      "Yapay zekâ yönetişimi açıklarınızı kanıta dayalı, savunulabilir bir aksiyon planına dönüştüren uzman inceleme raporu.",
+  },
+  {
+    path: "/blog/eu-ai-act-turkish-companies",
+    title: "EU AI Act Türk Şirketlerini Neden İlgilendiriyor? — Cynify",
+    description:
+      "\"Biz Türkiye'deyiz, AB kanunu bizi bağlamaz.\" Bu cümleyi çok duyuyoruz — ve çoğu zaman yanlış.",
+    type: "article",
+  },
+  {
+    path: "/blog/kvkk-ai-every-prompt-data-processing",
+    title: "KVKK ve Yapay Zekâ: Her Prompt Bir Veri İşleme Faaliyetidir — Cynify",
+    description:
+      "Bir çalışanınız müşteri şikâyetini ChatGPT'ye yapıştırıp \"buna kibar bir cevap yaz\" dediğinde, hukuken ne olur?",
+    type: "article",
+  },
+  {
+    path: "/blog/gdpr-turkish-companies-eu",
+    title: "GDPR ve Türk Şirketleri: AB'ye Dokunan Herkesin Bilmesi Gerekenler — Cynify",
+    description: "GDPR bir AB tüzüğü — ama uygulama alanı AB'de kurulu şirketlerle sınırlı değil.",
+    type: "article",
+  },
+];
