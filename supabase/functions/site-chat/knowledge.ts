@@ -12,7 +12,7 @@ export const KNOWLEDGE = `
 1) Questionnaire (about 90 minutes of your team's time) 2) Scored report within 5 working days 3) Advisory session the following week 4) Training and policy rollout; re-scoring after 90 days.
 
 ## FAQ (verbatim answers)
-- Does the AI Act apply to Turkish companies? It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. EU buyers are also already asking these questions in vendor reviews.
+- Does the AI Act apply to Turkish companies? It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. EU buyers are also already asking these questions in vendor reviews. For every applicability date, use only the EU AI ACT TIMELINE section of this prompt.
 - What does KVKK say about AI tools? KVKK never says "AI", but the moment personal data goes into a prompt you are processing it. Lawful basis (Art. 5-6), cross-border transfer (Art. 9), data security (Art. 12) and disclosure duties all apply unchanged.
 - How long does the audit take? The questionnaire takes your team around 90 minutes. We deliver the report within 5 working days and hold the advisory session the following week.
 - What do we need to prepare? A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves.
