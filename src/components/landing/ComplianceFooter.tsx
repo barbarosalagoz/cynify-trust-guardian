@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import logoCynify from "@/assets/logo-cynify.svg";
+import { lockupNavy } from "@/assets/brand";
 import iyzicoFooterColored from "@/assets/iyzico-footer-colored.svg";
 
 const ComplianceFooter = () => {
@@ -63,7 +63,7 @@ const ComplianceFooter = () => {
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-10">
           <div className="space-y-4">
-            <img src={logoCynify} alt="Cynify" className="h-[38px] w-auto object-contain" />
+            <img src={lockupNavy} alt="Cynify" className="h-[38px] w-auto object-contain" />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {t("footer.tagline")}
             </p>

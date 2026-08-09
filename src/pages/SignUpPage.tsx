@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Boxes, ClipboardCheck, FileCheck2, ShieldCheck } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import lockupWhite from "@/assets/logo-cynify-hero.svg";
-import markWhite from "@/assets/cynify_mark_white.png.asset.json";
+import { lockupWhite } from "@/assets/brand";
+import { markWhite } from "@/assets/brand";
 
 const GovernanceBackdrop = () => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -98,7 +98,7 @@ const SignUpPage = () => {
         <GovernanceBackdrop />
         <div className="relative w-full max-w-lg mx-auto lg:mx-0">
           <div className="flex items-center gap-2.5 sm:gap-3">
-            <img src={markWhite.url} alt="Cynify" width={32} height={32} className="h-8 w-8 shrink-0 object-contain sm:hidden" />
+            <img src={markWhite} alt="Cynify" width={32} height={32} className="h-8 w-8 shrink-0 object-contain sm:hidden" />
             <img src={lockupWhite} alt="Cynify" width={150} height={38} className="hidden h-9 w-auto object-contain sm:block" />
             <span className="min-w-0 border-l border-primary-foreground/20 pl-2.5 text-[10px] uppercase tracking-[0.14em] text-primary-foreground/60 sm:pl-3 sm:text-[11px] sm:tracking-[0.16em]">
               AI Governance Workspace

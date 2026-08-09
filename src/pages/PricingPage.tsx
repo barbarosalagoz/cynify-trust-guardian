@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
+import { lockupWhite } from "@/assets/brand";
 import iyzicoFooterColored from "@/assets/iyzico-footer-colored.svg";
 
 type Plan = {
@@ -189,7 +189,7 @@ const PricingPage = () => {
         <div className="container relative py-10">
           <div className="flex items-center justify-between mb-16">
             <Link to="/">
-              <img src={logoCynifyHero} alt="Cynify" className="h-10 w-auto object-contain" />
+              <img src={lockupWhite} alt="Cynify" className="h-10 w-auto object-contain" />
             </Link>
             <Link to="/" className="text-primary-foreground/60 hover:text-primary-foreground text-sm transition-colors">
               {t("pricing.backHome")}

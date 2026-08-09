@@ -4,8 +4,8 @@ import { supabase } from "@/integrations/supabase/db";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
-import markWhite from "@/assets/cynify_mark_white.png.asset.json";
-import lockupWhite from "@/assets/logo-cynify-hero.svg";
+import { markWhite } from "@/assets/brand";
+import { lockupWhite } from "@/assets/brand";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
 import { webinarConfig } from "@/lib/webinar";
 
@@ -212,7 +212,7 @@ const ChatAssistant = () => {
         {open ? (
           <X className="h-6 w-6 text-[hsl(var(--cynify-navy))]" />
         ) : (
-          <img src={markWhite.url} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          <img src={markWhite} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
         )}
       </button>
 

@@ -2,7 +2,7 @@ import { ArrowRight, Lock, FileCheck, Shield, CheckCircle2, Activity, FileBarCha
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
-import logoCynifyHero from "@/assets/logo-cynify-hero.svg";
+import { lockupWhite } from "@/assets/brand";
 
 const HeroSection = () => {
   const { t, lang } = useLanguage();
@@ -18,7 +18,7 @@ const HeroSection = () => {
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 flex flex-col items-start">
             <img
-              src={logoCynifyHero}
+              src={lockupWhite}
               alt="Cynify"
               className="h-[56px] md:h-[68px] w-auto object-contain animate-fade-in"
             />

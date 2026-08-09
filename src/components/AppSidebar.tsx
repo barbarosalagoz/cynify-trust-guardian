@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
-import logoCynify from "@/assets/logo-cynify.svg";
-import faviconCynify from "@/assets/favicon-cynify.svg";
+import { lockupNavy } from "@/assets/brand";
+import { markNavy } from "@/assets/brand";
 
 const operationsItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
@@ -98,12 +98,12 @@ export function AppSidebar() {
             className="mx-auto flex h-12 w-12 items-center justify-center"
             aria-label="Cynify dashboard"
           >
-            <img src={faviconCynify} alt="Cynify" className="h-10 w-10 object-contain" />
+            <img src={markNavy} alt="Cynify" className="h-10 w-10 object-contain" />
           </Link>
         ) : (
           <div className="flex flex-col gap-4">
             <Link to="/app" className="flex items-center px-2" aria-label="Cynify dashboard">
-              <img src={logoCynify} alt="Cynify" className="h-[42px] w-auto object-contain" />
+              <img src={lockupNavy} alt="Cynify" className="h-[42px] w-auto object-contain" />
             </Link>
             <div className="h-px bg-sidebar-border/50" />
           </div>
