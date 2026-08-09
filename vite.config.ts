@@ -1,7 +1,65 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import fs from "fs";
 import { componentTagger } from "lovable-tagger";
+import { seoRoutes, SITE_ORIGIN, DEFAULT_IMAGE } from "./scripts/seo-routes.mjs";
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Emits one static HTML file per public route with crawler-visible head tags.
+ * Social crawlers do not execute JavaScript, so useSeo() alone is not enough.
+ */
+const prerenderSeo = () => ({
+  name: "cynify-prerender-seo",
+  apply: "build" as const,
+  closeBundle() {
+    const outDir = path.resolve(__dirname, "dist");
+    const templatePath = path.join(outDir, "index.html");
+    if (!fs.existsSync(templatePath)) return;
+    const template = fs.readFileSync(templatePath, "utf8");
+
+    for (const route of seoRoutes) {
+      const url = `${SITE_ORIGIN}${route.path === "/" ? "/" : route.path}`;
+      const image = route.image ?? DEFAULT_IMAGE;
+      const type = route.type ?? "website";
+      const title = escapeHtml(route.title);
+      const description = escapeHtml(route.description);
+
+      const html = template
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+        .replace(
+          /<meta name="description" content="[\s\S]*?">/,
+          `<meta name="description" content="${description}">`,
+        )
+        .replace(/<meta property="og:type" content="[\s\S]*?" \/>/, `<meta property="og:type" content="${type}" />`)
+        .replace(/<meta property="og:url" content="[\s\S]*?" \/>/, `<meta property="og:url" content="${url}" />`)
+        .replace(/<meta property="og:image" content="[\s\S]*?" \/>/, `<meta property="og:image" content="${image}" />`)
+        .replace(/<meta property="og:title" content="[\s\S]*?">/, `<meta property="og:title" content="${title}">`)
+        .replace(
+          /<meta property="og:description" content="[\s\S]*?">/,
+          `<meta property="og:description" content="${description}">`,
+        )
+        .replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/, `<meta name="twitter:image" content="${image}" />`)
+        .replace(/<meta name="twitter:title" content="[\s\S]*?">/, `<meta name="twitter:title" content="${title}">`)
+        .replace(
+          /<meta name="twitter:description" content="[\s\S]*?">/,
+          `<meta name="twitter:description" content="${description}">`,
+        )
+        .replace(/<link rel="canonical" href="[\s\S]*?" \/>/, `<link rel="canonical" href="${url}" />`);
+
+      if (route.path === "/") {
+        fs.writeFileSync(templatePath, html);
+        continue;
+      }
+      const dir = path.join(outDir, route.path.replace(/^\//, ""));
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(dir, "index.html"), html);
+    }
+  },
+});
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -12,7 +70,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+  plugins: [react(), mode === "development" && componentTagger(), prerenderSeo()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
