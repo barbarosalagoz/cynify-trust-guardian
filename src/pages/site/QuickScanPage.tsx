@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleDashed, HelpCircle, MinusCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import SampleReportButton from "@/components/site/SampleReportButton";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import {
   QUICK_SCAN_ANSWERS,

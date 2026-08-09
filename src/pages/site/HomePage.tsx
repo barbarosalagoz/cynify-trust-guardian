@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import SampleReportButton from "@/components/site/SampleReportButton";
 import RedactedLine from "@/components/site/RedactedLine";
 import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
@@ -74,16 +74,7 @@ const HomePage = () => {
               </Button>
             </div>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Button
-                size="lg"
-                variant="ghost"
-                className="h-12 w-full rounded-full px-6 text-[15px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
-                asChild
-              >
-                <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
-                  <Download className="mr-2 h-4 w-4" aria-hidden="true" /> {sampleReportText(lang).cta}
-                </a>
-              </Button>
+              <SampleReportButton className="h-12 w-full sm:w-auto" />
               <Button
                 size="lg"
                 variant="ghost"
@@ -187,14 +178,7 @@ const HomePage = () => {
               <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-primary-foreground/50">
                 {c.home.sampleNote}
               </p>
-              <a
-                href={sampleReportPath(lang)}
-                download
-                aria-label={sampleReportText(lang).aria}
-                className="mt-4 inline-flex max-w-full items-center rounded-sm text-[13px] font-medium text-accent underline underline-offset-4 transition-colors hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {sampleReportText(lang).cta}
-              </a>
+              <SampleReportButton className="mt-4 px-5 py-2.5 text-[14px]" />
             </figure>
           </div>
         </div>

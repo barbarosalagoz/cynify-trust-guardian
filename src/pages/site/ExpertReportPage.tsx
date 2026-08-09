@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { Button } from "@/components/ui/button";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import SampleReportButton from "@/components/site/SampleReportButton";
+import { sampleReportText } from "@/lib/sampleReport";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
 const FRAMEWORKS = ["EU AI Act", "KVKK", "GDPR", "NIST AI RMF"];
@@ -105,11 +106,7 @@ const ExpertReportPage = () => {
             <p className="max-w-[62ch] text-[14px] leading-relaxed text-muted-foreground">
               {sampleReportText(lang).note}
             </p>
-            <Button variant="outline" className="h-11 w-full shrink-0 rounded-full px-6 sm:w-auto" asChild>
-              <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
-                <Download className="mr-2 h-4 w-4" aria-hidden="true" /> {sampleReportText(lang).cta}
-              </a>
-            </Button>
+            <SampleReportButton className="h-11 w-full shrink-0 sm:w-auto" />
           </div>
         </div>
       </section>
