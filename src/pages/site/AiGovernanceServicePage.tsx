@@ -29,7 +29,7 @@ const AiGovernanceServicePage = () => {
             {c.ai.heroTitle}
           </h1>
           <p className="mt-6 max-w-[60ch] text-base leading-[1.75] text-primary-foreground/75 md:text-lg">{c.ai.heroSub}</p>
-          <SampleReportButton className="mt-9 h-12 w-full shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto" />
+          <SampleReportButton onDark className="mt-9 w-full sm:w-auto" />
           <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.ai.sampleLabel}</p>
           <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-primary-foreground/60">{c.ai.sampleNote}</p>
           <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.05] p-5">

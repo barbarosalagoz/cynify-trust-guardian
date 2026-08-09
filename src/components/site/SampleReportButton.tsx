@@ -1,36 +1,42 @@
 import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useSiteCopy } from "@/hooks/useSite";
 import { sampleReport, sampleReportFileName } from "@/lib/sampleReport";
 
 type Props = {
   className?: string;
-  /** Render the "PDF" hint under the label instead of beside it. */
-  stacked?: boolean;
+  /** Use the navy-surface secondary treatment (same as the "explore the platform" CTA). */
+  onDark?: boolean;
 };
 
-/** Locale-aware primary CTA that downloads the public sample report PDF. */
-const SampleReportButton = ({ className, stacked = false }: Props) => {
+/** Locale-aware sample report download — shares the site's secondary/outline CTA style. */
+const SampleReportButton = ({ className, onDark = false }: Props) => {
   const { lang } = useSiteCopy();
   const report = sampleReport(lang);
 
   return (
-    <a
-      href={report.href}
-      download={sampleReportFileName(lang)}
-      aria-label={report.aria}
+    <Button
+      size="lg"
+      variant="outline"
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full bg-cynify-sky px-6 py-3 text-[15px] font-semibold text-primary shadow-sm transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cynify-sky focus-visible:ring-offset-2",
-        stacked && "flex-col gap-1 py-2.5",
+        "group h-12 rounded-full px-6 text-[15px] transition-colors",
+        "hover:border-cynify-sky focus-visible:border-cynify-sky",
+        onDark &&
+          "border-primary-foreground/25 bg-primary-foreground/[0.04] text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/10 hover:text-primary-foreground",
         className,
       )}
+      asChild
     >
-      <span className="inline-flex items-center gap-2">
-        <Download className="h-4 w-4" aria-hidden="true" />
-        {report.label}
-      </span>
-      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-primary/70">{report.hint}</span>
-    </a>
+      <a href={report.href} download={sampleReportFileName(lang)} aria-label={report.aria}>
+        <Download
+          className="mr-2 h-4 w-4 shrink-0 transition-colors group-hover:text-cynify-sky group-focus-visible:text-cynify-sky"
+          aria-hidden="true"
+        />
+        <span>{report.label}</span>
+        <span className="ml-2 text-[11px] font-medium uppercase tracking-[0.14em] opacity-60">{report.hint}</span>
+      </a>
+    </Button>
   );
 };
 
