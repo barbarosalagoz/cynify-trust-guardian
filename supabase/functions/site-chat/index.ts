@@ -5,7 +5,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { KNOWLEDGE } from "./knowledge.ts";
-import { timelineKnowledge } from "../../../src/lib/regulatoryTimeline.ts";
+import { timelineKnowledge } from "../_shared/regulatory-timeline.ts";
 import {
   consumeRateLimit,
   corsHeaders,
