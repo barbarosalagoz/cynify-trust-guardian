@@ -1,6 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import {
-  Body, Container, Head, Heading, Hr, Html, Preview, Section, Text,
+  Body, Container, Head, Heading, Hr, Html, Img, Preview, Section, Text,
 } from 'npm:@react-email/components@0.0.22'
 
 interface Props {
@@ -39,6 +39,13 @@ const Email = (p: Props) => (
     <Preview>New demo request — {p.fullName ?? 'Cynify lead'}</Preview>
     <Body style={main}>
       <Container style={container}>
+        <Img
+          src="https://cynify.io/brand/cynify-lockup-navy.png"
+          alt="Cynify"
+          width="132"
+          height="45"
+          style={{ display: 'block', margin: '0 0 24px' }}
+        />
         <Heading style={{ fontSize: '20px', margin: '0 0 4px' }}>New demo request</Heading>
         <Text style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px' }}>
           A new lead submitted the Cynify demo form.
