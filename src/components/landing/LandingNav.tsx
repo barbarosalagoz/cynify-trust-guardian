@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import LanguageSwitcher from "@/components/landing/LanguageSwitcher";
-import logoCynify from "@/assets/logo-cynify.svg";
+import { lockupNavy } from "@/assets/brand";
 
 const LandingNav = () => {
   const { t, lang } = useLanguage();
@@ -11,7 +11,7 @@ const LandingNav = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/40 bg-background/90 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
       <div className="container flex items-center justify-between h-[72px] gap-6">
         <Link to="/" className="flex shrink-0 items-center">
-          <img src={logoCynify} alt="Cynify" className="h-[44px] w-auto object-contain" />
+          <img src={lockupNavy} role="img" alt="Cynify" className="h-[44px] w-auto object-contain" />
         </Link>
 
         <div className="hidden lg:flex items-center gap-7 text-sm font-medium text-muted-foreground">

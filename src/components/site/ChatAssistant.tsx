@@ -4,8 +4,7 @@ import { supabase } from "@/integrations/supabase/db";
 import { Link } from "react-router-dom";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./chatFallback";
-import markWhite from "@/assets/cynify_mark_white.png.asset.json";
-import lockupWhite from "@/assets/logo-cynify-hero.svg";
+import { lockupWhite, markWhite } from "@/assets/brand";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
 import { webinarConfig } from "@/lib/webinar";
 
@@ -212,7 +211,7 @@ const ChatAssistant = () => {
         {open ? (
           <X className="h-6 w-6 text-[hsl(var(--cynify-navy))]" />
         ) : (
-          <img src={markWhite.url} alt="" width={28} height={28} className="h-7 w-7 object-contain" />
+          <img src={markWhite} role="img" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
         )}
       </button>
 
@@ -223,7 +222,7 @@ const ChatAssistant = () => {
           className="fixed inset-x-0 bottom-0 z-[65] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl"
         >
           <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
-            <img src={lockupWhite} alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
+            <img src={lockupWhite} role="img" alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
             <div className="flex items-center gap-2">
               <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
                 {t.aiBadge}
