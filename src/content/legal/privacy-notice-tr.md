@@ -178,3 +178,13 @@ kullanılabilir.
 ## 14. Değişiklikler
 
 Bu metin, veri akışları, hizmet sağlayıcılar, Web Sitesi özellikleri veya mevzuat değiştiğinde güncellenebilir. Önemli değişiklikler Web Sitesi üzerinden duyurulur.
+
+## 15. Yapay zekâ şeffaflığı
+
+Web Sitesinde bir yapay zekâ sistemi olan sohbet asistanı ("Cynify Asistanı") çalışır. Cynify hizmetlerine ilişkin soruları sabit bir bilgi tabanından yanıtlamak için Anthropic tarafından sağlanan büyük dil modelini kullanır. Asistan, siz yazmaya başlamadan önce her görüşmenin başında, insan bir temsilciyle değil bir yapay zekâ ile etkileşimde olduğunuzu açıkça belirtir.
+
+Görüşme kayıtları saklanmaz: mesajlar yalnızca istek süresince model sağlayıcısına iletilir, veritabanımıza veya kayıtlarımıza yazılmaz.
+
+Web Sitesinde yayımlanan, yapay zekâ tarafından üretilen veya yapay zekâ desteğiyle hazırlanan içerikler — yazılar, özetler ve rapor metinleri dâhil — yayımlanmadan önce bir insan tarafından incelenir ve onaylanır.
+
+Asistan yalnızca genel bilgi verir; hukuki danışmanlık sunmaz ve sistemlerinizi AB Yapay Zekâ Yasası kapsamında sınıflandırmaz. İnsan bir uzmana ulaşmak için: [hello@cynify.io](mailto:hello@cynify.io).

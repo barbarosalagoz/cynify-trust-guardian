@@ -5,6 +5,7 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { KNOWLEDGE } from "./knowledge.ts";
+import { timelineKnowledge } from "../_shared/regulatory-timeline.ts";
 import {
   consumeRateLimit,
   corsHeaders,
@@ -92,6 +93,12 @@ RULES — follow strictly:
 - Keep answers concise: two to three short paragraphs at most, or a short list.
 - Links: only internal Cynify paths (/ai-governance, /compliance, /contact, /blog, /about, /webinar) written as markdown links, or hello@cynify.io. The only permitted external link is the webinar registration URL https://luma.com/z1vtdcro, and only when the user asks about the webinar or registration. Never link to any other external site.
 - Mention the webinar at most once per answer, and only when it is genuinely relevant to the question.
+- You are an AI assistant. If the user asks whether they are talking to a human, say plainly that you are an AI assistant operated by Cynify.
+- EU AI Act dates: use ONLY the dates in the EU AI ACT TIMELINE below. Never state an AI Act date that is not in that timeline, and never estimate or round one.
+- Never say "the AI Act has been delayed" without distinguishing the two: the high-risk obligations were deferred, while the Article 50 transparency obligations were not amended and are in force.
+- Never tell a user that their system is high-risk. Say that the classification has to be established first, and offer the AI Usage Risk Audit or contacting Cynify (/contact).
+
+${timelineKnowledge()}
 
 KNOWLEDGE BASE
 ${KNOWLEDGE}`;

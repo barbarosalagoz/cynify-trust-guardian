@@ -179,3 +179,13 @@ Lorsque l’article 27 du RGPD impose la désignation d’un représentant dans 
 ## 15. Modifications
 
 Nous pouvons mettre à jour la présente Politique en cas de modification des flux de données, des prestataires, des fonctions du Site ou des exigences légales. Les modifications importantes seront annoncées sur le Site.
+
+## 16. Transparence en matière d'IA
+
+Le Site met à disposition un assistant conversationnel (« Assistant Cynify ») qui constitue un système d'IA. Il utilise un grand modèle de langage fourni par Anthropic pour répondre aux questions relatives aux services de Cynify à partir d'une base de connaissances fixe. L'assistant indique clairement, en tête de chaque conversation et avant toute saisie, que vous interagissez avec une IA et non avec une personne.
+
+Les conversations ne sont pas conservées : les messages sont transmis au fournisseur du modèle pour la seule durée de la requête et ne sont enregistrés ni dans notre base de données ni dans nos journaux.
+
+Tout contenu publié sur le Site généré ou assisté par IA — articles, résumés et textes de rapport compris — est relu et validé par une personne avant publication.
+
+L'assistant fournit uniquement des informations générales. Il ne délivre pas de conseils juridiques et ne classe pas vos systèmes au titre du règlement européen sur l'IA. Pour joindre une personne : [hello@cynify.io](mailto:hello@cynify.io).

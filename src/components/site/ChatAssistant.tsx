@@ -68,6 +68,9 @@ const copy = {
     open: "Cynify Asistanı'nı aç",
     close: "Kapat",
     title: "Cynify Asistanı",
+    aiBadge: "Yapay zekâ",
+    disclosure:
+      "Bir yapay zekâ asistanıyla konuşuyorsunuz — insan bir temsilciyle değil. Cynify hakkında genel bilgi verir, hata yapabilir ve hukuki danışmanlık sunmaz. Görüşme kayıtları saklanmaz. İnsan bir uzmana ulaşmak için hello@cynify.io.",
     intro: "Merhaba. Cynify hakkında sorularınızı yanıtlayabilirim. Önce şunu netleştirelim:",
     company: "Şirketim için soruyorum",
     individual: "Kendim için soruyorum",
@@ -82,6 +85,9 @@ const copy = {
     open: "Open the Cynify Assistant",
     close: "Close",
     title: "Cynify Assistant",
+    aiBadge: "AI",
+    disclosure:
+      "You are chatting with an AI assistant, not a human agent. It gives general information about Cynify, can make mistakes and does not provide legal advice. Conversations are not stored. To reach a person, write to hello@cynify.io.",
     intro: "Hello. I can answer questions about Cynify. First, let's clarify one thing:",
     company: "Asking for my company",
     individual: "Asking for myself",
@@ -96,6 +102,9 @@ const copy = {
     open: "Ouvrir l'assistant Cynify",
     close: "Fermer",
     title: "Assistant Cynify",
+    aiBadge: "IA",
+    disclosure:
+      "Vous échangez avec un assistant IA, et non avec une personne. Il donne des informations générales sur Cynify, peut se tromper et ne fournit pas de conseils juridiques. Les conversations ne sont pas conservées. Pour joindre une personne : hello@cynify.io.",
     intro: "Bonjour. Je peux répondre à vos questions sur Cynify. Précisons d'abord un point :",
     company: "Je pose la question pour mon entreprise",
     individual: "Je pose la question à titre personnel",
@@ -216,6 +225,9 @@ const ChatAssistant = () => {
           <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
             <img src={lockupWhite} alt="Cynify" width={110} height={28} className="h-6 w-auto object-contain" />
             <div className="flex items-center gap-2">
+              <span className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                {t.aiBadge}
+              </span>
               <span className="rounded-full border border-white/20 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/80">
                 {lang}
               </span>
@@ -237,6 +249,12 @@ const ChatAssistant = () => {
           )}
 
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+            <p
+              role="note"
+              className="rounded-xl border border-accent/40 bg-accent/10 px-3 py-2.5 text-[12px] font-medium leading-relaxed text-foreground"
+            >
+              {t.disclosure}
+            </p>
             <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
             {!mode && (
               <div className="flex flex-col gap-2">

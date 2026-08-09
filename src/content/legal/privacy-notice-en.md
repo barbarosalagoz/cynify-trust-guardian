@@ -175,3 +175,13 @@ Where Article 27 GDPR requires an EU representative, the representative’s iden
 ## 15. Changes
 
 We may update this Notice when data flows, providers, Website features or legal requirements change. Material changes will be announced through the Website.
+
+## 16. AI transparency
+
+The Website runs a chat assistant ("Cynify Assistant") that is an AI system. It uses a large language model provided by Anthropic to answer questions about Cynify's services from a fixed knowledge base. The assistant states clearly, at the top of every conversation before you type, that you are interacting with an AI and not a human agent.
+
+Chat transcripts are not stored: messages are sent to the model provider for the duration of the request only and are not written to our database or logs.
+
+Any AI-generated or AI-assisted content published on the Website — including articles, summaries and report text — is reviewed and approved by a human before publication.
+
+The assistant provides general information only. It does not provide legal advice and it does not classify your systems under the EU AI Act. To reach a person, write to [hello@cynify.io](mailto:hello@cynify.io).

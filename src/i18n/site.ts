@@ -1,3 +1,5 @@
+import { aiActApplicabilityFaq } from "@/lib/regulatoryTimeline";
+
 export type Lang = "tr" | "en" | "fr";
 
 export const siteCopy = {
@@ -174,7 +176,7 @@ export const siteCopy = {
       faqs: [
         {
           q: "Yapay Zekâ Yasası Türkiye'deki şirketleri kapsıyor mu?",
-          a: "Yasa, çıktısı AB'de kullanılan sistemler için sınır ötesi etki doğurur. AB'de müşteriniz, kullanıcınız veya iştirakiniz varsa yükümlülükler sizi de ilgilendirir. Ayrıca AB'li müşteriler bu soruları tedarikçi değerlendirmelerinde zaten sormaya başladı.",
+          a: aiActApplicabilityFaq.tr,
         },
         {
           q: "KVKK yapay zekâ araçları için ne diyor?",
@@ -702,7 +704,7 @@ export const siteCopy = {
       ],
       faqTitle: "Frequently asked",
       faqs: [
-        { q: "Does the AI Act apply to Turkish companies?", a: "It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. EU buyers are also already asking these questions in vendor reviews." },
+        { q: "Does the AI Act apply to Turkish companies?", a: aiActApplicabilityFaq.en },
         { q: "What does KVKK say about AI tools?", a: "KVKK never says \"AI\", but the moment personal data goes into a prompt you are processing it. Lawful basis (Art. 5-6), cross-border transfer (Art. 9), data security (Art. 12) and disclosure duties all apply unchanged." },
         { q: "How long does the Expert Report take?", a: "Scoping and information gathering take your team a short amount of time. The report is then prepared by our experts, followed by the results review session." },
         { q: "What do we need to prepare?", a: "A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves." },
@@ -1239,7 +1241,7 @@ export const siteCopy = {
       faqs: [
         {
           q: "Le règlement européen sur l'IA s'applique-t-il aux entreprises turques ?",
-          a: "Sa portée dépasse l'Union européenne dès lors que le résultat d'un système est utilisé sur son territoire. Si vous avez des clients, des utilisateurs ou une filiale dans l'UE, les obligations vous concernent. Les acheteurs européens posent d'ailleurs déjà ces questions dans leurs évaluations fournisseurs.",
+          a: aiActApplicabilityFaq.fr,
         },
         {
           q: "Que dit la KVKK au sujet des outils d'IA ?",

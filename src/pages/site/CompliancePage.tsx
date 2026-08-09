@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
+import RegulatoryTimeline from "@/components/site/RegulatoryTimeline";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
 // Governance path steps map to the existing public routes, in order.
@@ -37,6 +38,10 @@ const CompliancePage = () => {
               </article>
             ))}
           </div>
+        </div>
+
+        <div className="container mt-16 max-w-5xl border-t border-border pt-12">
+          <RegulatoryTimeline />
         </div>
 
         <div className="container mt-16 max-w-4xl border-t border-border pt-12">
