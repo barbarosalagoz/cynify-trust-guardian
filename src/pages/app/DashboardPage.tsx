@@ -1,15 +1,12 @@
 import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import {
-  Users, FileText, FileCheck, ShieldAlert, ScrollText, BarChart3,
-  UserPlus, Upload, Plus, ArrowUpRight, Activity, AlertTriangle,
-  CheckCircle2, Clock,
+  GitBranch, ListChecks, FileCheck, ShieldAlert, ScrollText,
+  ArrowUpRight, Activity, AlertTriangle, CheckCircle2, Clock,
 } from "lucide-react";
-import {
-  usePatients, useDocuments, useConsents, useAuditLogs, useSecurityIncidents,
-} from "@/hooks/useApiHooks";
-import { journeyStatusLabels, consentTypeLabels, documentCategoryLabels } from "@/types/domain";
-import { demoCompany } from "@/data/demoData";
+import { useAuditLogs, useSecurityIncidents } from "@/hooks/useApiHooks";
+import { useWorkflows, useJobs, useEvidence } from "@/hooks/useAutomationHooks";
+import { demoOrganization } from "@/data/governanceDemoData";
 
 const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`card-elevated p-5 ${className}`}>{children}</div>
@@ -32,205 +29,111 @@ const Section = ({ icon: Icon, title, link, linkLabel, children }: { icon: any; 
   </Card>
 );
 
-const REQUIRED_CONSENTS: Array<keyof typeof consentTypeLabels> = [
-  "kvkk_gdpr_notice", "explicit_consent", "medical_data_processing",
-];
+const severityTone: Record<string, string> = {
+  info: "bg-primary/10 text-primary border-primary/20",
+  warning: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
+  critical: "bg-destructive/10 text-destructive border-destructive/20",
+  low: "bg-muted text-muted-foreground",
+  medium: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
+  high: "bg-destructive/10 text-destructive border-destructive/20",
+};
 
 const DashboardPage = () => {
-  const { data: patients = [] } = usePatients();
-  const { data: documents = [] } = useDocuments();
-  const { data: consents = [] } = useConsents();
   const { data: auditLogs = [] } = useAuditLogs();
   const { data: incidents = [] } = useSecurityIncidents();
+  const { data: workflows = [] } = useWorkflows();
+  const { data: jobs = [] } = useJobs();
+  const { data: evidence = [] } = useEvidence();
 
-  const activePatients = patients.filter(p => !["completed", "archived"].includes(p.journey_status));
-  const docsPending = documents.filter(d => d.status === "pending_review");
-  const openIncidents = incidents.filter(i => i.status !== "resolved" && i.status !== "closed");
+  const activeWorkflows = workflows.filter((w) => w.status === "active");
+  const failedJobs = jobs.filter((j) => j.status === "failed" || j.status === "dead_letter");
+  const verifiedEvidence = evidence.filter((e) => e.status === "verified");
+  const expiringEvidence = evidence.filter((e) => e.status === "expired" || e.status === "failed");
+  const openIncidents = incidents.filter((i) => !["resolved", "closed"].includes(i.status));
 
-  // Patients with at least one required consent missing/pending/revoked
-  const patientsMissingConsent = patients.filter(p => {
-    const granted = consents
-      .filter(c => c.patient_id === p.id && (c.status === "granted" || c.status === "acknowledged"))
-      .map(c => c.type);
-    return REQUIRED_CONSENTS.some(req => !granted.includes(req));
-  });
-
-  const recentAudit = [...auditLogs]
-    .sort((a, b) => +new Date(b.timestamp) - +new Date(a.timestamp))
-    .slice(0, 8);
-
-  const recentPatients = [...patients]
-    .sort((a, b) => +new Date(b.updated_at) - +new Date(a.updated_at))
-    .slice(0, 6);
-
-  const KPIS = [
-    { icon: Users, value: activePatients.length, label: "Active Patients", sub: "In an active journey", tone: "text-primary" },
-    { icon: FileCheck, value: patientsMissingConsent.length, label: "Missing Consents", sub: "Patients with gaps", tone: "text-[hsl(var(--cynify-warning))]" },
-    { icon: FileText, value: docsPending.length, label: "Documents Awaiting Review", sub: "Pending approval", tone: "text-primary" },
-    { icon: AlertTriangle, value: openIncidents.length, label: "Open Risks & Incidents", sub: "Needs attention", tone: "text-destructive" },
-    { icon: ScrollText, value: auditLogs.length, label: "Recent Audit Events", sub: "Last 7 days", tone: "text-primary" },
-    { icon: Activity, value: patients.filter(p => p.sensitivity !== "standard").length, label: "Elevated Sensitivity", sub: "Extra access controls", tone: "text-[hsl(var(--cynify-warning))]" },
-  ];
-
-  const QUICK_ACTIONS = [
-    { label: "Add Patient", icon: UserPlus, url: "/app/patients" },
-    { label: "Upload Document", icon: Upload, url: "/app/documents" },
-    { label: "Record Consent", icon: FileCheck, url: "/app/consents" },
-    { label: "Report Incident", icon: ShieldAlert, url: "/app/security-incidents" },
-    { label: "Open Audit Log", icon: ScrollText, url: "/app/audit-logs" },
-    { label: "Generate Report", icon: BarChart3, url: "/app/reports" },
+  const stats = [
+    { icon: GitBranch, label: "Active workflows", value: activeWorkflows.length, tone: "text-primary", link: "/app/workflows" },
+    { icon: FileCheck, label: "Verified evidence", value: verifiedEvidence.length, tone: "text-[hsl(var(--cynify-success))]", link: "/app/evidence" },
+    { icon: AlertTriangle, label: "Evidence needing action", value: expiringEvidence.length, tone: "text-[hsl(var(--cynify-warning))]", link: "/app/evidence" },
+    { icon: ShieldAlert, label: "Open risks", value: openIncidents.length, tone: "text-destructive", link: "/app/security-incidents" },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-bold text-foreground">Dashboard</h1>
+          <h1 className="font-display text-2xl font-bold text-foreground">Governance overview</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            Patient data trust overview for {demoCompany.name} — active patients, consents, documents and audit events.
+            Readiness, evidence, actions and reporting for {demoOrganization.name}.
           </p>
         </div>
-        <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[hsl(var(--cynify-success))]/10">
-          <CheckCircle2 className="h-4 w-4 text-[hsl(var(--cynify-success))]" />
-          <span className="text-xs font-medium text-[hsl(var(--cynify-success))]">KVKK · GDPR · NIS2 readiness on track</span>
-        </div>
+        <Badge variant="outline" className="text-xs font-normal">
+          <Activity className="h-3 w-3 mr-1.5" /> {jobs.length} jobs tracked
+        </Badge>
       </div>
 
-      {/* KPIs */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        {KPIS.map((k) => (
-          <div key={k.label} className="card-stat">
-            <k.icon className={`h-5 w-5 mb-2 ${k.tone}`} />
-            <p className="font-display text-2xl font-bold text-foreground">{k.value}</p>
-            <p className="text-xs font-medium text-foreground mt-0.5">{k.label}</p>
-            <p className="text-[11px] text-muted-foreground mt-0.5">{k.sub}</p>
-          </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map(({ icon: Icon, label, value, tone, link }) => (
+          <Link key={label} to={link} className="block">
+            <Card className="h-full hover:border-primary/40 transition-colors">
+              <Icon className={`h-4 w-4 ${tone}`} />
+              <p className="mt-3 text-2xl font-semibold text-foreground">{value}</p>
+              <p className="text-xs text-muted-foreground mt-1">{label}</p>
+            </Card>
+          </Link>
         ))}
       </div>
 
-      {/* Active patients + Missing consents */}
-      <div className="grid lg:grid-cols-3 gap-4">
-        <Section icon={Users} title="Recent Patients" link="/app/patients" linkLabel="Open Patients">
-          <ul className="space-y-2">
-            {recentPatients.map(p => (
-              <li key={p.id}>
-                <Link to={`/app/patients/${p.id}`} className="flex items-center justify-between gap-2 p-2 rounded hover:bg-muted/40 transition-colors">
-                  <div className="min-w-0">
-                    <p className="text-sm text-foreground truncate">{p.first_name} {p.last_name}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{p.nationality} · {p.treatment_interest ?? "—"}</p>
-                  </div>
-                  <Badge variant="outline" className="text-[10px] shrink-0">{journeyStatusLabels[p.journey_status]}</Badge>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section icon={FileCheck} title="Missing Consent Records" link="/app/consents" linkLabel="Open Consents">
-          {patientsMissingConsent.length === 0 ? (
-            <p className="text-sm text-muted-foreground">All active patients have the required consents in place.</p>
-          ) : (
-            <ul className="space-y-2">
-              {patientsMissingConsent.slice(0, 6).map(p => {
-                const granted = consents
-                  .filter(c => c.patient_id === p.id && (c.status === "granted" || c.status === "acknowledged"))
-                  .map(c => c.type);
-                const missing = REQUIRED_CONSENTS.filter(r => !granted.includes(r));
-                return (
-                  <li key={p.id} className="p-2 rounded bg-muted/30">
-                    <div className="flex justify-between gap-2">
-                      <Link to={`/app/patients/${p.id}`} className="text-sm text-foreground hover:underline">
-                        {p.first_name} {p.last_name}
-                      </Link>
-                      <span className="text-[10px] text-muted-foreground">{missing.length} missing</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
-                      {missing.map(m => consentTypeLabels[m].replace(" Acknowledged", "")).join(" · ")}
-                    </p>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </Section>
-
-        <Section icon={FileText} title="Documents Awaiting Review" link="/app/documents" linkLabel="Open Documents">
-          {docsPending.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No documents pending review.</p>
-          ) : (
-            <ul className="space-y-2">
-              {docsPending.slice(0, 6).map(d => (
-                <li key={d.id} className="flex items-start justify-between gap-2 text-sm">
-                  <div className="min-w-0">
-                    <p className="text-foreground truncate">{d.title}</p>
-                    <p className="text-[11px] text-muted-foreground truncate">{d.patient_name} · {documentCategoryLabels[d.category]}</p>
-                  </div>
-                  <Badge variant="outline" className="text-[10px] shrink-0 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/30">Pending</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
-      </div>
-
-      {/* Risks + Audit events */}
-      <div className="grid lg:grid-cols-3 gap-4">
-        <Section icon={ShieldAlert} title="Open Risks & Incidents" link="/app/security-incidents" linkLabel="View incidents">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Section icon={ShieldAlert} title="Open risks" link="/app/security-incidents">
           {openIncidents.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No open incidents.</p>
+            <p className="text-sm text-muted-foreground">No open risks. All findings are resolved or closed.</p>
           ) : (
-            <ul className="space-y-2">
-              {openIncidents.map(i => (
-                <li key={i.id} className="flex items-start justify-between text-sm gap-2">
+            <ul className="space-y-3">
+              {openIncidents.slice(0, 4).map((i) => (
+                <li key={i.id} className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-foreground truncate">{i.title}</p>
-                    <p className="text-[11px] text-muted-foreground">{i.id} · {i.incident_type}</p>
+                    <p className="text-sm text-foreground truncate">{i.title}</p>
+                    <p className="text-xs text-muted-foreground">{i.incident_type} · {i.id}</p>
                   </div>
-                  <Badge variant="outline" className="text-[10px] shrink-0 text-destructive border-destructive/30">{i.severity}</Badge>
+                  <Badge variant="outline" className={`text-[10px] shrink-0 ${severityTone[i.severity] ?? ""}`}>{i.severity}</Badge>
                 </li>
               ))}
             </ul>
           )}
         </Section>
 
-        <Section icon={ScrollText} title="Recent Audit Events" link="/app/audit-logs" linkLabel="Open Audit Log">
-          <ul className="space-y-2">
-            {recentAudit.map(log => (
-              <li key={log.id} className="flex items-start gap-2 text-sm">
-                <Clock className="h-3.5 w-3.5 text-muted-foreground mt-0.5 shrink-0" />
-                <div className="min-w-0 flex-1">
-                  <p className="text-foreground truncate"><span className="font-mono text-[10px] text-muted-foreground mr-1">{log.action}</span>{log.details}</p>
-                  <p className="text-[11px] text-muted-foreground">{log.actor_name} · {new Date(log.timestamp).toLocaleString("en-GB", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section icon={BarChart3} title="Management Snapshot" link="/app/reports" linkLabel="Open Reports">
-          <ul className="space-y-1.5 text-sm text-foreground">
-            <li className="flex justify-between"><span className="text-muted-foreground">Active patients</span><span className="font-semibold">{activePatients.length}</span></li>
-            <li className="flex justify-between"><span className="text-muted-foreground">Patients with consent gaps</span><span className="font-semibold">{patientsMissingConsent.length}</span></li>
-            <li className="flex justify-between"><span className="text-muted-foreground">Documents pending review</span><span className="font-semibold">{docsPending.length}</span></li>
-            <li className="flex justify-between"><span className="text-muted-foreground">Open incidents</span><span className="font-semibold">{openIncidents.length}</span></li>
-            <li className="flex justify-between"><span className="text-muted-foreground">Audit events (recent)</span><span className="font-semibold">{auditLogs.length}</span></li>
+        <Section icon={ListChecks} title="Automation health" link="/app/jobs" linkLabel="View jobs">
+          <ul className="space-y-3 text-sm">
+            <li className="flex items-center justify-between">
+              <span className="text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[hsl(var(--cynify-success))]" /> Completed jobs</span>
+              <span className="text-foreground">{jobs.filter((j) => j.status === "completed").length}</span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="text-muted-foreground flex items-center gap-2"><Clock className="h-3.5 w-3.5" /> Queued / running</span>
+              <span className="text-foreground">{jobs.filter((j) => ["queued", "running", "retrying"].includes(j.status)).length}</span>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-3.5 w-3.5 text-destructive" /> Failed / dead letter</span>
+              <span className="text-foreground">{failedJobs.length}</span>
+            </li>
           </ul>
         </Section>
       </div>
 
-      {/* Quick actions */}
-      <div>
-        <h3 className="font-display font-semibold text-foreground mb-3">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
-          {QUICK_ACTIONS.map((q) => (
-            <Link key={q.label} to={q.url} className="card-elevated p-4 flex flex-col items-center gap-2 text-center hover:border-primary/30 transition-colors">
-              <q.icon className="h-5 w-5 text-primary" />
-              <span className="text-xs font-medium text-foreground">{q.label}</span>
-            </Link>
+      <Section icon={ScrollText} title="Recent audit activity" link="/app/audit-logs">
+        <ul className="divide-y divide-border/60">
+          {auditLogs.slice(0, 6).map((log) => (
+            <li key={log.id} className="py-2.5 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-sm text-foreground truncate">{log.details ?? log.action}</p>
+                <p className="text-xs text-muted-foreground">{log.actor_name} · {new Date(log.timestamp).toLocaleString()}</p>
+              </div>
+              <Badge variant="outline" className={`text-[10px] shrink-0 ${severityTone[log.severity] ?? ""}`}>{log.severity}</Badge>
+            </li>
           ))}
-        </div>
-      </div>
+        </ul>
+      </Section>
     </div>
   );
 };

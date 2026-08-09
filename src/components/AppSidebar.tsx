@@ -2,7 +2,7 @@ import { lockupNavy, markNavy } from "@/assets/brand";
 import {
   LayoutDashboard, ScrollText, ShieldAlert, Settings, LogOut, User, Building,
   ChevronsUpDown, ShieldCheck, FileText, FileCheck, BarChart3,
-  Users, CalendarDays, Stethoscope, CreditCard,
+  GitBranch, ListChecks,
   Inbox,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -19,21 +19,17 @@ import { useUserRole } from "@/hooks/useUserRole";
 
 const operationsItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
-  { title: "Patients", url: "/app/patients", icon: Users },
-  { title: "Appointments", url: "/app/appointments", icon: CalendarDays },
-  { title: "Treatments", url: "/app/treatments", icon: Stethoscope },
-  { title: "Payments", url: "/app/payments", icon: CreditCard },
+  { title: "Workflows", url: "/app/workflows", icon: GitBranch },
+  { title: "Jobs", url: "/app/jobs", icon: ListChecks },
 ];
 
-const patientDataItems = [
-  { title: "Documents", url: "/app/documents", icon: FileText },
-  { title: "Consents", url: "/app/consents", icon: FileCheck },
+const evidenceItems = [
+  { title: "Evidence", url: "/app/evidence", icon: FileCheck },
 ];
 
 const governanceItems = [
   { title: "Audit Logs", url: "/app/audit-logs", icon: ScrollText },
   { title: "Security Incidents", url: "/app/security-incidents", icon: ShieldAlert },
-  { title: "Reports", url: "/app/reports", icon: BarChart3 },
 ];
 
 const systemItems = [
@@ -111,7 +107,7 @@ export function AppSidebar() {
 
       <SidebarContent className="px-2">
         {renderGroup("Operations", operationsItems)}
-        {renderGroup("Patient Data Trust", patientDataItems)}
+        {renderGroup("Evidence", evidenceItems)}
         {renderGroup("Governance", governanceItems)}
         {renderGroup("System", systemItems)}
         {isSuperadmin && renderGroup("Platform", superadminItems)}
@@ -127,7 +123,7 @@ export function AppSidebar() {
               {!collapsed && (
                 <>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
+                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Deniz Yıldırım</p>
                     <p className="text-[10px] text-sidebar-foreground/40 truncate">Company Admin</p>
                   </div>
                   <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
@@ -137,8 +133,8 @@ export function AppSidebar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start" className="w-56">
             <div className="px-3 py-2 border-b">
-              <p className="text-sm font-medium text-foreground">Dr. Ayşe Kaya</p>
-              <p className="text-xs text-muted-foreground">ayse@meditrust-global.health</p>
+              <p className="text-sm font-medium text-foreground">Deniz Yıldırım</p>
+              <p className="text-xs text-muted-foreground">deniz@cynify.io</p>
             </div>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
               <User className="h-4 w-4 mr-2" /> Profile

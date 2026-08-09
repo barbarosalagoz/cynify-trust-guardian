@@ -1,7 +1,6 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAutoLang } from "@/hooks/useAutoLang";
-import LandingNav from "@/components/landing/LandingNav";
-import ComplianceFooter from "@/components/landing/ComplianceFooter";
+import SiteLayout from "@/components/site/SiteLayout";
 
 const LegalPage = ({
   prefix,
@@ -14,9 +13,8 @@ const LegalPage = ({
   useAutoLang();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <LandingNav />
-      <main className="flex-1 pt-32 pb-20">
+    <SiteLayout>
+      <main className="section-padding">
         <div className="container max-w-3xl">
           <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-2">
             {t(`${prefix}.title`)}
@@ -54,8 +52,7 @@ const LegalPage = ({
           })}
         </div>
       </main>
-      <ComplianceFooter />
-    </div>
+    </SiteLayout>
   );
 };
 

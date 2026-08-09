@@ -15,11 +15,6 @@ import ForcedPasswordPage from "./pages/ForcedPasswordPage";
 import { WorkspaceRouteGate } from "@/components/auth/WorkspaceRouteGate";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
-import PatientsPage from "./pages/app/PatientsPage";
-import PatientDetailPage from "./pages/app/PatientDetailPage";
-import AppointmentsPage from "./pages/app/AppointmentsPage";
-import TreatmentsPage from "./pages/app/TreatmentsPage";
-import PaymentsPage from "./pages/app/PaymentsPage";
 import AuditLogsPage from "./pages/app/AuditLogsPage";
 import SecurityIncidentsPage from "./pages/app/SecurityIncidentsPage";
 import SettingsPage from "./pages/app/SettingsPage";
@@ -28,9 +23,6 @@ import JobsPage from "./pages/app/JobsPage";
 import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
 import LeadsPage from "./pages/app/LeadsPage";
-import DocumentsPage from "./pages/app/DocumentsPage";
-import ConsentsPage from "./pages/app/ConsentsPage";
-import ReportsPage from "./pages/app/ReportsPage";
 import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
@@ -114,19 +106,11 @@ function AppRoutes() {
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/app" element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
-          <Route path="patients" element={<PatientsPage />} />
-          <Route path="patients/:id" element={<PatientDetailPage />} />
-          <Route path="appointments" element={<AppointmentsPage />} />
-          <Route path="treatments" element={<TreatmentsPage />} />
-          <Route path="payments" element={<PaymentsPage />} />
           <Route path="workflows" element={<WorkflowsPage />} />
           <Route path="jobs" element={<JobsPage />} />
           <Route path="evidence" element={<EvidencePage />} />
           <Route path="audit-logs" element={<AuditLogsPage />} />
           <Route path="security-incidents" element={<SecurityIncidentsPage />} />
-          <Route path="documents" element={<DocumentsPage />} />
-          <Route path="consents" element={<ConsentsPage />} />
-          <Route path="reports" element={<ReportsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="superadmin" element={<SuperadminPage />} />
           <Route path="admin/leads" element={<LeadsPage />} />

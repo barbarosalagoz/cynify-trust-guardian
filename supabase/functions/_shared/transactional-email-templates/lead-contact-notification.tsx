@@ -1,6 +1,6 @@
 import * as React from 'npm:react@18.3.1'
 import {
-  Body, Container, Head, Heading, Hr, Html, Preview, Section, Text,
+  Body, Container, Head, Heading, Hr, Html, Img, Preview, Section, Text,
 } from 'npm:@react-email/components@0.0.22'
 
 interface Props {
@@ -38,6 +38,13 @@ const Email = (p: Props) => (
     <Preview>New contact request — {p.subject ?? p.fullName ?? 'Cynify lead'}</Preview>
     <Body style={main}>
       <Container style={container}>
+        <Img
+          src="https://cynify.io/brand/cynify-lockup-navy.png"
+          alt="Cynify"
+          width="132"
+          height="45"
+          style={{ display: 'block', margin: '0 0 24px' }}
+        />
         <Heading style={{ fontSize: '20px', margin: '0 0 4px' }}>New contact request</Heading>
         <Text style={{ fontSize: '13px', color: '#64748b', margin: '0 0 16px' }}>
           A new lead submitted the Cynify contact form.
@@ -61,7 +68,7 @@ const Email = (p: Props) => (
         </Section>
         <Hr style={hr} />
         <Text style={{ fontSize: '11px', color: '#94a3b8' }}>
-          Do not reply to discuss patient or medical data over email. Use the secure operator console.
+          Do not share confidential or personal data over email. Use the secure Cynify workspace.
         </Text>
       </Container>
     </Body>
