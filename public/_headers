@@ -14,3 +14,9 @@
 # Never cache the SPA shell — always serve fresh routing
 /index.html
   Cache-Control: no-store, max-age=0
+
+# Public sample report PDFs — same-origin, correct type, versioned filenames
+/samples/*
+  Content-Type: application/pdf
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
