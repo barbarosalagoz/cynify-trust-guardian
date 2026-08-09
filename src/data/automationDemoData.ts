@@ -102,7 +102,7 @@ export const demoWorkflowRuns: WorkflowRun[] = [
   },
   {
     id: "RUN-003", workflow_id: "WF-006", workflow_name: "Business Continuity Test",
-    status: "failed", triggered_by: "Dr. Ayşe Kaya", started_at: "2026-03-15T10:00:00Z",
+    status: "failed", triggered_by: "Deniz Yıldırım", started_at: "2026-03-15T10:00:00Z",
     completed_at: "2026-03-15T11:25:00Z", duration_ms: 5100000,
     steps_total: 7, steps_completed: 5, steps_failed: 1,
     error_message: "Step 6 (Failover Validation) timed out after 600s — backup DNS resolution failed",

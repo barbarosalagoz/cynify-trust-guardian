@@ -61,7 +61,7 @@ const Email = (p: Props) => (
         </Section>
         <Hr style={hr} />
         <Text style={{ fontSize: '11px', color: '#94a3b8' }}>
-          Do not reply to discuss patient or medical data over email. Use the secure operator console.
+          Do not share confidential or personal data over email. Use the secure Cynify workspace.
         </Text>
       </Container>
     </Body>

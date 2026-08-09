@@ -123,7 +123,7 @@ export function AppSidebar() {
               {!collapsed && (
                 <>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Dr. Ayşe Kaya</p>
+                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Deniz Yıldırım</p>
                     <p className="text-[10px] text-sidebar-foreground/40 truncate">Company Admin</p>
                   </div>
                   <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
@@ -133,8 +133,8 @@ export function AppSidebar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start" className="w-56">
             <div className="px-3 py-2 border-b">
-              <p className="text-sm font-medium text-foreground">Dr. Ayşe Kaya</p>
-              <p className="text-xs text-muted-foreground">ayse@meditrust-global.health</p>
+              <p className="text-sm font-medium text-foreground">Deniz Yıldırım</p>
+              <p className="text-xs text-muted-foreground">deniz@cynify.io</p>
             </div>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
               <User className="h-4 w-4 mr-2" /> Profile

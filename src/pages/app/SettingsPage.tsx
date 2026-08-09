@@ -19,7 +19,7 @@ const SettingsPage = () => (
         <div><label className="text-sm font-medium text-foreground mb-1.5 block">Country</label><Input defaultValue="Turkey" /></div>
       </div>
       <div className="grid md:grid-cols-2 gap-4">
-        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Industry</label><Input defaultValue="Dental Clinic" /></div>
+        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Industry</label><Input defaultValue="AI Governance & Compliance" /></div>
         <div><label className="text-sm font-medium text-foreground mb-1.5 block">Primary Contact</label><Input defaultValue="ayse@dentalexcellence.com" /></div>
       </div>
       <Button>Save Changes</Button>
