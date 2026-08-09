@@ -63,7 +63,7 @@ const ComplianceFooter = () => {
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 mb-10">
           <div className="space-y-4">
-            <img src={lockupNavy} alt="Cynify" className="h-[38px] w-auto object-contain" />
+            <img src={lockupNavy} role="img" alt="Cynify" className="h-[38px] w-auto object-contain" />
             <p className="text-sm text-muted-foreground leading-relaxed max-w-xs">
               {t("footer.tagline")}
             </p>

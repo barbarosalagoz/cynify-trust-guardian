@@ -4,9 +4,7 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useHreflang, useSiteCopy } from "@/hooks/useSite";
-import { lockupNavy } from "@/assets/brand";
-import { lockupWhite } from "@/assets/brand";
-import { markNavy } from "@/assets/brand";
+import { lockupNavy, lockupWhite, markNavy, markWhite } from "@/assets/brand";
 import ChatAssistant from "@/components/site/ChatAssistant";
 import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
 import { webinarText } from "@/lib/webinar";
@@ -93,8 +91,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
       >
         <div className="container flex h-16 items-center justify-between gap-6">
           <Link to="/" className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-            <img src={lockupNavy} alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
-            <img src={markNavy} alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
+            <img src={lockupNavy} role="img" alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
+            <img src={markNavy} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
           <nav aria-label="Main" className="hidden md:flex items-center gap-7 text-[15px]">
@@ -188,8 +186,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         <div className="container py-16">
           <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-4">
             <div className="md:col-span-2">
-              <img src={lockupWhite} alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
-            <img src={markNavy} alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
+              <img src={lockupWhite} role="img" alt="Cynify" role="img" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
+              <img src={markWhite} role="img" alt="Cynify" role="img" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{c.footer.tagline}</p>
               <a
                 href="mailto:hello@cynify.io"

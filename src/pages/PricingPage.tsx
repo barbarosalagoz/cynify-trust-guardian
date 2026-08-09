@@ -189,7 +189,7 @@ const PricingPage = () => {
         <div className="container relative py-10">
           <div className="flex items-center justify-between mb-16">
             <Link to="/">
-              <img src={lockupWhite} alt="Cynify" className="h-10 w-auto object-contain" />
+              <img src={lockupWhite} role="img" alt="Cynify" className="h-10 w-auto object-contain" />
             </Link>
             <Link to="/" className="text-primary-foreground/60 hover:text-primary-foreground text-sm transition-colors">
               {t("pricing.backHome")}

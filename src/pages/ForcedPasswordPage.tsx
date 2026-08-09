@@ -19,7 +19,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="w-full max-w-md">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-cynify-navy">
-            <img src={markWhite} alt="Cynify" width={22} height={22} className="h-5 w-5 object-contain" />
+            <img src={markWhite} role="img" alt="Cynify" width={22} height={22} className="h-5 w-5 object-contain" />
           </div>
           <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
             AI Governance Workspace
