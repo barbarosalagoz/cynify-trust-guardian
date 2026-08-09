@@ -40,6 +40,10 @@ const CompliancePage = () => {
           </div>
         </div>
 
+        <div className="container mt-16 max-w-5xl border-t border-border pt-12">
+          <RegulatoryTimeline />
+        </div>
+
         <div className="container mt-16 max-w-4xl border-t border-border pt-12">
           <h2 className="font-display text-xl font-semibold text-foreground md:text-2xl">{c.compliance.adjacentTitle}</h2>
           <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.compliance.adjacentBody}</p>
