@@ -74,7 +74,7 @@ const HomePage = () => {
               </Button>
             </div>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <SampleReportButton className="h-12 w-full sm:w-auto" />
+              <SampleReportButton onDark className="w-full sm:w-auto" />
               <Button
                 size="lg"
                 variant="ghost"
@@ -178,7 +178,7 @@ const HomePage = () => {
               <p className="mt-3 max-w-[62ch] text-[12px] leading-relaxed text-primary-foreground/50">
                 {c.home.sampleNote}
               </p>
-              <SampleReportButton className="mt-4 px-5 py-2.5 text-[14px]" />
+              <SampleReportButton onDark className="mt-4 h-11 text-[14px]" />
             </figure>
           </div>
         </div>
