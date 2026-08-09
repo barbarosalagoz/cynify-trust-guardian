@@ -8,7 +8,7 @@ import { lockupNavy, lockupWhite, markNavy, markWhite } from "@/assets/brand";
 import ChatAssistant from "@/components/site/ChatAssistant";
 import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
 import { webinarText } from "@/lib/webinar";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import { sampleReportFileName, sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import { cookiePolicyPath, legalFooterLabels, privacyNoticePath } from "@/lib/legalRoutes";
 
@@ -205,7 +205,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                   <a
                     className="transition-colors hover:text-foreground"
                     href={sampleReportPath(lang)}
-                    download
+                    download={sampleReportFileName(lang)}
                     aria-label={sampleReportText(lang).aria}
                   >
                     {sampleReportText(lang).footerLink}

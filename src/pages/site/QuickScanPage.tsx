@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, CircleDashed, HelpCircle, MinusCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import SampleReportButton from "@/components/site/SampleReportButton";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import {
   QUICK_SCAN_ANSWERS,
@@ -320,11 +320,7 @@ const QuickScanPage = () => {
                 <Button variant="outline" className="h-11 rounded-full px-6" asChild>
                   <Link to="/signup">{q.cta.secondary}</Link>
                 </Button>
-                <Button variant="ghost" className="h-11 rounded-full px-6" asChild>
-                  <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
-                    {q.cta.tertiary}
-                  </a>
-                </Button>
+                <SampleReportButton className="h-11 px-6 text-[14px]" />
               </div>
               <button
                 type="button"

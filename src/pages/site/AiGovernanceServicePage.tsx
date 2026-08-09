@@ -1,9 +1,9 @@
-import { Check, Download } from "lucide-react";
+import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SiteLayout from "@/components/site/SiteLayout";
-import { sampleReportPath, sampleReportText } from "@/lib/sampleReport";
+import SampleReportButton from "@/components/site/SampleReportButton";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
@@ -29,16 +29,7 @@ const AiGovernanceServicePage = () => {
             {c.ai.heroTitle}
           </h1>
           <p className="mt-6 max-w-[60ch] text-base leading-[1.75] text-primary-foreground/75 md:text-lg">{c.ai.heroSub}</p>
-          <Button
-            size="lg"
-            variant="secondary"
-            className="mt-9 h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
-            asChild
-          >
-            <a href={sampleReportPath(lang)} download aria-label={sampleReportText(lang).aria}>
-              <Download className="mr-2 h-4 w-4" /> {c.ai.download}
-            </a>
-          </Button>
+          <SampleReportButton className="mt-9 h-12 w-full shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto" />
           <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.14em] text-accent">{c.ai.sampleLabel}</p>
           <p className="mt-2 max-w-[62ch] text-[13px] leading-relaxed text-primary-foreground/60">{c.ai.sampleNote}</p>
           <div className="mt-8 rounded-2xl border border-primary-foreground/15 bg-primary-foreground/[0.05] p-5">
