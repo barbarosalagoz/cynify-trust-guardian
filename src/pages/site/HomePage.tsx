@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Download } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import SampleReportButton from "@/components/site/SampleReportButton";

@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ClipboardCheck, Download, FileText, Layers, ShieldAlert, Target, UserCheck } from "lucide-react";
+import { ArrowRight, Check, ClipboardCheck, FileText, Layers, ShieldAlert, Target, UserCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
