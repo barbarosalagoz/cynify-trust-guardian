@@ -153,7 +153,7 @@ export const webinarConfig = {
       },
     },
     fr: {
-      title: "Que saisit votre équipe dans ChatGPT ? Le risque IA de votre entreprise en 45 minutes",
+      title: "Que saisit votre équipe dans ChatGPT ? Le risque IA de votre entreprise en 45 minutes",
       dateTime: "Mercredi 19 août 2026 · 13:00–14:00",
       dateBadge: "19 août · 13:00",
       timezoneLabel: "Europe/Istanbul · UTC+3",
@@ -171,7 +171,7 @@ export const webinarConfig = {
       ctaRegisterAria: "S'inscrire gratuitement au webinar du 19 août (ouvre un nouvel onglet)",
       coverAlt: "Webinar Cynify du 19 août sur les risques liés à l'IA",
       agendaTitle: "Programme",
-      whoTitle: "À qui s'adresse cette session ?",
+      whoTitle: "À qui s'adresse cette session ?",
       whoItems: [
         "Dirigeants et décideurs",
         "Équipes IT et sécurité de l'information",
@@ -182,11 +182,11 @@ export const webinarConfig = {
       speakerTitle: "Intervenant",
       speakerBio:
         "Fondateur de Cynify. Il associe plus de 16 ans d'expérience professionnelle dans l'éducation à une expérience en infrastructure IT. Son travail se situe à l'intersection de la technologie, de la formation et de la gouvernance de l'IA, en turc, anglais et français.",
-      announcement: "19 août, 13:00 · Webinar gratuit : Que saisit votre équipe dans ChatGPT ?",
+      announcement: "19 août, 13:00 · Webinar gratuit : Que saisit votre équipe dans ChatGPT ?",
       announcementCta: "S'inscrire",
       announcementClose: "Fermer l'annonce du webinar",
       footerLink: "Webinar",
-      seoTitle: "Webinar gratuit : le risque IA de votre entreprise | Cynify",
+      seoTitle: "Webinar gratuit : le risque IA de votre entreprise | Cynify",
       seoDesc:
         "Rejoignez Cynify le 19 août 2026 à 13:00 pour une session en ligne gratuite destinée aux équipes de direction, IT et RH sur les risques liés à l'IA.",
       past: {
@@ -204,7 +204,7 @@ export const webinarConfig = {
 export const webinarDismissKey = `cynify.webinar.${webinarConfig.id}.dismissed`;
 
 export function webinarText(lang: Lang): WebinarContent {
-  return webinarConfig.content[lang] ?? webinarConfig.content.tr;
+  return webinarConfig.content[lang]?? webinarConfig.content.tr;
 }
 
 /** Phase derived from the explicit ISO timestamps in the config. */

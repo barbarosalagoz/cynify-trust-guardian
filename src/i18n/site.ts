@@ -50,7 +50,7 @@ export const siteCopy = {
       heroTitle: "Kurumunuzdaki yapay zekâ kullanımını görünür, yönetilebilir ve kanıtlanabilir hâle getirin.",
       heroSub:
         "Cynify; yapay zekâ sistemlerinizi envanterler, yönetişim kontrollerinizi değerlendirir, kanıtlarınızı düzenler, bulguları ve iyileştirme aksiyonlarını yönetir ve AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirilmiş savunulabilir raporlar oluşturur.",
-      ctaPrimary: "Uzman AI Yönetişimi Raporu talep et — Erken Erişim €1.490",
+      ctaPrimary: "Uzman Yapay Zekâ Yönetişimi Raporu talep et — Erken Erişim €1.490",
       ctaSecondary: "Örnek raporu indir",
       ctaExplore: "Platformu inceleyin",
       ctaSample: "Örnek Raporu İncele",
@@ -121,7 +121,7 @@ export const siteCopy = {
       sampleLabel: "Örnek Doküman — Yapay Zekâ Yönetişimi Hazırlık Raporu",
       sampleNote: "Örnek doküman, rapor yapısını göstermek içindir; kuruluşunuza ait bir değerlendirme, sertifikasyon veya hukuki görüş değildir.",
       quickScanTitle: "Tam kapsamlı bir incelemeye hazır değil misiniz?",
-      quickScanBody: "Ücretsiz 10 soruluk AI Yönetişimi Hızlı Taraması ile başlayın.",
+      quickScanBody: "Ücretsiz 10 soruluk Yapay Zekâ Yönetişimi Hızlı Taraması ile başlayın.",
       quickScanCta: "Ücretsiz Hızlı Taramayı Başlat",
       popular: "En çok tercih edilen",
       pricingTitle: "Çalışma alanı ve uzman desteği",
@@ -185,7 +185,7 @@ export const siteCopy = {
         { q: "Uzman Rapor ne kadar sürüyor?", a: "Kapsam görüşmesi ve bilgi toplama ekibinizden kısa bir zaman alır. Rapor uzmanlarımız tarafından hazırlanır; ardından sonuç değerlendirme oturumunu planlarız." },
         { q: "Neyi hazırlamamız gerekiyor?", a: "Kullanılan araçların listesi, varsa yazılı politika taslakları, veri işleme envanteriniz ve kimin hangi araca eriştiğine dair genel bir tablo. Yoksa da başlayabiliriz; eksikler zaten bulgudur." },
         { q: "Verilerimiz bizde güvende mi?", a: "Denetim için kişisel veri veya müşteri verisi istemiyoruz. Sadece süreç bilgisi toplarız. Paylaşılan belgeler iş bitiminde silinir ve gizlilik sözleşmesi standart olarak imzalanır." },
-        { q: "Rapordan sonra ne oluyor?", a: "İyileştirme yol haritası sizindir; isterseniz politika yazımı ve eğitim adımlarında biz destek veririz. Daha geniş kapsamlar Genişletilmiş Yönetişim İncelemesi ile ele alınır." },
+        { q: "Rapordan sonra ne oluyor ?", a: "İyileştirme yol haritası sizindir; isterseniz politika yazımı ve eğitim adımlarında biz destek veririz. Daha geniş kapsamlar Genişletilmiş Yönetişim İncelemesi ile ele alınır." },
       ],
       disclaimer:
         "Cynify operasyonel hazırlık desteği verir. Hukuki danışmanlık, resmî sertifikasyon veya garanti edilmiş uyumluluk sağlamaz.",
@@ -221,7 +221,7 @@ export const siteCopy = {
           cta: "Ücretsiz Hızlı Taramayı Başlat",
         },
         {
-          name: "Uzman AI Yönetişimi Raporu",
+          name: "Uzman Yapay Zekâ Yönetişimi Raporu",
           price: "Erken Erişim €1.490",
           priceNote: "Standart €2.490 — uygulanabilir KDV/vergiler hariç",
           body: "Kanıt incelemesi, öncelikli açıklar, mevzuat eşleştirmesi ve iyileştirme yol haritası içeren, insan incelemeli yönetişim değerlendirmesi.",
@@ -238,7 +238,7 @@ export const siteCopy = {
         },
       ],
       closingTitle: "Çerçeve gerekliliklerini yönetişim kanıtına dönüştürün.",
-      closingBody: "Ücretsiz Hızlı Tarama ile başlayın veya yapılandırılmış değerlendirme, kanıt incelemesi ve önceliklendirilmiş iyileştirme yol haritası için uzman incelemeli AI Yönetişimi Raporu talep edin.",
+      closingBody: "Ücretsiz Hızlı Tarama ile başlayın veya yapılandırılmış değerlendirme, kanıt incelemesi ve önceliklendirilmiş iyileştirme yol haritası için uzman incelemeli Yapay Zekâ Yönetişimi Raporu talep edin.",
       cta: "Çerçeve eşleştirmesi hakkında görüşme talep et",
       note: "Cynify denetçi, sertifikasyon kuruluşu veya hukuk bürosu değildir. Resmî SOC 2 raporu bağımsız ve yetkili bir denetçi tarafından düzenlenir; hukuki sonuç doğuran konular hukuki inceleme gerektirir.",
     },
@@ -302,7 +302,7 @@ export const siteCopy = {
       sample: "Örnek rapor (PDF)",
     },
     quickScan: {
-      seoTitle: "Ücretsiz AI Yönetişimi Hızlı Tarama | Cynify",
+      seoTitle: "Ücretsiz Yapay Zekâ Yönetişimi Hızlı Tarama | Cynify",
       seoDesc:
         "Kuruluşunuzun yapay zekâ yönetişimi hazırlığını 10 soruda değerlendirin. Hesap, belge veya gizli bilgi gerekmez.",
       eyebrow: "YAPAY ZEKÂ YÖNETİŞİMİ HIZLI TARAMA",
@@ -354,7 +354,7 @@ export const siteCopy = {
         human_oversight:
           "Yapay zekâ çıktılarının kişileri veya önemli kararları etkilediği durumlarda tanımlı bir insan incelemesi adımı var mı?",
         ai_literacy:
-          "Yapay zekâ araçlarını kullanan çalışanlar güvenli ve uygun AI kullanımı konusunda eğitim veya rehberlik aldı mı?",
+          "Yapay zekâ araçlarını kullanan çalışanlar güvenli ve uygun yapay zekâ kullanımı konusunda eğitim veya rehberlik aldı mı?",
         incident_escalation:
           "Yapay zekâ ile ilgili bir sorun ortaya çıktığında bunu bildirmek ve gerektiğinde üst seviyeye taşımak için açık bir süreç var mı?",
       },
@@ -433,7 +433,7 @@ export const siteCopy = {
     },
     offer: {
       eyebrow: "Güncel ticari teklif",
-      name: "Uzman AI Yönetişimi Raporu",
+      name: "Uzman Yapay Zekâ Yönetişimi Raporu",
       summary:
         "İnsan tarafından incelenen yönetişim değerlendirmesi, kanıt incelemesi, mevzuat eşleştirmesi ve önceliklendirilmiş iyileştirme yol haritası.",
       earlyLabel: "Erken Erişim fiyatı",
@@ -489,7 +489,7 @@ export const siteCopy = {
       },
     },
     expertReport: {
-      seoTitle: "Uzman AI Yönetişimi Raporu | Cynify",
+      seoTitle: "Uzman Yapay Zekâ Yönetişimi Raporu | Cynify",
       seoDesc:
         "Öncelikli yönetişim açıkları, mevzuat eşleştirmesi ve uygulanabilir iyileştirme yol haritası içeren uzman incelemeli AI yönetişimi raporu talep edin.",
       eyebrow: "UZMAN AI YÖNETİŞİMİ RAPORU",
@@ -539,7 +539,7 @@ export const siteCopy = {
         "Mesaj alanını yalnızca üst düzey kapsam bilgisi için kullanın: kapsamdaki ülkeler/pazarlar, yaklaşık kuruluş büyüklüğü, genel yapay zekâ kullanım alanları ve incelenmesini istediğiniz konular.",
       formWarning: "Lütfen hassas, gizli veya kişisel ayrıntılar paylaşmayın.",
       submitLabel: "Uzman rapor talebi gönder",
-      subject: "Uzman AI Yönetişimi Raporu Talebi",
+      subject: "Uzman Yapay Zekâ Yönetişimi Raporu Talebi",
       disclaimer:
         "Uzman Rapor, yönetişim ve hazırlık çalışmalarını destekler. Hukuki danışmanlık, sertifikasyon veya resmî bir düzenleyici değerlendirme niteliği taşımaz.",
     },
@@ -586,9 +586,9 @@ export const siteCopy = {
     },
     home: {
       heroEyebrow: "Cynify AI Governance Workspace",
-      heroTitle: "Turn your organization's AI use into visible, manageable and evidence-backed governance.",
+      heroTitle: "Turn your organisation's AI use into visible, manageable and evidence-backed governance.",
       heroSub:
-        "Cynify helps organizations inventory AI systems, assess governance controls, organize evidence, manage findings and remediation, and generate defensible reports mapped to the EU AI Act, GDPR and Türkiye's KVKK.",
+        "Cynify helps organisations inventory AI systems, assess governance controls, organise evidence, manage findings and remediation, and generate defensible reports mapped to the EU AI Act, GDPR and Türkiye's KVKK.",
       ctaPrimary: "Request the Expert AI Governance Report — Early Access €1,490",
       ctaSecondary: "Download a sample report",
       ctaExplore: "Explore Platform",
@@ -605,7 +605,7 @@ export const siteCopy = {
         { n: "06", title: "Report", body: "Generate a versioned, defensible governance report that records its template and scoring version." },
       ],
       frameworksTitle: "Primary regulatory frameworks",
-      frameworksSub: "Controls and findings are mapped to the frameworks that apply to your organization.",
+      frameworksSub: "Controls and findings are mapped to the frameworks that apply to your organisation.",
       frameworks: [
         { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations." },
         { name: "KVKK (Türkiye)", body: "Surfaces control gaps and potential regulatory exposure where AI processes personal data." },
@@ -633,7 +633,7 @@ export const siteCopy = {
       reportCaption: "See how Cynify turns assessments, evidence, findings and remediation priorities into a structured governance report.",
       reportAlt: "Illustrative Cynify AI governance readiness report — maturity indicator with category breakdown",
       sampleLabel: "Illustrative Sample — AI Governance Readiness Report",
-      sampleNote: "This is an illustrative sample prepared to show the structure of Cynify reporting. It is not an assessment of your organization, and it is not certification or legal advice.",
+      sampleNote: "This is an illustrative sample prepared to show the structure of Cynify reporting. It is not an assessment of your organisation, and it is not certification or legal advice.",
       founderEyebrow: "Who does the work",
       founderTitle: "The person who runs the audit also delivers the training.",
       founderBody:
@@ -649,7 +649,7 @@ export const siteCopy = {
         "AI systems inventory, governance assessments, evidence, findings, remediation, versioned reports, audit trail and team roles — in one secure workspace.",
       download: "View Illustrative Sample Report (PDF)",
       sampleLabel: "Illustrative Sample — AI Governance Readiness Report",
-      sampleNote: "The sample shows report structure only. It is not an assessment of your organization, certification or legal advice.",
+      sampleNote: "The sample shows report structure only. It is not an assessment of your organisation, certification or legal advice.",
       quickScanTitle: "Not ready for a full review?",
       quickScanBody: "Start with the free 10-question AI Governance Quick Scan.",
       quickScanCta: "Take the Free Quick Scan",
@@ -705,7 +705,7 @@ export const siteCopy = {
       faqTitle: "Frequently asked",
       faqs: [
         { q: "Does the AI Act apply to Turkish companies?", a: aiActApplicabilityFaq.en },
-        { q: "What does KVKK say about AI tools?", a: "KVKK never says \"AI\", but the moment personal data goes into a prompt you are processing it. Lawful basis (Art. 5-6), cross-border transfer (Art. 9), data security (Art. 12) and disclosure duties all apply unchanged." },
+        { q: "What does KVKK say about AI tools?", a: "KVKK never says \"AI\", but the moment personal data goes into a prompt you are processing it. Lawful basis (Articles 5-6), cross-border transfer (Article 9), data security (Article 12) and disclosure duties all apply unchanged." },
         { q: "How long does the Expert Report take?", a: "Scoping and information gathering take your team a short amount of time. The report is then prepared by our experts, followed by the results review session." },
         { q: "What do we need to prepare?", a: "A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves." },
         { q: "Is our data safe with you?", a: "We do not ask for personal or customer data during the review; we collect process information only. Documents you share are deleted at the end of the engagement and an NDA is signed as standard." },
@@ -728,7 +728,7 @@ export const siteCopy = {
       adjacentTitle: "Adjacent frameworks and future cross-mappings",
       adjacentBody: "These frameworks are not Cynify's primary positioning. Where enterprise buyers raise them, existing controls can be cross-mapped.",
       adjacent: [
-        { name: "NIS2", body: "An adjacent framework for in-scope organizations, not a primary positioning." },
+        { name: "NIS2", body: "An adjacent framework for in-scope organisations, not a primary positioning." },
         { name: "DORA", body: "An adjacent framework in financial services, cross-mapped on request." },
         { name: "SOC 2", body: "A report issued by an independent auditor; Cynify supports the readiness stage only." },
       ],
@@ -761,7 +761,7 @@ export const siteCopy = {
         },
       ],
       closingTitle: "Turn framework requirements into governance evidence.",
-      closingBody: "Start with the free Quick Scan, or request a human-reviewed Expert AI Governance Report for a structured assessment, evidence review and prioritized remediation roadmap.",
+      closingBody: "Start with the free Quick Scan, or request a human-reviewed Expert AI Governance Report for a structured assessment, evidence review and prioritised remediation roadmap.",
       cta: "Request a call about framework mapping",
       note: "Cynify is not an auditor, a certification body or a law firm. A formal SOC 2 report must be issued by an independent, licensed auditor, and matters with legal consequences require legal review.",
     },
@@ -958,7 +958,7 @@ export const siteCopy = {
       eyebrow: "Current commercial offer",
       name: "Expert AI Governance Report",
       summary:
-        "Human-reviewed governance assessment, evidence review, regulatory mapping and prioritized remediation.",
+        "Human-reviewed governance assessment, evidence review, regulatory mapping and prioritised remediation.",
       earlyLabel: "Early Access pricing",
       earlyPrice: "€1,490",
       standardLabel: "Standard price",
@@ -970,7 +970,7 @@ export const siteCopy = {
       scopeTitle: "Scope",
       scopeChips: ["1 organisation", "Up to 3 AI systems", "Up to 10 evidence items"],
       includedTitle: "What's included",
-      includedSub: "A productized, bounded engagement.",
+      includedSub: "A productised, bounded engagement.",
       included: [
         "One organisation, or one clearly defined business scope",
         "Review of up to three AI systems / AI-enabled tools in scope",
@@ -978,7 +978,7 @@ export const siteCopy = {
         "Governance readiness review",
         "Priority gap analysis",
         "Regulatory mapping to the EU AI Act, KVKK and GDPR where relevant",
-        "Prioritized remediation roadmap (immediate, near-term, next-stage)",
+        "Prioritised remediation roadmap (immediate, near-term, next-stage)",
         "Executive governance report",
         "One remote results review session",
         "One revision round for factual clarifications after delivery",
@@ -1014,11 +1014,11 @@ export const siteCopy = {
     expertReport: {
       seoTitle: "Expert AI Governance Report | Cynify",
       seoDesc:
-        "Request a human-reviewed AI governance report with prioritized gaps, regulatory mapping and a practical remediation roadmap.",
+        "Request a human-reviewed AI governance report with prioritised gaps, regulatory mapping and a practical remediation roadmap.",
       eyebrow: "EXPERT AI GOVERNANCE REPORT",
       title: "Turn your AI governance gaps into a defensible action plan.",
       intro:
-        "Cynify combines governance assessment, evidence review, regulatory mapping, prioritized remediation and executive reporting into a single expert-prepared report.",
+        "Cynify combines governance assessment, evidence review, regulatory mapping, prioritised remediation and executive reporting into a single expert-prepared report.",
       humanNotice:
         "Every request is reviewed by our team and the report is prepared by people. It is not generated instantly.",
       frameworksLabel: "Relevant frameworks",
@@ -1039,7 +1039,7 @@ export const siteCopy = {
         },
         {
           title: "Remediation Roadmap",
-          desc: "A prioritized action plan showing what to address first and what evidence should be prepared.",
+          desc: "A prioritised action plan showing what to address first and what evidence should be prepared.",
         },
         {
           title: "Executive Report",
@@ -1052,7 +1052,7 @@ export const siteCopy = {
         { title: "Submit your request", desc: "Complete the short form. No account and no document upload are required." },
         { title: "We clarify scope", desc: "We get in touch to agree the scope, working language and focus areas." },
         { title: "Governance review is prepared", desc: "Our experts assess readiness, identify gaps and map them to the relevant frameworks." },
-        { title: "You receive the report and prioritized next steps", desc: "We share the executive report together with a prioritized remediation roadmap." },
+        { title: "You receive the report and prioritised next steps", desc: "We share the executive report together with a prioritised remediation roadmap." },
       ],
       safetyTitle: "Public form data safety notice",
       safety:
@@ -1094,12 +1094,12 @@ export const siteCopy = {
         desc: "Inventaire des systèmes d'IA, évaluations de gouvernance, preuves, constats, actions correctives, rapports versionnés, journal d'audit et rôles d'équipe dans un espace de travail sécurisé.",
       },
       compliance: {
-        title: "Référentiels : règlement européen sur l'IA, KVKK, RGPD et NIST AI RMF — Cynify",
+        title: "Référentiels : règlement européen sur l'IA, KVKK, RGPD et NIST AI RMF — Cynify",
         desc: "Cynify rattache les contrôles de gouvernance et les constats au règlement européen sur l'IA, à la KVKK, au RGPD et au NIST AI RMF utilisé comme référentiel volontaire.",
       },
       about: {
         title: "À propos — Cynify",
-        desc: "Un formateur devenu technologue : trois langues de travail, une expérience en infrastructure informatique et des outils construits chaque jour avec l'IA.",
+        desc: "Un formateur devenu technologue : trois langues de travail, une expérience en infrastructure informatique et des outils construits chaque jour avec l'IA.",
       },
       blog: {
         title: "Blog — Notes sur la gouvernance de l'IA et la conformité | Cynify",
@@ -1115,7 +1115,7 @@ export const siteCopy = {
       heroTitle: "Rendez l'usage de l'IA dans votre organisation visible, pilotable et démontrable par les preuves.",
       heroSub:
         "Cynify vous permet d'inventorier vos systèmes d'IA, d'évaluer vos contrôles de gouvernance, d'organiser vos preuves, de piloter constats et actions correctives, et de produire des rapports défendables rattachés au règlement européen sur l'IA, au RGPD et à la KVKK turque.",
-      ctaPrimary: "Demander le Rapport Expert en Gouvernance de l’IA — Early Access 1 490 €",
+      ctaPrimary: "Demander le Rapport expert en gouvernance de l’IA — Early Access €1490",
       ctaSecondary: "Télécharger un rapport type",
       ctaExplore: "Découvrir la plateforme",
       ctaSample: "Voir un exemple de rapport",
@@ -1123,11 +1123,11 @@ export const siteCopy = {
       lifecycleTitle: "Un cycle de gouvernance complet",
       lifecycleSub: "De l'inventaire au rapport versionné, dans un seul espace de travail sécurisé.",
       lifecycle: [
-        { n: "01", title: "Inventorier", body: "Recensez les systèmes d'IA utilisés, leurs responsables, leurs fournisseurs et leurs flux de données." },
+        { n: "01", title: "Inventorier", body: "Recensez les systèmes d'IA utilisés, leurs responsables, leurs prestataires et leurs flux de données." },
         { n: "02", title: "Évaluer", body: "Menez une évaluation de préparation où chaque réponse est rattachée à un contrôle de gouvernance." },
         { n: "03", title: "Collecter les preuves", body: "Rattachez politiques, registres et éléments techniques aux contrôles concernés, puis faites-les relire." },
         { n: "04", title: "Corriger", body: "Transformez les écarts de contrôle en actions correctives datées et clairement attribuées." },
-        { n: "05", title: "Réévaluer", body: "Réexaminez les contrôles après correction : la progression est consignée de façon auditable." },
+        { n: "05", title: "Réévaluer", body: "Réexaminez les contrôles après correction : la progression est consignée de façon auditable." },
         { n: "06", title: "Rapporter", body: "Produisez un rapport de gouvernance versionné et défendable, qui consigne sa version de modèle et de notation." },
       ],
       frameworksTitle: "Référentiels réglementaires principaux",
@@ -1138,7 +1138,7 @@ export const siteCopy = {
         { name: "RGPD", body: "Relie les contrôles de protection des données aux traitements d'IA qu'ils sont conçus pour encadrer." },
         { name: "NIST AI RMF / GenAI Profile", body: "Utilisé comme référentiel volontaire pour structurer le travail de maturité." },
       ],
-      adjacentNote: "NIS2, DORA et SOC 2 sont uniquement rattachés comme référentiels connexes : ils ne constituent pas le positionnement principal de Cynify.",
+      adjacentNote: "NIS2, DORA et SOC 2 sont uniquement rattachés comme référentiels connexes : ils ne constituent pas le positionnement principal de Cynify.",
       closingTitle: "Réunissez la gouvernance de l'IA dans un seul espace de travail",
       closingBody: "Découvrez la plateforme, consultez un rapport type ou échangeons sur la tarification de l'espace de travail et de sa mise en œuvre.",
       disclaimer: "Cynify fournit un accompagnement opérationnel. Nous ne délivrons ni conseil juridique, ni certification officielle, ni garantie de conformité. Certains constats peuvent nécessiter une revue juridique.",
@@ -1150,7 +1150,7 @@ export const siteCopy = {
         },
         {
           title: "Exposition juridique",
-          body: "Les obligations du règlement sur l'IA et de la KVKK sont déjà en vigueur. « Nous n'avons pas encore commencé » n'est pas une défense le jour où l'on vous interroge.",
+          body: "Les obligations du règlement sur l'IA et de la KVKK sont déjà en vigueur. « Nous n'avons pas encore commencé » n'est pas une défense le jour où l'on vous interroge.",
         },
         {
           title: "Aucune règle écrite",
@@ -1174,7 +1174,7 @@ export const siteCopy = {
       founderBody:
         "Plus de 16 ans comme formateur professionnel, une expérience en infrastructure informatique et des outils que je construis chaque jour avec l'IA. Audits, ateliers et formations sont assurés en turc, en anglais et en français.",
       founderLink: "Lire le parcours du fondateur",
-      webinarTitle: "Webinaire gratuit de 45 minutes : que tape votre équipe dans ChatGPT ?",
+      webinarTitle: "Webinaire gratuit de 45 minutes : que tape votre équipe dans ChatGPT ?",
       webinarSub: "Des cas réels, les obligations déjà applicables et trois mesures à mettre en place dès lundi.",
     },
     ai: {
@@ -1185,7 +1185,7 @@ export const siteCopy = {
       download: "Voir un exemple de rapport (PDF)",
       sampleLabel: "Exemple illustratif — Rapport de maturité en gouvernance de l’IA",
       sampleNote: "L’exemple illustre uniquement la structure du rapport. Ce n’est ni une évaluation de votre organisation, ni une certification, ni un conseil juridique.",
-      quickScanTitle: "Pas encore prêt pour une analyse complète ?",
+      quickScanTitle: "Pas encore prêt pour une analyse complète ?",
       quickScanBody: "Commencez par le diagnostic rapide gratuit de gouvernance de l’IA en 10 questions.",
       quickScanCta: "Faire le diagnostic rapide gratuit",
       popular: "Le plus demandé",
@@ -1194,17 +1194,17 @@ export const siteCopy = {
       modulesTitle: "Modules de l'espace de travail",
       modulesSub: "Un module dédié à chaque étape du cycle de gouvernance.",
       modules: [
-        { title: "Inventaire des systèmes d'IA", body: "Les systèmes utilisés, leurs responsables, leurs fournisseurs et leurs flux de données, dans un registre unique." },
+        { title: "Inventaire des systèmes d'IA", body: "Les systèmes utilisés, leurs responsables, leurs prestataires et leurs flux de données, dans un registre unique." },
         { title: "Évaluations", body: "Des évaluations de préparation menées à partir de modèles de contrôles versionnés." },
         { title: "Preuves", body: "Des preuves rattachées aux contrôles, avec état de revue et suivi d'échéance." },
         { title: "Constats", body: "Écarts de contrôle et exposition réglementaire potentielle, consignés avec les preuves associées." },
         { title: "Actions correctives", body: "Des plans d'action attribués et datés, suivis jusqu'à leur clôture." },
         { title: "Rapports", body: "Des rapports versionnés et défendables, qui consignent leur version de modèle et de notation." },
-        { title: "Journal d'audit", body: "Un historique chronologique : qui a modifié quoi, et quand." },
+        { title: "Journal d'audit", body: "Un historique chronologique : qui a modifié quoi, et quand." },
         { title: "Équipe et rôles", body: "Gestion des membres de l'espace de travail et accès selon les rôles." },
       ],
       workspaceEyebrow: "A. Cynify Workspace",
-      workspaceTitle: "Le produit : un espace de travail de gouvernance",
+      workspaceTitle: "Le produit: un espace de travail de gouvernance",
       workspaceSub: "Évaluation, preuves, constats, actions correctives et rapports pilotés au même endroit par vos propres équipes.",
       workspacePrice: "Tarif sur demande",
       workspacePriceNote: "Contactez-nous pour la tarification de l'espace de travail et de sa mise en œuvre.",
@@ -1215,12 +1215,12 @@ export const siteCopy = {
       plans: [
         {
           name: "Atelier dirigeants",
-          price: "900 €",
+          price: "€900",
           period: "demi-journée",
           features: [
             "Les obligations du règlement IA et de la KVKK expliquées à la direction",
             "Des décisions de sanction réelles, analysées pas à pas",
-            "Un cadre de décision : ce qui est autorisé, ce qui ne l'est pas",
+            "Un cadre de décision : ce qui est autorisé, ce qui ne l'est pas",
           ],
           cta: "Réserver l'atelier",
         },
@@ -1240,17 +1240,17 @@ export const siteCopy = {
       faqTitle: "Questions fréquentes",
       faqs: [
         {
-          q: "Le règlement européen sur l'IA s'applique-t-il aux entreprises turques ?",
+          q: "Le règlement européen sur l'IA s'applique-t-il aux entreprises turques ?",
           a: aiActApplicabilityFaq.fr,
         },
         {
-          q: "Que dit la KVKK au sujet des outils d'IA ?",
-          a: "La KVKK ne mentionne jamais l'« intelligence artificielle », mais dès qu'une donnée personnelle entre dans une requête, il y a traitement. Base légale (art. 5-6), transfert hors du pays (art. 9), sécurité des données (art. 12) et obligation d'information s'appliquent sans changement.",
+          q: "Que dit la KVKK au sujet des outils d'IA ?",
+          a: "La KVKK ne mentionne jamais l'« intelligence artificielle », mais dès qu'une donnée personnelle entre dans une requête, il y a traitement. Base légale (art. 5-6), transfert hors du pays (art. 9), sécurité des données (art. 12) et obligation d'information s'appliquent sans changement.",
         },
-        { q: "Combien de temps prend le rapport expert ?", a: "Le cadrage et la collecte d'informations mobilisent brièvement vos équipes. Le rapport est ensuite préparé par nos experts, puis suivi de la séance de restitution." },
-        { q: "Que devons-nous préparer ?", a: "La liste des outils utilisés, vos éventuels projets de politique interne, votre registre des traitements et une vision d'ensemble des accès. Si rien de tout cela n'existe, nous pouvons commencer quand même : les manques sont déjà des constats." },
-        { q: "Nos données sont-elles en sécurité ?", a: "Nous ne demandons ni données personnelles ni données clients pendant la revue ; nous ne collectons que des informations de processus. Les documents partagés sont supprimés à la fin de la mission et un accord de confidentialité est signé systématiquement." },
-        { q: "Que se passe-t-il après le rapport ?", a: "La feuille de route de remédiation vous appartient. Nous pouvons prendre en charge la rédaction des politiques et la formation si vous le souhaitez. Les périmètres plus larges relèvent de la Revue Étendue de Gouvernance." },
+        { q: "Combien de temps prend le rapport expert ?", a: "Le cadrage et la collecte d'informations mobilisent brièvement vos équipes. Le rapport est ensuite préparé par nos experts, puis suivi de la séance de restitution." },
+        { q: "Que devons-nous préparer ?", a: "La liste des outils utilisés, vos éventuels projets de politique interne, votre registre des traitements et une vision d'ensemble des accès. Si rien de tout cela n'existe, nous pouvons commencer quand même : les manques sont déjà des constats." },
+        { q: "Nos données sont-elles en sécurité ?", a: "Nous ne demandons ni données personnelles ni données clients pendant la revue ; nous ne collectons que des informations de processus. Les documents partagés sont supprimés à la fin de la mission et un accord de confidentialité est signé systématiquement." },
+        { q: "Que se passe-t-il après le rapport ?", a: "La feuille de route de remédiation vous appartient. Nous pouvons prendre en charge la rédaction des politiques et la formation si vous le souhaitez. Les périmètres plus larges relèvent de la Revue étendue de gouvernance." },
       ],
       disclaimer:
         "Cynify fournit un accompagnement opérationnel. Nous ne délivrons ni conseil juridique, ni certification officielle, ni garantie de conformité.",
@@ -1258,7 +1258,7 @@ export const siteCopy = {
     compliance: {
       eyebrow: "Référentiels",
       title: "Des contrôles et des constats rattachés aux référentiels applicables",
-      sub: "Référentiels principaux : le règlement européen sur l'IA, la KVKK, le RGPD et le NIST AI RMF / GenAI Profile comme référentiel volontaire.",
+      sub: "Référentiels principaux : le règlement européen sur l'IA, la KVKK, le RGPD et le NIST AI RMF / GenAI Profile comme référentiel volontaire.",
       body: "Cynify rattache les résultats d'évaluation et les constats aux référentiels pertinents, en distinguant les obligations actuelles, les obligations à venir et les points qui nécessitent une revue juridique. Cynify ne certifie aucune conformité.",
       frameworksTitle: "Référentiels principaux",
       frameworks: [
@@ -1272,7 +1272,7 @@ export const siteCopy = {
       adjacent: [
         { name: "NIS2", body: "Référentiel connexe pour les entités concernées, et non un positionnement principal." },
         { name: "DORA", body: "Référentiel connexe dans les services financiers, rattaché sur demande." },
-        { name: "SOC 2", body: "Un rapport émis par un auditeur indépendant ; Cynify n'accompagne que la phase de préparation." },
+        { name: "SOC 2", body: "Un rapport émis par un auditeur indépendant ; Cynify n'accompagne que la phase de préparation." },
       ],
       pathTitle: "Le parcours de gouvernance",
       pathSub: "Trois étapes, du diagnostic gratuit à une évaluation revue par des experts.",
@@ -1286,24 +1286,24 @@ export const siteCopy = {
           cta: "Faire le diagnostic gratuit",
         },
         {
-          name: "Rapport Expert en Gouvernance de l’IA",
-          price: "Early Access 1 490 €",
-          priceNote: "Prix standard 2 490 € — hors TVA/taxes applicables",
-          body: "Une évaluation de la gouvernance revue par des experts : revue des preuves, lacunes prioritaires, mise en correspondance réglementaire et feuille de route de remédiation.",
+          name: "Rapport expert en gouvernance de l’IA",
+          price: "Early Access €1490",
+          priceNote: "Prix standard €2490 — hors TVA/taxes applicables",
+          body: "Une évaluation de la gouvernance revue par des experts : revue des preuves, lacunes prioritaires, mise en correspondance réglementaire et feuille de route de remédiation.",
           scope: ["1 organisation", "Jusqu’à 3 systèmes d’IA", "Jusqu’à 10 éléments de preuve"],
           cta: "Demander le rapport expert",
         },
         {
-          name: "Revue Étendue de Gouvernance",
-          price: "À partir de 4 900 €",
+          name: "Revue étendue de gouvernance",
+          price: "À partir de €4900",
           priceNote: "hors TVA/taxes applicables",
-          body: "Pour les environnements plus larges : davantage de systèmes d’IA, d’unités opérationnelles, de preuves, de parties prenantes ou d’ateliers de gouvernance.",
+          body: "Pour les environnements plus larges : davantage de systèmes d’IA, d’unités opérationnelles, de preuves, de parties prenantes ou d’ateliers de gouvernance.",
           scope: [] as string[],
           cta: "Échanger sur un périmètre étendu",
         },
       ],
       closingTitle: "Transformez les exigences des référentiels en preuves de gouvernance.",
-      closingBody: "Commencez par le diagnostic gratuit, ou demandez un Rapport Expert en Gouvernance de l’IA revu par des experts pour une évaluation structurée, une revue des preuves et une feuille de route de remédiation priorisée.",
+      closingBody: "Commencez par le diagnostic gratuit, ou demandez un Rapport expert en gouvernance de l’IA revu par des experts pour une évaluation structurée, une revue des preuves et une feuille de route de remédiation priorisée.",
       cta: "Demander un échange sur les correspondances de référentiels",
       note: "Cynify n'est ni un cabinet d'audit, ni un organisme de certification, ni un cabinet d'avocats. Un rapport SOC 2 officiel doit être émis par un auditeur indépendant et habilité, et les sujets à portée juridique nécessitent une revue juridique.",
     },
@@ -1311,10 +1311,10 @@ export const siteCopy = {
       eyebrow: "À propos",
       title: "Seize ans en salle de formation, autant en salle serveurs.",
       paragraphs: [
-        "J'ai commencé par des études de traduction. La langue n'est pas pour moi un ornement : c'est la manière de savoir si une phrase crée une obligation ou non. C'est aussi pourquoi les rapports d'audit peuvent être rédigés en turc, en anglais ou en français.",
+        "J'ai commencé par des études de traduction. La langue n'est pas pour moi un ornement : c'est la manière de savoir si une phrase crée une obligation ou non. C'est aussi pourquoi les rapports d'audit peuvent être rédigés en turc, en anglais ou en français.",
         "Ont suivi plus de 16 ans comme formateur professionnel. J'y ai appris la différence entre maîtriser un sujet et savoir l'expliquer à la personne la moins motivée de la salle. C'est la raison pour laquelle nos formations à la maîtrise de l'IA ne se réduisent jamais à un diaporama.",
-        "En parallèle, j'ai travaillé en infrastructure informatique : réseaux, gestion des accès, sauvegardes, réponse aux incidents. Je sais donc pourquoi une règle élégante sur le papier s'effondre sur le terrain.",
-        "Je développe moi-même le moteur d'audit derrière Cynify. J'écris du code avec l'IA tous les jours : je peux donc décrire ce que ces outils font réellement — et ce qu'une simple requête fait sortir de votre entreprise — par expérience et non par supposition.",
+        "En parallèle, j'ai travaillé en infrastructure informatique : réseaux, gestion des accès, sauvegardes, réponse aux incidents. Je sais donc pourquoi une règle élégante sur le papier s'effondre sur le terrain.",
+        "Je développe moi-même le moteur d'audit derrière Cynify. J'écris du code avec l'IA tous les jours : je peux donc décrire ce que ces outils font réellement — et ce qu'une simple requête fait sortir de votre entreprise — par expérience et non par supposition.",
       ],
       valuesTitle: "Notre façon de travailler",
       values: [
@@ -1353,7 +1353,7 @@ export const siteCopy = {
       author: "Cynify",
       back: "Tous les articles",
       langLabel: "Langue de l'article",
-      ctaTitle: "Où en est votre entreprise ?",
+      ctaTitle: "Où en est votre entreprise ?",
       ctaBody: "L'audit des risques d'usage de l'IA évalue votre inventaire, vos politiques et vos formations sur 45 points.",
       ctaButton: "Découvrir l'audit",
       disclaimer: "Ce contenu est fourni à titre d'information générale et ne constitue pas un conseil juridique.",
@@ -1371,7 +1371,7 @@ export const siteCopy = {
       seoDesc:
         "Évaluez la maturité de la gouvernance de l'IA de votre organisation en 10 questions. Sans compte, sans document et sans information confidentielle.",
       eyebrow: "DIAGNOSTIC RAPIDE — GOUVERNANCE DE L'IA",
-      title: "Dans quelle mesure votre organisation est-elle prête à gouverner l'IA de manière responsable ?",
+      title: "Dans quelle mesure votre organisation est-elle prête à gouverner l'IA de manière responsable ?",
       intro:
         "Un diagnostic court, à choix fermés, qui donne une vision indicative de votre niveau de préparation en gouvernance de l'IA.",
       facts: [
@@ -1403,25 +1403,25 @@ export const siteCopy = {
       },
       questions: {
         ai_inventory:
-          "Disposez-vous d'une liste écrite et à jour des outils et fonctionnalités d'IA utilisés dans votre organisation ?",
+          "Disposez-vous d'une liste écrite et à jour des outils et fonctionnalités d'IA utilisés dans votre organisation ?",
         approval_process:
-          "Existe-t-il un processus défini pour approuver un nouvel outil d'IA avant son utilisation par les équipes ?",
+          "Existe-t-il un processus défini pour approuver un nouvel outil d'IA avant son utilisation par les équipes ?",
         shadow_ai_visibility:
-          "Avez-vous une visibilité sur les outils d'IA que les collaborateurs pourraient utiliser sans approbation ?",
+          "Avez-vous une visibilité sur les outils d'IA que les collaborateurs pourraient utiliser sans approbation ?",
         data_input_rules:
-          "Existe-t-il des règles claires concernant les types de données qui peuvent ou ne peuvent pas être saisis dans des outils d'IA ?",
+          "Existe-t-il des règles claires concernant les types de données qui peuvent ou ne peuvent pas être saisis dans des outils d'IA ?",
         acceptable_use_policy:
-          "Disposez-vous d'une politique écrite d'utilisation acceptable de l'IA accessible aux collaborateurs ?",
+          "Disposez-vous d'une politique écrite d'utilisation acceptable de l'IA accessible aux collaborateurs ?",
         governance_owner:
-          "Une personne ou une équipe est-elle officiellement responsable de la gouvernance de l'IA ?",
+          "Une personne ou une équipe est-elle officiellement responsable de la gouvernance de l'IA ?",
         vendor_review:
-          "Évaluez-vous les fournisseurs d'IA et leurs conditions, notamment l'utilisation des données, leur conservation et les sous-traitants ultérieurs, avant leur adoption ?",
+          "Évaluez-vous les prestataires d'IA et leurs conditions, notamment l'utilisation des données, leur conservation et les sous-traitants ultérieurs, avant leur adoption ?",
         human_oversight:
-          "Lorsque les résultats d'un système d'IA influencent des personnes ou des décisions importantes, une étape de contrôle humain est-elle définie ?",
+          "Lorsque les résultats d'un système d'IA influencent des personnes ou des décisions importantes, une étape de contrôle humain est-elle définie ?",
         ai_literacy:
-          "Les collaborateurs utilisant des outils d'IA ont-ils reçu une formation ou des orientations sur une utilisation sûre et appropriée de l'IA ?",
+          "Les collaborateurs utilisant des outils d'IA ont-ils reçu une formation ou des orientations sur une utilisation sûre et appropriée de l'IA ?",
         incident_escalation:
-          "En cas de problème lié à l'IA, existe-t-il un processus clair pour le signaler et l'escalader ?",
+          "En cas de problème lié à l'IA, existe-t-il un processus clair pour le signaler et l'escalader ?",
       },
       guidance: {
         ai_inventory:
@@ -1436,7 +1436,7 @@ export const siteCopy = {
         data_input_rules: "Pratiques de saisie des données",
         acceptable_use_policy: "Politique et gouvernance",
         governance_owner: "Responsabilité de la gouvernance",
-        vendor_review: "Gouvernance des fournisseurs",
+        vendor_review: "Gouvernance des prestataires",
         human_oversight: "Contrôle humain",
         ai_literacy: "Culture de l'IA",
         incident_escalation: "Incidents et escalade",
@@ -1498,14 +1498,14 @@ export const siteCopy = {
     },
     offer: {
       eyebrow: "Offre commerciale actuelle",
-      name: "Rapport Expert en Gouvernance de l’IA",
+      name: "Rapport expert en gouvernance de l’IA",
       summary:
         "Évaluation de la gouvernance revue par des experts, revue des preuves, mise en correspondance réglementaire et feuille de route de remédiation priorisée.",
       earlyLabel: "Tarif Early Access",
-      earlyPrice: "1 490 €",
+      earlyPrice: "€1490",
       standardLabel: "Prix standard",
-      standardPrice: "2 490 €",
-      standardNote: "Prix standard de 2 490 € après la période Early Access.",
+      standardPrice: "€2490",
+      standardNote: "Prix standard de €2490 après la période Early Access.",
       taxNote: "hors TVA/taxes applicables",
       humanReviewed: "Rapport revu par des experts",
       cta: "Demander le rapport expert",
@@ -1516,7 +1516,7 @@ export const siteCopy = {
       included: [
         "Une organisation, ou un périmètre métier clairement défini",
         "Revue de trois systèmes d’IA / outils dotés d’IA au maximum",
-        "Revue humaine de dix éléments de preuve de gouvernance au maximum (politiques, registres, documentation fournisseur, validations)",
+        "Revue humaine de dix éléments de preuve de gouvernance au maximum (politiques, registres, documentation prestataire, validations)",
         "Revue de maturité de la gouvernance",
         "Analyse des lacunes prioritaires",
         "Mise en correspondance avec le règlement IA de l’UE, la KVKK et le RGPD lorsque pertinent",
@@ -1527,7 +1527,7 @@ export const siteCopy = {
       ],
       notIncludedTitle: "Limites du périmètre",
       notIncludedIntro:
-        "Pour les environnements plus larges ou multi-systèmes, Cynify propose une Revue Étendue de Gouvernance. Le rapport expert n’inclut pas automatiquement :",
+        "Pour les environnements plus larges ou multi-systèmes, Cynify propose une Revue étendue de gouvernance. Le rapport expert n’inclut pas automatiquement :",
       notIncluded: [
         "un nombre illimité de systèmes d’IA",
         "plusieurs filiales ou unités opérationnelles",
@@ -1538,7 +1538,7 @@ export const siteCopy = {
         "une surveillance continue ou la mise en œuvre de chaque action de remédiation",
       ],
       evidenceNote:
-        "Aucune preuve n’est transmise via ce formulaire ; la collecte des preuves intervient ensuite via un processus sécurisé adapté.",
+        "Aucune preuve n’est transmise via ce formulaire ; la collecte des preuves intervient ensuite via un processus sécurisé adapté.",
       transparency: [
         "Revu par des experts — ce n’est pas un résultat automatique instantané",
         "Aucun document requis via le formulaire public",
@@ -1546,17 +1546,17 @@ export const siteCopy = {
       ],
       extended: {
         eyebrow: "Pour des périmètres plus larges",
-        name: "Revue Étendue de Gouvernance",
-        price: "À partir de 4 900 €",
+        name: "Revue étendue de gouvernance",
+        price: "À partir de €4900",
         body:
-          "Pour les organisations comptant plus de trois systèmes d’IA, plusieurs unités opérationnelles, des ensembles de preuves plus vastes, des revues fournisseurs approfondies, des séances supplémentaires avec les parties prenantes, des ateliers de gouvernance ou une planification de remédiation plus large.",
+          "Pour les organisations comptant plus de trois systèmes d’IA, plusieurs unités opérationnelles, des ensembles de preuves plus vastes, des revues approfondies des prestataires, des séances supplémentaires avec les parties prenantes, des ateliers de gouvernance ou une planification de remédiation plus large.",
         cta: "Échanger sur votre périmètre",
       },
     },
     expertReport: {
       seoTitle: "Rapport expert en gouvernance de l’IA | Cynify",
       seoDesc:
-        "Demandez un rapport de gouvernance de l’IA revu par des experts : lacunes priorisées, mise en correspondance réglementaire et feuille de route de remédiation concrète.",
+        "Demandez un rapport de gouvernance de l’IA revu par des experts : lacunes priorisées, mise en correspondance réglementaire et feuille de route de remédiation concrète.",
       eyebrow: "RAPPORT EXPERT EN GOUVERNANCE DE L’IA",
       title: "Transformez vos lacunes en gouvernance de l’IA en un plan d’action défendable.",
       intro:
@@ -1601,7 +1601,7 @@ export const siteCopy = {
         "Aucun document n’est requis à ce stade. Merci de ne pas transmettre via ce formulaire public de données personnelles, dossiers de salariés, contrats confidentiels, identifiants, informations médicales ou éléments couverts par le secret professionnel.",
       formTitle: "Demander le rapport expert",
       formSub:
-        "Utilisez le champ message uniquement pour un périmètre de haut niveau : marchés/pays concernés, taille approximative de l’organisation, grands domaines d’usage de l’IA et ce que vous souhaitez faire examiner.",
+        "Utilisez le champ message uniquement pour un périmètre de haut niveau : marchés/pays concernés, taille approximative de l’organisation, grands domaines d’usage de l’IA et ce que vous souhaitez faire examiner.",
       formWarning: "Merci de ne pas inclure de détails sensibles, confidentiels ou personnels.",
       submitLabel: "Envoyer la demande de rapport expert",
       subject: "Demande de rapport expert en gouvernance de l’IA",

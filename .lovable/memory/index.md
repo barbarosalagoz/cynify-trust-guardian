@@ -36,3 +36,4 @@
 - [Pricing Structure](mem://features/pricing-structure) — Standard Trial vs Premium NIS2-Aligned packages with Karakod support
 - [Compliance Automation Suite](mem://features/compliance-automation-suite) — Workflows, Jobs, and Evidence monitoring
 - [Demo Request Flow](mem://features/demo-request-flow) — Supabase Edge Function routing to email with mailto fallback
+- [Terminology & Style](mem://style/terminology) — TR/EN/FR glossary terms, UK spelling, FR U+202F typography, currency and Article formats

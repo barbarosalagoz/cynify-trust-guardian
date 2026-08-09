@@ -103,7 +103,7 @@ Cynify, zorunlu olmayan analiz veya pazarlama sağlayıcılarını yayın tarihi
 
 ## 6. Yurt dışına veri aktarımı
 
-Kullanılan teknik veya profesyonel hizmet sağlayıcının yurt dışında bulunması ya da veriye yurt dışından erişmesi hâlinde aktarım, KVKK’nın 9. maddesinde yer alan uygulanabilir mekanizmalardan birine dayanılarak gerçekleştirilir. Bunlar; yeterlilik kararı, uygun güvenceler kapsamında standart sözleşme veya bağlayıcı şirket kuralları gibi araçlar ya da kanunda belirtilen arızi aktarım hâlleridir.
+Kullanılan teknik veya profesyonel hizmet sağlayıcının yurt dışında bulunması ya da veriye yurt dışından erişmesi hâlinde aktarım, KVKK’nın 9. maddesinde yer alan uygulanabilir mekanizmalardan birine dayanılarak gerçekleştirilir. Bunlar ; yeterlilik kararı, uygun güvenceler kapsamında standart sözleşme veya bağlayıcı şirket kuralları gibi araçlar ya da kanunda belirtilen arızi aktarım hâlleridir.
 
 GDPR’ın uygulandığı işlemlerde Avrupa Ekonomik Alanı dışına aktarım, GDPR Bölüm V uyarınca yeterlilik kararı, Avrupa Komisyonu standart sözleşme maddeleri ve gerektiğinde tamamlayıcı tedbirler veya uygulanabilir bir istisna ile sınırlandırılır.
 

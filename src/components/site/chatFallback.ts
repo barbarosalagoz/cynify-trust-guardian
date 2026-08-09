@@ -28,22 +28,22 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif"],
       answer:
-        "Cynify'ın üç ana başlangıç seçeneği var:\n\n• AI Yönetişimi Hızlı Taraması — Ücretsiz\n• Uzman AI Yönetişimi Raporu — Erken Erişim 1.490 €; standart fiyat 2.490 €\n• Genişletilmiş Yönetişim İncelemesi — 4.900 €'dan başlayan\n\nUzman Raporu insan incelemesiyle hazırlanır; 1 kuruluş, en fazla 3 AI sistemi ve en fazla 10 kanıt öğesini kapsar. İlk talep aşamasında belge yüklemeniz gerekmez. Detay: [AI Governance](/ai-governance)",
+        "Cynify'ın üç ana başlangıç seçeneği var:\n\n• Yapay Zekâ Yönetişimi Hızlı Taraması — Ücretsiz\n• Uzman Yapay Zekâ Yönetişimi Raporu — Erken Erişim €1.490; standart fiyat €2.490\n• Genişletilmiş Yönetişim İncelemesi — €4.900'dan başlayan\n\nUzman Raporu insan incelemesiyle hazırlanır; 1 kuruluş, en fazla 3 yapay zekâ sistemi ve en fazla 10 kanıt öğesini kapsar. İlk talep aşamasında belge yüklemeniz gerekmez. Detay: [AI Governance](/ai-governance)",
     },
     {
       keys: ["uzman rapor", "rapor", "nasil isliyor", "sure", "kac gun", "kapsam"],
       answer:
-        "Uzman AI Yönetişimi Raporu insan incelemesiyle hazırlanır (anlık, otomatik üretilen bir çıktı değildir). Kapsam: 1 kuruluş, en fazla 3 AI sistemi, en fazla 10 kanıt öğesi; yönetişim hazırlığı incelemesi, öncelikli açık analizi, ilgili mevzuat eşleştirmesi, önceliklendirilmiş iyileştirme yol haritası, yönetici raporu, bir sonuç değerlendirme oturumu ve bir revizyon turu. Talep: [Uzman Raporu](/expert-report)",
+        "Uzman Yapay Zekâ Yönetişimi Raporu insan incelemesiyle hazırlanır (anlık, otomatik üretilen bir çıktı değildir). Kapsam: 1 kuruluş, en fazla 3 yapay zekâ sistemi, en fazla 10 kanıt öğesi; yönetişim hazırlığı incelemesi, öncelikli açık analizi, ilgili mevzuat eşleştirmesi, önceliklendirilmiş iyileştirme yol haritası, yönetici raporu, bir sonuç değerlendirme oturumu ve bir revizyon turu. Talep: [Uzman Raporu](/expert-report)",
     },
     {
       keys: ["genisletilmis", "buyuk kurulus", "birden fazla", "atolye", "workshop", "daha fazla sistem"],
       answer:
-        "Daha geniş kapsamlar (3'ten fazla AI sistemi, birden fazla iş birimi, daha büyük kanıt setleri, derinlemesine tedarikçi incelemesi, ek paydaş oturumları veya yönetişim atölyeleri) için Genişletilmiş Yönetişim İncelemesi 4.900 €'dan başlar. Nihai kapsam ve fiyat karmaşıklığa göre belirlenir. Detay: [İletişim](/contact)",
+        "Daha geniş kapsamlar (3'ten fazla yapay zekâ sistemi, birden fazla iş birimi, daha büyük kanıt setleri, derinlemesine tedarikçi incelemesi, ek paydaş oturumları veya yönetişim atölyeleri) için Genişletilmiş Yönetişim İncelemesi €4.900'dan başlar. Nihai kapsam ve fiyat karmaşıklığa göre belirlenir. Detay: [İletişim](/contact)",
     },
     {
       keys: ["ucretsiz", "deneme", "hizli tarama", "quick scan", "dene"],
       answer:
-        "AI Yönetişimi Hızlı Taraması ücretsizdir: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Hızlı Tarama](/quick-scan)",
+        "Yapay Zekâ Yönetişimi Hızlı Taraması ücretsizdir: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Hızlı Tarama](/quick-scan)",
     },
     {
       keys: ["cerceve", "nis2", "soc 2", "soc2", "uyum", "nist", "hangi mevzuat"],
@@ -89,7 +89,7 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["expert report", "report", "how does it work", "steps", "scope", "included"],
       answer:
-        "The Expert AI Governance Report is human-reviewed (not an instant AI-generated output). Scope: 1 organisation, up to 3 AI systems, up to 10 evidence items, a governance readiness review, priority gap analysis, regulatory mapping where relevant, a prioritized remediation roadmap, an executive report, one results review session and one revision round. Request it: [Expert Report](/expert-report)",
+        "The Expert AI Governance Report is human-reviewed (not an instant AI-generated output). Scope: 1 organisation, up to 3 AI systems, up to 10 evidence items, a governance readiness review, priority gap analysis, regulatory mapping where relevant, a prioritised remediation roadmap, an executive report, one results review session and one revision round. Request it: [Expert Report](/expert-report)",
     },
     {
       keys: ["extended", "larger", "more ai systems", "workshop", "business units", "broader"],
@@ -131,52 +131,52 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["que faites", "qui etes", "c'est quoi", "cynify", "a propos"],
       answer:
-        "Cynify accompagne la gouvernance de l'IA des entreprises en Turquie et dans l'UE : nous examinons la maturité de vos usages de l'IA, identifions les lacunes prioritaires, les rattachons aux réglementations pertinentes et proposons une feuille de route de remédiation. Cynify ne fournit ni conseil juridique ni certification et n'établit aucune détermination formelle de conformité. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Cynify accompagne la gouvernance de l'IA des entreprises en Turquie et dans l'UE : nous examinons la maturité de vos usages de l'IA, identifions les lacunes prioritaires, les rattachons aux réglementations pertinentes et proposons une feuille de route de remédiation. Cynify ne fournit ni conseil juridique ni certification et n'établit aucune détermination formelle de conformité. En savoir plus : [Gouvernance IA](/ai-governance)",
     },
     {
       keys: ["prix", "tarif", "cout", "combien", "devis", "offre"],
       answer:
-        "Cynify propose trois points d'entrée :\n\n• Diagnostic rapide de gouvernance de l'IA — Gratuit\n• Rapport Expert en Gouvernance de l'IA — Early Access 1 490 € ; prix standard 2 490 €\n• Revue Étendue de Gouvernance — à partir de 4 900 €\n\nLe Rapport Expert est examiné par un humain et couvre une organisation, jusqu'à 3 systèmes d'IA et jusqu'à 10 éléments de preuve, avec analyse de maturité, lacunes prioritaires, cartographie réglementaire et feuille de route de remédiation. Aucun document n'est requis dans le formulaire public initial. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "Cynify propose trois points d'entrée :\n\n• Diagnostic rapide de gouvernance de l'IA — Gratuit\n• Rapport expert en gouvernance de l'IA — Early Access €1490 ; prix standard €2490\n• Revue étendue de gouvernance — à partir de €4900\n\nLe Rapport expert est examiné par un humain et couvre une organisation, jusqu'à 3 systèmes d'IA et jusqu'à 10 éléments de preuve, avec analyse de maturité, lacunes prioritaires, cartographie réglementaire et feuille de route de remédiation. Aucun document n'est requis dans le formulaire public initial. En savoir plus : [Gouvernance IA](/ai-governance)",
     },
     {
       keys: ["rapport expert", "rapport", "comment", "etapes", "perimetre", "contenu"],
       answer:
-        "Le Rapport Expert en Gouvernance de l'IA est examiné par un humain (ce n'est pas une production instantanée par IA). Périmètre : 1 organisation, jusqu'à 3 systèmes d'IA, jusqu'à 10 éléments de preuve, revue de maturité de gouvernance, analyse des lacunes prioritaires, cartographie réglementaire pertinente, feuille de route de remédiation priorisée, rapport pour la direction, une séance de restitution et un cycle de révision. Demande : [Rapport Expert](/expert-report)",
+        "Le Rapport expert en gouvernance de l'IA est examiné par un humain (ce n'est pas une production instantanée par IA). Périmètre : 1 organisation, jusqu'à 3 systèmes d'IA, jusqu'à 10 éléments de preuve, revue de maturité de gouvernance, analyse des lacunes prioritaires, cartographie réglementaire pertinente, feuille de route de remédiation priorisée, rapport pour la direction, une séance de restitution et un cycle de révision. Demande : [Rapport expert](/expert-report)",
     },
     {
       keys: ["etendue", "plus de systemes", "atelier", "grande organisation", "unites"],
       answer:
-        "Pour des périmètres plus larges — plus de 3 systèmes d'IA, plusieurs unités opérationnelles, ensembles de preuves plus volumineux, revue fournisseurs approfondie, séances supplémentaires ou ateliers de gouvernance — la Revue Étendue de Gouvernance démarre à 4 900 €. Le périmètre et le prix final dépendent de la complexité. En savoir plus : [Contact](/contact)",
+        "Pour des périmètres plus larges — plus de 3 systèmes d'IA, plusieurs unités opérationnelles, ensembles de preuves plus volumineux, revue approfondie des prestataires, séances supplémentaires ou ateliers de gouvernance — la Revue étendue de gouvernance démarre à €4900. Le périmètre et le prix final dépendent de la complexité. En savoir plus : [Contact](/contact)",
     },
     {
       keys: ["gratuit", "essayer", "diagnostic rapide", "diagnostic gratuit"],
       answer:
-        "Le Diagnostic rapide de gouvernance de l'IA est gratuit : 10 questions à choix fixes, sans compte et sans document. Il donne uniquement une vision indicative de la maturité — ce n'est ni un conseil juridique ni une détermination de conformité. Commencer : [Diagnostic rapide](/quick-scan)",
+        "Le Diagnostic rapide de gouvernance de l'IA est gratuit : 10 questions à choix fixes, sans compte et sans document. Il donne uniquement une vision indicative de la maturité — ce n'est ni un conseil juridique ni une détermination de conformité. Commencer : [Diagnostic rapide](/quick-scan)",
     },
     {
       keys: ["cadres", "nis2", "soc 2", "soc2", "nist", "conformite", "reglementations"],
       answer:
-        "Cadres principaux : règlement IA de l'UE, KVKK et RGPD. Le NIST AI RMF / GenAI Profile sert de référentiel volontaire. NIS2, DORA et SOC 2 ne sont évoqués que comme cadres de sécurité et de conformité adjacents, selon le contexte — ce n'est pas une offre commerciale distincte de Cynify. En savoir plus : [Conformité](/compliance)",
+        "Cadres principaux : règlement IA de l'UE, KVKK et RGPD. Le NIST AI RMF / GenAI Profile sert de référentiel volontaire. NIS2, DORA et SOC 2 ne sont évoqués que comme cadres de sécurité et de conformité adjacents, selon le contexte — ce n'est pas une offre commerciale distincte de Cynify. En savoir plus : [Conformité](/compliance)",
     },
     {
       keys: ["kvkk", "donnees personnelles"],
       answer:
-        "La loi turque KVKK ne parle jamais d'IA, mais dès qu'une donnée personnelle entre dans un prompt, vous la traitez : base légale, transfert hors du pays, sécurité et information s'appliquent. Merci de ne pas saisir ici de données personnelles, de dossiers salariés, d'identifiants ou de contrats confidentiels. En savoir plus : [Gouvernance IA](/ai-governance)",
+        "La loi turque KVKK ne parle jamais d'IA, mais dès qu'une donnée personnelle entre dans un prompt, vous la traitez : base légale, transfert hors du pays, sécurité et information s'appliquent. Merci de ne pas saisir ici de données personnelles, de dossiers salariés, d'identifiants ou de contrats confidentiels. En savoir plus : [Gouvernance IA](/ai-governance)",
     },
     {
       keys: ["preuve", "document", "fichier", "televerser"],
       answer:
-        "Les preuves sensibles ne doivent pas être transmises via le chat public ni des formulaires publics. Aucun document n'est requis au stade de la demande ; si une revue de preuves est pertinente, nous convenons d'abord d'un canal approprié. En savoir plus : [Contact](/contact)",
+        "Les preuves sensibles ne doivent pas être transmises via le chat public ni des formulaires publics. Aucun document n'est requis au stade de la demande ; si une revue de preuves est pertinente, nous convenons d'abord d'un canal approprié. En savoir plus : [Contact](/contact)",
     },
     {
       keys: ["gdpr", "rgpd", "ai act", "reglement ia", "ue"],
       answer:
-        "Le règlement IA s'applique aux entreprises turques dès que la sortie d'un système est utilisée dans l'UE, et le RGPD dès que vous traitez les données de personnes situées dans l'UE. Nous détaillons les deux dans nos articles : [Blog](/blog)",
+        "Le règlement IA s'applique aux entreprises turques dès que la sortie d'un système est utilisée dans l'UE, et le RGPD dès que vous traitez les données de personnes situées dans l'UE. Nous détaillons les deux dans nos articles : [Blog](/blog)",
     },
-    { keys: ["blog", "article", "actualite"], answer: "Nos articles sur la gouvernance de l'IA, la KVKK et le RGPD : [Blog](/blog)" },
+    { keys: ["blog", "article", "actualite"], answer: "Nos articles sur la gouvernance de l'IA, la KVKK et le RGPD : [Blog](/blog)" },
     {
       keys: ["contact", "joindre", "rendez-vous", "email", "e-mail", "demo"],
-      answer: "Écrivez à hello@cynify.io ou utilisez le formulaire : [Contact](/contact)",
+      answer: "Écrivez à hello@cynify.io ou utilisez le formulaire: [Contact](/contact)",
     },
   ],
 };
@@ -209,7 +209,7 @@ const PERSONAL_DATA_PATTERNS = [/\b\d{11}\b/, /\+?\d[\d\s().-]{8,}\d/, /[\w.+-]+
 
 export function fallbackAnswer(question: string, lang: FallbackLang): string {
   const q = norm(question);
-  const warn = PERSONAL_DATA_PATTERNS.some((re) => re.test(question)) ? `${PERSONAL_DATA[lang]}\n\n` : "";
+  const warn = PERSONAL_DATA_PATTERNS.some((re) => re.test(question))? `${PERSONAL_DATA[lang]}\n\n` : "";
   let best: { entry: Entry; score: number } | null = null;
   for (const entry of DATA[lang]) {
     for (const key of entry.keys) {
@@ -218,5 +218,5 @@ export function fallbackAnswer(question: string, lang: FallbackLang): string {
       }
     }
   }
-  return warn + (best ? best.entry.answer : NO_MATCH[lang]);
+  return warn + (best? best.entry.answer: NO_MATCH[lang]);
 }
