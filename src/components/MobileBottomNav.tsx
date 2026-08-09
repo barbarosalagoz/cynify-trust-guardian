@@ -1,12 +1,12 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, Users, FileText, ShieldAlert, User } from "lucide-react";
+import { LayoutDashboard, GitBranch, FileCheck2, ShieldAlert, Settings } from "lucide-react";
 
 const items = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/app/patients", label: "Patients", icon: Users },
-  { to: "/app/documents", label: "Documents", icon: FileText },
+  { to: "/app/workflows", label: "Workflows", icon: GitBranch },
+  { to: "/app/evidence", label: "Evidence", icon: FileCheck2 },
   { to: "/app/security-incidents", label: "Risks", icon: ShieldAlert },
-  { to: "/app/settings", label: "Profile", icon: User },
+  { to: "/app/settings", label: "Settings", icon: Settings },
 ];
 
 export function MobileBottomNav() {
