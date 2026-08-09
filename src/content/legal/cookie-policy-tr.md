@@ -29,7 +29,7 @@ Bu teknolojiler; Web Sitesi’nin güvenli ve düzgün çalışmasını sağlama
 
 ### 3.1. Türkiye’deki ziyaretçiler bakımından
 
-Çerezler aracılığıyla işlenen kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“**KVKK**”) kapsamında aşağıdaki hukuki sebeplere dayanılarak işlenebilir:
+Çerezler aracılığıyla işlenen kişisel veriler, 6698 sayılı Kişisel Verilerin Korunması Kanunu (“**KVKK**”) kapsamında aşağıdaki hukuki sebeplere dayanılarak işlenebilir :
 
 - **Kesinlikle gerekli çerezler:** İlgili işlemin niteliğine göre KVKK madde 5/2-(c) kapsamında bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması ya da KVKK madde 5/2-(f) kapsamında temel hak ve özgürlüklerinize zarar vermemek kaydıyla Şirketin meşru menfaatleri için veri işlemenin zorunlu olması.
 - **İşlevsel, analiz/performans ve pazarlama çerezleri:** KVKK madde 5/1 kapsamında önceden alınan, belirli bir konuya ilişkin, bilgilendirmeye dayanan ve özgür iradeyle açıklanan açık rızanız.
@@ -102,7 +102,7 @@ Gelecekte üçüncü taraf analiz veya pazarlama hizmetleri eklenirse:
 
 ## 8. Saklama süreleri
 
-Çerezler, amaçları için gerekli olandan daha uzun süre saklanmaz. Çerez tercih kaydı altı ay süreyle saklanır; politika veya kullanılan araçlar önemli ölçüde değişirse bu süre dolmadan yeniden tercih vermeniz istenebilir.
+Çerezler, amaçları için gerekli olandan daha uzun süre saklanmaz. Çerez tercih kaydı altı ay süreyle saklanır ; politika veya kullanılan araçlar önemli ölçüde değişirse bu süre dolmadan yeniden tercih vermeniz istenebilir.
 
 Oturum çerezleri, kural olarak tarayıcı oturumu sona erdiğinde silinir. Güvenlik ve olay kayıtları çerezlerden ayrı sistemlerde tutulabilir ve ilgili aydınlatma metninde açıklanan sürelerle saklanabilir.
 
@@ -110,7 +110,7 @@ Oturum çerezleri, kural olarak tarayıcı oturumu sona erdiğinde silinir. Güv
 
 Çerezleri tarayıcı ayarlarınızdan silebilir veya engelleyebilirsiniz. Ancak kesinlikle gerekli çerezlerin engellenmesi, Web Sitesi’nin bazı özelliklerinin düzgün çalışmamasına neden olabilir.
 
-Güncel yönlendirmeler için aşağıdaki resmî destek sayfalarını ziyaret edebilirsiniz. Bağlantılar yeni bir sekmede açılmalıdır:
+Güncel yönlendirmeler için aşağıdaki resmî destek sayfalarını ziyaret edebilirsiniz. Bağlantılar yeni bir sekmede açılmalıdır :
 
 - [Google Chrome’da çerezleri silme, etkinleştirme ve yönetme](https://support.google.com/chrome/answer/95647?co=GENIE.Platform%3DDesktop&hl=tr)
 - [Apple Safari’de önbelleği boşaltma ve çerezleri silme](https://support.apple.com/tr-tr/guide/safari/sfri11471/mac)

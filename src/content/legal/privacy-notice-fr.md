@@ -1,19 +1,19 @@
 # POLITIQUE DE CONFIDENTIALITÉ DU SITE CYNIFY
 
-**Date d’entrée en vigueur et de dernière mise à jour :** 5 août 2026
+**Date d’entrée en vigueur et de dernière mise à jour:** 5 août 2026
 
 ## 1. Responsable du traitement et champ d’application
 
-Le responsable du traitement est :
+Le responsable du traitement est :
 
 **BlockForge Akademi Eğitim Danışmanlık Limited Şirketi**  
-Adresse : Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye  
-Centre des impôts : Çankaya Vergi Dairesi  
-Numéro fiscal : 1781826259  
-Numéro MERSIS : 0178182625900001  
-Contact général : [hello@cynify.io](mailto:hello@cynify.io)  
-Demandes relatives à la vie privée et aux droits des personnes : [barbaros.alagoz@cynify.io](mailto:barbaros.alagoz@cynify.io)  
-Téléphone : [+90 533 817 70 01](tel:+905338177001)
+Adresse : Kızılırmak Mahallesi, 1443. Cadde No : 25, 06530 Çankaya/Ankara, Türkiye  
+Centre des impôts : Çankaya Vergi Dairesi  
+Numéro fiscal : 1781826259  
+Numéro MERSIS : 0178182625900001  
+Contact général : [hello@cynify.io](mailto:hello@cynify.io)  
+Demandes relatives à la vie privée et aux droits des personnes : [barbaros.alagoz@cynify.io](mailto:barbaros.alagoz@cynify.io)  
+Téléphone : [+90 533 817 70 01](tel:+905338177001)
 
 La présente Politique s’applique au Site public `https://cynify.io`, aux demandes de démonstration et de contact, aux échanges commerciaux et aux achats effectués par l’intermédiaire du Site.
 
@@ -64,11 +64,11 @@ Lorsqu’une prospection électronique ou des technologies marketing optionnelle
 
 | Finalité | Base juridique au titre du RGPD | Base juridique au titre de la KVKK turque |
 |---|---|---|
-| Répondre aux demandes de démonstration, de contact ou de proposition | Article 6(1)(b), mesures précontractuelles ; selon le cas article 6(1)(f), intérêt légitime | Article 5(2)(c) ; selon le cas article 5(2)(f) |
+| Répondre aux demandes de démonstration, de contact ou de proposition | Article 6(1)(b), mesures précontractuelles ; selon le cas article 6(1)(f), intérêt légitime | Article 5(2)(c) ; selon le cas article 5(2)(f) |
 | Fournir les services et gérer les comptes clients et contrats | Article 6(1)(b) | Article 5(2)(c) |
 | Facturation, comptabilité, fiscalité et obligations légales | Article 6(1)(c) | Article 5(2)(a) et 5(2)(ç) |
 | Traitement des paiements | Article 6(1)(b) et 6(1)(c) | Article 5(2)(c) et obligations légales applicables |
-| Sécurité, détection d’erreurs, prévention des abus ou de la fraude | Article 6(1)(f) ; le cas échéant 6(1)(c) | Article 5(2)(f) ; le cas échéant 5(2)(ç) |
+| Sécurité, détection d’erreurs, prévention des abus ou de la fraude | Article 6(1)(f) ; le cas échéant 6(1)(c) | Article 5(2)(f) ; le cas échéant 5(2)(ç) |
 | Constatation, exercice ou défense de droits en justice | Article 6(1)(f) | Article 5(2)(e) et 5(2)(f) |
 | Cookies optionnels de mesure d’audience, fonctionnels ou marketing | Article 6(1)(a), consentement, et article 82 de la loi Informatique et Libertés lorsqu’il s’applique | Article 5(1), consentement explicite |
 | Prospection commerciale électronique | Consentement ou exception applicable au titre des règles ePrivacy et du droit national | Consentement/autorisation ou exception légale applicable |
@@ -77,7 +77,7 @@ Lorsque nous nous fondons sur l’intérêt légitime, les intérêts poursuivis
 
 ## 4. Mode de collecte
 
-Nous collectons les données lorsque vous :
+Nous collectons les données lorsque vous :
 
 - remplissez un formulaire de démonstration, de contact, de proposition ou d’achat,
 - nous contactez par e-mail ou téléphone,
@@ -89,7 +89,7 @@ La collecte peut être automatisée ou partiellement automatisée.
 
 ## 5. Destinataires
 
-Les données ne sont communiquées que lorsque cela est nécessaire :
+Les données ne sont communiquées que lorsque cela est nécessaire :
 
 - aux membres autorisés du personnel et de la direction de Cynify,
 - aux prestataires d’hébergement, de base de données, de messagerie, de sécurité, de maintenance et d’assistance technique,
@@ -111,7 +111,7 @@ Vous pouvez demander des informations sur les garanties applicables et, lorsqu�
 
 ## 7. Durées de conservation
 
-Nous ne conservons les données que pendant la durée nécessaire. Cette durée est déterminée selon :
+Nous ne conservons les données que pendant la durée nécessaire. Cette durée est déterminée selon :
 
 - le temps nécessaire au traitement d’une demande,
 - la durée de la relation contractuelle,
@@ -133,7 +133,7 @@ Les données du Site ne sont pas utilisées dans le cadre d’une décision fond
 
 ## 10. Vos droits au titre du RGPD
 
-Lorsque le RGPD s’applique, vous pouvez disposer des droits suivants :
+Lorsque le RGPD s’applique, vous pouvez disposer des droits suivants :
 
 - accès,
 - rectification,
@@ -152,10 +152,10 @@ Lorsque la KVKK s’applique, son article 11 prévoit notamment des droits d’i
 
 ## 12. Demandes et réclamations
 
-Adressez votre demande, accompagnée d’informations raisonnablement suffisantes pour vérifier votre identité, à :
+Adressez votre demande, accompagnée d’informations raisonnablement suffisantes pour vérifier votre identité, à :
 
 - [barbaros.alagoz@cynify.io](mailto:barbaros.alagoz@cynify.io), ou
-- Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye.
+- Kızılırmak Mahallesi, 1443. Cadde No : 25, 06530 Çankaya/Ankara, Türkiye.
 
 Les demandes relevant de la KVKK sont traitées dans les meilleurs délais et au plus tard dans un délai de trente jours. Les demandes relevant du RGPD sont traitées dans les délais légaux applicables.
 
@@ -167,7 +167,7 @@ Les cookies et traceurs non exemptés ne sont ni déposés ni lus avant votre co
 
 Le refus doit être accessible avec la même facilité que l’acceptation, les catégories optionnelles sont désactivées par défaut et le retrait du consentement doit être aussi simple que son octroi.
 
-Pour consulter l’inventaire et gérer vos choix :
+Pour consulter l’inventaire et gérer vos choix :
 
 - [Politique de cookies](https://cynify.io/fr/politique-de-cookies)
 - lien **Paramètres des cookies** dans le pied de page.
@@ -182,10 +182,10 @@ Nous pouvons mettre à jour la présente Politique en cas de modification des fl
 
 ## 16. Transparence en matière d'IA
 
-Le Site met à disposition un assistant conversationnel (« Assistant Cynify ») qui constitue un système d'IA. Il utilise un grand modèle de langage fourni par Anthropic pour répondre aux questions relatives aux services de Cynify à partir d'une base de connaissances fixe. L'assistant indique clairement, en tête de chaque conversation et avant toute saisie, que vous interagissez avec une IA et non avec une personne.
+Le Site met à disposition un assistant conversationnel («  Assistant Cynify ») qui constitue un système d'IA. Il utilise un grand modèle de langage fourni par Anthropic pour répondre aux questions relatives aux services de Cynify à partir d'une base de connaissances fixe. L'assistant indique clairement, en tête de chaque conversation et avant toute saisie, que vous interagissez avec une IA et non avec une personne.
 
-Les conversations ne sont pas conservées : les messages sont transmis au fournisseur du modèle pour la seule durée de la requête et ne sont enregistrés ni dans notre base de données ni dans nos journaux.
+Les conversations ne sont pas conservées : les messages sont transmis au prestataire du modèle pour la seule durée de la requête et ne sont enregistrés ni dans notre base de données ni dans nos journaux.
 
 Tout contenu publié sur le Site généré ou assisté par IA — articles, résumés et textes de rapport compris — est relu et validé par une personne avant publication.
 
-L'assistant fournit uniquement des informations générales. Il ne délivre pas de conseils juridiques et ne classe pas vos systèmes au titre du règlement européen sur l'IA. Pour joindre une personne : [hello@cynify.io](mailto:hello@cynify.io).
+L'assistant fournit uniquement des informations générales. Il ne délivre pas de conseils juridiques et ne classe pas vos systèmes au titre du règlement européen sur l'IA. Pour joindre une personne : [hello@cynify.io](mailto:hello@cynify.io).

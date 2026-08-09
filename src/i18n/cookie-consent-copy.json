@@ -105,7 +105,7 @@
       "on": "Activé",
       "off": "Désactivé",
       "required": "Obligatoire",
-      "versionNote": "Version de la politique : 2026-08-05. Votre choix est conservé six mois et peut être retiré à tout moment.",
+      "versionNote": "Version de la politique : 2026-08-05. Votre choix est conservé six mois et peut être retiré à tout moment.",
       "categories": {
         "necessary": {
           "title": "Strictement nécessaires",
@@ -124,7 +124,7 @@
           "desc": "Peuvent servir à la mesure publicitaire, à la personnalisation ou au reciblage. Désactivés par défaut."
         }
       },
-      "inactiveNote": "À la mise en ligne, les outils de mesure d’audience, fonctionnels et marketing ne sont pas actifs : sans identifiant technique configuré, rien n’est chargé, même avec consentement."
+      "inactiveNote": "À la mise en ligne, les outils de mesure d’audience, fonctionnels et marketing ne sont pas actifs : sans identifiant technique configuré, rien n’est chargé, même avec consentement."
     },
     "settingsLink": "Paramètres des cookies"
   }

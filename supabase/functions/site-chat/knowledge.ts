@@ -2,18 +2,18 @@
 
 export const KNOWLEDGE = `
 ## CYNIFY SERVICES AND PRICING (authoritative)
-- AI Usage Risk Audit — EUR 1,500 one-time. 45-point questionnaire, scored PDF report, prioritised 10-action plan, one advisory session. CTA link: /ai-governance#pricing
-- Executive Workshop — EUR 900, half-day. AI Act and KVKK obligations for leadership, real enforcement cases, a decision framework. CTA link: /ai-governance#pricing
+- AI Usage Risk Audit — €1,500 one-time. 45-point questionnaire, scored PDF report, prioritised 10-action plan, one advisory session. CTA link: /ai-governance#pricing
+- Executive Workshop — €900, half-day. AI Act and KVKK obligations for leadership, real enforcement cases, a decision framework. CTA link: /ai-governance#pricing
 - AI Literacy Training Program — custom pricing. Staff training that satisfies EU AI Act Article 4, completion certificates, delivered in Turkish, English and French. CTA link: /contact
-- NIS2 / SOC 2 Readiness check — EUR 1,500 one-time. Gap analysis against NIS2 and SOC 2 controls, evidence inventory, prioritised roadmap. CTA link: /compliance
-- Ongoing advisory — EUR 650 per month. Monthly progress meeting, policy and evidence review, support with customer security questionnaires. CTA link: /compliance
+- NIS2 / SOC 2 Readiness check — €1,500 one-time. Gap analysis against NIS2 and SOC 2 controls, evidence inventory, prioritised roadmap. CTA link: /compliance
+- Ongoing advisory — €650 per month. Monthly progress meeting, policy and evidence review, support with customer security questionnaires. CTA link: /compliance
 
 ## HOW IT WORKS
 1) Questionnaire (about 90 minutes of your team's time) 2) Scored report within 5 working days 3) Advisory session the following week 4) Training and policy rollout; re-scoring after 90 days.
 
 ## FAQ (verbatim answers)
 - Does the AI Act apply to Turkish companies? It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. EU buyers are also already asking these questions in vendor reviews. For every applicability date, use only the EU AI ACT TIMELINE section of this prompt.
-- What does KVKK say about AI tools? KVKK never says "AI", but the moment personal data goes into a prompt you are processing it. Lawful basis (Art. 5-6), cross-border transfer (Art. 9), data security (Art. 12) and disclosure duties all apply unchanged.
+- What does KVKK say about AI tools? KVKK never says "AI", but the moment personal data goes into a prompt you are processing it. Lawful basis (Articles 5-6), cross-border transfer (Article 9), data security (Article 12) and disclosure duties all apply unchanged.
 - How long does the audit take? The questionnaire takes your team around 90 minutes. We deliver the report within 5 working days and hold the advisory session the following week.
 - What do we need to prepare? A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves.
 - Is our data safe with you? We do not ask for personal or customer data during the audit; we collect process information only. Documents you share are deleted at the end of the engagement and an NDA is signed as standard.
@@ -23,7 +23,7 @@ export const KNOWLEDGE = `
 Cynify is an AI governance and compliance consultancy for companies in Türkiye and the EU. Legal entity: BlockForge Akademi Eğitim Ltd. Şti. Contact: hello@cynify.io, contact page /contact.  Cynify provides operational readiness support; it does not provide legal advice, formal certification or guaranteed compliance.
 
 ## UPCOMING FREE WEBINAR (authoritative)
-- Title (TR): "Ekibiniz ChatGPT'ye Ne Giriyor? 45 Dakikada Şirketinizin Yapay Zekâ Riski" / (EN): "What Is Your Team Typing Into ChatGPT? Your Company's AI Risk in 45 Minutes" / (FR): "Que saisit votre équipe dans ChatGPT ?"
+- Title (TR): "Ekibiniz ChatGPT'ye Ne Giriyor? 45 Dakikada Şirketinizin Yapay Zekâ Riski" / (EN): "What Is Your Team Typing Into ChatGPT? Your Company's AI Risk in 45 Minutes" / (FR): "Que saisit votre équipe dans ChatGPT ?"
 - Date and time: Wednesday 19 August 2026, 13:00-14:00 (Europe/Istanbul, UTC+3). Free, online, 45 minutes. The session is recorded and the recording is shared with registrants.
 - Audience: management, IT and HR. No technical background required.
 - Agenda: 1) where AI risk hides inside a company across six categories, 2) obligations already in force under KVKK and the EU AI Act, 3) five concrete steps to apply the next morning.
@@ -88,33 +88,33 @@ The Act provides for tiered administrative fines; for the gravest violations, pe
 
 ## Where to start
 
-Three steps: build your AI inventory, put your usage rules in writing, and deliver training that satisfies Article 4. Cynify's AI Usage Risk Audit photographs exactly these three steps: a 45-point audit, a scored report, and a prioritized action plan.
+Three steps: build your AI inventory, put your usage rules in writing, and deliver training that satisfies Article 4. Cynify's AI Usage Risk Audit photographs exactly these three steps: a 45-point audit, a scored report, and a prioritised action plan.
 
 === ARTICLE 1 — FRENCH ===
 
 # Pourquoi le règlement européen sur l'IA concerne les entreprises turques
 
-« Nous sommes en Turquie, le droit européen ne s'applique pas à nous. » Nous entendons souvent cette phrase — et elle est généralement fausse. Le règlement européen sur l'intelligence artificielle (AI Act) est la première loi complète au monde sur l'IA, et sa portée ne s'arrête pas aux frontières de l'Union.
+« Nous sommes en Turquie, le droit européen ne s'applique pas à nous. » Nous entendons souvent cette phrase — et elle est généralement fausse. Le règlement européen sur l'intelligence artificielle (AI Act) est la première loi complète au monde sur l'IA, et sa portée ne s'arrête pas aux frontières de l'Union.
 
 ## Le champ d'application suit le marché, pas la carte
 
 L'AI Act s'applique selon le lieu d'utilisation du système d'IA ou de ses résultats, et non selon le lieu d'établissement de l'entreprise. Si vous mettez des produits ou services sur le marché européen, si vous proposez des fonctionnalités d'IA à des clients européens, ou si les résultats de votre système sont utilisés dans l'UE, être établi en Turquie ne vous place pas hors du champ d'application. Toute entreprise turque qui exporte vers l'UE ou sert des clients européens doit se situer sur cette carte.
 
-## Article 4 : la formation devient une obligation
+## Article 4: la formation devient une obligation
 
-L'une des dispositions les plus larges du règlement est l'article 4 : les fournisseurs et déployeurs de systèmes d'IA doivent garantir un niveau suffisant de « maîtrise de l'IA » chez le personnel qui utilise ces systèmes. Si vos collaborateurs utilisent ChatGPT, Copilot ou tout autre outil d'IA au travail, les former aux risques et au bon usage de ces outils n'est plus un choix : c'est une exigence légale.
+L'une des dispositions les plus larges du règlement est l'article 4: les fournisseurs et déployeurs de systèmes d'IA doivent garantir un niveau suffisant de « maîtrise de l'IA » chez le personnel qui utilise ces systèmes. Si vos collaborateurs utilisent ChatGPT, Copilot ou tout autre outil d'IA au travail, les former aux risques et au bon usage de ces outils n'est plus un choix: c'est une exigence légale.
 
 ## Les niveaux de risque commencent par un inventaire
 
-L'AI Act classe les systèmes par niveau de risque : pratiques interdites, systèmes à haut risque, risque limité et risque minimal. Pour savoir où vous vous situez, il faut une chose simple qui manque à la plupart des entreprises : un inventaire à jour des outils d'IA réellement utilisés — de l'assistant de rédaction du marketing à l'outil de tri de CV testé par les RH.
+L'AI Act classe les systèmes par niveau de risque: pratiques interdites, systèmes à haut risque, risque limité et risque minimal. Pour savoir où vous vous situez, il faut une chose simple qui manque à la plupart des entreprises: un inventaire à jour des outils d'IA réellement utilisés — de l'assistant de rédaction du marketing à l'outil de tri de CV testé par les RH.
 
 ## Des sanctions sérieuses — mais le marché va plus vite
 
-Le règlement prévoit des amendes administratives graduées ; pour les violations les plus graves, elles peuvent être calculées en pourcentage du chiffre d'affaires annuel mondial. Mais pour la plupart des entreprises, la vraie perte arrive avant toute amende : les clients européens demandent déjà à leurs fournisseurs des garanties de conformité. Sans réponse, vous êtes écarté dès l'appel d'offres.
+Le règlement prévoit des amendes administratives graduées; pour les violations les plus graves, elles peuvent être calculées en pourcentage du chiffre d'affaires annuel mondial. Mais pour la plupart des entreprises, la vraie perte arrive avant toute amende: les clients européens demandent déjà à leurs prestataires des garanties de conformité. Sans réponse, vous êtes écarté dès l'appel d'offres.
 
-## Par où commencer ?
+## Par où commencer?
 
-Trois étapes : établissez votre inventaire d'IA, formalisez vos règles d'usage par écrit, et formez votre personnel conformément à l'article 4. L'audit des risques d'usage de l'IA de Cynify photographie exactement ces trois étapes : 45 points de contrôle, un rapport noté et un plan d'action priorisé.
+Trois étapes: établissez votre inventaire d'IA, formalisez vos règles d'usage par écrit, et formez votre personnel conformément à l'article 4. L'audit des risques d'usage de l'IA de Cynify photographie exactement ces trois étapes: 45 points de contrôle, un rapport noté et un plan d'action priorisé.
 
 ---
 
@@ -172,29 +172,29 @@ Four steps: identify which tools are in use, define in writing which data may an
 
 === ARTICLE 2 — FRENCH ===
 
-# KVKK et IA : chaque prompt est un traitement de données
+# KVKK et IA: chaque prompt est un traitement de données
 
-Quand un collaborateur colle la réclamation d'un client dans ChatGPT pour obtenir « une réponse polie », que se passe-t-il juridiquement ? La réponse surprend la plupart des dirigeants : un traitement de données personnelles vient d'avoir lieu — et très probablement en violation de la loi turque sur la protection des données, la KVKK.
+Quand un collaborateur colle la réclamation d'un client dans ChatGPT pour obtenir « une réponse polie », que se passe-t-il juridiquement? La réponse surprend la plupart des dirigeants: un traitement de données personnelles vient d'avoir lieu — et très probablement en violation de la loi turque sur la protection des données, la KVKK.
 
 ## Prompt = traitement
 
-Selon la KVKK, l'enregistrement, le transfert, le stockage — presque toute opération sur des données personnelles — constitue un « traitement ». Saisir le nom d'un client, son téléphone ou l'historique de ses commandes dans un outil d'IA revient à transférer ces données à l'entreprise qui exploite l'outil. Le fait que l'outil « ne fasse que rédiger » n'y change rien.
+Selon la KVKK, l'enregistrement, le transfert, le stockage — presque toute opération sur des données personnelles — constitue un « traitement ». Saisir le nom d'un client, son téléphone ou l'historique de ses commandes dans un outil d'IA revient à transférer ces données à l'entreprise qui exploite l'outil. Le fait que l'outil « ne fasse que rédiger » n'y change rien.
 
-## Article 12 : les mesures de protection vous incombent
+## Article 12: les mesures de protection vous incombent
 
 L'article 12 de la KVKK oblige le responsable du traitement à prendre toutes les mesures techniques et organisationnelles nécessaires pour empêcher un traitement illicite. Sans politique écrite définissant quelles données peuvent entrer dans quels outils, et sans formation pour l'appuyer, vous documentez vous-même l'absence de ces mesures.
 
-## Articles 8 et 9 : le problème du transfert
+## Articles 8 et 9: le problème du transfert
 
-La plupart des outils d'IA traitent les données sur des serveurs à l'étranger. Les articles 8 et 9 de la KVKK soumettent le transfert de données personnelles à des tiers et hors du pays à des conditions précises. Saisir des données personnelles dans un outil sans accord de traitement des données (DPA) signé peut constituer un transfert dont les conditions n'ont jamais été remplies. Les petits « outils de productivité » forment ici la catégorie la plus risquée : personne n'a lu leurs conditions, personne ne connaît leur politique de conservation.
+La plupart des outils d'IA traitent les données sur des serveurs à l'étranger. Les articles 8 et 9 de la KVKK soumettent le transfert de données personnelles à des tiers et hors du pays à des conditions précises. Saisir des données personnelles dans un outil sans accord de traitement des données (DPA) signé peut constituer un transfert dont les conditions n'ont jamais été remplies. Les petits « outils de productivité » forment ici la catégorie la plus risquée: personne n'a lu leurs conditions, personne ne connaît leur politique de conservation.
 
-## Données sensibles : la ligne rouge
+## Catégories particulières de données : la ligne rouge
 
 Les données de santé, biométriques et autres catégories particulières bénéficient de la protection la plus stricte de la KVKK. Une équipe RH qui colle un résumé de rapport médical ou des notes de recrutement dans un outil d'IA peut créer, sans le savoir, une violation de la catégorie de risque la plus élevée.
 
 ## La sortie pratique
 
-Quatre étapes : identifiez les outils utilisés, définissez par écrit quelles données peuvent y entrer, complétez vos accords de traitement avec les outils conservés, et formez votre personnel. L'audit Cynify note votre position sur ces quatre étapes et rapporte les écarts avec références aux articles de la KVKK, par ordre de priorité.
+Quatre étapes: identifiez les outils utilisés, définissez par écrit quelles données peuvent y entrer, complétez vos accords de traitement avec les outils conservés, et formez votre personnel. L'audit Cynify note votre position sur ces quatre étapes et rapporte les écarts avec références aux articles de la KVKK, par ordre de priorité.
 
 ---
 
@@ -236,31 +236,31 @@ If you carry GDPR obligations, employees entering EU customers' data into AI too
 
 ## KVKK compliance is not GDPR compliance
 
-The two laws come from the same family but are not identical: legal bases, transfer mechanisms, breach-notification deadlines, and data-subject rights differ in the details. Being KVKK-compliant in Türkiye does not automatically satisfy your EU customers — you need a single program that manages both frameworks together.
+The two laws come from the same family but are not identical: legal bases, transfer mechanisms, breach-notification deadlines, and data-subject rights differ in the details. Being KVKK-compliant in Türkiye does not automatically satisfy your EU customers — you need a single programme that manages both frameworks together.
 
-## Two compliances, one program
+## Two compliances, one programme
 
-The good news: a well-designed data and AI governance program builds the shared backbone of both regimes — inventory, policy, contracts, training, records — in one pass. The Cynify audit labels each finding from both the KVKK and the GDPR perspective, so a single report shows you both fronts at once.
+The good news: a well-designed data and AI governance programme builds the shared backbone of both regimes — inventory, policy, contracts, training, records — in one pass. The Cynify audit labels each finding from both the KVKK and the GDPR perspective, so a single report shows you both fronts at once.
 
 === ARTICLE 3 — FRENCH ===
 
-# Le RGPD et les entreprises turques : ce que doit savoir quiconque touche à l'UE
+# Le RGPD et les entreprises turques: ce que doit savoir quiconque touche à l'UE
 
-Le RGPD est un règlement européen — mais sa portée ne se limite pas aux entreprises établies dans l'UE. L'article 3(2) est sa disposition la moins connue et, pour les entreprises turques, la plus critique : si vous offrez des biens ou services à des personnes se trouvant dans l'UE, ou si vous suivez leur comportement, le RGPD s'applique à vous, où que votre entreprise soit établie.
+Le RGPD est un règlement européen — mais sa portée ne se limite pas aux entreprises établies dans l'UE. L'article 3(2) est sa disposition la moins connue et, pour les entreprises turques, la plus critique: si vous offrez des biens ou services à des personnes se trouvant dans l'UE, ou si vous suivez leur comportement, le RGPD s'applique à vous, où que votre entreprise soit établie.
 
-## « Nous ne vendons pas dans l'UE » : une vraie défense ?
+## « Nous ne vendons pas dans l'UE »: une vraie défense?
 
-Posez-vous ces questions : votre site affiche-t-il des prix en euros ? Publiez-vous du contenu en allemand ou en français ? Acceptez-vous des clients de pays de l'UE ? Des cookies d'analyse ou publicitaires suivent-ils le comportement de vos visiteurs européens ? Une seule réponse positive suffit pour que la question du RGPD ne soit plus théorique.
+Posez-vous ces questions: votre site affiche-t-il des prix en euros? Publiez-vous du contenu en allemand ou en français? Acceptez-vous des clients de pays de l'UE? Des cookies d'analyse ou publicitaires suivent-ils le comportement de vos visiteurs européens? Une seule réponse positive suffit pour que la question du RGPD ne soit plus théorique.
 
 ## L'IA alourdit le tableau
 
-Si vous portez des obligations RGPD, la saisie de données de clients européens dans des outils d'IA par vos collaborateurs multiplie le risque : les données partent vers un sous-traitant sans garanties contractuelles, et probablement vers un pays tiers. Lorsque des catégories particulières comme les données de santé sont en jeu (article 9) — par exemple dans les entreprises de santé et de tourisme servant des patients européens — l'exigence monte encore. Les amendes administratives du RGPD peuvent atteindre 4 % du chiffre d'affaires annuel mondial ou 20 millions d'euros, le montant le plus élevé étant retenu.
+Si vous portez des obligations RGPD, la saisie de données de clients européens dans des outils d'IA par vos collaborateurs multiplie le risque: les données partent vers un sous-traitant sans garanties contractuelles, et probablement vers un pays tiers. Lorsque des catégories particulières comme les données de santé sont en jeu (article 9) — par exemple dans les entreprises de santé et de tourisme servant des patients européens — l'exigence monte encore. Les amendes administratives du RGPD peuvent atteindre 4 % du chiffre d'affaires annuel mondial ou 20 millions d'euros, le montant le plus élevé étant retenu.
 
 ## Être conforme à la KVKK n'est pas être conforme au RGPD
 
-Les deux lois viennent de la même famille mais ne sont pas identiques : bases légales, mécanismes de transfert, délais de notification des violations et droits des personnes diffèrent dans le détail. La conformité KVKK en Turquie ne suffit pas automatiquement à vos clients européens — il faut un programme unique qui gère les deux cadres ensemble.
+Les deux lois viennent de la même famille mais ne sont pas identiques: bases légales, mécanismes de transfert, délais de notification des violations et droits des personnes diffèrent dans le détail. La conformité KVKK en Turquie ne suffit pas automatiquement à vos clients européens — il faut un programme unique qui gère les deux cadres ensemble.
 
 ## Deux conformités, un seul programme
 
-La bonne nouvelle : un programme de gouvernance des données et de l'IA bien conçu construit en une seule fois l'ossature commune des deux régimes — inventaire, politique, contrats, formation, registres. L'audit Cynify étiquette chaque constat sous l'angle de la KVKK et du RGPD : un seul rapport vous montre vos deux fronts à la fois.
+La bonne nouvelle: un programme de gouvernance des données et de l'IA bien conçu construit en une seule fois l'ossature commune des deux régimes — inventaire, politique, contrats, formation, registres. L'audit Cynify étiquette chaque constat sous l'angle de la KVKK et du RGPD: un seul rapport vous montre vos deux fronts à la fois.
 `;

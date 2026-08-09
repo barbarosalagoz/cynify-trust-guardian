@@ -73,9 +73,9 @@ export const regulatoryTimeline: readonly RegulatoryMilestone[] = [
       fr: "Obligations de transparence de l'article 50 et pouvoirs de sanction",
     },
     note: {
-      tr: "Dijital Omnibus ile ertelenmedi; yürürlüktedir.",
-      en: "Not deferred by the Digital Omnibus; in force.",
-      fr: "Non reportées par l'omnibus numérique ; en vigueur.",
+      tr: "YZ Omnibus'u ile ertelenmedi; yürürlüktedir.",
+      en: "Not deferred by the AI Omnibus; in force.",
+      fr: "Non reportées par l'Omnibus IA ; en vigueur.",
     },
   },
   {
@@ -85,7 +85,7 @@ export const regulatoryTimeline: readonly RegulatoryMilestone[] = [
     label: {
       tr: "Madde 50(2): 2 Ağustos 2026 öncesinde piyasada olan sistemler için makine tarafından okunabilir işaretleme son tarihi",
       en: "Article 50(2): machine-readable marking deadline for systems placed on the market before 2 August 2026",
-      fr: "Article 50(2) : échéance de marquage lisible par machine pour les systèmes mis sur le marché avant le 2 août 2026",
+      fr: "Article 50(2) : échéance de marquage lisible par machine pour les systèmes mis sur le marché avant le 2 août 2026",
     },
   },
   {
@@ -95,7 +95,7 @@ export const regulatoryTimeline: readonly RegulatoryMilestone[] = [
     label: {
       tr: "Yeni Madde 5 yasağı: rıza dışı mahrem görüntüler ve çocukların cinsel istismarı materyali üreten yapay zekâ",
       en: "New Article 5 prohibition: AI-generated non-consensual intimate imagery and CSAM",
-      fr: "Nouvelle interdiction de l'article 5 : images intimes non consenties et matériel pédocriminel générés par IA",
+      fr: "Nouvelle interdiction de l'article 5: images intimes non consenties et matériel pédocriminel générés par IA",
     },
   },
   {
@@ -169,7 +169,7 @@ export const digitalOmnibusRecord: readonly OmnibusEvent[] = [
 
 export const penalties: Localized = {
   tr: "Madde 50 dâhil sağlayıcı ve uygulayıcı yükümlülüklerinin ihlalinde idari para cezası 15 milyon avroya veya dünya genelindeki yıllık toplam cironun %3'üne kadar çıkabilir; hangisi yüksekse o uygulanır.",
-  en: "Breaches of provider and deployer obligations, including Article 50, can be fined up to EUR 15 million or 3% of total worldwide annual turnover, whichever is higher.",
+  en: "Breaches of provider and deployer obligations, including Article 50, can be fined up to €15 million or 3% of total worldwide annual turnover, whichever is higher.",
   fr: "Les manquements aux obligations des fournisseurs et déployeurs, y compris l'article 50, peuvent être sanctionnés jusqu'à 15 millions d'euros ou 3 % du chiffre d'affaires annuel mondial total, le montant le plus élevé étant retenu.",
 };
 
@@ -194,9 +194,9 @@ export const timelineCopy: Record<TimelineLang, {
     intro: "AB Yapay Zekâ Yasası'nın yürürlükteki, yaklaşan ve ertelenen yükümlülükleri.",
     previousLabel: "Önceki tarih",
     penaltiesTitle: "Yaptırımlar",
-    omnibusTitle: "Dijital Omnibus neyi değiştirdi — neyi değiştirmedi",
+    omnibusTitle: "Yapay Zekâ Omnibus'u neyi değiştirdi — neyi değiştirmedi",
     omnibusBody:
-      "Dijital Omnibus, yüksek riskli sistem yükümlülüklerini erteledi: Ek III kapsamındaki bağımsız sistemler Aralık 2027'ye, Ek I kapsamındaki gömülü sistemler Ağustos 2028'e taşındı. Madde 50 şeffaflık yükümlülükleri değiştirilmedi ve 2 Ağustos 2026'dan bu yana uygulanmaktadır.",
+      "Yapay Zekâ Omnibus'u ((AB) 2026/1744 sayılı Tüzük), yüksek riskli sistem yükümlülüklerini erteledi: Ek III kapsamındaki bağımsız sistemler Aralık 2027'ye, Ek I kapsamındaki gömülü sistemler Ağustos 2028'e taşındı. Madde 50 şeffaflık yükümlülükleri değiştirilmedi ve 2 Ağustos 2026'dan bu yana uygulanmaktadır.",
     omnibusRecordTitle: "Yasama kaydı",
     versionLabel: "Takvim sürümü",
   },
@@ -205,9 +205,9 @@ export const timelineCopy: Record<TimelineLang, {
     intro: "EU AI Act obligations that are in force, upcoming or deferred.",
     previousLabel: "Previous date",
     penaltiesTitle: "Penalties",
-    omnibusTitle: "What the Digital Omnibus changed — and what it did not",
+    omnibusTitle: "What the AI Omnibus changed — and what it did not",
     omnibusBody:
-      "The Digital Omnibus deferred the high-risk obligations: Annex III standalone systems moved to December 2027 and Annex I embedded systems to August 2028. The Article 50 transparency obligations were not amended and have applied since 2 August 2026.",
+      "The Digital Omnibus on AI (Regulation (EU) 2026/1744) deferred the high-risk obligations: Annex III standalone systems moved to December 2027 and Annex I embedded systems to August 2028. The Article 50 transparency obligations were not amended and have applied since 2 August 2026.",
     omnibusRecordTitle: "Legislative record",
     versionLabel: "Timeline version",
   },
@@ -216,9 +216,9 @@ export const timelineCopy: Record<TimelineLang, {
     intro: "Obligations du règlement européen sur l'IA en vigueur, à venir ou reportées.",
     previousLabel: "Date précédente",
     penaltiesTitle: "Sanctions",
-    omnibusTitle: "Ce que l'omnibus numérique a changé — et ce qu'il n'a pas changé",
+    omnibusTitle: "Ce que l'Omnibus IA a changé — et ce qu'il n'a pas changé",
     omnibusBody:
-      "L'omnibus numérique a reporté les obligations relatives aux systèmes à haut risque : les systèmes autonomes de l'annexe III passent à décembre 2027 et les systèmes intégrés de l'annexe I à août 2028. Les obligations de transparence de l'article 50 n'ont pas été modifiées et s'appliquent depuis le 2 août 2026.",
+      "L'Omnibus numérique sur l'IA (règlement (UE) 2026/1744) a reporté les obligations relatives aux systèmes à haut risque : les systèmes autonomes de l'annexe III passent à décembre 2027 et les systèmes intégrés de l'annexe I à août 2028. Les obligations de transparence de l'article 50 n'ont pas été modifiées et s'appliquent depuis le 2 août 2026.",
     omnibusRecordTitle: "Parcours législatif",
     versionLabel: "Version du calendrier",
   },
@@ -245,9 +245,9 @@ export function milestone(id: string): RegulatoryMilestone {
 
 /** FAQ answer about EU AI Act applicability, sourced from the timeline above. */
 export const aiActApplicabilityFaq: Localized = {
-  tr: `Yasa, çıktısı AB'de kullanılan sistemler için sınır ötesi etki doğurur. AB'de müşteriniz, kullanıcınız veya iştirakiniz varsa yükümlülükler sizi de ilgilendirir. Bugün itibarıyla yasaklı uygulamalar ve Madde 4 yapay zekâ okuryazarlığı ${formatMilestoneDate(milestone("prohibitions").date, "tr")} tarihinden, GPAI yükümlülükleri ${formatMilestoneDate(milestone("gpai").date, "tr")} tarihinden, Madde 50 şeffaflık yükümlülükleri ve yaptırım yetkileri ise ${formatMilestoneDate(milestone("article-50").date, "tr")} tarihinden bu yana yürürlüktedir. Dijital Omnibus yalnızca yüksek riskli sistem yükümlülüklerini erteledi (Ek III: ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "tr")}, Ek I: ${formatMilestoneDate(milestone("annex-i-high-risk").date, "tr")}); Madde 50 değiştirilmedi.`,
-  en: `It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. Today, the prohibitions and the Article 4 AI literacy duty have applied since ${formatMilestoneDate(milestone("prohibitions").date, "en")}, GPAI obligations since ${formatMilestoneDate(milestone("gpai").date, "en")}, and the Article 50 transparency obligations and enforcement powers since ${formatMilestoneDate(milestone("article-50").date, "en")}. The Digital Omnibus deferred only the high-risk obligations (Annex III: ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "en")}, Annex I: ${formatMilestoneDate(milestone("annex-i-high-risk").date, "en")}); Article 50 was not amended.`,
-  fr: `Sa portée dépasse l'Union européenne dès lors que le résultat d'un système est utilisé sur son territoire. Si vous avez des clients, des utilisateurs ou une filiale dans l'UE, les obligations vous concernent. À ce jour, les interdictions et l'obligation de maîtrise de l'IA (article 4) s'appliquent depuis le ${formatMilestoneDate(milestone("prohibitions").date, "fr")}, les obligations GPAI depuis le ${formatMilestoneDate(milestone("gpai").date, "fr")}, et les obligations de transparence de l'article 50 ainsi que les pouvoirs de sanction depuis le ${formatMilestoneDate(milestone("article-50").date, "fr")}. L'omnibus numérique n'a reporté que les obligations relatives aux systèmes à haut risque (annexe III : ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "fr")}, annexe I : ${formatMilestoneDate(milestone("annex-i-high-risk").date, "fr")}) ; l'article 50 n'a pas été modifié.`,
+  tr: `Yasa, çıktısı AB'de kullanılan sistemler için sınır ötesi etki doğurur. AB'de müşteriniz, kullanıcınız veya iştirakiniz varsa yükümlülükler sizi de ilgilendirir. Bugün itibarıyla yasaklı uygulamalar ve Madde 4 yapay zekâ okuryazarlığı ${formatMilestoneDate(milestone("prohibitions").date, "tr")} tarihinden, GPAI yükümlülükleri ${formatMilestoneDate(milestone("gpai").date, "tr")} tarihinden, Madde 50 şeffaflık yükümlülükleri ve yaptırım yetkileri ise ${formatMilestoneDate(milestone("article-50").date, "tr")} tarihinden bu yana yürürlüktedir. YZ Omnibus'u yalnızca yüksek riskli sistem yükümlülüklerini erteledi (Ek III: ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "tr")}, Ek I: ${formatMilestoneDate(milestone("annex-i-high-risk").date, "tr")}); Madde 50 değiştirilmedi.`,
+  en: `It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. Today, the prohibitions and the Article 4 AI literacy duty have applied since ${formatMilestoneDate(milestone("prohibitions").date, "en")}, GPAI obligations since ${formatMilestoneDate(milestone("gpai").date, "en")}, and the Article 50 transparency obligations and enforcement powers since ${formatMilestoneDate(milestone("article-50").date, "en")}. The AI Omnibus deferred only the high-risk obligations (Annex III: ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "en")}, Annex I: ${formatMilestoneDate(milestone("annex-i-high-risk").date, "en")}); Article 50 was not amended.`,
+  fr: `Sa portée dépasse l'Union européenne dès lors que le résultat d'un système est utilisé sur son territoire. Si vous avez des clients, des utilisateurs ou une filiale dans l'UE, les obligations vous concernent. À ce jour, les interdictions et l'obligation de maîtrise de l'IA (article 4) s'appliquent depuis le ${formatMilestoneDate(milestone("prohibitions").date, "fr")}, les obligations GPAI depuis le ${formatMilestoneDate(milestone("gpai").date, "fr")}, et les obligations de transparence de l'article 50 ainsi que les pouvoirs de sanction depuis le ${formatMilestoneDate(milestone("article-50").date, "fr")}. L'Omnibus IA n'a reporté que les obligations relatives aux systèmes à haut risque (annexe III : ${formatMilestoneDate(milestone("annex-iii-high-risk").date, "fr")}, annexe I : ${formatMilestoneDate(milestone("annex-i-high-risk").date, "fr")}) ; l'article 50 n'a pas été modifié.`,
 };
 
 /** Plain-text rendering of the timeline for the assistant system prompt. */
@@ -255,9 +255,9 @@ export function timelineKnowledge(): string {
   const rows = regulatoryTimeline
     .map((m) => {
       const status =
-        m.status === "in-force" ? "IN FORCE" : m.status === "upcoming" ? "UPCOMING" : "DEFERRED";
-      const prev = m.previousDate ? ` (deferred from ${m.previousDate})` : "";
-      const note = m.note ? ` — ${m.note.en}` : "";
+        m.status === "in-force"? "IN FORCE": m.status === "upcoming"? "UPCOMING": "DEFERRED";
+      const prev = m.previousDate? ` (deferred from ${m.previousDate})` : "";
+      const note = m.note? ` — ${m.note.en}` : "";
       return `- ${m.date} — ${m.label.en} — ${status}${prev}${note}`;
     })
     .join("\n");
@@ -267,7 +267,7 @@ export function timelineKnowledge(): string {
   return `## EU AI ACT TIMELINE (version ${REGULATORY_TIMELINE_VERSION} — the ONLY permitted dates)
 ${rows}
 
-Digital Omnibus legislative record: ${omnibus}.
+AI Omnibus legislative record: ${omnibus}.
 ${timelineCopy.en.omnibusTitle}: ${timelineCopy.en.omnibusBody}
 Penalties: ${penalties.en}`;
 }
