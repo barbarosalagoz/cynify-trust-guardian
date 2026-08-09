@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
+import RegulatoryTimeline from "@/components/site/RegulatoryTimeline";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
 // Governance path steps map to the existing public routes, in order.
