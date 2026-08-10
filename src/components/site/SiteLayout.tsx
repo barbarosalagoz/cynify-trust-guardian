@@ -231,6 +231,21 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                   </Link>
                 </li>
                 <li>
+                  <Link className="transition-colors hover:text-foreground" to="/terms">
+                    {legalFooterLabels[lang].terms}
+                  </Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-foreground" to="/privacy">
+                    {legalFooterLabels[lang].privacy}
+                  </Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-foreground" to="/refunds">
+                    {legalFooterLabels[lang].refunds}
+                  </Link>
+                </li>
+                <li>
                   <CookieSettingsLink />
                 </li>
               </ul>
