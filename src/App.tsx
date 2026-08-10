@@ -30,6 +30,9 @@ import HomePage from "./pages/site/HomePage";
 import WebinarPage from "./pages/site/WebinarPage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
 import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
+import TermsPage from "./pages/legal/TermsPage";
+import PrivacyPage from "./pages/legal/PrivacyPage";
+import RefundsPage from "./pages/legal/RefundsPage";
 import { CookieConsentProvider } from "@/components/consent/CookieConsentProvider";
 import CookieConsentBanner from "@/components/consent/CookieConsentBanner";
 import CookiePreferencesModal from "@/components/consent/CookiePreferencesModal";
@@ -75,6 +78,9 @@ function AppRoutes() {
 
       {/* Legal pages */}
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms" element={<TermsPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/refunds" element={<RefundsPage />} />
       <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
       <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
       <Route path="/tr/gizlilik-politikasi" element={<PrivacyPolicyPage />} />
