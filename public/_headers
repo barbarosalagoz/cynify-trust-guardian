@@ -13,7 +13,10 @@
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
-  Cache-Control: no-store, max-age=0
+  Cache-Control: no-cache
+
+/
+  Cache-Control: no-cache
 
 # Public sample report PDFs — same-origin, correct type, versioned filenames
 /samples/*
