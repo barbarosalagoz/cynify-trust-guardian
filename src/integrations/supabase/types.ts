@@ -10,170 +10,20 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.4"
+    PostgrestVersion: "14.15"
   }
   public: {
     Tables: {
-      lead_submissions: {
-        Row: {
-          company: string | null
-          consent: boolean
-          correlation_id: string | null
-          created_at: string
-          form_type: string
-          full_name: string
-          id: string
-          internal_notes: string | null
-          ip_address: string | null
-          lead_status: string
-          main_interest: string | null
-          message: string | null
-          notification_error: string | null
-          notification_status: string
-          organization_type: string | null
-          phone: string | null
-          reviewed_at: string | null
-          reviewed_by: string | null
-          role: string | null
-          service_interest: string | null
-          source_lang: string | null
-          source_url: string | null
-          subject: string | null
-          updated_at: string
-          user_agent: string | null
-          user_count: string | null
-          work_email: string
-        }
-        Insert: {
-          company?: string | null
-          consent?: boolean
-          correlation_id?: string | null
-          created_at?: string
-          form_type: string
-          full_name: string
-          id?: string
-          internal_notes?: string | null
-          ip_address?: string | null
-          lead_status?: string
-          main_interest?: string | null
-          message?: string | null
-          notification_error?: string | null
-          notification_status?: string
-          organization_type?: string | null
-          phone?: string | null
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          role?: string | null
-          service_interest?: string | null
-          source_lang?: string | null
-          source_url?: string | null
-          subject?: string | null
-          updated_at?: string
-          user_agent?: string | null
-          user_count?: string | null
-          work_email: string
-        }
-        Update: {
-          company?: string | null
-          consent?: boolean
-          correlation_id?: string | null
-          created_at?: string
-          form_type?: string
-          full_name?: string
-          id?: string
-          internal_notes?: string | null
-          ip_address?: string | null
-          lead_status?: string
-          main_interest?: string | null
-          message?: string | null
-          notification_error?: string | null
-          notification_status?: string
-          organization_type?: string | null
-          phone?: string | null
-          reviewed_at?: string | null
-          reviewed_by?: string | null
-          role?: string | null
-          service_interest?: string | null
-          source_lang?: string | null
-          source_url?: string | null
-          subject?: string | null
-          updated_at?: string
-          user_agent?: string | null
-          user_count?: string | null
-          work_email?: string
-        }
-        Relationships: []
-      }
-      profiles: {
-        Row: {
-          created_at: string
-          display_name: string | null
-          email: string | null
-          id: string
-          is_seeded: boolean
-          must_change_password: boolean
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          display_name?: string | null
-          email?: string | null
-          id?: string
-          is_seeded?: boolean
-          must_change_password?: boolean
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          display_name?: string | null
-          email?: string | null
-          id?: string
-          is_seeded?: boolean
-          must_change_password?: boolean
-          updated_at?: string
-          user_id?: string
-        }
-        Relationships: []
-      }
-      user_roles: {
-        Row: {
-          created_at: string
-          id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          role?: Database["public"]["Enums"]["app_role"]
-          user_id?: string
-        }
-        Relationships: []
-      }
+      [_ in never]: never
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
-      is_superadmin: { Args: { _user_id: string }; Returns: boolean }
+      [_ in never]: never
     }
     Enums: {
-      app_role: "superadmin" | "admin" | "user"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -300,8 +150,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      app_role: ["superadmin", "admin", "user"],
-    },
+    Enums: {},
   },
 } as const
