@@ -1,1 +1,8 @@
-project_id = "fgxwmpjsuddklfivnrnq"
+project_id = "iapbtqceoubkigcurkdk"
+
+[functions.demo-request]
+verify_jwt = false
+
+
+[functions.site-chat]
+verify_jwt = false
