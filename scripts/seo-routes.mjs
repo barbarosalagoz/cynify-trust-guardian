@@ -80,4 +80,22 @@ export const seoRoutes = [
     description: "GDPR bir AB tüzüğü — ama uygulama alanı AB'de kurulu şirketlerle sınırlı değil.",
     type: "article",
   },
+  {
+    path: "/terms",
+    title: "Kullanım Koşulları | Cynify",
+    description:
+      "Cynify yapay zekâ yönetişimi değerlendirmeleri, üretilen raporlar ve çalışma alanı erişimi için kullanım koşulları, ödeme ve sorumluluk esasları.",
+  },
+  {
+    path: "/privacy",
+    title: "Gizlilik Politikası | Cynify",
+    description:
+      "Cynify'ın hangi kişisel verileri işlediği, hukuki sebepler, hizmet sağlayıcılar, saklama süreleri ve KVKK ile GDPR kapsamındaki haklarınız.",
+  },
+  {
+    path: "/refunds",
+    title: "İade Politikası | Cynify",
+    description:
+      "Dijital ürünlerde 14 günlük cayma hakkı, ifanın başlamasıyla oluşan istisna, abonelikler, kurumsal satın almalar ve iade talebi süreci.",
+  },
 ];
