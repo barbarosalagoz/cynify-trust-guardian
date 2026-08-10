@@ -9,25 +9,25 @@ const alternates: Record<Language, string> = { tr: "/refunds", en: "/refunds", f
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
-    title: "Kullanım Koşulları | Cynify",
+    title: "İade Politikası | Cynify",
     description:
-      "Cynify yapay zekâ yönetişimi değerlendirmeleri, üretilen raporlar ve çalışma alanı erişimi için kullanım koşulları, ödeme ve sorumluluk esasları.",
+      "Dijital ürünlerde 14 günlük cayma hakkı, ifanın başlamasıyla oluşan istisna, abonelikler, kurumsal satın almalar ve iade talebi süreci.",
     toc: "İçindekiler",
-    crumb: "Kullanım Koşulları",
+    crumb: "İade Politikası",
   },
   en: {
-    title: "Terms of Service | Cynify",
+    title: "Refund Policy | Cynify",
     description:
-      "Terms for Cynify's AI governance assessments, generated reports and workspace access: accounts, fees, intellectual property, liability and governing law.",
+      "The 14-day right of withdrawal for digital products, the exception once performance has begun, subscriptions, business purchases and how to request a refund.",
     toc: "Contents",
-    crumb: "Terms of Service",
+    crumb: "Refund Policy",
   },
   fr: {
-    title: "Conditions d'utilisation | Cynify",
+    title: "Politique de remboursement | Cynify",
     description:
-      "Conditions applicables aux évaluations de gouvernance de l'IA, aux rapports générés et à l'espace de travail Cynify : comptes, tarifs, responsabilité, droit applicable.",
+      "Droit de rétractation de 14 jours pour les produits numériques, exception liée au début d'exécution, abonnements, achats professionnels et demande de remboursement.",
     toc: "Sommaire",
-    crumb: "Conditions d'utilisation",
+    crumb: "Politique de remboursement",
   },
 };
 

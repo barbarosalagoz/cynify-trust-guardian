@@ -9,25 +9,25 @@ const alternates: Record<Language, string> = { tr: "/privacy", en: "/privacy", f
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
-    title: "Kullanım Koşulları | Cynify",
+    title: "Gizlilik Politikası | Cynify",
     description:
-      "Cynify yapay zekâ yönetişimi değerlendirmeleri, üretilen raporlar ve çalışma alanı erişimi için kullanım koşulları, ödeme ve sorumluluk esasları.",
+      "Cynify'ın hangi kişisel verileri işlediği, hukuki sebepler, hizmet sağlayıcılar, saklama süreleri ve KVKK ile GDPR kapsamındaki haklarınız.",
     toc: "İçindekiler",
-    crumb: "Kullanım Koşulları",
+    crumb: "Gizlilik Politikası",
   },
   en: {
-    title: "Terms of Service | Cynify",
+    title: "Privacy Policy | Cynify",
     description:
-      "Terms for Cynify's AI governance assessments, generated reports and workspace access: accounts, fees, intellectual property, liability and governing law.",
+      "What personal data Cynify collects, the lawful bases, the processors we use, retention periods and your rights under KVKK and the GDPR.",
     toc: "Contents",
-    crumb: "Terms of Service",
+    crumb: "Privacy Policy",
   },
   fr: {
-    title: "Conditions d'utilisation | Cynify",
+    title: "Politique de confidentialité | Cynify",
     description:
-      "Conditions applicables aux évaluations de gouvernance de l'IA, aux rapports générés et à l'espace de travail Cynify : comptes, tarifs, responsabilité, droit applicable.",
+      "Les données personnelles collectées par Cynify, les bases légales, nos sous-traitants, les durées de conservation et vos droits au titre du RGPD et de la KVKK.",
     toc: "Sommaire",
-    crumb: "Conditions d'utilisation",
+    crumb: "Politique de confidentialité",
   },
 };
 
