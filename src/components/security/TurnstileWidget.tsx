@@ -35,6 +35,12 @@ const SCRIPT_ID = "cloudflare-turnstile-script";
 const SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
+// Turnstile site keys are public by design (safe to ship in client bundles).
+// Literal fallback mirrors src/integrations/supabase/db.ts's pattern: keeps
+// the widget from silently sitting in its "error" state at module init when
+// the build environment does not inline VITE_TURNSTILE_SITE_KEY.
+const FALLBACK_SITE_KEY = "0x4AAAAAAEIonHAQu0bjdBGa";
+
 function loadTurnstile(): Promise<void> {
   if (typeof window === "undefined") {
     return Promise.reject(new Error("turnstile_browser_required"));
@@ -144,7 +150,8 @@ const TurnstileWidget = ({
 
   useEffect(() => {
     let cancelled = false;
-    const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim();
+    const siteKey =
+      import.meta.env.VITE_TURNSTILE_SITE_KEY?.trim() || FALLBACK_SITE_KEY;
 
     callbackRef.current(null);
     setStatus("loading");
