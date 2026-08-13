@@ -42,7 +42,7 @@ const BlogArticlePage = () => {
             <span>{c.blog.author}</span>
             <span aria-hidden="true">·</span>
             <span>
-              {new Date(article.date).toLocaleDateString(articleLang === "tr" ? "tr-TR" : articleLang === "fr" ? "fr-FR" : "en-GB", {
+              {new Date(article.date).toLocaleDateString(articleLang === "tr" ? "tr-TR" : "en-GB", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
@@ -105,9 +105,7 @@ const BlogArticlePage = () => {
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
             {articleLang === "tr"
               ? "Bu içerik genel bilgilendirme amaçlıdır ve hukuki danışmanlık değildir."
-              : articleLang === "fr"
-                ? "Ce contenu est fourni à titre d'information générale et ne constitue pas un conseil juridique."
-                : "This content is general information and does not constitute legal advice."}
+              : "This content is general information and does not constitute legal advice."}
           </p>
         </div>
       </article>

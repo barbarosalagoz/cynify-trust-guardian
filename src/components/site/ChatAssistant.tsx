@@ -120,7 +120,7 @@ const copy = {
 
 const ChatAssistant = () => {
   const { lang } = useLanguage();
-  const t = copy[lang === "en" || lang === "fr" ? lang : "tr"];
+  const t = copy[lang === "en" ? lang : "tr"];
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<Mode>(null);
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -134,7 +134,7 @@ const ChatAssistant = () => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const fallbackLang: FallbackLang = lang === "en" || lang === "fr" ? lang : "tr";
+  const fallbackLang: FallbackLang = lang === "en" ? lang : "tr";
 
   const userCount = messages.filter((m) => m.role === "user").length;
   const limited = userCount >= MAX_USER_MESSAGES;

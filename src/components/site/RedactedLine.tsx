@@ -82,10 +82,10 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
         className="pointer-events-none absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
       />
       <figcaption className="mb-4 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-primary-foreground/50">
-        <span>{lang === "tr" ? "Kurumsal sohbet asistanı" : lang === "fr" ? "Assistant conversationnel d'entreprise" : "Company chat assistant"}</span>
+        <span>{lang === "tr" ? "Kurumsal sohbet asistanı" : "Company chat assistant"}</span>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 normal-case tracking-normal text-accent">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-          {lang === "tr" ? "izleniyor" : lang === "fr" ? "sous surveillance" : "monitored"}
+          {lang === "tr" ? "izleniyor" : "monitored"}
         </span>
       </figcaption>
 
