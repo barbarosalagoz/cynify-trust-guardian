@@ -111,16 +111,12 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
       <p className="mt-4 text-xs leading-relaxed text-primary-foreground/60">
         {lang === "tr"
           ? "Kişisel veri isteme girdiği anda bir işleme faaliyeti başlar."
-          : lang === "fr"
-            ? "Dès qu'une donnée personnelle entre dans une requête, le traitement a commencé."
-            : "The moment personal data enters a prompt, processing has started."}
+          : "The moment personal data enters a prompt, processing has started."}
       </p>
       <span className="sr-only">
         {lang === "tr"
           ? "Örnek gösterim: bir istem içindeki kişisel veriler karartılıyor."
-          : lang === "fr"
-            ? "Illustration : des données personnelles masquées à l'intérieur d'une requête."
-            : "Illustration: personal data inside a prompt being redacted."}
+          : "Illustration: personal data inside a prompt being redacted."}
       </span>
     </figure>
   );
