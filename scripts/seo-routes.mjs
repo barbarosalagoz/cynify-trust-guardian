@@ -49,6 +49,18 @@ export const seoRoutes = [
     image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
   },
   {
+    path: "/egitim",
+    title: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
+    description:
+      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Webinar katılımcılarına özel lansman fiyatı ve yıllık Cynify Uyum Programı.",
+  },
+  {
+    path: "/pricing",
+    title: "Fiyatlandırma — Eğitimden denetime yapay zekâ uyum yolu | Cynify",
+    description:
+      "Ücretsiz mini risk testinden AI okuryazarlığı eğitimine, yıllık Cynify Uyum Programı'na ve AI Kullanım Risk Denetimi'ne kadar dört adımlı uyum yolu ve güncel fiyatlar.",
+  },
+  {
     path: "/quick-scan",
     title: "Ücretsiz AI Yönetişimi Hızlı Tarama | Cynify",
     description:
