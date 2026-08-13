@@ -112,9 +112,6 @@ export function getTurnstileMessage(lang?: string): string {
   if (normalized.startsWith("tr")) {
     return "Lütfen güvenlik doğrulamasının tamamlanmasını bekleyin.";
   }
-  if (normalized.startsWith("fr")) {
-    return "Veuillez attendre la fin de la vérification de sécurité.";
-  }
   return "Please wait for the security verification to complete.";
 }
 
