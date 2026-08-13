@@ -4,9 +4,8 @@ import { cookiePolicyPaths } from "@/lib/legalRoutes";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import trMd from "@/content/legal/cookie-policy-tr.md?raw";
 import enMd from "@/content/legal/cookie-policy-en.md?raw";
-import frMd from "@/content/legal/cookie-policy-fr.md?raw";
 
-const sources: Record<Language, string> = { tr: trMd, en: enMd, fr: frMd };
+const sources: Record<Language, string> = { tr: trMd, en: enMd };
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
@@ -22,13 +21,6 @@ const meta: Record<Language, { title: string; description: string; toc: string; 
       "How Cynify uses cookies and similar technologies, the legal bases, the cookie categories in use and how you can manage or withdraw your choices.",
     toc: "Contents",
     crumb: "Cookie Policy",
-  },
-  fr: {
-    title: "Politique de cookies | Cynify",
-    description:
-      "Comment Cynify utilise les cookies et technologies similaires, les bases juridiques, les catégories de cookies et la gestion ou le retrait de vos choix.",
-    toc: "Sommaire",
-    crumb: "Politique de cookies",
   },
 };
 

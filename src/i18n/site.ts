@@ -1,6 +1,6 @@
 import { aiActApplicabilityFaq } from "@/lib/regulatoryTimeline";
 
-export type Lang = "tr" | "en" | "fr";
+export type Lang = "tr" | "en";
 
 export const siteCopy = {
   tr: {

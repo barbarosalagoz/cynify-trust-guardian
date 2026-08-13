@@ -4,9 +4,8 @@ import { privacyNoticePaths } from "@/lib/legalRoutes";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import trMd from "@/content/legal/privacy-notice-tr.md?raw";
 import enMd from "@/content/legal/privacy-notice-en.md?raw";
-import frMd from "@/content/legal/privacy-notice-fr.md?raw";
 
-const sources: Record<Language, string> = { tr: trMd, en: enMd, fr: frMd };
+const sources: Record<Language, string> = { tr: trMd, en: enMd };
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
@@ -22,13 +21,6 @@ const meta: Record<Language, { title: string; description: string; toc: string; 
       "How Cynify processes personal data through its website: purposes, legal bases, recipients, international transfers, retention and your GDPR and KVKK rights.",
     toc: "Contents",
     crumb: "Privacy Notice",
-  },
-  fr: {
-    title: "Politique de confidentialité | Cynify",
-    description:
-      "Comment Cynify traite les données personnelles via son site : finalités, bases légales, destinataires, transferts, conservation et vos droits RGPD et KVKK.",
-    toc: "Sommaire",
-    crumb: "Politique de confidentialité",
   },
 };
 

@@ -1,6 +1,6 @@
 // Blog articles ("Insights"). Content supplied by Cynify — kept verbatim.
 
-export type ArticleLang = "tr" | "en" | "fr";
+export type ArticleLang = "tr" | "en";
 
 export interface ArticleBlock {
   type: "h2" | "p";

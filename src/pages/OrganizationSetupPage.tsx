@@ -12,7 +12,7 @@ import { useOrganization } from "@/contexts/OrganizationContext";
  * delegated entirely to OrganizationContext.createOrganization().
  */
 
-type WorkspaceLocale = "tr" | "en" | "fr";
+type WorkspaceLocale = "tr" | "en";
 
 interface Copy {
   kicker: string;
@@ -115,7 +115,6 @@ const COPY: Record<Language, Copy> = {
 const LOCALE_OPTIONS: ReadonlyArray<{ value: WorkspaceLocale; label: string }> = [
   { value: "tr", label: "Türkçe" },
   { value: "en", label: "English" },
-  { value: "fr", label: "Français" },
 ];
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/;
@@ -190,7 +189,7 @@ const OrganizationSetupPage = () => {
   const [slugTouched, setSlugTouched] = useState(false);
   const [countryCode, setCountryCode] = useState("");
   const [defaultLocale, setDefaultLocale] = useState<WorkspaceLocale>(
-    lang === "en" || lang === "fr" ? lang : "tr",
+    lang === "en" ? lang : "tr",
   );
 
   const [submitting, setSubmitting] = useState(false);
@@ -402,7 +401,7 @@ const OrganizationSetupPage = () => {
                       aria-describedby="org-locale-help"
                       onChange={(e) => {
                         const next = e.target.value;
-                        if (next === "tr" || next === "en" || next === "fr") setDefaultLocale(next);
+                        if (next === "tr" || next === "en") setDefaultLocale(next);
                       }}
                     >
                       {LOCALE_OPTIONS.map((opt) => (

@@ -57,13 +57,13 @@ export function useJsonLd(data: Record<string, unknown> | null) {
     return () => el.remove();
   }, [serialized]);
 }
-/** Adds tr / en / fr (+ x-default) hreflang alternates for the current URL. */
+/** Adds tr / en (+ x-default) hreflang alternates for the current URL. */
 export function useHreflang() {
   const { pathname } = typeof window === "undefined" ? { pathname: "/" } : window.location;
   useEffect(() => {
     const url = `${window.location.origin}${window.location.pathname}`;
     const created: HTMLLinkElement[] = [];
-    for (const hl of ["tr", "en", "fr", "x-default"]) {
+    for (const hl of ["tr", "en", "x-default"]) {
       const el = document.createElement("link");
       el.rel = "alternate";
       el.hreflang = hl;

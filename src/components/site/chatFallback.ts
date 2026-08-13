@@ -1,7 +1,7 @@
 // Local, rule-based FAQ used when the assistant backend is unavailable.
 // Runs entirely in the browser. No external calls, no storage.
 
-export type FallbackLang = "tr" | "en" | "fr";
+export type FallbackLang = "tr" | "en";
 
 type Entry = { keys: string[]; answer: string };
 

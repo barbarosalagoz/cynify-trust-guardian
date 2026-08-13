@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import { getArticle, type ArticleLang } from "@/data/articles";
 
-const LANGS: ArticleLang[] = ["tr", "en", "fr"];
+const LANGS: ArticleLang[] = ["tr", "en"];
 
 const BlogArticlePage = () => {
   const { slug = "" } = useParams();

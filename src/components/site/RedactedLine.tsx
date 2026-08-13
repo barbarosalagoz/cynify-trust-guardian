@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 type Token = { text: string; redact?: boolean };
 
-const LINES: Record<"tr" | "en" | "fr", Token[][]> = {
+const LINES: Record<"tr" | "en", Token[][]> = {
   tr: [
     [
       { text: "Bu müşteri için özet çıkar: " },
@@ -45,7 +45,7 @@ const LINES: Record<"tr" | "en" | "fr", Token[][]> = {
   ],
 };
 
-const RedactedLine = ({ lang }: { lang: "tr" | "en" | "fr" }) => {
+const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
   const lines = LINES[lang];
   const [index, setIndex] = useState(0);
   const [redacted, setRedacted] = useState(false);
