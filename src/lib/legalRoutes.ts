@@ -5,13 +5,11 @@ export const SITE_ORIGIN = "https://cynify.io";
 export const cookiePolicyPaths: Record<Language, string> = {
   tr: "/tr/cerez-politikasi",
   en: "/en/cookie-policy",
-  fr: "/fr/politique-de-cookies",
 };
 
 export const privacyNoticePaths: Record<Language, string> = {
   tr: "/tr/gizlilik-ve-kvkk-aydinlatma-metni",
   en: "/en/privacy-notice",
-  fr: "/fr/politique-de-confidentialite",
 };
 
 export const cookiePolicyPath = (lang: Language) => cookiePolicyPaths[lang] ?? cookiePolicyPaths.en;
@@ -36,13 +34,5 @@ export const legalFooterLabels: Record<
     terms: "Terms of Service",
     privacy: "Privacy Policy",
     refunds: "Refund Policy",
-  },
-  fr: {
-    cookiePolicy: "Politique de cookies",
-    privacyNotice: "Politique de confidentialité",
-    cookieSettings: "Paramètres des cookies",
-    terms: "Conditions d'utilisation",
-    privacy: "Politique de confidentialité",
-    refunds: "Politique de remboursement",
   },
 };

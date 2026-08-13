@@ -152,52 +152,6 @@ export const webinarConfig = {
         nextSubject: "Next Cynify webinar",
       },
     },
-    fr: {
-      title: "Que saisit votre équipe dans ChatGPT ? Le risque IA de votre entreprise en 45 minutes",
-      dateTime: "Mercredi 19 août 2026 · 13:00–14:00",
-      dateBadge: "19 août · 13:00",
-      timezoneLabel: "Europe/Istanbul · UTC+3",
-      format: "Gratuit · 45 minutes · En ligne",
-      recording: "La session sera enregistrée et partagée avec les personnes inscrites.",
-      audience: "Direction · IT · RH — Aucune connaissance technique requise.",
-      agenda: [
-        "Où se cache le risque IA dans l'entreprise — en six catégories",
-        "Les obligations déjà en vigueur au titre de la KVKK et de l'AI Act",
-        "Cinq actions concrètes à mettre en œuvre dès demain",
-      ],
-      intro:
-        "Les outils d'IA générative s'intègrent rapidement aux processus de travail quotidiens. La question n'est pas seulement de savoir quels outils sont utilisés, mais aussi quelles informations les collaborateurs y saisissent, comment ils influencent les décisions et quelle visibilité l'organisation possède sur ces usages.\n\nAu cours de cette session gratuite, nous verrons comment rendre visibles les risques liés à l'IA dans six catégories pratiques, ce que signifient concrètement les obligations déjà en vigueur et cinq actions que vous pourrez commencer à mettre en œuvre dès le lendemain.",
-      ctaRegister: "S'inscrire gratuitement",
-      ctaRegisterAria: "S'inscrire gratuitement au webinar du 19 août (ouvre un nouvel onglet)",
-      coverAlt: "Webinar Cynify du 19 août sur les risques liés à l'IA",
-      agendaTitle: "Programme",
-      whoTitle: "À qui s'adresse cette session ?",
-      whoItems: [
-        "Dirigeants et décideurs",
-        "Équipes IT et sécurité de l'information",
-        "Équipes RH et opérations",
-        "Équipes souhaitant comprendre et encadrer l'utilisation de ChatGPT et d'outils similaires d'IA générative dans leur organisation",
-      ],
-      whoNote: "Aucune connaissance technique requise.",
-      speakerTitle: "Intervenant",
-      speakerBio:
-        "Fondateur de Cynify. Il associe plus de 16 ans d'expérience professionnelle dans l'éducation à une expérience en infrastructure IT. Son travail se situe à l'intersection de la technologie, de la formation et de la gouvernance de l'IA, en turc, anglais et français.",
-      announcement: "19 août, 13:00 · Webinar gratuit : Que saisit votre équipe dans ChatGPT ?",
-      announcementCta: "S'inscrire",
-      announcementClose: "Fermer l'annonce du webinar",
-      footerLink: "Webinar",
-      seoTitle: "Webinar gratuit : le risque IA de votre entreprise | Cynify",
-      seoDesc:
-        "Rejoignez Cynify le 19 août 2026 à 13:00 pour une session en ligne gratuite destinée aux équipes de direction, IT et RH sur les risques liés à l'IA.",
-      past: {
-        title: "Cette session est terminée",
-        body: "La session du 19 août est terminée. Contactez-nous pour demander l'enregistrement ou être informé de la prochaine session.",
-        recordingCta: "Demander l'enregistrement",
-        recordingSubject: "Demande d'enregistrement du webinar du 19 août",
-        nextCta: "Être informé de la prochaine session",
-        nextSubject: "Prochain webinar Cynify",
-      },
-    },
   } satisfies Record<Lang, WebinarContent>,
 };
 

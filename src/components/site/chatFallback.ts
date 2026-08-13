@@ -127,82 +127,26 @@ const DATA: Record<FallbackLang, Entry[]> = {
       answer: "Write to hello@cynify.io or use the form: [Contact](/contact)",
     },
   ],
-  fr: [
-    {
-      keys: ["que faites", "qui etes", "c'est quoi", "cynify", "a propos"],
-      answer:
-        "Cynify accompagne la gouvernance de l'IA des entreprises en Turquie et dans l'UE : nous examinons la maturité de vos usages de l'IA, identifions les lacunes prioritaires, les rattachons aux réglementations pertinentes et proposons une feuille de route de remédiation. Cynify ne fournit ni conseil juridique ni certification et n'établit aucune détermination formelle de conformité. En savoir plus : [Gouvernance IA](/ai-governance)",
-    },
-    {
-      keys: ["prix", "tarif", "cout", "combien", "devis", "offre"],
-      answer:
-        "Cynify propose trois points d'entrée :\n\n• Diagnostic rapide de gouvernance de l'IA — Gratuit\n• Rapport expert en gouvernance de l'IA — Early Access €1490 ; prix standard €2490\n• Revue étendue de gouvernance — à partir de €4900\n\nLe Rapport expert est examiné par un humain et couvre une organisation, jusqu'à 3 systèmes d'IA et jusqu'à 10 éléments de preuve, avec analyse de maturité, lacunes prioritaires, cartographie réglementaire et feuille de route de remédiation. Aucun document n'est requis dans le formulaire public initial. En savoir plus : [Gouvernance IA](/ai-governance)",
-    },
-    {
-      keys: ["rapport expert", "rapport", "comment", "etapes", "perimetre", "contenu"],
-      answer:
-        "Le Rapport expert en gouvernance de l'IA est examiné par un humain (ce n'est pas une production instantanée par IA). Périmètre : 1 organisation, jusqu'à 3 systèmes d'IA, jusqu'à 10 éléments de preuve, revue de maturité de gouvernance, analyse des lacunes prioritaires, cartographie réglementaire pertinente, feuille de route de remédiation priorisée, rapport pour la direction, une séance de restitution et un cycle de révision. Demande : [Rapport expert](/expert-report)",
-    },
-    {
-      keys: ["etendue", "plus de systemes", "atelier", "grande organisation", "unites"],
-      answer:
-        "Pour des périmètres plus larges — plus de 3 systèmes d'IA, plusieurs unités opérationnelles, ensembles de preuves plus volumineux, revue approfondie des prestataires, séances supplémentaires ou ateliers de gouvernance — la Revue étendue de gouvernance démarre à €4900. Le périmètre et le prix final dépendent de la complexité. En savoir plus : [Contact](/contact)",
-    },
-    {
-      keys: ["gratuit", "essayer", "diagnostic rapide", "diagnostic gratuit"],
-      answer:
-        "Le Diagnostic rapide de gouvernance de l'IA est gratuit : 10 questions à choix fixes, sans compte et sans document. Il donne uniquement une vision indicative de la maturité — ce n'est ni un conseil juridique ni une détermination de conformité. Commencer : [Diagnostic rapide](/quick-scan)",
-    },
-    {
-      keys: ["cadres", "nis2", "soc 2", "soc2", "nist", "conformite", "reglementations"],
-      answer:
-        "Cadres principaux : règlement IA de l'UE, KVKK et RGPD. Le NIST AI RMF / GenAI Profile sert de référentiel volontaire. NIS2, DORA et SOC 2 ne sont évoqués que comme cadres de sécurité et de conformité adjacents, selon le contexte — ce n'est pas une offre commerciale distincte de Cynify. En savoir plus : [Conformité](/compliance)",
-    },
-    {
-      keys: ["kvkk", "donnees personnelles"],
-      answer:
-        "La loi turque KVKK ne parle jamais d'IA, mais dès qu'une donnée personnelle entre dans un prompt, vous la traitez : base légale, transfert hors du pays, sécurité et information s'appliquent. Merci de ne pas saisir ici de données personnelles, de dossiers salariés, d'identifiants ou de contrats confidentiels. En savoir plus : [Gouvernance IA](/ai-governance)",
-    },
-    {
-      keys: ["preuve", "document", "fichier", "televerser"],
-      answer:
-        "Les preuves sensibles ne doivent pas être transmises via le chat public ni des formulaires publics. Aucun document n'est requis au stade de la demande ; si une revue de preuves est pertinente, nous convenons d'abord d'un canal approprié. En savoir plus : [Contact](/contact)",
-    },
-    {
-      keys: ["gdpr", "rgpd", "ai act", "reglement ia", "ue"],
-      answer:
-        "Le règlement IA s'applique aux entreprises turques dès que la sortie d'un système est utilisée dans l'UE, et le RGPD dès que vous traitez les données de personnes situées dans l'UE. Nous détaillons les deux dans nos articles : [Blog](/blog)",
-    },
-    { keys: ["blog", "article", "actualite"], answer: "Nos articles sur la gouvernance de l'IA, la KVKK et le RGPD : [Blog](/blog)" },
-    {
-      keys: ["contact", "joindre", "rendez-vous", "email", "e-mail", "demo"],
-      answer: "Écrivez à hello@cynify.io ou utilisez le formulaire: [Contact](/contact)",
-    },
-  ],
 };
 
 const NO_MATCH: Record<FallbackLang, string> = {
   tr: "Şu anda yalnızca temel sorulara yanıt verebiliyorum. Detaylı sorularınız için hello@cynify.io adresine yazabilir veya [iletişim sayfamızı](/contact) kullanabilirsiniz.",
   en: "Right now I can only answer basic questions. For anything more detailed, write to hello@cynify.io or use [our contact page](/contact).",
-  fr: "Pour le moment, je ne peux répondre qu'aux questions de base. Pour toute demande détaillée, écrivez à hello@cynify.io ou utilisez [notre page de contact](/contact).",
 };
 
 export const DEGRADED_NOTICE: Record<FallbackLang, string> = {
   tr: "Asistan şu anda sınırlı modda.",
   en: "The assistant is currently in limited mode.",
-  fr: "L'assistant fonctionne actuellement en mode limité.",
 };
 
 export const TOO_LONG: Record<FallbackLang, string> = {
   tr: "Mesajınız biraz uzun. Lütfen 1.500 karakterin altında tutun.",
   en: "That message is a little long. Please keep it under 1,500 characters.",
-  fr: "Votre message est un peu long. Merci de le limiter à 1 500 caractères.",
 };
 
 const PERSONAL_DATA: Record<FallbackLang, string> = {
   tr: "Lütfen burada kişisel veri (isim, kimlik, telefon, sağlık bilgisi) paylaşmayın.",
   en: "Please do not share personal data (names, ID numbers, phone numbers, health information) here.",
-  fr: "Merci de ne pas partager de données personnelles (noms, numéros d'identité, téléphone, santé) ici.",
 };
 
 const PERSONAL_DATA_PATTERNS = [/\b\d{11}\b/, /\+?\d[\d\s().-]{8,}\d/, /[\w.+-]+@[\w-]+\.[\w.]+/];

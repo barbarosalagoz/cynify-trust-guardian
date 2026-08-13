@@ -43,26 +43,6 @@ const LINES: Record<"tr" | "en" | "fr", Token[][]> = {
       { text: "12345678901", redact: true },
     ],
   ],
-  fr: [
-    [
-      { text: "Fais-moi une synthèse sur ce client : " },
-      { text: "Ayşe Yıldırım", redact: true },
-      { text: ", téléphone " },
-      { text: "+90 532 118 44 07", redact: true },
-    ],
-    [
-      { text: "Simplifie ce contrat — partie : " },
-      { text: "Klinik Vista Ltd.", redact: true },
-      { text: ", n° fiscal " },
-      { text: "4471908245", redact: true },
-    ],
-    [
-      { text: "Évalue cette candidature : " },
-      { text: "Mehmet Aras", redact: true },
-      { text: ", n° d'identité " },
-      { text: "12345678901", redact: true },
-    ],
-  ],
 };
 
 const RedactedLine = ({ lang }: { lang: "tr" | "en" | "fr" }) => {
