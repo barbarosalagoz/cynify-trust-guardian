@@ -45,6 +45,8 @@ import SiteBlogPage from "./pages/site/BlogPage";
 import BlogArticlePage from "./pages/site/BlogArticlePage";
 import QuickScanPage from "./pages/site/QuickScanPage";
 import ExpertReportPage from "./pages/site/ExpertReportPage";
+import TrainingPage from "./pages/site/TrainingPage";
+import PricingPage from "./pages/site/PricingPage";
 
 const queryClient = new QueryClient();
 
@@ -66,7 +68,12 @@ function AppRoutes() {
       <Route path="/" element={<HomePage />} />
       <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
       <Route path="/quick-scan" element={<QuickScanPage />} />
+      <Route path="/mini-test" element={<QuickScanPage />} />
       <Route path="/expert-report" element={<ExpertReportPage />} />
+      <Route path="/egitim" element={<TrainingPage />} />
+      <Route path="/uyum-programi" element={<Navigate to="/egitim#uyum-programi" replace />} />
+      <Route path="/pricing" element={<PricingPage />} />
+      <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
       <Route path="/compliance" element={<CompliancePage />} />
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactUsPage />} />
@@ -87,20 +94,21 @@ function AppRoutes() {
       <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
       <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
 
-      {/* Cookie policy (tr / en / fr) */}
+      {/* Cookie policy (tr / en) */}
       <Route path="/tr/cerez-politikasi" element={<CookiePolicyPage lang="tr" />} />
       <Route path="/en/cookie-policy" element={<CookiePolicyPage lang="en" />} />
-      <Route path="/fr/politique-de-cookies" element={<CookiePolicyPage lang="fr" />} />
 
-      {/* Privacy notice (tr / en / fr) */}
+      {/* Privacy notice (tr / en) */}
       <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyNoticePage lang="tr" />} />
       <Route path="/en/privacy-notice" element={<PrivacyNoticePage lang="en" />} />
-      <Route path="/fr/politique-de-confidentialite" element={<PrivacyNoticePage lang="fr" />} />
+
+      {/* French locale retired — everything falls back to the Turkish homepage */}
+      <Route path="/fr" element={<Navigate to="/" replace />} />
+      <Route path="/fr/*" element={<Navigate to="/" replace />} />
 
       {/* Legacy marketing URLs */}
       <Route path="/demo" element={<Navigate to="/contact" replace />} />
       <Route path="/tr/demo" element={<Navigate to="/contact" replace />} />
-      <Route path="/pricing" element={<Navigate to="/ai-governance#pricing" replace />} />
       <Route path="/tr/ai-yonetisimi" element={<Navigate to="/ai-governance" replace />} />
       <Route path="/tr/hakkimizda" element={<Navigate to="/about" replace />} />
       <Route path="/tr/iletisim" element={<Navigate to="/contact" replace />} />
