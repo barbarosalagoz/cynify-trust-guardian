@@ -55,6 +55,10 @@ export const siteCopy = {
       ctaExplore: "Platformu inceleyin",
       ctaSample: "Örnek Raporu İncele",
       ctaWorkspace: "Çalışma alanı oluşturun",
+      ctaTraining: "Yapay Zekâ Okuryazarlığı Eğitimi",
+      ctaMiniTest: "Ücretsiz mini risk testi",
+      trainingTeaser:
+        "Uyum yolculuğu eğitimle başlar: yarım günlük kurum içi oturum ₺34.900 + KDV (20 kişiye kadar). Webinar katılımcılarına 31 Ağustos'a kadar ₺27.900 + KDV.",
       lifecycleTitle: "Uçtan uca yönetişim döngüsü",
       lifecycleSub: "Envanterden versiyonlu rapora kadar tek bir güvenli çalışma alanında ilerleyen, kanıta dayalı bir süreç.",
       lifecycle: [
@@ -594,6 +598,10 @@ export const siteCopy = {
       ctaExplore: "Explore Platform",
       ctaSample: "View Illustrative Sample Report",
       ctaWorkspace: "Create Workspace",
+      ctaTraining: "AI literacy training",
+      ctaMiniTest: "Free mini risk test",
+      trainingTeaser:
+        "Compliance starts with training: a half-day in-house session at ₺34,900 + VAT for up to 20 people. Webinar attendees pay ₺27,900 + VAT until 31 August.",
       lifecycleTitle: "One governance lifecycle, end to end",
       lifecycleSub: "From inventory to a versioned report, in a single secure workspace.",
       lifecycle: [
