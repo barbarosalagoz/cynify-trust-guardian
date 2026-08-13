@@ -199,7 +199,7 @@ const AiGovernanceServicePage = () => {
                         to={`/blog/${FAQ_ARTICLES[i]}`}
                         className="mt-3 inline-block rounded-sm font-medium text-accent underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        {lang === "tr" ? "İlgili yazıyı okuyun" : lang === "fr" ? "Lire l'article associé" : "Read the related article"}
+                        {lang === "tr" ? "İlgili yazıyı okuyun" : "Read the related article"}
                       </Link>
                     )}
                   </AccordionContent>

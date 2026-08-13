@@ -31,7 +31,7 @@ export interface CreateOrganizationInput {
   name: string;
   slug: string;
   countryCode?: string;
-  defaultLocale?: "tr" | "en" | "fr";
+  defaultLocale?: "tr" | "en";
   displayName?: string;
 }
 

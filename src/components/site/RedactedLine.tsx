@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 type Token = { text: string; redact?: boolean };
 
-const LINES: Record<"tr" | "en" | "fr", Token[][]> = {
+const LINES: Record<"tr" | "en", Token[][]> = {
   tr: [
     [
       { text: "Bu müşteri için özet çıkar: " },
@@ -43,29 +43,9 @@ const LINES: Record<"tr" | "en" | "fr", Token[][]> = {
       { text: "12345678901", redact: true },
     ],
   ],
-  fr: [
-    [
-      { text: "Fais-moi une synthèse sur ce client : " },
-      { text: "Ayşe Yıldırım", redact: true },
-      { text: ", téléphone " },
-      { text: "+90 532 118 44 07", redact: true },
-    ],
-    [
-      { text: "Simplifie ce contrat — partie : " },
-      { text: "Klinik Vista Ltd.", redact: true },
-      { text: ", n° fiscal " },
-      { text: "4471908245", redact: true },
-    ],
-    [
-      { text: "Évalue cette candidature : " },
-      { text: "Mehmet Aras", redact: true },
-      { text: ", n° d'identité " },
-      { text: "12345678901", redact: true },
-    ],
-  ],
 };
 
-const RedactedLine = ({ lang }: { lang: "tr" | "en" | "fr" }) => {
+const RedactedLine = ({ lang }: { lang: "tr" | "en" }) => {
   const lines = LINES[lang];
   const [index, setIndex] = useState(0);
   const [redacted, setRedacted] = useState(false);
@@ -102,10 +82,10 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" | "fr" }) => {
         className="pointer-events-none absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent"
       />
       <figcaption className="mb-4 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.18em] text-primary-foreground/50">
-        <span>{lang === "tr" ? "Kurumsal sohbet asistanı" : lang === "fr" ? "Assistant conversationnel d'entreprise" : "Company chat assistant"}</span>
+        <span>{lang === "tr" ? "Kurumsal sohbet asistanı" : "Company chat assistant"}</span>
         <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 normal-case tracking-normal text-accent">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-          {lang === "tr" ? "izleniyor" : lang === "fr" ? "sous surveillance" : "monitored"}
+          {lang === "tr" ? "izleniyor" : "monitored"}
         </span>
       </figcaption>
 
@@ -131,16 +111,12 @@ const RedactedLine = ({ lang }: { lang: "tr" | "en" | "fr" }) => {
       <p className="mt-4 text-xs leading-relaxed text-primary-foreground/60">
         {lang === "tr"
           ? "Kişisel veri isteme girdiği anda bir işleme faaliyeti başlar."
-          : lang === "fr"
-            ? "Dès qu'une donnée personnelle entre dans une requête, le traitement a commencé."
-            : "The moment personal data enters a prompt, processing has started."}
+          : "The moment personal data enters a prompt, processing has started."}
       </p>
       <span className="sr-only">
         {lang === "tr"
           ? "Örnek gösterim: bir istem içindeki kişisel veriler karartılıyor."
-          : lang === "fr"
-            ? "Illustration : des données personnelles masquées à l'intérieur d'une requête."
-            : "Illustration: personal data inside a prompt being redacted."}
+          : "Illustration: personal data inside a prompt being redacted."}
       </span>
     </figure>
   );

@@ -24,14 +24,6 @@ export const SAMPLE_REPORT_BY_LOCALE: Record<
     footerLink: "AI Governance Sample Report",
     note: "See the report format before you buy. The sample uses entirely fictional data.",
   },
-  fr: {
-    href: "/samples/cynify-rapport-exemple-fr.pdf",
-    label: "Télécharger le rapport d'exemple",
-    aria: "Télécharger le rapport d'exemple Cynify au format PDF",
-    hint: "PDF",
-    footerLink: "Rapport d'exemple sur la gouvernance de l'IA",
-    note: "Consultez le format du rapport avant l'achat. Cet exemple utilise uniquement des données fictives.",
-  },
 };
 
 export const sampleReport = (lang: Language) => SAMPLE_REPORT_BY_LOCALE[lang] ?? SAMPLE_REPORT_BY_LOCALE.tr;

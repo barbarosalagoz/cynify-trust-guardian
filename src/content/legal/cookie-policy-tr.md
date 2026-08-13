@@ -6,7 +6,7 @@
 
 BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, “**Şirket**” veya “**biz**”), kişisel verilerin gizliliğine, güvenliğine ve korunmasına önem verir.
 
-Bu Çerez Politikası; `https://cynify.io` alan adı ve bu alan adına bağlı Türkçe, İngilizce ve Fransızca sayfalar (“**Web Sitesi**”) üzerinden kullanılan çerezler ve benzeri teknolojiler hakkında bilgi vermek; tercihlerinizi nasıl yönetebileceğinizi açıklamak amacıyla hazırlanmıştır.
+Bu Çerez Politikası; `https://cynify.io` alan adı ve bu alan adına bağlı Türkçe ve İngilizce sayfalar (“**Web Sitesi**”) üzerinden kullanılan çerezler ve benzeri teknolojiler hakkında bilgi vermek; tercihlerinizi nasıl yönetebileceğinizi açıklamak amacıyla hazırlanmıştır.
 
 Şirket bilgileri:
 

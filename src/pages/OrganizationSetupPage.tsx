@@ -12,7 +12,7 @@ import { useOrganization } from "@/contexts/OrganizationContext";
  * delegated entirely to OrganizationContext.createOrganization().
  */
 
-type WorkspaceLocale = "tr" | "en" | "fr";
+type WorkspaceLocale = "tr" | "en";
 
 interface Copy {
   kicker: string;
@@ -110,45 +110,11 @@ const COPY: Record<Language, Copy> = {
     successTitle: "Workspace created",
     successBody: "Governance setup will continue in the next step.",
   },
-  fr: {
-    kicker: "Espace de gouvernance de l'IA Cynify",
-    sideText:
-      "Votre espace de travail définit le périmètre de l'organisation pour les évaluations, les preuves et les travaux de gouvernance.",
-    pointBoundary: "Périmètre de l'organisation",
-    pointBoundaryDesc: "Tous les enregistrements sont rattachés à une seule organisation.",
-    pointEvidence: "Registre étayé par des preuves",
-    pointEvidenceDesc: "Politiques, revues et contrats sont reliés aux contrôles.",
-    pointReports: "Rapports versionnés",
-    pointReportsDesc: "Évaluations et constats deviennent des livrables prêts à l'examen.",
-    title: "Créez votre espace de travail",
-    subtitle:
-      "Cette étape définit votre organisation. La configuration de la gouvernance se poursuit à l'étape suivante.",
-    nameLabel: "Nom de l'organisation",
-    namePlaceholder: "Exemple Technologies SAS",
-    slugLabel: "Identifiant de l'espace de travail",
-    slugHelp: "Minuscules, chiffres et traits d'union uniquement. Dérivé du nom de l'organisation.",
-    countryLabel: "Code pays",
-    countryHelp: "Code pays à deux lettres, par exemple TR.",
-    localeLabel: "Langue par défaut de l'espace de travail",
-    localeHelp: "La langue par défaut du contenu de l'espace de travail.",
-    submit: "Créer l'espace de travail",
-    submitting: "Création…",
-    optional: "Facultatif",
-    errNameRequired: "Veuillez saisir le nom de l'organisation.",
-    errNameLength: "Le nom de l'organisation doit comporter entre 2 et 200 caractères.",
-    errSlugRequired: "Veuillez saisir un identifiant d'espace de travail.",
-    errSlugFormat:
-      "L'identifiant doit comporter 2 à 63 caractères en minuscules, chiffres et traits d'union, commencer par une lettre ou un chiffre et ne pas se terminer par un trait d'union.",
-    errCountryFormat: "Le code pays doit comporter exactement deux lettres.",
-    successTitle: "Espace de travail créé",
-    successBody: "La configuration de la gouvernance se poursuivra à l'étape suivante.",
-  },
 };
 
 const LOCALE_OPTIONS: ReadonlyArray<{ value: WorkspaceLocale; label: string }> = [
   { value: "tr", label: "Türkçe" },
   { value: "en", label: "English" },
-  { value: "fr", label: "Français" },
 ];
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,61}[a-z0-9]$/;
@@ -223,7 +189,7 @@ const OrganizationSetupPage = () => {
   const [slugTouched, setSlugTouched] = useState(false);
   const [countryCode, setCountryCode] = useState("");
   const [defaultLocale, setDefaultLocale] = useState<WorkspaceLocale>(
-    lang === "en" || lang === "fr" ? lang : "tr",
+    lang === "en" ? lang : "tr",
   );
 
   const [submitting, setSubmitting] = useState(false);
@@ -435,7 +401,7 @@ const OrganizationSetupPage = () => {
                       aria-describedby="org-locale-help"
                       onChange={(e) => {
                         const next = e.target.value;
-                        if (next === "tr" || next === "en" || next === "fr") setDefaultLocale(next);
+                        if (next === "tr" || next === "en") setDefaultLocale(next);
                       }}
                     >
                       {LOCALE_OPTIONS.map((opt) => (

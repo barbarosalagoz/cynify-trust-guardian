@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useSiteCopy } from "@/hooks/useSite";
 import { WEBINAR_COVER_PATH, isWebinarPromotable, webinarConfig, webinarText } from "@/lib/webinar";
 
 const WebinarHomeSection = () => {
   const { lang } = useLanguage();
+  const { c } = useSiteCopy();
   const t = webinarText(lang);
 
   if (!isWebinarPromotable()) return null;
@@ -60,6 +62,15 @@ const WebinarHomeSection = () => {
               </Link>
             </div>
             <p className="mt-4 text-[12px] leading-relaxed text-primary-foreground/55">{t.recording}</p>
+            <p className="mt-4 rounded-xl border border-accent/25 bg-accent/10 px-4 py-3 text-[13px] leading-relaxed text-primary-foreground/80">
+              {c.home.trainingTeaser}{" "}
+              <Link
+                to="/egitim"
+                className="rounded-sm font-medium text-accent underline underline-offset-4 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                {c.home.ctaTraining}
+              </Link>
+            </p>
           </div>
         </div>
       </div>

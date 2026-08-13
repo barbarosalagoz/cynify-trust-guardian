@@ -1,0 +1,3 @@
+# French locale retired — permanent redirect to the Turkish homepage
+/fr/*  /  301
+/fr    /  301

@@ -2,10 +2,9 @@ import LegalPageLayout from "@/components/legal/LegalPageLayout";
 import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import trMd from "@/content/legal/refunds-tr.md?raw";
 import enMd from "@/content/legal/refunds-en.md?raw";
-import frMd from "@/content/legal/refunds-fr.md?raw";
 
-const sources: Record<Language, string> = { tr: trMd, en: enMd, fr: frMd };
-const alternates: Record<Language, string> = { tr: "/refunds", en: "/refunds", fr: "/refunds" };
+const sources: Record<Language, string> = { tr: trMd, en: enMd };
+const alternates: Record<Language, string> = { tr: "/refunds", en: "/refunds" };
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
@@ -21,13 +20,6 @@ const meta: Record<Language, { title: string; description: string; toc: string; 
       "The 14-day right of withdrawal for digital products, the exception once performance has begun, subscriptions, business purchases and how to request a refund.",
     toc: "Contents",
     crumb: "Refund Policy",
-  },
-  fr: {
-    title: "Politique de remboursement | Cynify",
-    description:
-      "Droit de rétractation de 14 jours pour les produits numériques, exception liée au début d'exécution, abonnements, achats professionnels et demande de remboursement.",
-    toc: "Sommaire",
-    crumb: "Politique de remboursement",
   },
 };
 

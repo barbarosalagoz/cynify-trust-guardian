@@ -58,24 +58,6 @@ const copy = {
     signIn: "Giriş yapın",
     backHome: "← Ana sayfaya dön",
   },
-  fr: {
-    sideHeadline: "Construisez une gouvernance de l'IA fondée sur des preuves, depuis un seul espace de travail",
-    sideDescription:
-      "Inventoriez vos systèmes d'IA, réalisez des évaluations de gouvernance, collectez des preuves, gérez les constats et préparez des rapports défendables alignés sur le règlement européen sur l'IA, la KVKK et le RGPD.",
-    bullets: [
-      "Inventaire des systèmes d'IA et responsabilités",
-      "Évaluations de gouvernance et cartographie des contrôles",
-      "Preuves, constats et remédiation",
-      "Rapports versionnés et piste d'audit",
-    ],
-    title: "Créez votre espace de travail Cynify",
-    message:
-      "L'inscription autonome à un espace de travail est en préparation. Pendant l'accès anticipé, les nouveaux espaces de travail sont créés sur invitation.",
-    cta: "Demander l'accès à un espace de travail",
-    haveAccount: "Vous avez déjà un compte ?",
-    signIn: "Se connecter",
-    backHome: "← Retour à l'accueil",
-  },
 } as const;
 
 const bulletIcons = [Boxes, ClipboardCheck, ShieldCheck, FileCheck2];
@@ -84,7 +66,6 @@ const frameworks = ["EU AI Act", "KVKK", "GDPR"];
 const supportingNote = {
   en: "Existing customers can continue to sign in normally.",
   tr: "Mevcut müşteriler normal şekilde giriş yapmaya devam edebilir.",
-  fr: "Les clients existants peuvent continuer à se connecter normalement.",
 } as const;
 
 const SignUpPage = () => {

@@ -20,7 +20,7 @@ function LangToggle() {
       aria-label="Language"
       className="inline-flex items-center rounded-full border border-border bg-muted/60 p-0.5 text-xs font-medium"
     >
-      {(["tr", "en", "fr"] as const).map((l) => (
+      {(["tr", "en"] as const).map((l) => (
         <button
           key={l}
           type="button"
@@ -59,6 +59,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   const links = [
+    { to: "/egitim", label: c.nav.training },
     { to: "/ai-governance", label: c.nav.product },
     { to: "/compliance", label: c.nav.frameworks },
     { to: "/blog", label: c.nav.resources },
@@ -101,9 +102,9 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 {l.label}
               </NavLink>
             ))}
-            <a href="/ai-governance#pricing" className="rounded-sm px-1 py-1.5 text-muted-foreground transition-colors duration-200 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <NavLink to="/pricing" className={linkClass}>
               {c.nav.pricing}
-            </a>
+            </NavLink>
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
@@ -153,13 +154,13 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 </li>
               ))}
               <li className="border-b border-border/60">
-                <a
-                  href="/ai-governance#pricing"
+                <Link
+                  to="/pricing"
                   onClick={() => setOpen(false)}
                   className="block rounded-sm py-3.5 text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {c.nav.pricing}
-                </a>
+                </Link>
               </li>
               <li className="flex flex-col gap-3 py-4">
                 <Button variant="outline" className="h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
@@ -199,6 +200,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <div>
               <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">{c.footer.services}</h2>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+                <li><Link className="transition-colors hover:text-foreground" to="/egitim">{c.nav.training}</Link></li>
+                <li><Link className="transition-colors hover:text-foreground" to="/pricing">{c.nav.pricing}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/ai-governance">{c.nav.aiGovernance}</Link></li>
                 <li><Link className="transition-colors hover:text-foreground" to="/compliance">{c.nav.compliance}</Link></li>
                 <li>

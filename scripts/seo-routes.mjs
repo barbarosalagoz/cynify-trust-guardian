@@ -1,7 +1,7 @@
 // Crawler-visible metadata for the public routes, emitted as static HTML at build
 // time by the prerender plugin in vite.config.ts. Values mirror the default (tr)
 // copy in src/i18n/site.ts, src/data/articles.ts and src/lib/webinar.ts; useSeo()
-// still owns in-browser title/meta behaviour for all three languages.
+// still owns in-browser title/meta behaviour for both languages.
 export const SITE_ORIGIN = "https://cynify.io";
 export const DEFAULT_IMAGE = `${SITE_ORIGIN}/og/cynify-brand.png`;
 
@@ -28,7 +28,7 @@ export const seoRoutes = [
     path: "/about",
     title: "Hakkımızda — Cynify",
     description:
-      "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: üç çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
+      "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: iki çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
   },
   {
     path: "/contact",
@@ -47,6 +47,18 @@ export const seoRoutes = [
     description:
       "19 Ağustos 2026 saat 13:00'te yönetim, IT ve İnsan Kaynakları ekipleri için ücretsiz online oturum: şirket içindeki yapay zekâ riskini 45 dakikada görünür hâle getirin.",
     image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
+  },
+  {
+    path: "/egitim",
+    title: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
+    description:
+      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Webinar katılımcılarına özel lansman fiyatı ve yıllık Cynify Uyum Programı.",
+  },
+  {
+    path: "/pricing",
+    title: "Fiyatlandırma — Eğitimden denetime yapay zekâ uyum yolu | Cynify",
+    description:
+      "Ücretsiz mini risk testinden AI okuryazarlığı eğitimine, yıllık Cynify Uyum Programı'na ve AI Kullanım Risk Denetimi'ne kadar dört adımlı uyum yolu ve güncel fiyatlar.",
   },
   {
     path: "/quick-scan",
