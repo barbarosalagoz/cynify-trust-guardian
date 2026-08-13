@@ -97,25 +97,6 @@ const copy = {
     error: "I can't answer right now. Please try again or write to hello@cynify.io.",
     verification: "Please wait for the security verification to complete.",
   },
-  fr: {
-    open: "Ouvrir l'assistant Cynify",
-    close: "Fermer",
-    title: "Assistant Cynify",
-    aiBadge: "IA",
-    disclosure:
-      "Vous échangez avec un assistant IA, et non avec une personne. Il donne des informations générales sur Cynify, peut se tromper et ne fournit pas de conseils juridiques. Les conversations ne sont pas conservées. Pour joindre une personne : hello@cynify.io.",
-    intro: "Bonjour. Je peux répondre à vos questions sur Cynify. Précisons d'abord un point :",
-    company: "Je pose la question pour mon entreprise",
-    individual: "Je pose la question à titre personnel",
-    placeholder: "Écrivez votre question…",
-    send: "Envoyer",
-    notice:
-      "Cet assistant fournit des informations générales ; il ne s'agit pas de conseils juridiques. Merci de ne pas partager de données personnelles.",
-    limit:
-      "Vous avez atteint la limite de messages pour cette session. Écrivez à hello@cynify.io pour poursuivre l'échange.",
-    error: "Je ne peux pas répondre pour le moment. Merci de réessayer ou d'écrire à hello@cynify.io.",
-    verification: "Veuillez attendre la fin de la vérification de sécurité.",
-  },
 } as const;
 
 const ChatAssistant = () => {

@@ -89,7 +89,7 @@ export const webinarConfig = {
       whoNote: "Teknik bilgi gerekmez.",
       speakerTitle: "Konuşmacı",
       speakerBio:
-        "Cynify'ın kurucusu. 16+ yıllık profesyonel eğitim deneyiminin yanı sıra IT altyapısı geçmişine sahiptir. Teknoloji, eğitim ve yapay zekâ yönetişimi kesişiminde çalışır; Türkçe, İngilizce ve Fransızca iletişim kurar.",
+        "Cynify'ın kurucusu. 16+ yıllık profesyonel eğitim deneyiminin yanı sıra IT altyapısı geçmişine sahiptir. Teknoloji, eğitim ve yapay zekâ yönetişimi kesişiminde çalışır; Türkçe ve İngilizce iletişim kurar.",
       announcement: "19 Ağustos, 13:00 · Ücretsiz webinar: Ekibiniz ChatGPT'ye ne giriyor?",
       announcementCta: "Kayıt ol",
       announcementClose: "Webinar duyurusunu kapat",
@@ -135,7 +135,7 @@ export const webinarConfig = {
       whoNote: "No technical background required.",
       speakerTitle: "Speaker",
       speakerBio:
-        "Founder of Cynify. He brings 16+ years of professional experience as an educator together with a background in IT infrastructure. His work sits at the intersection of technology, education and AI governance, and he works across Turkish, English and French.",
+        "Founder of Cynify. He brings 16+ years of professional experience as an educator together with a background in IT infrastructure. His work sits at the intersection of technology, education and AI governance, and he works across Turkish and English.",
       announcement: "19 August, 13:00 · Free webinar: What is your team typing into ChatGPT?",
       announcementCta: "Register",
       announcementClose: "Dismiss webinar announcement",

@@ -6,7 +6,7 @@
 
 BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, the “**Company**”, “**we**”, “**us**” or “**our**”) values the privacy, security and protection of personal data.
 
-This Cookie Policy explains the cookies and similar technologies used on `https://cynify.io` and its Turkish, English and French pages (the “**Website**”), as well as how you can manage your choices.
+This Cookie Policy explains the cookies and similar technologies used on `https://cynify.io` and its Turkish and English pages (the “**Website**”), as well as how you can manage your choices.
 
 Company details:
 

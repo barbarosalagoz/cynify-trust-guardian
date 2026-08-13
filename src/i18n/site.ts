@@ -34,7 +34,7 @@ export const siteCopy = {
       },
       about: {
         title: "Hakkımızda — Cynify",
-        desc: "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: üç çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
+        desc: "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: iki çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
       },
       blog: {
         title: "Blog — Yapay zekâ yönetişimi ve uyumluluk yazıları | Cynify",
@@ -107,7 +107,7 @@ export const siteCopy = {
       founderEyebrow: "Bu işi kim yapıyor",
       founderTitle: "Denetimi yapan kişi, eğitimi de veriyor.",
       founderBody:
-        "16 yılı aşkın süredir profesyonel eğitimcilik yapıyorum, BT altyapısı geçmişim var ve kendi araçlarımı her gün yapay zekâ ile geliştiriyorum. Denetim, çalıştay ve eğitimler Türkçe, İngilizce ve Fransızca yürütülebilir.",
+        "16 yılı aşkın süredir profesyonel eğitimcilik yapıyorum, BT altyapısı geçmişim var ve kendi araçlarımı her gün yapay zekâ ile geliştiriyorum. Denetim, çalıştay ve eğitimler Türkçe ve İngilizce yürütülebilir.",
       founderLink: "Kurucunun hikâyesi",
       webinarTitle: "Ücretsiz 45 dakikalık web semineri: Ekibiniz ChatGPT'ye ne yazıyor?",
       webinarSub: "Gerçek örnekler, yürürlükteki yükümlülükler ve pazartesi günü uygulayabileceğiniz üç adım.",
@@ -166,7 +166,7 @@ export const siteCopy = {
           features: [
             "Madde 4 kapsamını karşılayan personel eğitimi",
             "Katılım ve tamamlama sertifikaları",
-            "Türkçe, İngilizce ve Fransızca sunum",
+            "Türkçe ve İngilizce sunum",
             "Yönetim raporlaması için tamamlama takibi",
           ],
           cta: "Bize yazın",
@@ -246,7 +246,7 @@ export const siteCopy = {
       eyebrow: "Hakkımızda",
       title: "Sınıfta 16 yıl, sunucu odasında bir o kadar.",
       paragraphs: [
-        "Cynify'ı kuran kişi olarak mesleğe mütercim-tercümanlık eğitimiyle başladım. Dil, benim için bir süsleme değil; bir metnin sorumluluk doğurup doğurmadığını anlamanın yolu. Bugün denetim raporlarını Türkçe, İngilizce ve Fransızca yazabiliyor olmam da buradan geliyor.",
+        "Cynify'ı kuran kişi olarak mesleğe mütercim-tercümanlık eğitimiyle başladım. Dil, benim için bir süsleme değil; bir metnin sorumluluk doğurup doğurmadığını anlamanın yolu. Bugün denetim raporlarını Türkçe ve İngilizce yazabiliyor olmam da buradan geliyor.",
         "Ardından 16 yılı aşkın süre profesyonel eğitimcilik yaptım. Bir konuyu bilmekle, o konuyu odadaki en isteksiz kişiye anlatabilmek arasındaki farkı bu yıllarda öğrendim. Yapay zekâ okuryazarlığı eğitimlerinin slayt gösterisine dönüşmemesinin sebebi bu.",
         "Paralelde BT altyapısı tarafında çalıştım: ağlar, erişim yönetimi, yedekleme, olay müdahalesi. Bir kuralın kâğıt üzerinde iyi görünüp sahada neden çöktüğünü buradan biliyorum.",
         "Cynify'ın arkasındaki denetim motorunu da kendim geliştiriyorum. Her gün yapay zekâ ile kod yazıyorum; bu yüzden bu araçların ne yapabildiğini de, bir istemin şirketinizden neyi dışarı taşıdığını da varsayımla değil deneyimle anlatıyorum.",
@@ -637,7 +637,7 @@ export const siteCopy = {
       founderEyebrow: "Who does the work",
       founderTitle: "The person who runs the audit also delivers the training.",
       founderBody:
-        "16+ years as a professional educator, a background in IT infrastructure, and tooling I build with AI every day. Audits, workshops and training are delivered in Turkish, English and French.",
+        "16+ years as a professional educator, a background in IT infrastructure, and tooling I build with AI every day. Audits, workshops and training are delivered in Turkish and English.",
       founderLink: "Read the founder's story",
       webinarTitle: "Free 45-min webinar: What is your team typing into ChatGPT?",
       webinarSub: "Real examples, the obligations already in force, and three steps you can apply on Monday.",
@@ -696,7 +696,7 @@ export const siteCopy = {
           features: [
             "Staff training satisfying AI Act Article 4",
             "Completion certificates",
-            "Delivered in Turkish, English or French",
+            "Delivered in Turkish or English",
             "Completion tracking for leadership reporting",
           ],
           cta: "Contact us",
@@ -769,7 +769,7 @@ export const siteCopy = {
       eyebrow: "About",
       title: "16 years in a classroom, just as long in a server room.",
       paragraphs: [
-        "I started out with a degree in translation. Language, for me, is not decoration — it is how you tell whether a sentence creates an obligation or not. It is also why audit reports can be written in Turkish, English or French.",
+        "I started out with a degree in translation. Language, for me, is not decoration — it is how you tell whether a sentence creates an obligation or not. It is also why audit reports can be written in Turkish or English.",
         "Then came 16+ years as a professional educator. That is where I learned the difference between knowing a subject and explaining it to the least willing person in the room. It is why AI literacy training here does not turn into a slide show.",
         "In parallel I worked in IT infrastructure: networks, access management, backups, incident response. That is how I know why a rule that reads well on paper collapses in practice.",
         "I build the audit engine behind Cynify myself. I write code with AI every day, which means I can describe what these tools actually do — and what a prompt quietly carries out of your company — from experience rather than assumption.",
