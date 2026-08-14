@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeCheck, BellRing, Check, GraduationCap, RefreshCw, Users } from "lucide-react";
+import { ArrowRight, BadgeCheck, BellRing, Check, GraduationCap, RefreshCw, ShieldAlert, Scale, Scaling, User, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo } from "@/hooks/useSite";
@@ -313,6 +314,89 @@ const TrainingPage = () => {
               <p className="mt-4 text-[13px] leading-relaxed text-primary-foreground/60">{t.creditNote}</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container">
+          <h2 className="max-w-[24ch] text-balance font-display text-2xl font-semibold text-foreground md:text-3xl">{t.whyTitle}</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {t.why.map((item, i) => {
+              const Icon = [Scale, ShieldAlert, Scaling][i] ?? Scale;
+              return (
+                <article key={item.title} className="card-surface flex h-full flex-col rounded-2xl p-7">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-display text-base font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-[14px] leading-[1.75] text-muted-foreground">{item.body}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-muted section-padding">
+        <div className="container">
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{t.modulesTitle}</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {t.modules.map((m) => (
+              <article key={m.code} className="card-surface flex h-full gap-4 rounded-2xl p-6">
+                <span className="font-display text-sm font-semibold text-accent">{m.code}</span>
+                <p className="text-[15px] leading-[1.65] text-foreground">{m.title}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-8 text-[14px] leading-relaxed text-muted-foreground">{t.modulesNote}</p>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container">
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{t.whyCynifyTitle}</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {t.whyCynify.map((item) => (
+              <article key={item.title} className="card-surface flex h-full flex-col rounded-2xl p-6">
+                <h3 className="font-display text-base font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-[14px] leading-[1.7] text-muted-foreground">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="surface-muted section-padding">
+        <div className="container">
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{t.trainerTitle}</h2>
+          <div className="card-surface mt-8 flex flex-col gap-7 rounded-2xl p-7 sm:flex-row sm:items-start md:p-8">
+            <div
+              className="flex h-28 w-28 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted text-muted-foreground"
+              aria-hidden="true"
+            >
+              <User className="h-10 w-10" />
+            </div>
+            <div>
+              <h3 className="font-display text-lg font-semibold text-foreground">
+                {t.trainerName} <span className="text-muted-foreground">— {t.trainerRole}</span>
+              </h3>
+              <p className="mt-3 max-w-[70ch] text-[15px] leading-[1.75] text-muted-foreground">{t.trainerBio}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container max-w-3xl">
+          <h2 className="font-display text-2xl font-semibold text-foreground md:text-3xl">{t.faqTitle}</h2>
+          <Accordion type="single" collapsible className="mt-8">
+            {t.faq.map((item) => (
+              <AccordionItem key={item.q} value={item.q}>
+                <AccordionTrigger className="text-left font-display text-[15px] font-semibold text-foreground">{item.q}</AccordionTrigger>
+                <AccordionContent className="text-[14px] leading-[1.75] text-muted-foreground">{item.a}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
         </div>
       </section>
 
