@@ -23,11 +23,7 @@ import JobsPage from "./pages/app/JobsPage";
 import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
 import LeadsPage from "./pages/app/LeadsPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
-import DeliveryRefundPage from "./pages/DeliveryRefundPage";
-import DistanceSalesPage from "./pages/DistanceSalesPage";
 import HomePage from "./pages/site/HomePage";
-import WebinarPage from "./pages/site/WebinarPage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
 import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
 import TermsPage from "./pages/legal/TermsPage";
@@ -37,16 +33,6 @@ import { CookieConsentProvider } from "@/components/consent/CookieConsentProvide
 import CookieConsentBanner from "@/components/consent/CookieConsentBanner";
 import CookiePreferencesModal from "@/components/consent/CookiePreferencesModal";
 import ConsentScriptLoader from "@/components/consent/ConsentScriptLoader";
-import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
-import CompliancePage from "./pages/site/CompliancePage";
-import AboutUsPage from "./pages/site/AboutUsPage";
-import ContactUsPage from "./pages/site/ContactUsPage";
-import SiteBlogPage from "./pages/site/BlogPage";
-import BlogArticlePage from "./pages/site/BlogArticlePage";
-import QuickScanPage from "./pages/site/QuickScanPage";
-import ExpertReportPage from "./pages/site/ExpertReportPage";
-import TrainingPage from "./pages/site/TrainingPage";
-import PricingPage from "./pages/site/PricingPage";
 
 const queryClient = new QueryClient();
 
@@ -66,52 +52,30 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
-      <Route path="/quick-scan" element={<QuickScanPage />} />
-      <Route path="/mini-test" element={<QuickScanPage />} />
-      <Route path="/expert-report" element={<ExpertReportPage />} />
-      <Route path="/egitim" element={<TrainingPage />} />
-      <Route path="/uyum-programi" element={<Navigate to="/egitim#uyum-programi" replace />} />
-      <Route path="/pricing" element={<PricingPage />} />
-      <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
-      <Route path="/compliance" element={<CompliancePage />} />
-      <Route path="/about" element={<AboutUsPage />} />
-      <Route path="/contact" element={<ContactUsPage />} />
-      <Route path="/blog" element={<SiteBlogPage />} />
-      <Route path="/webinar" element={<WebinarPage />} />
-      <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
 
       {/* Legal pages */}
-      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/refunds" element={<RefundsPage />} />
-      <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
-      <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
-      <Route path="/tr/gizlilik-politikasi" element={<PrivacyPolicyPage />} />
-      <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
-      <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
-
-      {/* Cookie policy (tr / en) */}
       <Route path="/tr/cerez-politikasi" element={<CookiePolicyPage lang="tr" />} />
       <Route path="/en/cookie-policy" element={<CookiePolicyPage lang="en" />} />
-
-      {/* Privacy notice (tr / en) */}
       <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyNoticePage lang="tr" />} />
       <Route path="/en/privacy-notice" element={<PrivacyNoticePage lang="en" />} />
 
-      {/* French locale retired — everything falls back to the Turkish homepage */}
+      {/* Retired routes — single-page site */}
       <Route path="/fr" element={<Navigate to="/" replace />} />
       <Route path="/fr/*" element={<Navigate to="/" replace />} />
-
-      {/* Legacy marketing URLs */}
-      <Route path="/demo" element={<Navigate to="/contact" replace />} />
-      <Route path="/tr/demo" element={<Navigate to="/contact" replace />} />
-      <Route path="/tr/ai-yonetisimi" element={<Navigate to="/ai-governance" replace />} />
-      <Route path="/tr/hakkimizda" element={<Navigate to="/about" replace />} />
-      <Route path="/tr/iletisim" element={<Navigate to="/contact" replace />} />
+      <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+      <Route path="/tr/gizlilik-politikasi" element={<Navigate to="/privacy" replace />} />
+      <Route path="/delivery-and-refund" element={<Navigate to="/refunds" replace />} />
+      <Route path="/tr/teslimat-ve-iade-kosullari" element={<Navigate to="/refunds" replace />} />
+      <Route path="/distance-sales-agreement" element={<Navigate to="/terms" replace />} />
+      <Route path="/tr/mesafeli-satis-sozlesmesi" element={<Navigate to="/terms" replace />} />
+      {["/ai-governance","/quick-scan","/mini-test","/expert-report","/egitim","/uyum-programi","/pricing","/fiyatlandirma","/compliance","/about","/contact","/blog","/blog/:slug","/webinar","/demo","/tr/demo","/tr/ai-yonetisimi","/tr/hakkimizda","/tr/iletisim"].map((path) => (
+        <Route key={path} path={path} element={<Navigate to="/" replace />} />
+      ))}
 
       {/* Workspace routes — governed by the canonical state machine */}
       <Route element={<WorkspaceRouteGate />}>

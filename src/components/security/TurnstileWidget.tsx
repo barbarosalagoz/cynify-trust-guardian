@@ -243,9 +243,7 @@ const TurnstileWidget = ({
         <p className="mt-1 text-xs text-destructive" role="alert">
           {lang?.startsWith("tr")
             ? "Güvenlik doğrulaması yüklenemedi. Sayfayı yenileyip tekrar deneyin."
-            : lang?.startsWith("fr")
-              ? "La vérification de sécurité n’a pas pu être chargée. Actualisez la page."
-              : "Security verification could not load. Refresh the page and try again."}
+            : "Security verification could not load. Refresh the page and try again."}
         </p>
       )}
     </div>

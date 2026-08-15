@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from "react";
-import SiteLayout from "@/components/site/SiteLayout";
+import MinimalLayout from "@/components/site/MinimalLayout";
 import Markdown, { extractHeadings, stripTitle } from "./Markdown";
 import { SITE_ORIGIN } from "@/lib/legalRoutes";
 import type { Language } from "@/contexts/LanguageContext";
@@ -97,7 +97,7 @@ const LegalPageLayout = ({
   const headings = extractHeadings(content).filter((h) => h.level === 2);
 
   return (
-    <SiteLayout>
+    <MinimalLayout>
       <article className="legal-doc container py-14 md:py-20">
         <div className="mx-auto w-full max-w-[900px]">
           <h1 className="font-display text-3xl font-bold leading-tight text-foreground md:text-4xl">
@@ -128,7 +128,7 @@ const LegalPageLayout = ({
           </div>
         </div>
       </article>
-    </SiteLayout>
+    </MinimalLayout>
   );
 };
 
