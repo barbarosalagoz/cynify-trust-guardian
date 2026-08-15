@@ -1,4 +1,3 @@
-import { aiActApplicabilityFaq } from "@/lib/regulatoryTimeline";
 
 export type Lang = "tr" | "en";
 
