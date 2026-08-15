@@ -1,3 +1,7 @@
+const aiActApplicabilityFaq = {
+  tr: "AB Yapay Zekâ Yasası, AB pazarına yönelik ürün ve hizmet sunan Türkiye merkezli şirketleri de kapsayabilir.",
+  en: "The EU AI Act can apply to Türkiye-based companies that place products or services on the EU market.",
+};
 
 export type Lang = "tr" | "en";
 
