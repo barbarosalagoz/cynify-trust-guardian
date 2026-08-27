@@ -112,6 +112,34 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Audience split */}
+      <section className="section-padding">
+        <div className="container grid gap-6 md:grid-cols-2">
+          {audienceCopy[lang === "en" ? "en" : "tr"].map((a) => (
+            <article key={a.title} className="card-surface flex h-full flex-col rounded-2xl p-7 md:p-8">
+              <p className="eyebrow text-accent">{a.eyebrow}</p>
+              <h2 className="mt-4 font-display text-xl font-semibold text-foreground md:text-2xl">{a.title}</h2>
+              <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">{a.body}</p>
+              <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
+                {a.items.map((i) => (
+                  <li key={i} className="flex gap-2.5 text-[14px] leading-[1.6] text-muted-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button className="btn-cyan mt-7 h-11 w-full rounded-full sm:w-auto sm:self-start sm:px-6" asChild>
+                <Link to={a.to}>
+                  {a.cta} <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+
+
       {/* Governance lifecycle */}
       <section className="surface-muted section-padding">
         <div className="container">
