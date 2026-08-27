@@ -113,7 +113,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <img src={markNavy} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:flex items-center gap-6 text-[15px]">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-5 text-[15px]">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
                 {l.label}
@@ -145,7 +145,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
               href={sampleReportPath(lang)}
               download={sampleReportFileName(lang)}
               aria-label={sampleReportText(lang).aria}
-              className="hidden xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="hidden 2xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {c.nav.sampleReport}
             </a>
