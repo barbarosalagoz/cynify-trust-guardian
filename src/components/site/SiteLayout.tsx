@@ -106,16 +106,32 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <img src={markNavy} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-7 text-[15px]">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-6 text-[15px]">
             {links.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
+                {l.label}
+              </NavLink>
+            ))}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {c.nav.startups}
+                <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {startupLinks.map((l) => (
+                  <DropdownMenuItem key={l.to} asChild>
+                    <Link to={l.to}>{l.label}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {tailLinks.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass}>
                 {l.label}
               </NavLink>
             ))}
-            <NavLink to="/pricing" className={linkClass}>
-              {c.nav.pricing}
-            </NavLink>
           </nav>
+
 
           <div className="hidden md:flex items-center gap-3">
             <LangToggle />
