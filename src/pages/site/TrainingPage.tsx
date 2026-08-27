@@ -64,7 +64,7 @@ const copy = {
       {
         title: "Eğitmen eğitmeni",
         body:
-          "16 yılı aşkın profesyonel eğitmenlik ve Cambridge Teacher Trainer sertifikası: içeriği bilen çok, öğretmeyi bilen az. Cynify eğitimleri, eğitmen yetiştirmiş bir eğitimci tarafından tasarlandı ve veriliyor.",
+          "16+ yıl profesyonel eğitmenlik ve Cambridge Teacher Trainer sertifikası: içeriği bilen çok, öğretmeyi bilen az. Cynify eğitimleri, eğitmen yetiştirmiş bir eğitimci tarafından tasarlandı ve veriliyor.",
       },
       {
         title: "Mevzuat + teknoloji, tek kişide",
@@ -83,7 +83,7 @@ const copy = {
       },
     ],
     trainerTitle: "Eğitmen",
-    trainerName: "Barbaros Emre Alagöz",
+    trainerName: "Barbaros Alagöz",
     trainerRole: "Cynify kurucusu",
     trainerBio:
       "16+ yıl kurumsal ve akademik eğitmenlik, Cambridge Teacher Trainer sertifikası, Level 7 TESOL Diploması, BT altyapı geçmişi. Türkçe ve İngilizce eğitim verir. Cynify'ın üç aşamalı yapay zekâ uyum metodolojisinin ve denetim motorunun tasarımcısı.",
@@ -192,7 +192,7 @@ const copy = {
       {
         title: "A trainer of trainers",
         body:
-          "Over 16 years of professional training and a Cambridge Teacher Trainer certificate: many know the content, few know how to teach it. Cynify training is designed and delivered by an educator who has trained trainers.",
+          "16+ years of professional training and a Cambridge Teacher Trainer certificate: many know the content, few know how to teach it. Cynify training is designed and delivered by an educator who has trained trainers.",
       },
       {
         title: "Regulation and technology in one person",
@@ -210,7 +210,7 @@ const copy = {
       },
     ],
     trainerTitle: "Trainer",
-    trainerName: "Barbaros Emre Alagöz",
+    trainerName: "Barbaros Alagöz",
     trainerRole: "Founder of Cynify",
     trainerBio:
       "16+ years of corporate and academic training, Cambridge Teacher Trainer certificate, Level 7 TESOL Diploma, IT infrastructure background. Delivers in Turkish and English. Designer of Cynify's three-stage AI compliance methodology and audit engine.",

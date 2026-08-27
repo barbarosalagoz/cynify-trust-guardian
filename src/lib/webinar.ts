@@ -57,7 +57,7 @@ export const webinarConfig = {
   online: true,
   recorded: true,
 
-  speakerName: "Barbaros Emre Alagöz",
+  speakerName: "Barbaros Alagöz",
 
   content: {
     tr: {
