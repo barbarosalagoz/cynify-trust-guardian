@@ -55,6 +55,31 @@ export const seoRoutes = [
       "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Webinar katılımcılarına özel lansman fiyatı ve yıllık Cynify Uyum Programı.",
   },
   {
+    path: "/uyum-programi",
+    title: "Cynify Uyum Programı — yıllık yapay zekâ uyum üyeliği | Cynify",
+    description:
+      "Yılda 2 tazeleme oturumu, çeyreklik online onboarding, mevzuat bültenleri ve doğrulama kodlu sertifikalar. ₺59.900/yıl + KDV; ilk yıl ₺44.900.",
+  },
+  {
+    path: "/founder-diagnostic",
+    title: "Founder Diagnostic — önce AI değil, darboğaz | Cynify",
+    description:
+      "Girişimler için 90 dakikalık yapılandırılmış teşhis, 8 alanlı yazılı rapor ve 30 günlük deney planı. ₺12.900 + KDV lansman fiyatı.",
+  },
+  {
+    path: "/workflow-sprint",
+    title: "Workflow Sprint — tek iş akışını uçtan uca kurun | Cynify",
+    description:
+      "Tek iş akışı tetikleyiciden metriğe tasarlanır; prompt kütüphanesi, SOP ve 2 iterasyonla devredilir. ₺29.900 + KDV.",
+  },
+  {
+    path: "/ai-enablement",
+    title: "AI Enablement — girişim ve kurum atölyeleri | Cynify",
+    description:
+      "Uygulamalı atölye: ekibiniz kendi iş akışını tasarlar. Kurumsal yarım gün ₺39.900, tam gün ₺69.900 + KDV.",
+  },
+
+  {
     path: "/pricing",
     title: "Fiyatlandırma — Eğitimden denetime yapay zekâ uyum yolu | Cynify",
     description:
