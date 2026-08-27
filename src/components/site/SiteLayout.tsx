@@ -193,7 +193,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                   onClick={() => setOpen(false)}
                   className="block rounded-sm py-3.5 text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {sampleReportText[lang].nav}
+                  {sampleReportText(lang).footerLink}
                 </a>
               </li>
 
