@@ -140,15 +140,16 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
           </nav>
 
 
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex shrink-0 items-center gap-3">
             <a
               href={sampleReportPath(lang)}
               download={sampleReportFileName(lang)}
               aria-label={sampleReportText(lang).aria}
-              className="rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="hidden xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              {sampleReportText(lang).footerLink}
+              {c.nav.sampleReport}
             </a>
+
             <LangToggle />
             <Button
               size="sm"
