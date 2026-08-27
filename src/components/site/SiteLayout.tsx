@@ -59,13 +59,23 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   const links = [
+    { to: "/", label: c.nav.home, end: true },
     { to: "/egitim", label: c.nav.training },
-    { to: "/ai-governance", label: c.nav.product },
-    { to: "/compliance", label: c.nav.frameworks },
-    { to: "/blog", label: c.nav.resources },
-    { to: "/about", label: c.nav.about },
+    { to: "/uyum-programi", label: c.nav.programme },
+  ];
+
+  const startupLinks = [
+    { to: "/founder-diagnostic", label: c.nav.founderDiagnostic },
+    { to: "/workflow-sprint", label: c.nav.workflowSprint },
+    { to: "/ai-enablement", label: c.nav.aiEnablement },
+  ];
+
+  const tailLinks = [
+    { to: "/expert-report", label: c.nav.audit },
+    { to: "/pricing", label: c.nav.pricing },
     { to: "/contact", label: c.nav.contact },
   ];
+
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `relative rounded-sm px-1 py-1.5 transition-colors duration-200 after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
