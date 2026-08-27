@@ -218,8 +218,14 @@ const PricingPage = () => {
       </section>
 
       <section className="surface-muted section-padding">
-        <div className="container">
-          <ol className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="container grid gap-10 lg:grid-cols-3 lg:gap-8">
+          <div className="lg:col-span-2">
+          <div className="mb-8">
+            <h2 className="font-display text-2xl font-semibold text-foreground">{t.ladderTitle}</h2>
+            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{t.ladderSub}</p>
+          </div>
+          <ol className="grid items-stretch gap-6 md:grid-cols-2">
+
             {t.steps.map((s) => (
               <li key={s.n} className="h-full">
                 <article
