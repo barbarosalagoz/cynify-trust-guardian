@@ -171,10 +171,10 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="reveal md:hidden border-t border-border bg-background">
+          <nav id="mobile-nav" aria-label="Mobile" className="reveal lg:hidden border-t border-border bg-background">
             <ul className="container flex flex-col py-2">
-              {links.map((l) => (
-                <li key={l.to} className="border-b border-border/60 last:border-0">
+              {[...links, ...startupLinks, ...tailLinks].map((l) => (
+                <li key={l.to} className="border-b border-border/60">
                   <Link
                     to={l.to}
                     onClick={() => setOpen(false)}
@@ -187,14 +187,16 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 </li>
               ))}
               <li className="border-b border-border/60">
-                <Link
-                  to="/pricing"
+                <a
+                  href={sampleReportPath(lang)}
+                  download={sampleReportFileName(lang)}
                   onClick={() => setOpen(false)}
                   className="block rounded-sm py-3.5 text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {c.nav.pricing}
-                </Link>
+                  {sampleReportText[lang].nav}
+                </a>
               </li>
+
               <li className="flex flex-col gap-3 py-4">
                 <Button variant="outline" className="h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
                   <Link to="/login" onClick={() => setOpen(false)}>
