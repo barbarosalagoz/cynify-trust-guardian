@@ -4,6 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const copy = {
   tr: { title: "Sayfa bulunamadı", body: "Aradığınız sayfa taşınmış veya hiç var olmamış olabilir.", link: "Ana sayfaya dön" },
   en: { title: "Page not found", body: "The page you are looking for has moved or never existed.", link: "Return to home" },
+  fr: { title: "Page introuvable", body: "La page que vous cherchez a été déplacée ou n'a jamais existé.", link: "Retour à l'accueil" },
 } as const;
 
 const NotFound = () => {
