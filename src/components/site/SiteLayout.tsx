@@ -140,7 +140,15 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
           </nav>
 
 
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
+            <a
+              href={sampleReportPath(lang)}
+              download={sampleReportFileName(lang)}
+              aria-label={sampleReportText(lang).aria}
+              className="rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {sampleReportText(lang).footerLink}
+            </a>
             <LangToggle />
             <Button
               size="sm"
@@ -155,7 +163,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             </Button>
           </div>
 
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
+
             <LangToggle />
             <button
               type="button"
