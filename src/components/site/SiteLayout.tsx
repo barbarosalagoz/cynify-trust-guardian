@@ -85,7 +85,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
 
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative rounded-sm px-1 py-1.5 transition-colors duration-200 after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+    `relative whitespace-nowrap rounded-sm px-1 py-1.5 transition-colors duration-200 after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
       isActive ? "font-semibold text-foreground after:scale-x-100" : "text-muted-foreground hover:text-foreground"
     }`;
 
