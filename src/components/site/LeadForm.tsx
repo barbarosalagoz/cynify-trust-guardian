@@ -62,7 +62,7 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, se
           mainInterest: interest,
           ...(serviceInterest ? { serviceInterest } : {}),
           subject: subject ?? (withMessage ? interest : undefined),
-          message: values.message.trim() || undefined,
+          message: [messagePrefix, values.message.trim()].filter(Boolean).join(" ") || undefined,
           consent: true,
           sourceLang: lang,
           sourceUrl: window.location.href,

@@ -59,7 +59,7 @@ const copy = {
         body: "Yıllık üyelik: tazeleme oturumları, yeni çalışan onboarding'i ve mevzuat bültenleri.",
         features: ["Yılda 2 tazeleme oturumu", "Çeyreklik online onboarding", "Mevzuat bültenleri", "Doğrulama kodlu sertifikalar"],
         cta: "Programa katılın",
-        to: "/egitim#uyum-programi",
+        to: "/uyum-programi",
       },
       {
         n: "4",
@@ -73,6 +73,34 @@ const copy = {
         to: "/expert-report",
       },
     ] as Step[],
+    ladderTitle: "Uyum Merdiveni",
+    ladderSub: "Kurumlar için: yükümlülüğü kapatan, kanıtlanabilir dört adım.",
+    startupTitle: "Girişimler & Ekipler",
+    startupSub: "Hız için: önce darboğaz, sonra iş akışı, sonra ekip yetkinliği.",
+    startups: [
+      {
+        name: "Founder Diagnostic",
+        price: "₺12.900",
+        body: "90 dakikalık yapılandırılmış görüşme, 8 alanlı yazılı rapor ve 30 günlük deney planı.",
+        cta: "İncele",
+        to: "/founder-diagnostic",
+      },
+      {
+        name: "Workflow Sprint",
+        price: "₺29.900",
+        body: "Tek iş akışı uçtan uca: tetikleyiciden metriğe, prompt kütüphanesi ve SOP ile devir.",
+        cta: "İncele",
+        to: "/workflow-sprint",
+      },
+      {
+        name: "AI Enablement",
+        price: "₺39.900 / ₺69.900",
+        body: "Uygulamalı atölye: yarım gün ₺39.900, tam gün ₺69.900. Ekibiniz kendi iş akışını tasarlar.",
+        cta: "İncele",
+        to: "/ai-enablement",
+      },
+    ],
+    packNote: "Founder Pack: Founder Diagnostic + Workflow Sprint ₺39.900 (ayrı ayrı ₺42.800).",
     extendedName: "Genişletilmiş Yönetişim İncelemesi",
     extendedPrice: "€4.900’dan başlayan",
     extendedBody: "Daha fazla yapay zekâ sistemi, iş birimi, kanıt veya paydaş atölyesi içeren geniş kapsamlar için.",
@@ -80,6 +108,7 @@ const copy = {
     disclaimer:
       "Cynify denetçi, sertifikasyon kuruluşu veya hukuk bürosu değildir. Hizmetler yönetişim ve hazırlık çalışmalarını destekler; hukuki danışmanlık yerine geçmez.",
   },
+
   en: {
     seoTitle: "Pricing — from training to audit | Cynify",
     seoDesc:
@@ -119,7 +148,7 @@ const copy = {
         body: "Annual membership: refresher sessions, onboarding for new joiners and regulatory briefings.",
         features: ["Two refreshers a year", "Quarterly online onboarding", "Regulatory briefings", "Verifiable certificates"],
         cta: "Join the programme",
-        to: "/egitim#uyum-programi",
+        to: "/uyum-programi",
       },
       {
         n: "4",
@@ -133,7 +162,36 @@ const copy = {
         to: "/expert-report",
       },
     ] as Step[],
+    ladderTitle: "Compliance ladder",
+    ladderSub: "For organisations: four evidenced steps that close the obligation.",
+    startupTitle: "Startups & teams",
+    startupSub: "For speed: the bottleneck first, then the workflow, then the team.",
+    startups: [
+      {
+        name: "Founder Diagnostic",
+        price: "₺12,900",
+        body: "A 90-minute structured session, an eight-part written report and a 30-day experiment plan.",
+        cta: "View",
+        to: "/founder-diagnostic",
+      },
+      {
+        name: "Workflow Sprint",
+        price: "₺29,900",
+        body: "One workflow end to end: trigger to metric, handed over with a prompt library and an SOP.",
+        cta: "View",
+        to: "/workflow-sprint",
+      },
+      {
+        name: "AI Enablement",
+        price: "₺39,900 / ₺69,900",
+        body: "Hands-on workshop: half day ₺39,900, full day ₺69,900. Your team designs its own workflow.",
+        cta: "View",
+        to: "/ai-enablement",
+      },
+    ],
+    packNote: "Founder Pack: Founder Diagnostic + Workflow Sprint ₺39,900 (₺42,800 separately).",
     extendedName: "Extended Governance Review",
+
     extendedPrice: "from €4,900",
     extendedBody: "For wider scopes with more AI systems, business units, evidence or stakeholder workshops.",
     extendedCta: "Contact us",
@@ -160,8 +218,14 @@ const PricingPage = () => {
       </section>
 
       <section className="surface-muted section-padding">
-        <div className="container">
-          <ol className="grid items-stretch gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div className="container grid gap-10 lg:grid-cols-3 lg:gap-8">
+          <div className="lg:col-span-2">
+          <div className="mb-8">
+            <h2 className="font-display text-2xl font-semibold text-foreground">{t.ladderTitle}</h2>
+            <p className="mt-2 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{t.ladderSub}</p>
+          </div>
+          <ol className="grid items-stretch gap-6 md:grid-cols-2">
+
             {t.steps.map((s) => (
               <li key={s.n} className="h-full">
                 <article
@@ -222,8 +286,36 @@ const PricingPage = () => {
 
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">{t.taxNote}</p>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">{t.disclaimer}</p>
+          </div>
+
+          <aside className="lg:col-span-1">
+            <div className="mb-8">
+              <h2 className="font-display text-2xl font-semibold text-foreground">{t.startupTitle}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{t.startupSub}</p>
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+              {t.startups.map((s) => (
+                <li key={s.to} className="h-full">
+                  <article className="card-surface flex h-full flex-col rounded-2xl p-6">
+                    <h3 className="font-display text-lg font-semibold text-foreground">{s.name}</h3>
+                    <p className="mt-3 font-display text-[1.5rem] font-semibold leading-none text-foreground">{s.price}</p>
+                    <p className="mt-4 flex-1 text-[14px] leading-[1.7] text-muted-foreground">{s.body}</p>
+                    <Button variant="outline" className="mt-6 h-11 w-full rounded-full" asChild>
+                      <Link to={s.to}>
+                        {s.cta} <ArrowRight className="ml-1.5 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-[13px] font-semibold leading-relaxed text-foreground">
+              {t.packNote}
+            </p>
+          </aside>
         </div>
       </section>
+
     </SiteLayout>
   );
 };

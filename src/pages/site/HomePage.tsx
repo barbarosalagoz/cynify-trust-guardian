@@ -8,6 +8,45 @@ import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
 
+const audienceCopy = {
+  tr: [
+    {
+      eyebrow: "Kurumlar",
+      title: "Yükümlülüğü kapatın, kanıtını üretin",
+      body: "AI okuryazarlığı eğitimiyle başlayın, yıllık Uyum Programı ile sürdürün, denetimle kanıtlayın.",
+      items: ["Yarım günlük kurum içi eğitim", "Yılda 2 tazeleme oturumu", "Doğrulama kodlu sertifikalar", "AI Kullanım Risk Denetimi"],
+      cta: "Eğitimi inceleyin",
+      to: "/egitim",
+    },
+    {
+      eyebrow: "Girişimler",
+      title: "Önce darboğaz, sonra iş akışı",
+      body: "Kurucu ekipler için teşhis, tek iş akışını uçtan uca kurma ve uygulamalı ekip atölyesi.",
+      items: ["Founder Diagnostic — ₺12.900", "Workflow Sprint — ₺29.900", "AI Enablement — ₺39.900'dan", "Founder Pack — ₺39.900"],
+      cta: "Girişim programlarını görün",
+      to: "/founder-diagnostic",
+    },
+  ],
+  en: [
+    {
+      eyebrow: "Organisations",
+      title: "Close the obligation, produce the evidence",
+      body: "Start with AI literacy training, sustain it with the annual Compliance Programme, evidence it with the audit.",
+      items: ["Half-day in-house training", "Two refresher sessions a year", "Verifiable certificates", "AI Usage Risk Audit"],
+      cta: "See the training",
+      to: "/egitim",
+    },
+    {
+      eyebrow: "Startups",
+      title: "The bottleneck first, then the workflow",
+      body: "For founding teams: a structured diagnostic, one workflow built end to end and a hands-on team workshop.",
+      items: ["Founder Diagnostic — ₺12,900", "Workflow Sprint — ₺29,900", "AI Enablement — from ₺39,900", "Founder Pack — ₺39,900"],
+      cta: "See the startup track",
+      to: "/founder-diagnostic",
+    },
+  ],
+} as const;
+
 const HomePage = () => {
   const { c, lang } = useSiteCopy();
   useSeo(c.seo.home.title, c.seo.home.desc, lang);
@@ -111,6 +150,34 @@ const HomePage = () => {
           </div>
         </div>
       </section>
+
+      {/* Audience split */}
+      <section className="section-padding">
+        <div className="container grid gap-6 md:grid-cols-2">
+          {audienceCopy[lang === "en" ? "en" : "tr"].map((a) => (
+            <article key={a.title} className="card-surface flex h-full flex-col rounded-2xl p-7 md:p-8">
+              <p className="eyebrow text-accent">{a.eyebrow}</p>
+              <h2 className="mt-4 font-display text-xl font-semibold text-foreground md:text-2xl">{a.title}</h2>
+              <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">{a.body}</p>
+              <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
+                {a.items.map((i) => (
+                  <li key={i} className="flex gap-2.5 text-[14px] leading-[1.6] text-muted-foreground">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+                    <span>{i}</span>
+                  </li>
+                ))}
+              </ul>
+              <Button className="btn-cyan mt-7 h-11 w-full rounded-full sm:w-auto sm:self-start sm:px-6" asChild>
+                <Link to={a.to}>
+                  {a.cta} <ArrowRight className="ml-1.5 h-4 w-4" />
+                </Link>
+              </Button>
+            </article>
+          ))}
+        </div>
+      </section>
+
+
 
       {/* Governance lifecycle */}
       <section className="surface-muted section-padding">

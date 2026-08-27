@@ -1,7 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useHreflang, useSiteCopy } from "@/hooks/useSite";
 import { lockupNavy, lockupWhite, markNavy, markWhite } from "@/assets/brand";
@@ -59,16 +66,26 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
   }, [pathname]);
 
   const links = [
+    { to: "/", label: c.nav.home, end: true },
     { to: "/egitim", label: c.nav.training },
-    { to: "/ai-governance", label: c.nav.product },
-    { to: "/compliance", label: c.nav.frameworks },
-    { to: "/blog", label: c.nav.resources },
-    { to: "/about", label: c.nav.about },
+    { to: "/uyum-programi", label: c.nav.programme },
+  ];
+
+  const startupLinks = [
+    { to: "/founder-diagnostic", label: c.nav.founderDiagnostic },
+    { to: "/workflow-sprint", label: c.nav.workflowSprint },
+    { to: "/ai-enablement", label: c.nav.aiEnablement },
+  ];
+
+  const tailLinks = [
+    { to: "/expert-report", label: c.nav.audit },
+    { to: "/pricing", label: c.nav.pricing },
     { to: "/contact", label: c.nav.contact },
   ];
 
+
   const linkClass = ({ isActive }: { isActive: boolean }) =>
-    `relative rounded-sm px-1 py-1.5 transition-colors duration-200 after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+    `relative whitespace-nowrap rounded-sm px-1 py-1.5 transition-colors duration-200 after:absolute after:inset-x-1 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
       isActive ? "font-semibold text-foreground after:scale-x-100" : "text-muted-foreground hover:text-foreground"
     }`;
 
@@ -96,18 +113,43 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             <img src={markNavy} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
-          <nav aria-label="Main" className="hidden md:flex items-center gap-7 text-[15px]">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-5 text-[15px]">
             {links.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
+                {l.label}
+              </NavLink>
+            ))}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                {c.nav.startups}
+                <ChevronDown className="h-4 w-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                {startupLinks.map((l) => (
+                  <DropdownMenuItem key={l.to} asChild>
+                    <Link to={l.to}>{l.label}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            {tailLinks.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass}>
                 {l.label}
               </NavLink>
             ))}
-            <NavLink to="/pricing" className={linkClass}>
-              {c.nav.pricing}
-            </NavLink>
           </nav>
 
-          <div className="hidden md:flex items-center gap-3">
+
+          <div className="hidden lg:flex shrink-0 items-center gap-3">
+            <a
+              href={sampleReportPath(lang)}
+              download={sampleReportFileName(lang)}
+              aria-label={sampleReportText(lang).aria}
+              className="hidden 2xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {c.nav.sampleReport}
+            </a>
+
             <LangToggle />
             <Button
               size="sm"
@@ -122,7 +164,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             </Button>
           </div>
 
-          <div className="flex md:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
+
             <LangToggle />
             <button
               type="button"
@@ -138,10 +181,10 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="reveal md:hidden border-t border-border bg-background">
+          <nav id="mobile-nav" aria-label="Mobile" className="reveal lg:hidden border-t border-border bg-background">
             <ul className="container flex flex-col py-2">
-              {links.map((l) => (
-                <li key={l.to} className="border-b border-border/60 last:border-0">
+              {[...links, ...startupLinks, ...tailLinks].map((l) => (
+                <li key={l.to} className="border-b border-border/60">
                   <Link
                     to={l.to}
                     onClick={() => setOpen(false)}
@@ -154,14 +197,16 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 </li>
               ))}
               <li className="border-b border-border/60">
-                <Link
-                  to="/pricing"
+                <a
+                  href={sampleReportPath(lang)}
+                  download={sampleReportFileName(lang)}
                   onClick={() => setOpen(false)}
                   className="block rounded-sm py-3.5 text-[15px] text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {c.nav.pricing}
-                </Link>
+                  {sampleReportText(lang).footerLink}
+                </a>
               </li>
+
               <li className="flex flex-col gap-3 py-4">
                 <Button variant="outline" className="h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
                   <Link to="/login" onClick={() => setOpen(false)}>

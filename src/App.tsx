@@ -47,6 +47,11 @@ import QuickScanPage from "./pages/site/QuickScanPage";
 import ExpertReportPage from "./pages/site/ExpertReportPage";
 import TrainingPage from "./pages/site/TrainingPage";
 import PricingPage from "./pages/site/PricingPage";
+import ComplianceProgrammePage from "./pages/site/ComplianceProgrammePage";
+import FounderDiagnosticPage from "./pages/site/FounderDiagnosticPage";
+import WorkflowSprintPage from "./pages/site/WorkflowSprintPage";
+import AiEnablementPage from "./pages/site/AiEnablementPage";
+
 
 const queryClient = new QueryClient();
 
@@ -71,7 +76,12 @@ function AppRoutes() {
       <Route path="/mini-test" element={<QuickScanPage />} />
       <Route path="/expert-report" element={<ExpertReportPage />} />
       <Route path="/egitim" element={<TrainingPage />} />
-      <Route path="/uyum-programi" element={<Navigate to="/egitim#uyum-programi" replace />} />
+      <Route path="/uyum-programi" element={<ComplianceProgrammePage />} />
+      <Route path="/compliance-programme" element={<Navigate to="/uyum-programi" replace />} />
+      <Route path="/founder-diagnostic" element={<FounderDiagnosticPage />} />
+      <Route path="/workflow-sprint" element={<WorkflowSprintPage />} />
+      <Route path="/ai-enablement" element={<AiEnablementPage />} />
+
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
       <Route path="/compliance" element={<CompliancePage />} />
