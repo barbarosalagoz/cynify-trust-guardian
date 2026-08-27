@@ -1,7 +1,4 @@
-const aiActApplicabilityFaq = {
-  tr: "AB Yapay Zekâ Yasası, AB pazarına yönelik ürün ve hizmet sunan Türkiye merkezli şirketleri de kapsayabilir.",
-  en: "The EU AI Act can apply to Türkiye-based companies that place products or services on the EU market.",
-};
+import { aiActApplicabilityFaq } from "@/lib/regulatoryTimeline";
 
 export type Lang = "tr" | "en";
 
@@ -20,6 +17,13 @@ export const siteCopy = {
       resources: "Kaynaklar",
       pricing: "Fiyatlandırma",
       training: "Eğitim",
+      programme: "Uyum Programı",
+      startups: "Girişimler",
+      founderDiagnostic: "Founder Diagnostic",
+      workflowSprint: "Workflow Sprint",
+      aiEnablement: "AI Enablement",
+      audit: "Denetim",
+      sampleReport: "Örnek Rapor",
       signIn: "Giriş yap",
       createWorkspace: "Çalışma alanı oluştur",
     },
@@ -305,7 +309,7 @@ export const siteCopy = {
       tagline: "Türkiye ve AB'deki şirketler için yapay zekâ yönetişimi ve uyumluluk danışmanlığı.",
       services: "Hizmetler",
       company: "Şirket",
-      legal: "BlockForge Akademi Eğitim Ltd. Şti.",
+      legal: "Cynify",
       rights: "Tüm hakları saklıdır.",
       sample: "Örnek rapor (PDF)",
     },
@@ -567,6 +571,13 @@ export const siteCopy = {
       resources: "Resources",
       pricing: "Pricing",
       training: "Training",
+      programme: "Compliance Programme",
+      startups: "Startups",
+      founderDiagnostic: "Founder Diagnostic",
+      workflowSprint: "Workflow Sprint",
+      aiEnablement: "AI Enablement",
+      audit: "Audit",
+      sampleReport: "Sample report",
       signIn: "Sign In",
       createWorkspace: "Create Workspace",
     },
@@ -833,7 +844,7 @@ export const siteCopy = {
       tagline: "AI governance and compliance consultancy for companies in Türkiye and the EU.",
       services: "Services",
       company: "Company",
-      legal: "BlockForge Akademi Eğitim Ltd. Şti.",
+      legal: "Cynify",
       rights: "All rights reserved.",
       sample: "Sample report (PDF)",
     },

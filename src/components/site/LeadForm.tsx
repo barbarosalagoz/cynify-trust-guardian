@@ -17,11 +17,14 @@ type Props = {
   serviceInterest?: string;
   /** Optional localized subject; falls back to existing behaviour when omitted. */
   subject?: string;
+  /** Optional tag prepended to the message field, e.g. "[founder-diagnostic]". */
+  messagePrefix?: string;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, serviceInterest, subject }: Props) => {
+const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, serviceInterest, subject, messagePrefix }: Props) => {
+
   const { c, lang } = useSiteCopy();
   const [values, setValues] = useState({ fullName: "", workEmail: "", company: "", message: "" });
   const [website, setWebsite] = useState("");
