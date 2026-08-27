@@ -8,6 +8,45 @@ import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
 
+const audienceCopy = {
+  tr: [
+    {
+      eyebrow: "Kurumlar",
+      title: "Yükümlülüğü kapatın, kanıtını üretin",
+      body: "AI okuryazarlığı eğitimiyle başlayın, yıllık Uyum Programı ile sürdürün, denetimle kanıtlayın.",
+      items: ["Yarım günlük kurum içi eğitim", "Yılda 2 tazeleme oturumu", "Doğrulama kodlu sertifikalar", "AI Kullanım Risk Denetimi"],
+      cta: "Eğitimi inceleyin",
+      to: "/egitim",
+    },
+    {
+      eyebrow: "Girişimler",
+      title: "Önce darboğaz, sonra iş akışı",
+      body: "Kurucu ekipler için teşhis, tek iş akışını uçtan uca kurma ve uygulamalı ekip atölyesi.",
+      items: ["Founder Diagnostic — ₺12.900", "Workflow Sprint — ₺29.900", "AI Enablement — ₺39.900'dan", "Founder Pack — ₺39.900"],
+      cta: "Girişim programlarını görün",
+      to: "/founder-diagnostic",
+    },
+  ],
+  en: [
+    {
+      eyebrow: "Organisations",
+      title: "Close the obligation, produce the evidence",
+      body: "Start with AI literacy training, sustain it with the annual Compliance Programme, evidence it with the audit.",
+      items: ["Half-day in-house training", "Two refresher sessions a year", "Verifiable certificates", "AI Usage Risk Audit"],
+      cta: "See the training",
+      to: "/egitim",
+    },
+    {
+      eyebrow: "Startups",
+      title: "The bottleneck first, then the workflow",
+      body: "For founding teams: a structured diagnostic, one workflow built end to end and a hands-on team workshop.",
+      items: ["Founder Diagnostic — ₺12,900", "Workflow Sprint — ₺29,900", "AI Enablement — from ₺39,900", "Founder Pack — ₺39,900"],
+      cta: "See the startup track",
+      to: "/founder-diagnostic",
+    },
+  ],
+} as const;
+
 const HomePage = () => {
   const { c, lang } = useSiteCopy();
   useSeo(c.seo.home.title, c.seo.home.desc, lang);
