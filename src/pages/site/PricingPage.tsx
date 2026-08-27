@@ -59,7 +59,7 @@ const copy = {
         body: "Yıllık üyelik: tazeleme oturumları, yeni çalışan onboarding'i ve mevzuat bültenleri.",
         features: ["Yılda 2 tazeleme oturumu", "Çeyreklik online onboarding", "Mevzuat bültenleri", "Doğrulama kodlu sertifikalar"],
         cta: "Programa katılın",
-        to: "/egitim#uyum-programi",
+        to: "/uyum-programi",
       },
       {
         n: "4",
@@ -73,6 +73,34 @@ const copy = {
         to: "/expert-report",
       },
     ] as Step[],
+    ladderTitle: "Uyum Merdiveni",
+    ladderSub: "Kurumlar için: yükümlülüğü kapatan, kanıtlanabilir dört adım.",
+    startupTitle: "Girişimler & Ekipler",
+    startupSub: "Hız için: önce darboğaz, sonra iş akışı, sonra ekip yetkinliği.",
+    startups: [
+      {
+        name: "Founder Diagnostic",
+        price: "₺12.900",
+        body: "90 dakikalık yapılandırılmış görüşme, 8 alanlı yazılı rapor ve 30 günlük deney planı.",
+        cta: "İncele",
+        to: "/founder-diagnostic",
+      },
+      {
+        name: "Workflow Sprint",
+        price: "₺29.900",
+        body: "Tek iş akışı uçtan uca: tetikleyiciden metriğe, prompt kütüphanesi ve SOP ile devir.",
+        cta: "İncele",
+        to: "/workflow-sprint",
+      },
+      {
+        name: "AI Enablement",
+        price: "₺39.900 / ₺69.900",
+        body: "Uygulamalı atölye: yarım gün ₺39.900, tam gün ₺69.900. Ekibiniz kendi iş akışını tasarlar.",
+        cta: "İncele",
+        to: "/ai-enablement",
+      },
+    ],
+    packNote: "Founder Pack: Founder Diagnostic + Workflow Sprint ₺39.900 (ayrı ayrı ₺42.800).",
     extendedName: "Genişletilmiş Yönetişim İncelemesi",
     extendedPrice: "€4.900’dan başlayan",
     extendedBody: "Daha fazla yapay zekâ sistemi, iş birimi, kanıt veya paydaş atölyesi içeren geniş kapsamlar için.",
@@ -80,6 +108,7 @@ const copy = {
     disclaimer:
       "Cynify denetçi, sertifikasyon kuruluşu veya hukuk bürosu değildir. Hizmetler yönetişim ve hazırlık çalışmalarını destekler; hukuki danışmanlık yerine geçmez.",
   },
+
   en: {
     seoTitle: "Pricing — from training to audit | Cynify",
     seoDesc:
