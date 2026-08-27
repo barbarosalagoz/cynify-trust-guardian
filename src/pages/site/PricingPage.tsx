@@ -286,8 +286,36 @@ const PricingPage = () => {
 
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">{t.taxNote}</p>
           <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground">{t.disclaimer}</p>
+          </div>
+
+          <aside className="lg:col-span-1">
+            <div className="mb-8">
+              <h2 className="font-display text-2xl font-semibold text-foreground">{t.startupTitle}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{t.startupSub}</p>
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-1">
+              {t.startups.map((s) => (
+                <li key={s.to} className="h-full">
+                  <article className="card-surface flex h-full flex-col rounded-2xl p-6">
+                    <h3 className="font-display text-lg font-semibold text-foreground">{s.name}</h3>
+                    <p className="mt-3 font-display text-[1.5rem] font-semibold leading-none text-foreground">{s.price}</p>
+                    <p className="mt-4 flex-1 text-[14px] leading-[1.7] text-muted-foreground">{s.body}</p>
+                    <Button variant="outline" className="mt-6 h-11 w-full rounded-full" asChild>
+                      <Link to={s.to}>
+                        {s.cta} <ArrowRight className="ml-1.5 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-[13px] font-semibold leading-relaxed text-foreground">
+              {t.packNote}
+            </p>
+          </aside>
         </div>
       </section>
+
     </SiteLayout>
   );
 };
