@@ -47,6 +47,11 @@ import QuickScanPage from "./pages/site/QuickScanPage";
 import ExpertReportPage from "./pages/site/ExpertReportPage";
 import TrainingPage from "./pages/site/TrainingPage";
 import PricingPage from "./pages/site/PricingPage";
+import ComplianceProgrammePage from "./pages/site/ComplianceProgrammePage";
+import FounderDiagnosticPage from "./pages/site/FounderDiagnosticPage";
+import WorkflowSprintPage from "./pages/site/WorkflowSprintPage";
+import AiEnablementPage from "./pages/site/AiEnablementPage";
+
 
 const queryClient = new QueryClient();
 
