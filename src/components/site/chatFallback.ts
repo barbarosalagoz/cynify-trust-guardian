@@ -23,7 +23,7 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["ne yapiyor", "nedir", "kimsiniz", "cynify", "hakkinda"],
       answer:
-        "Cynify, Türkiye ve AB'deki şirketler için AI yönetişimi çalışması yürütür: yapay zekâ kullanımınızın yönetişim hazırlığını inceler, öncelikli açıkları ve ilgili mevzuat eşleştirmesini raporlar, iyileştirme yol haritası önerir. Cynify hukuki danışmanlık veya sertifikasyon sunmaz ve resmî bir uyum tespiti yapmaz. Detay: [AI Governance](/ai-governance)",
+        "Cynify, Türkiye ve AB'deki şirketler için yapay zekâ yönetişimi çalışması yürütür: yapay zekâ kullanımınızın yönetişim hazırlığını inceler, öncelikli açıkları ve ilgili mevzuat eşleştirmesini raporlar, iyileştirme yol haritası önerir. Cynify hukuki danışmanlık veya sertifikasyon sunmaz ve resmî bir uyum tespiti yapmaz. Detay: [Yapay zekâ yönetişimi](/ai-governance)",
     },
     {
       keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif", "merdiven", "adim"],
@@ -73,7 +73,7 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["kvkk", "kisisel veri"],
       answer:
-        "KVKK yapay zekâdan bahsetmez; ancak bir istem içine kişisel veri girdiğiniz anda veri işliyorsunuz. Hukuki sebep, yurt dışına aktarım, veri güvenliği ve aydınlatma yükümlülükleri aynen geçerlidir. Lütfen kişisel veri, çalışan kaydı, kimlik bilgisi veya gizli sözleşmeleri bu sohbete yazmayın. Detay: [AI Governance](/ai-governance)",
+        "KVKK yapay zekâdan bahsetmez; ancak bir istem içine kişisel veri girdiğiniz anda veri işliyorsunuz. Hukuki sebep, yurt dışına aktarım, veri güvenliği ve aydınlatma yükümlülükleri aynen geçerlidir. Lütfen kişisel veri, çalışan kaydı, kimlik bilgisi veya gizli sözleşmeleri bu sohbete yazmayın. Detay: [Yapay zekâ yönetişimi](/ai-governance)",
     },
     {
       keys: ["kanit", "belge", "dosya", "yukleme"],

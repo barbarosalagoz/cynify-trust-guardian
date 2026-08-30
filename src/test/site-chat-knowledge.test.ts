@@ -19,6 +19,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { KNOWLEDGE, KNOWLEDGE_VERSION } from "../../supabase/functions/site-chat/knowledge";
+import { ALLOWED_FILES, isAllowedPath } from "../components/site/chatLinks";
 
 const ROOT = resolve(__dirname, "../..");
 const PROMPT = readFileSync(resolve(ROOT, "supabase/functions/site-chat/index.ts"), "utf-8");
@@ -195,6 +196,98 @@ describe("guardrails in the system prompt", () => {
     expect(paths.length).toBeGreaterThan(10);
     for (const path of paths) {
       expect(app, `system prompt allows ${path}, which has no route`).toContain(`path="${path}"`);
+    }
+  });
+});
+
+describe("Turkish register", () => {
+  /**
+   * The live assistant answered with "İçinde yaşayan insanlara AI sisteminin
+   * kullanıldığını bilmeleri gerektiğini söyler" — a word-by-word rendering of
+   * "people interacting with it" that is not Turkish.
+   *
+   * That phrase was never in this repository: the knowledge base is written in
+   * English and the model composes Turkish at generation time, so the fix is a
+   * register rule in the system prompt rather than a corrected string. These
+   * guards therefore do two different jobs — assert the rule is present in the
+   * prompt, and assert the authored Turkish that IS in the repo obeys it.
+   */
+
+  /** The TR half of the offline fallback, minus the diacritic-normalised search keys. */
+  const trAnswers = FALLBACK.slice(FALLBACK.indexOf("  tr: ["), FALLBACK.indexOf("  en: ["))
+    .replace(/keys:\s*\[[^\]]*\]/g, "");
+
+  // The character class must spell out İ (U+0130). JavaScript's /i flag folds
+  // case via toUpperCase, and "i".toUpperCase() is "I", never "İ" — so a plain
+  // /içinde/i does NOT match "İçinde", which is exactly how the phrase appeared
+  // in the live answer this guard exists to catch.
+  const MISTRANSLATIONS: Array<[string, RegExp]> = [
+    ["içinde yaşayan insanlar", /[iİI][çÇc]inde ya[şŞs]ayan/i],
+    ["içindeki insanlar", /[iİI][çÇc]indeki insanlar/i],
+  ];
+
+  // Not asserted against the system prompt: the prompt has to quote the phrase
+  // in order to forbid it. That it does so is covered by the next test.
+  it.each(MISTRANSLATIONS)("no shipped copy carries the %s artefact", (_label, pattern) => {
+    expect(KB).not.toMatch(pattern);
+    expect(trAnswers).not.toMatch(pattern);
+  });
+
+  it("the system prompt names the mistranslation and gives the correct phrasing", () => {
+    expect(SYS).toMatch(/yapay zek[âa]yla etkile[şs]ime giren ki[şs]iler/i);
+    expect(SYS).toMatch(/i[çc]inde ya[şs]ayan insanlar/i);
+    expect(SYS).toMatch(/it is not Turkish/i);
+  });
+
+  it("the system prompt requires yapay zekâ over a bare AI in Turkish", () => {
+    expect(SYS).toMatch(/Use "yapay zek[âa]", not a bare "AI"/i);
+    // The exceptions must be named, or the rule renames the products.
+    expect(SYS).toContain("AI Okuryazarlığı Eğitimi");
+    expect(SYS).toContain("EU AI Act");
+  });
+
+  it("the Turkish fallback says yapay zekâ, with the circumflex", () => {
+    expect(trAnswers).toMatch(/yapay zek[âÂ]/);
+    // "yapay zeka" unaccented is correct only inside the search keys, which are
+    // stripped above precisely so this assertion can be strict about prose.
+    expect(trAnswers).not.toMatch(/yapay zeka/);
+  });
+
+  it("the Turkish fallback uses no bare AI outside product and proper nouns", () => {
+    const allowed = [
+      "AI Okuryazarlığı Eğitimi",
+      "AI Kullanım Risk Denetimi",
+      "AI Enablement",
+      "EU AI Act",
+      "NIST AI RMF",
+      "GenAI",
+    ];
+    let prose = trAnswers;
+    for (const term of allowed) prose = prose.split(term).join("");
+
+    const stray = [...prose.matchAll(/\bAI\b/g)];
+    expect(stray, `Turkish prose still says a bare "AI" ${stray.length}x`).toHaveLength(0);
+  });
+});
+
+describe("the widget renders every link the assistant is told to emit", () => {
+  /**
+   * The system prompt's allowlist and the widget's ALLOWED_PATHS are two halves
+   * of one contract, and they drifted: the prompt gained the ladder routes, the
+   * widget did not, so `[Fiyatlandırma](/pricing)` shipped as unlinked text.
+   * Nothing caught it, because each half was only ever checked against itself.
+   */
+  const promptPaths = (): string[] => {
+    const line = PROMPT.slice(PROMPT.indexOf("- Links: only internal Cynify paths"));
+    return [...line.slice(0, line.indexOf("\n")).matchAll(/\s(\/[a-z0-9/.-]+)/g)].map((m) => m[1]);
+  };
+
+  it("the widget's allowlist covers every path the prompt permits", () => {
+    for (const path of promptPaths()) {
+      const linkable = path.startsWith("/samples/")
+        ? ALLOWED_FILES.includes(path)
+        : isAllowedPath(path);
+      expect(linkable, `the prompt may emit ${path}, which the widget will not link`).toBe(true);
     }
   });
 });

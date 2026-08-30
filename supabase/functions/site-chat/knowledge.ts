@@ -14,8 +14,12 @@
 // supabase/functions/_shared/regulatory-timeline.ts, which is the single source
 // of truth shared with the site itself.
 
-/** Bump when the content below changes, so a deployed function is identifiable. */
-export const KNOWLEDGE_VERSION = "2026-08-30";
+/**
+ * Bump when the assistant's content changes -- this file OR the system prompt
+ * in `index.ts`. Both ship in the same edge function, and this string is the
+ * only way to tell which version is live once it is deployed.
+ */
+export const KNOWLEDGE_VERSION = "2026-08-31";
 
 export const KNOWLEDGE = `
 ## THE CYNIFY COMPLIANCE LADDER — FIVE STEPS (authoritative, matches /pricing)
