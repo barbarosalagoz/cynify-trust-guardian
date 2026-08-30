@@ -64,7 +64,7 @@ const RichText = ({ text }: { text: string }) => {
 
 const copy = {
   tr: {
-    open: "Cynify Asistanı'nı aç",
+    open: "Cynify yapay zekâ asistanını aç",
     close: "Kapat",
     title: "Cynify Asistanı",
     aiBadge: "Yapay zekâ",
@@ -81,7 +81,7 @@ const copy = {
     verification: "Lütfen güvenlik doğrulamasının tamamlanmasını bekleyin.",
   },
   en: {
-    open: "Open the Cynify Assistant",
+    open: "Open the Cynify AI assistant",
     close: "Close",
     title: "Cynify Assistant",
     aiBadge: "AI",
@@ -192,7 +192,24 @@ const ChatAssistant = () => {
         {open ? (
           <X className="h-6 w-6 text-[hsl(var(--cynify-navy))]" />
         ) : (
-          <img src={markWhite} role="img" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
+          <>
+            <img src={markWhite} role="img" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
+            {/* The launcher is the first point of exposure to the assistant.
+                Article 50(5) speaks of "first interaction OR exposure", and on
+                the stricter reading opening the widget is the exposure. Marking
+                the launcher costs nothing and removes the ambiguity, so the
+                visitor meets an AI marker before anything else on either
+                reading. aria-hidden because the button's accessible name
+                already names the assistant as AI in the active locale --
+                without this it would be announced twice. */}
+            <span
+              data-testid="ai-launcher-badge"
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 -right-1 rounded-full border border-white/30 bg-[hsl(var(--cynify-navy))] px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-white"
+            >
+              AI
+            </span>
+          </>
         )}
       </button>
 

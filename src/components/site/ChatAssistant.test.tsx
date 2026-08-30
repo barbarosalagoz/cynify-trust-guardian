@@ -52,7 +52,9 @@ const renderWidget = (lang: "tr" | "en") => {
 const openPanel = (lang: "tr" | "en") => {
   renderWidget(lang);
   fireEvent.click(
-    screen.getByRole("button", { name: lang === "en" ? /open the cynify assistant/i : /asistanı'nı aç/i }),
+    screen.getByRole("button", {
+      name: lang === "en" ? /open the cynify ai assistant/i : /yapay zekâ asistanını aç/i,
+    }),
   );
 };
 
@@ -150,5 +152,40 @@ describe("Article 50(5) disclosure timing", () => {
 
     const dialog = screen.getByRole("dialog");
     expect(within(dialog).getByText("AI")).toBeInTheDocument();
+  });
+});
+
+describe("Article 50 launcher marking", () => {
+  it.each(["tr", "en"] as const)("names the assistant as AI in the launcher's accessible name (%s)", (lang) => {
+    localStorage.setItem("cynify_lang", lang);
+    renderWidget(lang);
+
+    const launcher = screen.getByRole("button", {
+      name: lang === "en" ? /open the cynify ai assistant/i : /cynify yapay zekâ asistanını aç/i,
+    });
+    expect(launcher).toBeInTheDocument();
+  });
+
+  it("shows a visible AI marker on the closed launcher", () => {
+    renderWidget("en");
+
+    // Before the panel is opened at all: on the stricter reading of
+    // "first interaction or exposure", this is the exposure point.
+    expect(screen.getByTestId("ai-launcher-badge")).toBeVisible();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("does not announce the AI marker twice to screen readers", () => {
+    renderWidget("en");
+
+    // The accessible name already says "AI"; the visual badge is decorative.
+    expect(screen.getByTestId("ai-launcher-badge")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("replaces the marker with the close affordance once the panel is open", () => {
+    openPanel("en");
+
+    expect(screen.queryByTestId("ai-launcher-badge")).toBeNull();
+    expect(screen.getByTestId("ai-disclosure")).toBeVisible();
   });
 });

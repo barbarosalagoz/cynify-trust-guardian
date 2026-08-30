@@ -30,7 +30,7 @@ panel opens, before any mode is chosen and before the message input is enabled.
 
 | Step | State | Disclosure visible? |
 |---|---|---|
-| 1. Page loads | Launcher button only, panel closed | No — see §5 |
+| 1. Page loads | Launcher button only, panel closed | **Marked** — launcher carries an "AI" badge and an accessible name naming the assistant as AI (§5) |
 | 2. Visitor opens the panel | Panel renders; input disabled until a mode is chosen | **Yes** |
 | 3. Visitor picks "for my company" / "for myself" | Input enabled | **Yes** |
 | 4. Visitor types and sends first message | First exchange begins | **Yes** |
@@ -190,7 +190,7 @@ correction to the notice text is required now that the product matches it —
 the product was corrected to match the notice, which is the right direction.
 Reassessed on any change to the widget's layout.
 
-### 4.2 Article 50(4) human-review claim — CLAIMED, EVIDENCE FILE PENDING
+### 4.2 Article 50(4) human-review claim — PROCESS ESTABLISHED 30 AUG 2026, LOG ACTIVE
 
 Both privacy notices state:
 
@@ -198,29 +198,31 @@ Both privacy notices state:
 > articles, summaries and report text — is reviewed and approved by a human
 > before publication.
 
-**Status: claimed, evidence file pending.** This is a claim in the shape of the
-Article 50(4) carve-out for AI-generated text under human editorial
-responsibility. We do not currently hold the evidence file that would support
-it if tested.
+**Decision: keep the claim and make it true.** Rather than narrow the published
+wording, we established the process it describes.
+[`editorial-review-log.md`](./editorial-review-log.md) was created on
+**30 August 2026**, naming **Barbaros Emre Alagöz, Founder** as the responsible
+editor, defining the review process, and providing a per-item entry template.
 
-What is missing, by the same standard we apply to clients:
+Progress against the standard we apply to clients:
 
 | Required | Held today |
 |---|---|
-| Named person holding editorial responsibility | **No** — not designated in writing |
-| Review log or trail per published item | **No** |
-| At least one example of a rejected or materially edited draft | **No** |
+| Named person holding editorial responsibility | **Yes** — designated in writing, 30 Aug 2026 |
+| Review log or trail per published item | **Process established, log active** — no entries yet |
+| At least one example of a rejected or materially edited draft | **Not yet** — retained on the first review that produces one |
 
-The claim may well be true in practice — published content does pass through
-the Founder. But "true in practice" and "evidenced" are different states, and
-the entire premise of our Article 50 work is that the second is what survives
-scrutiny. Our own audit engine treats an unevidenced carve-out claim as
-"exemption claimed but not evidenced; treated as undisclosed AI-generated text
-until evidenced". We are currently in that state.
+**Coverage is forward-looking.** The claim is evidenced for content published
+from 30 August 2026 onward. It is **not yet evidenced for content published
+before that date**, and this is stated plainly rather than glossed: the
+repository carries no authorship or AI-assistance metadata on any published
+item, so there was no factual basis on which to seed a past entry. Fabricating
+one would have been the exact failure this work exists to prevent.
 
-**Action:** designate a responsible editor in writing and begin a review trail,
-or narrow the claim to what we can evidence. Owner: Founder. Until then this
-entry stands as an open finding against ourselves.
+**Open action:** the responsible editor reviews the five existing articles in
+`src/data/articles.ts` and the site service copy, and either records an entry
+for each AI-assisted item or confirms it as human-authored and out of scope.
+Owner: Founder. This entry remains partially open until that is done.
 
 > Note on scope: Article 50(4)'s labelling duty attaches to AI-generated text
 > **published to inform the public on matters of public interest**. Whether our
@@ -246,9 +248,16 @@ widget as the point of "exposure" under Article 50(5), which would place the
 marker on the launcher. Adding "AI" to the launcher label is a small change and
 would remove the ambiguity.
 
-**Decision:** not changed in this pass, because it was outside the approved
-scope of the fix. Recorded as an open recommendation rather than silently
-dropped. Owner: Founder.
+**Decision (30 August 2026): marked.** Approved by the Founder and implemented.
+The launcher's accessible label now names the assistant as AI in both locales
+("Open the Cynify AI assistant" / "Cynify yapay zekâ asistanını aç"), and a
+small "AI" marker is rendered on the closed launcher, consistent with the badge
+already shown in the panel header.
+
+This removes the ambiguity rather than arguing it away: on either reading of
+"first interaction or exposure", the visitor now meets an AI marker before
+anything else. The cost is negligible; the alternative was carrying a residual
+risk we had already written down.
 
 ---
 
@@ -282,3 +291,5 @@ Re-review this log, and re-test the journey in §1, on any of:
 | Date | Change | By |
 |---|---|---|
 | 2026-08-30 | Log opened. Disclosure moved outside the scrolling message area after a timing defect was found on constrained viewports (§1). Wording unchanged. §4.2 opened as a finding against ourselves. | Founder |
+| 2026-08-30 | §4.2 resolved in principle: editorial review process established and responsible editor named in writing (`editorial-review-log.md`). Coverage forward-looking; pre-30 Aug content remains unevidenced pending editor review. | Founder |
+| 2026-08-30 | §5 resolved: AI marking added to the closed launcher in both locales. | Founder |
