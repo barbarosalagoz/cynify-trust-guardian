@@ -36,26 +36,34 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”), 6
 
 Her sağlayıcıyla veri işleme sözleşmeleri yapılmış olup, Türkiye dışına aktarım gereken hâllerde KVKK Madde 9 ve GDPR Bölüm V mekanizmaları (standart sözleşme hükümleri dâhil) uygulanır.
 
-## 5. Saklama süreleri
+## 5. Ödeme işlemleri
+
+Kartlı ödemeler **iyzico** ödeme altyapısı üzerinden işlenir. Cynify, tam kart
+bilgilerinizi sunucularında saklamaz; yalnızca satın almayı tamamlamak ve yasal
+kayıt saklama yükümlülüklerini yerine getirmek için gereken sipariş ve fatura
+özetini alır. Kart verileri, ödeme sağlayıcısı tarafından PCI-DSS standardına
+uygun olarak işlenir.
+
+## 6. Saklama süreleri
 
 - Talep formu kayıtları: son iletişimden itibaren 24 ay.
 - Hesap ve çalışma alanı verileri: hesap aktif olduğu sürece ve kapanıştan sonra 12 ay.
 - Değerlendirme yanıtları ve raporlar: teslimden itibaren 36 ay.
 - Fatura ve mali kayıtlar: mevzuat gereği 10 yıl.
 
-## 6. Haklarınız
+## 7. Haklarınız
 
 KVKK Madde 11 ve GDPR Madde 15–22 kapsamında; verilerinize erişme, düzeltme, silme, işlemeyi kısıtlama, itiraz etme, taşınabilirlik ve rızanızı geri alma haklarına sahipsiniz. Talebinizi hello@cynify.io adresine iletebilirsiniz; en geç 30 gün içinde yanıt veririz. Ayrıca Kişisel Verileri Koruma Kurumu’na veya AB’de bulunuyorsanız yerel denetim otoritesine şikâyette bulunabilirsiniz.
 
-## 7. Çerezler
+## 8. Çerezler
 
 Çerez kategorileri ve tercih yönetimi için [Çerez Politikası](/tr/cerez-politikasi) sayfasına bakabilirsiniz. Zorunlu olmayan çerezler yalnızca onayınızla çalışır.
 
-## 8. Yapay zekâ şeffaflığı
+## 9. Yapay zekâ şeffaflığı
 
 Sitedeki asistan bir yapay zekâ sistemidir ve bu durum arayüzde açıkça belirtilir (Yapay Zekâ Yasası Madde 50). Asistana hassas kişisel veri yazmamanızı öneririz.
 
-## 9. Güvenlik
+## 10. Güvenlik
 
 Aktarımda TLS, dinlenme hâlinde şifreleme, rol tabanlı erişim, satır düzeyinde yetkilendirme ve denetim kaydı uygularız. Veri ihlali hâlinde mevzuatın öngördüğü sürelerde bildirim yaparız.
 

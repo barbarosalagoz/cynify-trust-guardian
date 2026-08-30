@@ -1,3 +1,8 @@
 # French locale retired — permanent redirect to the Turkish homepage
 /fr/*  /  301
 /fr    /  301
+
+# Privacy consolidated onto a single canonical policy (site audit B-1).
+# The retired version had no AI transparency section and was the one indexed.
+/privacy-policy           /privacy  301
+/tr/gizlilik-politikasi   /privacy  301

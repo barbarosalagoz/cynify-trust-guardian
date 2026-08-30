@@ -23,7 +23,6 @@ import JobsPage from "./pages/app/JobsPage";
 import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
 import LeadsPage from "./pages/app/LeadsPage";
-import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import DeliveryRefundPage from "./pages/DeliveryRefundPage";
 import DistanceSalesPage from "./pages/DistanceSalesPage";
 import HomePage from "./pages/site/HomePage";
@@ -94,13 +93,18 @@ function AppRoutes() {
       <Route path="/signup" element={<GuestSignUpRoute />} />
 
       {/* Legal pages */}
-      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      {/* Privacy consolidated onto /privacy (site audit B-1). Two different
+          privacy policies were live: this route served a version with no AI
+          transparency section, and it was the one listed in the sitemap.
+          Edge-level 301s live in public/_redirects; these client-side
+          redirects cover in-app navigation, which never reaches the edge. */}
+      <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
       <Route path="/terms" element={<TermsPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/refunds" element={<RefundsPage />} />
       <Route path="/delivery-and-refund" element={<DeliveryRefundPage />} />
       <Route path="/distance-sales-agreement" element={<DistanceSalesPage />} />
-      <Route path="/tr/gizlilik-politikasi" element={<PrivacyPolicyPage />} />
+      <Route path="/tr/gizlilik-politikasi" element={<Navigate to="/privacy" replace />} />
       <Route path="/tr/teslimat-ve-iade-kosullari" element={<DeliveryRefundPage />} />
       <Route path="/tr/mesafeli-satis-sozlesmesi" element={<DistanceSalesPage />} />
 

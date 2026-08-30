@@ -36,26 +36,34 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”) is
 
 Data-processing agreements are in place with each provider. Where a transfer outside Türkiye or the EEA is required, we rely on the mechanisms of KVKK Article 9 and GDPR Chapter V, including standard contractual clauses.
 
-## 5. Retention
+## 5. Payment processing
+
+Card payments are processed through **iyzico** payment infrastructure. Cynify
+does not store your full card details on its servers; we receive only the order
+and invoice summary needed to fulfil the purchase and meet statutory
+record-keeping obligations. Card data is handled by the payment provider under
+the PCI-DSS standard.
+
+## 6. Retention
 
 - Enquiry form records: 24 months from the last contact.
 - Account and workspace data: for the life of the account and 12 months after closure.
 - Assessment answers and reports: 36 months from delivery.
 - Invoices and financial records: 10 years, as required by law.
 
-## 6. Your rights
+## 7. Your rights
 
 Under KVKK Article 11 and GDPR Articles 15–22 you may access, rectify, erase, restrict or object to processing, request portability, and withdraw consent at any time. Write to hello@cynify.io; we respond within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your local supervisory authority.
 
-## 7. Cookies
+## 8. Cookies
 
 Cookie categories and preference management are described in our [Cookie Policy](/en/cookie-policy). Non-essential cookies run only with your consent.
 
-## 8. AI transparency
+## 9. AI transparency
 
 The assistant on this site is an AI system and is labelled as such in the interface (AI Act Article 50). Please do not enter sensitive personal data into the assistant.
 
-## 9. Security
+## 10. Security
 
 We apply TLS in transit, encryption at rest, role-based access, row-level authorisation and audit logging. In the event of a personal data breach we notify within the deadlines set by applicable law.
 
