@@ -48,7 +48,7 @@ Demo talep formunda; tam ad, iş e-postası, şirket/kuruluş, görev/unvan, kur
 - ödeme durumu, işlem ve sipariş referansları,
 - fatura ve mevzuat gereği tutulması gereken mali kayıtlar.
 
-Ödeme kartı bilgileriniz Cynify tarafından doğrudan saklanmaz. Ödemeler, kullanıldığı ölçüde iyzico altyapısı üzerinden işlenir.
+Ödeme kartı bilgileriniz Cynify tarafından hiçbir zaman alınmaz veya saklanmaz. Çevrimiçi ödemeler, **kayıtlı satıcı (merchant of record)** sıfatıyla **Paddle.com Market Limited** tarafından yürütülür: işlemin satıcısı Paddle'dır; faturayı düzenler, ödemeyi tahsil eder, uygulanabilir satış vergisi veya KDV'yi kendi sorumluluğunda hesaplayıp ilgili idareye öder. Tarafımıza yalnızca sipariş ve fatura özeti ulaşır.
 
 ### 2.4. Teknik ve güvenlik verileri
 
@@ -95,7 +95,7 @@ Kişisel verileriniz, amaçla sınırlı ve gerekli olduğu ölçüde aşağıda
 
 - Cynify’ın yetkili çalışanları ve yöneticileri,
 - barındırma, veri tabanı, e-posta, güvenlik, bakım ve teknik destek sağlayıcıları,
-- ödeme hizmeti sağlayıcısı olarak, ödeme sürecinde kullanıldığı ölçüde **iyzico**,
+- çevrimiçi ödemelerde kayıtlı satıcı (merchant of record) sıfatıyla **Paddle.com Market Limited**. Paddle, talimatlarımızla hareket eden bir veri işleyen değildir: satıcının kendisi olarak ödeme verileri bakımından bağımsız bir veri sorumlusudur ve işleme faaliyeti kendi gizlilik bildirimine tabidir,
 - muhasebe, hukuk, denetim ve danışmanlık hizmeti sağlayıcıları,
 - kanunen yetkili kamu kurumları, mahkemeler ve idari makamlar.
 

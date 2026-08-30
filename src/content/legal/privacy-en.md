@@ -36,13 +36,23 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”) is
 
 Data-processing agreements are in place with each provider. Where a transfer outside Türkiye or the EEA is required, we rely on the mechanisms of KVKK Article 9 and GDPR Chapter V, including standard contractual clauses.
 
-## 5. Payment processing
+## 5. Payments
 
-Card payments are processed through **iyzico** payment infrastructure. Cynify
-does not store your full card details on its servers; we receive only the order
-and invoice summary needed to fulfil the purchase and meet statutory
-record-keeping obligations. Card data is handled by the payment provider under
-the PCI-DSS standard.
+Online payments are handled by **Paddle.com Market Limited** acting as
+**merchant of record**. This means Paddle, not Cynify, is the seller of record
+for the transaction: it takes the payment, issues the invoice, and calculates,
+collects and remits any applicable sales tax or VAT under its own
+responsibility. Refunds and chargebacks are processed through the same channel.
+
+Because Paddle is the seller rather than a processor acting on our
+instructions, it determines the purposes and means of processing your payment
+data in its own right and is an independent controller for that data. Its
+handling of your payment data is governed by
+[Paddle's own privacy notice](https://www.paddle.com/legal/privacy).
+
+Cynify never receives or stores your card number, expiry date or security code.
+We receive the order and invoice summary needed to provide the service you
+bought and to meet our own statutory record-keeping obligations — see §6.
 
 ## 6. Retention
 

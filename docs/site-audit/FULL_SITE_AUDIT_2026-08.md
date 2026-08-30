@@ -15,7 +15,7 @@
 | **B-1** Two privacy policies | ✅ Consolidated onto `/privacy` with 301s |
 | **B-2** Published internal to-do | ✅ Removed; tracked as `OPEN_ACTIONS.md` OA-1 |
 | **B-3** Cookie management wording | ✅ Resolved as a side effect of B-1 |
-| **B-6** Payment processor conflict | ⚠️ Interim position taken; tracked as OA-2 — **needs a decision** |
+| **B-6** Payment processor conflict | ✅ Resolved — **Paddle only**; every iyzico reference removed (OA-2 closed) |
 | **C-1** Workspace English-only | 📋 Deferred to `OPEN_ACTIONS.md` OA-3, gated on first Turkish customer |
 | **D-5** `SelfServiceSignUpPage` | 📋 Parked in `docs/BACKLOG.md` |
 | **E-2** `/evidence` page | ✅ Built (structure and content; visual polish left for Lovable) |
@@ -266,7 +266,7 @@ translation keys. Redirects preserve any indexed URLs.
 
 **Do not delete anything before deciding** whether the `LanguageContext`
 version contains material the markdown lacks — it has a *Payment processing*
-section the markdown does not, which may matter for iyzico.
+section the markdown does not. (Resolved: added, Paddle-only.)
 
 ### B-2 — "EU representative" missing from the Turkish notice · **High**
 
@@ -331,10 +331,15 @@ One family is wrong. A privacy notice naming the wrong recipient of payment data
 misstates a GDPR Article 13(1)(e) / KVKK Article 10 disclosure; terms naming the
 wrong merchant of record misstate who the customer contracts with.
 
-Tracked as [`OPEN_ACTIONS.md` OA-2](../../compliance/OPEN_ACTIONS.md). The
-consolidated policy names iyzico on the Founder's instruction, which leaves a
-visible conflict with `terms-*.md` and `refunds-*.md` — left visible
-deliberately, because harmonising it would mean guessing.
+**Resolved 30 Aug 2026: Paddle only.** Every iyzico reference is removed and
+the payment sections were restructured to describe a merchant-of-record
+relationship rather than a payment-processor one — including that Paddle is an
+independent controller for payment data, not a processor acting on our
+instructions. See [`OPEN_ACTIONS.md` OA-2](../../compliance/OPEN_ACTIONS.md).
+
+**Correction to this finding's evidence:** the "shipped footer badges" cited
+above as one of three signals were three orphaned SVG files, imported nowhere
+and rendered never. They were not evidence.
 
 ### B-4 — Chat data handling matches the code · **Pass**
 
@@ -658,7 +663,7 @@ to be redirected. Worth deciding before Phase 3 starts.
    is silent. This determines whether the fix is a translation or a correction.
 2. **B-1** — Does the `LanguageContext` privacy policy contain anything the
    markdown lacks that must be preserved? Its *Payment processing* section has
-   no markdown counterpart and may matter for iyzico.
+   no markdown counterpart. (Resolved: payments section added, Paddle-only.)
 3. **A-3** — Is the workspace customer-facing today, or still preview-only? This
    determines whether C-1 and A-3 are urgent or scheduled.
 4. **D-5** — Keep or remove `SelfServiceSignUpPage.tsx`.

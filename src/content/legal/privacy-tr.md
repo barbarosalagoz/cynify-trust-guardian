@@ -36,13 +36,25 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”), 6
 
 Her sağlayıcıyla veri işleme sözleşmeleri yapılmış olup, Türkiye dışına aktarım gereken hâllerde KVKK Madde 9 ve GDPR Bölüm V mekanizmaları (standart sözleşme hükümleri dâhil) uygulanır.
 
-## 5. Ödeme işlemleri
+## 5. Ödemeler
 
-Kartlı ödemeler **iyzico** ödeme altyapısı üzerinden işlenir. Cynify, tam kart
-bilgilerinizi sunucularında saklamaz; yalnızca satın almayı tamamlamak ve yasal
-kayıt saklama yükümlülüklerini yerine getirmek için gereken sipariş ve fatura
-özetini alır. Kart verileri, ödeme sağlayıcısı tarafından PCI-DSS standardına
-uygun olarak işlenir.
+Çevrimiçi ödemeler, **kayıtlı satıcı (merchant of record)** sıfatıyla
+**Paddle.com Market Limited** tarafından yürütülür. Bu, işlemin satıcısının
+Cynify değil Paddle olduğu anlamına gelir: ödemeyi Paddle tahsil eder, faturayı
+Paddle düzenler ve uygulanabilir satış vergisi ya da KDV'yi kendi
+sorumluluğunda hesaplar, tahsil eder ve ilgili idareye öder. İadeler ve ters
+ibraz (chargeback) işlemleri de aynı kanaldan yürütülür.
+
+Paddle, talimatlarımızla hareket eden bir veri işleyen değil, satıcının kendisi
+olduğundan, ödeme verilerinizin işlenme amaç ve vasıtalarını kendi belirler ve
+bu veriler bakımından bağımsız bir veri sorumlusudur. Ödeme verilerinizi nasıl
+işlediği [Paddle'ın kendi gizlilik bildirimine](https://www.paddle.com/legal/privacy)
+tabidir.
+
+Cynify, kart numaranızı, son kullanma tarihinizi veya güvenlik kodunuzu hiçbir
+zaman almaz ve saklamaz. Yalnızca satın aldığınız hizmeti sunmak ve kendi yasal
+kayıt saklama yükümlülüklerimizi yerine getirmek için gereken sipariş ve fatura
+özetini alırız — bkz. §6.
 
 ## 6. Saklama süreleri
 

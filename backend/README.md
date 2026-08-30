@@ -113,7 +113,7 @@ demo-data fallback in production builds.
 * Passwords hashed with Argon2id (default parameters).
 * Role hierarchy: `superadmin > admin > staff > user`.
 * All mutating actions write to `audit_logs` — never silently.
-* Never store raw card data here; the payment provider (iyzico) handles PCI scope.
+* Never store raw card data here; Paddle is the merchant of record and carries the PCI scope.
 
 ## Deployment
 

@@ -15,7 +15,7 @@
 - [Core Modules](mem://features/core-modules) — Dashboard, Patients, Appointments, Treatments, Payments, Audit, Incidents
 - [Legal Positioning](mem://constraints/legal-positioning) — Rules on avoiding claims of legal advice or certification
 - [Interaction Patterns](mem://ux/interaction-patterns) — Command center design and strict entity connectivity
-- [Sales Positioning](mem://landing/sales-positioning) — Mandatory pricing redirect and iyzico screenshot-ready rules
+- [Sales Positioning](mem://landing/sales-positioning) — Mandatory pricing redirect and checkout screenshot-ready rules
 - [Auth Copy](mem://ux/auth-copy) — Specific copy constraints for sign-in and sign-up flows
 - [System Stack](mem://architecture/system-stack) — Dockerized Rust workspace, Postgres, JWT, AES-256-GCM
 - [Rust Backend Layout](mem://architecture/rust-backend) — Cargo workspace under backend/, crate boundaries, Postgres+Docker, frontend integration via VITE_API_BASE_URL
@@ -27,7 +27,7 @@
 - [Auth State Management](mem://architecture/auth-state-management) — React Context routing logic to prevent Provider errors
 - [Network Relationships](mem://architecture/network-relationships) — Health Tourism Agency to Hospital to Doctor hierarchy
 - [Multilingual Support](mem://architecture/multilingual-support) — Context/Hook architecture for EN/TR support
-- [Payment Compliance](mem://integration/payment-compliance) — iyzico virtual POS rules, unified strip, and footer disclosures
+- [Payment Compliance](mem://integration/payment-compliance) — Paddle merchant-of-record rules, unified strip, and footer disclosures
 - [Required Documentation](mem://legal/required-documentation) — Mandatory legal pages in EN/TR and localized routes
 - [Onboarding Flow](mem://features/onboarding-flow) — Wizard for new orgs and Super Admin assignment
 - [Status Visibility Logic](mem://features/status-visibility-logic) — Shared vs Internal journey updates for referring agencies

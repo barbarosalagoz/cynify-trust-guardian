@@ -52,42 +52,45 @@ answer is known.
 
 ---
 
-## OA-2 — Payment processor named inconsistently across legal documents · **High**
+## OA-2 — Payment processor inconsistency · **Closed**
 
-**Status:** open · **Owner:** Founder · **Raised:** 30 August 2026
+**Status:** closed 30 August 2026 · **Resolved by:** Founder decision — **Paddle only**
 
-Found while consolidating the privacy policies. **The site's legal documents
-disagree about who processes payments**, and both statements are live:
+The legal documents disagreed about who processes payments: the privacy policy,
+terms and refunds said **Paddle** as merchant of record, while both privacy
+notices and the distance sales agreement said **iyzico**.
 
-| Document | Says |
-|---|---|
-| `privacy-en.md` / `privacy-tr.md` (before this change) | **Paddle** — "merchant of record for online payments; it handles payment processing, invoicing and tax obligations under its own responsibility" |
-| `terms-en.md` / `terms-tr.md` | **Paddle** as merchant of record |
-| `refunds-en.md` / `refunds-tr.md` | **Paddle** — refunds issued through the same channel |
-| `privacy-notice-en.md` / `privacy-notice-tr.md` | **iyzico** — §2.3 and §5 |
-| Distance sales agreement (`LanguageContext`) | **iyzico** |
-| Footer payment badges (`src/assets/iyzico-*.svg`) | **iyzico** |
+**Resolution: Paddle is the merchant of record. Every iyzico reference has been
+removed from the repository.**
 
-**One of these families is wrong.** A privacy notice that names the wrong
-recipient of payment data misstates a GDPR Article 13(1)(e) / KVKK Article 10
-disclosure, and terms naming the wrong merchant of record misstate who the
-customer is actually contracting with for payment.
+This was not a find-and-replace. Under a merchant-of-record model the legal
+relationship is different from a payment-processor one, and the documents now
+say so:
 
-**Interim position taken in this PR.** The consolidated privacy policy names
-**iyzico**, per the Founder's instruction. That is consistent with the privacy
-notices, the distance sales agreement and the payment badges actually shipped —
-three independent signals — but it now **conflicts with `terms-*.md` and
-`refunds-*.md`, which still say Paddle.** That conflict is deliberately left
-visible rather than silently harmonised, because harmonising it would mean
-guessing.
+- **Paddle is the seller of record**, not a vendor acting on Cynify's
+  instructions. It takes the payment, issues the invoice, and calculates,
+  collects and remits applicable sales tax or VAT under its own responsibility.
+- **Paddle is therefore an independent controller** for payment data, not a
+  processor. The privacy notice's Recipients section says this explicitly,
+  because listing it as a processor would misdescribe the relationship.
+- Refunds and chargebacks run through the same channel, consistent with
+  `refunds-*.md`, which already said so.
+- The distance sales agreement's tax wording was corrected as a consequence: it
+  previously said prices were inclusive of applicable taxes, which is wrong
+  under a model where Paddle calculates and adds tax at checkout.
 
-**Action:** confirm which provider is live. Then either
+**One correction to the audit's evidence.** Finding B-6 cited "shipped footer
+badges" as one of three signals that iyzico was live. The three
+`iyzico-*.svg` files were **orphaned** — imported nowhere, rendered never. They
+have been deleted, but they were never evidence of anything.
 
-- iyzico is correct → update `terms-*.md` and `refunds-*.md` (4 files); or
-- Paddle is correct → update the privacy policy payment section, both privacy
-  notices, the distance sales agreement, and remove the iyzico footer badges.
+Also updated: `README.md`, `backend/README.md`, and the two
+`.lovable/memory/index.md` pointers that described iyzico virtual-POS rules.
 
-Each is roughly a one-hour change. **Do not leave both live.**
+**Remaining action for the Founder:** the underlying Lovable memory entries
+(`mem://integration/payment-compliance` and `mem://landing/sales-positioning`)
+live in the Lovable editor, not in this repository. Update them there, or
+Lovable will keep applying iyzico rules to generated changes.
 
 ---
 
