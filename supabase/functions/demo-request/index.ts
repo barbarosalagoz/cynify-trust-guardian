@@ -178,80 +178,6 @@ function validateAndNormalize(raw: Record<string, unknown>): {
   };
 }
 
-async function notifyViaResend(
-  payload: NormalizedPayload,
-  correlationId: string,
-): Promise<{ status: "sent" | "failed" | "skipped"; error?: string }> {
-  const apiKey = Deno.env.get("RESEND_API_KEY");
-  const from = Deno.env.get("LEAD_FROM_EMAIL");
-  const to = Deno.env.get("LEAD_NOTIFY_TO") ?? "info@cynify.io";
-
-  if (!apiKey || !from) {
-    return { status: "skipped", error: "email_infra_not_configured" };
-  }
-
-  const cc = (Deno.env.get("LEAD_NOTIFY_CC") ?? "")
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-  const bcc = (Deno.env.get("LEAD_NOTIFY_BCC") ?? "")
-    .split(",")
-    .map((value) => value.trim())
-    .filter(Boolean);
-
-  const text = [
-    `Form: ${payload.formType}`,
-    `Name: ${payload.fullName}`,
-    `Email: ${payload.workEmail}`,
-    `Company: ${payload.company}`,
-    `Phone: ${payload.phone ?? "-"}`,
-    `Role: ${payload.role ?? "-"}`,
-    `Organization type: ${payload.organizationType ?? "-"}`,
-    `User count: ${payload.userCount ?? "-"}`,
-    `Main interest: ${payload.mainInterest ?? "-"}`,
-    `Service interest: ${payload.serviceInterest ?? "-"}`,
-    `Subject: ${payload.subject ?? "-"}`,
-    `Message: ${payload.message ?? "-"}`,
-    `Language: ${payload.sourceLang ?? "-"}`,
-    `Source: ${payload.sourceUrl ?? "-"}`,
-    `Correlation ID: ${correlationId}`,
-  ].join("\n");
-
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "Idempotency-Key": `lead-${correlationId}`,
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        cc: cc.length ? cc : undefined,
-        bcc: bcc.length ? bcc : undefined,
-        reply_to: payload.workEmail,
-        subject:
-          payload.formType === "demo"
-            ? "New Cynify demo request"
-            : "New Cynify contact request",
-        text,
-      }),
-    });
-
-    if (!response.ok) {
-      return {
-        status: "failed",
-        error: `resend_http_${response.status}`,
-      };
-    }
-
-    return { status: "sent" };
-  } catch {
-    return { status: "failed", error: "resend_network_error" };
-  }
-}
-
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, {
@@ -405,30 +331,15 @@ Deno.serve(async (req) => {
     });
   }
 
-  const notification = await notifyViaResend(payload, correlationId);
-  const { error: notificationUpdateError } = await supabase
-    .from("lead_submissions")
-    .update({
-      notification_status: notification.status,
-      notification_error: notification.error ?? null,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", inserted.id);
-
-  if (notificationUpdateError) {
-    console.error(
-      `[${correlationId}] notification_status_update_failed`,
-      notificationUpdateError.code,
-    );
-  }
-
-  console.log(
-    `[${correlationId}] lead form=${payload.formType} notify=${notification.status}`,
-  );
+  // Notification is deliberately not attempted here. The row is inserted with
+  // notification_status 'pending'; a database webhook on INSERT drives the
+  // notify-lead function out of band. Nothing downstream of this point can
+  // delay a visitor's submission or turn a recorded lead into an error
+  // response, because there is no longer anything downstream of this point.
+  console.log(`[${correlationId}] lead form=${payload.formType} recorded`);
 
   return json(req, 200, {
     ok: true,
     correlationId,
-    notification: notification.status,
   });
 });
