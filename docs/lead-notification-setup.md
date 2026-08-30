@@ -7,67 +7,58 @@ Last updated: 30 August 2026
 
 ---
 
-## Status — READ THIS FIRST
+## Status
 
-**The notification path is NOT wired up. No lead notification email has ever
-been sent, and none can be until the blocker below is resolved.**
+**The SMTP path is built, deployed and verified against Gmail.** What remains is
+the database webhook that triggers it, and the end-to-end tests.
 
-Deployed and working:
+Verified working, 30 August 2026:
 
-- `demo-request` — records leads, notifies nothing. Deployed 30 Aug 2026.
-- `notify-lead` — deployed, authenticating correctly, refusing to send because
-  no mailer is configured.
-- `LEAD_WEBHOOK_SECRET` — generated and set on the Supabase project.
+- `notify-lead` sends directly over SMTP submission to `smtp.gmail.com:587`
+  with STARTTLS and `AUTH LOGIN`. A live probe was accepted by Gmail with the
+  queue id `250 2.0.0 OK 1788122099 ffacd0b85a97d-482fbb32ce2sm19878549f8f.33
+  - gsmtp`, sending as `hello@cynify.io`. That id is the external evidence: it
+  is Gmail's, not ours.
+- **Outbound TCP on 587 works from the Supabase edge runtime.** This was the
+  main unknown in choosing direct SMTP, and it is now settled by a real send.
+  The Cloudflare Worker fallback is not needed.
+- `demo-request` records leads and notifies nothing. `site-chat` deployed.
+- Secrets set on the project: `LEAD_SMTP_USER`, `LEAD_SMTP_PASSWORD`,
+  `LEAD_NOTIFY_TO`, `LEAD_WEBHOOK_SECRET`.
 
-Not built:
+Still open:
 
-- The Cloudflare Worker `cynify-lead-notifier` has **never been deployed**.
-  `wrangler.jsonc` still carries the `REPLACE_WITH_VERIFIED_DESTINATION`
-  placeholder, because no valid value for it exists (see below).
-- `LEAD_MAILER_URL` and `LEAD_MAILER_SECRET` are unset.
-- The database webhook does not exist. It was held back deliberately: creating
-  it with no mailer would stamp `notification_status: failed` on every new
-  lead, which is the same defect the Resend removal fixed.
+- **The database webhook does not exist.** Until it is created, leads are
+  recorded and left at `notification_status = 'pending'`; no mail is sent.
+- **The end-to-end and negative tests have not run.** They need the webhook.
+  The decoupling is proven by tests and by structure, not yet live.
 
-Live probe results against the deployed `notify-lead`, 30 Aug 2026:
+## Why the Cloudflare Worker approach was dropped
 
-| Probe | Result |
-| --- | --- |
-| no secret | `401` |
-| wrong secret | `401` |
-| `GET` | `405` |
-| valid secret, non-lead payload | `200 {"ok":true,"ignored":true}` |
-| valid secret, lead-shaped payload | `503 {"error":"mailer_not_configured"}` |
-
-## The blocker — the Cloudflare email premise was wrong
-
-This design assumed cynify.io's email was on Cloudflare Email Routing. It is
-not. Read from the account on 30 August 2026:
+The first design put a Cloudflare Worker in the path to reach Email Routing's
+`send_email` binding. It could not work here, and the evidence is worth keeping
+so it is not retried:
 
 ```
 zone cynify.io -> email/routing: enabled=False, status=unconfigured
-                  rules: 1 -> [disabled] catch-all: drop
 account -> email/routing/addresses: 0 verified destinations
-public DNS -> MX   1 smtp.google.com
-              TXT  v=spf1 include:_spf.google.com ~all
+public DNS -> MX  1 smtp.google.com
 ```
 
-So `hello@cynify.io` is a **Google Workspace mailbox**. The `send_email`
-binding delivers only to verified Email Routing destination addresses, and
-there are none — there is no correct value for `destination_address`.
+`hello@cynify.io` is a **Google Workspace mailbox**. The `send_email` binding
+delivers only to verified Email Routing destinations, of which there were none,
+and enabling Email Routing would have rewritten the zone's MX records and
+broken live inbound mail.
 
-**Do not "fix" this by enabling Email Routing on cynify.io.** That rewrites the
-zone's MX records and would break delivery of live business mail to
-`hello@cynify.io` while Google is authoritative. Separately, sending *from*
-`hello@cynify.io` via Cloudflare would not be authorised by the domain's own
-SPF record, which lists Google and not Cloudflare.
+Sending through the provider that already holds the mailbox removed the hop
+entirely: no Worker, no second shared secret, no destination verification. The
+`workers/lead-notifier/` directory was deleted in `396bd0d`; git history has it
+if it is ever wanted.
 
-**Open decision.** Because the domain is already on Google, the route where
-`From: hello@cynify.io` is genuinely SPF-valid is Gmail — either SMTP with an
-app password (the Worker keeps its place, swapping the `send_email` binding for
-SMTP over Workers' `connect()`), or the Gmail REST API over HTTPS (which drops
-the Worker entirely but needs a Google Cloud project). Awaiting the Founder's
-choice.
+Note the account and the From header are separate things. Gmail authenticates
+as `LEAD_SMTP_USER` and emits `From: hello@cynify.io` because that is the same
+Workspace mailbox. `LEAD_FROM_ADDRESS` overrides the header if that ever
+changes.
 
 ## Unrelated finding: `wrangler deploy` does not reach the live site
 
@@ -86,7 +77,7 @@ committed but has not reached production**, and cannot via wrangler.
 
 ---
 
-## The intended path (not yet operational past the first block)
+## The path
 
 ```
 visitor submits the form
@@ -95,70 +86,58 @@ visitor submits the form
 
 INSERT on lead_submissions
   -> database webhook               fires out of band, presents a shared secret
-  -> notify-lead (edge function)    formats subject + body, calls the mailer
-  -> cynify-lead-notifier (Worker)  holds the send_email binding
-  -> Cloudflare Email Routing       delivers to the verified destination address
+  -> notify-lead (edge function)    formats the message, speaks SMTP directly
+  -> smtp.gmail.com:587             STARTTLS + AUTH LOGIN as hello@cynify.io
+  -> hello@cynify.io                the notification lands
 ```
 
 **Nothing after the first block can affect the visitor.** `demo-request`
 performs no notification and no write after the insert; it returns as soon as
 the row is committed. If every component below it were deleted, submissions
 would still be recorded. `src/test/lead-notification.test.ts` asserts this
-structurally, so a future change that reintroduces a notification call into the
-request path fails the build.
+structurally, so a change that reintroduces a notification call into the request
+path fails the build.
 
 **Spam never reaches the table.** The honeypot (`website`) and the dwell-time
 trap are checked in `validateAndNormalize`, whose call site returns 400 well
 before the insert. No spam flag and no migration are needed, and the same test
 file guards the ordering.
 
-## Why a Cloudflare Worker is in the path
-
-Email Routing receives and forwards mail; it has no HTTP send API. Originating
-a message from the zone requires the `send_email` binding, which only exists
-inside a Worker. The Worker is deliberately dumb — it authenticates and sends,
-and knows nothing about leads.
-
-The binding delivers **only to addresses verified as Email Routing destinations
-on the account**. That is what makes this free and provider-free, and it also
-means this path can notify the Founder but can never reply to a lead.
-
 ## Manual steps
 
-### 1. Cloudflare — confirm the destination
+### 1. Google — app password
 
-Dashboard -> the cynify.io zone -> Email -> Email Routing -> Destination
-addresses. The forwarding address must show **Verified**. If mail forwarding
-works today, it is.
+`LEAD_SMTP_USER` is the Workspace account that owns the app password, and
+`LEAD_SMTP_PASSWORD` is the password with its spaces stripped. Requires 2FA on
+the account; a Workspace admin can disable app passwords entirely.
 
-Confirm `send_email` is available on the plan and note its current daily limit.
+### 2. Supabase — function secrets
 
-### 2. Cloudflare — deploy the Worker
-
-Edit `workers/lead-notifier/wrangler.jsonc` and replace
-`REPLACE_WITH_VERIFIED_DESTINATION` with the verified address from step 1.
-
-```
-cd workers/lead-notifier
-npx wrangler deploy
-npx wrangler secret put LEAD_MAILER_SECRET     # generate 32+ random chars
-npx wrangler secret put LEAD_FROM_ADDRESS      # e.g. leads@cynify.io, on the zone
-npx wrangler secret put LEAD_TO_ADDRESS        # the verified destination
-```
-
-Note the deployed URL — `https://cynify-lead-notifier.<subdomain>.workers.dev`.
-
-### 3. Supabase — function secrets
+Use `--env-file` rather than arguments, so the password does not enter shell
+history or the process table. Check the output reports `"count":3` before
+deleting the file — a failed set is quiet.
 
 ```
-npx supabase secrets set LEAD_WEBHOOK_SECRET=<32+ random chars> --project-ref iapbtqceoubkigcurkdk
-npx supabase secrets set LEAD_MAILER_URL=<the Worker URL from step 2> --project-ref iapbtqceoubkigcurkdk
-npx supabase secrets set LEAD_MAILER_SECRET=<the SAME value as in step 2> --project-ref iapbtqceoubkigcurkdk
+umask 077
+cat > .lead-smtp.env <<'EOF'
+LEAD_SMTP_USER=hello@cynify.io
+LEAD_SMTP_PASSWORD=<app password, no spaces>
+LEAD_NOTIFY_TO=hello@cynify.io
+EOF
+
+npx supabase secrets set --env-file .lead-smtp.env --project-ref iapbtqceoubkigcurkdk
+shred -u .lead-smtp.env
+```
+
+`LEAD_WEBHOOK_SECRET` is set separately and is what the database webhook
+presents. `LEAD_FROM_ADDRESS` is optional and overrides the From header.
+
+### 3. Deploy
+
+```
 npx supabase functions deploy notify-lead --project-ref iapbtqceoubkigcurkdk
 npx supabase functions deploy demo-request --project-ref iapbtqceoubkigcurkdk
 ```
-
-`LEAD_MAILER_SECRET` must match on both sides or the Worker returns 401.
 
 ### 4. Supabase — create the database webhook
 
