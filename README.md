@@ -446,6 +446,38 @@ Cynify is an **operational** compliance tool. It does not provide legal advice a
 - Take encrypted, point-in-time-recoverable backups.
 - Restrict network access to the API's egress IPs only.
 
+### Supabase edge functions (site assistant)
+
+**These do not ship with the site build.** `npm run build` produces `dist/` and
+deploys the SPA; the edge functions under `supabase/functions/` deploy on their
+own. A change to the assistant's knowledge is live only after the command below
+is run — which is how the assistant drifted out of step with the site's pricing
+once already.
+
+```bash
+npx supabase functions deploy site-chat --project-ref iapbtqceoubkigcurkdk
+```
+
+**Credentials.** The Supabase CLI is not installed globally; `npx supabase`
+resolves it from devDependencies. Authenticate once with `npx supabase login`
+(opens a browser) or export a `SUPABASE_ACCESS_TOKEN` from a Supabase personal
+access token. Deploying **code** needs nothing else: the function's runtime
+secrets (`ANTHROPIC_API_KEY`, `CYNIFY_EDGE_SUPABASE_KEY`, Turnstile keys, CORS
+origins) already live in the project's function settings and are not touched by
+a deploy. Set them only when they change:
+
+```bash
+npx supabase secrets set --env-file supabase/.env.functions --project-ref iapbtqceoubkigcurkdk
+```
+
+**After deploying**, confirm the running function carries the knowledge you
+expect: `KNOWLEDGE_VERSION` in `supabase/functions/site-chat/knowledge.ts` is
+stamped into the system prompt for exactly this reason.
+
+**Order matters.** The assistant states the site's prices, routes and offers.
+Deploy it *with or after* the site merge that changes them, never before —
+otherwise it describes a site that is not live yet.
+
 ### Environment separation
 | Environment | Domain                    | Database              | JWT secret             |
 |-------------|---------------------------|-----------------------|------------------------|

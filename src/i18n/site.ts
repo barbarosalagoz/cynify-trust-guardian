@@ -4,6 +4,75 @@ export type Lang = "tr" | "en";
 
 export const siteCopy = {
   tr: {
+    quickCheck: {
+      "seoTitle": "Madde 50 Hızlı Kontrol — dışarıdan şeffaflık taraması | Cynify",
+      "seoDesc": "Sitenize ilk kez gelen bir ziyaretçinin fiilen neyle karşılaştığına dair kısa bir dış tarama: yapay zekâ asistanınız ilk mesajdan önce kendisini tanıtıyor mu ve yayımlanan içerik Madde 50'nin beklediği etiketlemeyi taşıyor mu. Sistem erişimi gerekmez.",
+      "eyebrow": "Uyum merdiveninin giriş basamağı",
+      "title": "Madde 50 Hızlı Kontrol",
+      "sub": "Madde 50, 2 Ağustos 2026'dan bu yana uygulanıyor — ve bir uyum yükümlülüğü için alışılmadık biçimde, büyük bölümü dışarıdan gözlemlenebiliyor. Sitenize ilk kez gelen bir ziyaretçinin fiilen neyle karşılaştığını, sistemlerinize hiç erişmeden inceliyoruz.",
+      "priceLabel": "Ücret",
+      "price": "₺4.900 + KDV",
+      "priceNote": "Sabit ücret. 90 gün içinde sipariş edilen herhangi bir Cynify hizmetinden düşülür.",
+      "turnaroundLabel": "Süre",
+      "turnaround": "1–2 saatlik değerlendirme, 3 iş günü içinde teslim",
+      "outputLabel": "Teslim edilen",
+      "output": "Ekran görüntüleri ve zaman damgalarıyla 2–3 sayfalık bulgu notu",
+      "accessLabel": "Bizden istenen",
+      "access": "Herkese açık URL'leriniz. Başka hiçbir şey — erişim yok, gizlilik sözleşmesi yok, kanıt talebi yok.",
+      "whatTitle": "Neleri kontrol ediyoruz",
+      "what": [
+        {
+          "code": "trn_01",
+          "title": "Etkileşim bildirimi ve zamanlama",
+          "body": "Kişiye, bir yapay zekâ sistemiyle muhatap olduğunun ilk alışverişten önce, açık ve ayırt edilebilir biçimde bildirilip bildirilmediği. Bunu hem dizüstü bilgisayarda hem de kısa bir mobil görüntü alanında kontrol ediyoruz; çünkü kayan bir panelin içindeki bildirim, masaüstünde kusursuz görünürken telefonda görüş alanının dışına taşınabilir."
+        },
+        {
+          "code": "trn_02",
+          "title": "Sentetik medya etiketlemesi",
+          "body": "Yapay zekâ ile üretilmiş görünen görsel, ses veya video içeriğinin, izleyicinin onunla ilk karşılaştığı yerde bildirilip bildirilmediği — sayfanın altındaki bir açıklamada veya site genelindeki bir bildirimde değil."
+        },
+        {
+          "code": "trn_03",
+          "title": "Yapay zekâ üretimi metin ve editoryal istisna",
+          "body": "Yayımlanan metnin etiketlenip etiketlenmediği ve — herkese açık belgelerinizde Madde 50(4) editoryal istisnası ileri sürülüyorsa — editoryal sorumluluğu taşıyan, adı belirtilmiş bir kişinin bu belgelerde yer alıp almadığı."
+        },
+        {
+          "code": "pol_10",
+          "title": "Yasaklı uygulama belirtileri",
+          "body": "Herkese açık yapay zekâ özelliklerinizin veya bunların yayımlanmış açıklamalarının, Madde 5 kapsamında yasaklanmış bir uygulamaya ilişkin belirti taşıyıp taşımadığı. Yüzeysel bir incelemedir: Madde 5'in testleri, dışarıdan görülemeyen amaç ve bağlama dayanır."
+        }
+      ],
+      "scopeTitle": "Dış tarama neyi görebilir, neyi göremez",
+      "scopeIntro": "Bu, ürünün dürüst sınırıdır ve teslim edilen belgenin küçük puntolarında değil, bu sayfada yer alması gerekir.",
+      "canTitle": "Tespit edebilir",
+      "can": [
+        "İlk kez gelen bir ziyaretçinin neyle, hangi sırayla ve hangi anda karşılaştığını",
+        "Varsa yapay zekâ bildiriminin tam metnini ve konumunu, yayın yaptığınız her dilde",
+        "Yayımlanan içeriğin yapay zekâ üretim etiketi taşıyıp taşımadığını",
+        "Editoryal istisnaya dayanan iddiaların herkese açık metinlerinizde yer alıp almadığını"
+      ],
+      "cannotTitle": "Tespit edemez",
+      "cannot": [
+        "Bildiriminizin arkasında bir karar dosyası bulunup bulunmadığını",
+        "Editoryal iddianın arkasındaki insan incelemesinin fiilen yapılıp yapılmadığını",
+        "Kurum içinde hangi yapay zekâ sistemlerini çalıştırdığınızı veya herkese açık yüzeyi olmayan yerlerde yapay zekâyı nasıl kullandığınızı",
+        "Her sistem bakımından sağlayıcı mı yoksa uygulayıcı mı olduğunuzu — bu, hangi yükümlülüklerin doğduğunu değiştirir"
+      ],
+      "scopeClose": "Bir taramanın göremediği şeyler, Uzman Yapay Zekâ Yönetişimi Raporu'nun değerlendirdiği şeylerdir. Hızlı Kontrol temiz çıkarsa bu da bilmeye ve kayda geçirmeye değer — kayıt olmadan geçmek, yanlış değil ama belgesizdir.",
+      "methodTitle": "Kapsam nasıl belirleniyor",
+      "methodBody": "Yukarıdaki dört kontrol bir pazarlama listesi değildir. Cynify kontrol kataloğunda, müşteri sistemlerine erişim olmadan değerlendirilebilir olarak işaretlenmiş alt kümedir ve tarama yapılırken doğrudan katalogdan okunur. Katalog değişirse tarama da onunla birlikte değişir; aksi hâlde bir test başarısız olur.",
+      "honestyTitle": "Bu ne değildir",
+      "honestyBody": "Cynify bir denetçi, sertifikasyon kuruluşu veya hukuk bürosu değildir. Hızlı Kontrol bir dış taramadır, denetim değildir ve bir uyumluluk tespiti niteliği taşımaz: kuruluşunuzun AB Yapay Zekâ Yasası'na uyumlu olup olmadığını belirlemez. Bulgular, herkese açık yüzeylere ilişkin tarihli gözlemlerdir; süregelen beyanlar değildir. Yorum gerektiren durumlarda — belirli bir sistemin Madde 50 kapsamına girip girmediği dâhil — hukuk müşavirinize danışın.",
+      "ctaTitle": "Hızlı Kontrol talep edin",
+      "ctaBody": "İncelenmesini istediğiniz URL'leri bize iletin. Bulgu notuyla size dönelim.",
+      "ctaPrimary": "Hızlı Kontrol talep et",
+      "ctaSecondary": "Bulguları nasıl kanıtladığımızı görün"
+    },
+    sampleIntegrity: {
+      "label": "Bu dosya:",
+      "pages": "sayfa",
+      "verify": "İndirdiğiniz dosyayı doğrulayın: shasum -a 256 <dosya>"
+    },
     evidence: {
       "seoTitle": "Kanıt — savunulabilir bir bulgu neye benzer | Cynify",
       "seoDesc": "Cynify bulgularının arkasındaki belgeler: bir bildirim karar dosyası, tahmin yürütmek yerine \"hukuki inceleme gerektirir\" diyen bir mevzuat eşlemesi ve bir atıf dayanağı notu. Kendi dosyalarımızdan alınmıştır.",
@@ -622,6 +691,75 @@ export const siteCopy = {
   },
 
   en: {
+    quickCheck: {
+      "seoTitle": "Article 50 Quick Check — an outside-in transparency scan | Cynify",
+      "seoDesc": "A short external scan of what a first-time visitor to your site actually encounters: whether your AI assistant identifies itself before the first message, and whether published content carries the labelling Article 50 expects. No system access required.",
+      "eyebrow": "Entry point to the compliance ladder",
+      "title": "Article 50 Quick Check",
+      "sub": "Article 50 has applied since 2 August 2026 — and unusually for a compliance obligation, most of it is observable from outside. We scan what a first-time visitor to your site actually encounters, with no access to your systems.",
+      "priceLabel": "Price",
+      "price": "€149",
+      "priceNote": "Fixed fee, excluding applicable VAT/taxes. Deducted from any Cynify service commissioned within 90 days.",
+      "turnaroundLabel": "Turnaround",
+      "turnaround": "1–2 hours of assessment, delivered within 3 working days",
+      "outputLabel": "You receive",
+      "output": "A 2–3 page findings note with screenshots and timestamps",
+      "accessLabel": "What we need from you",
+      "access": "Your public URLs. Nothing else — no access, no NDA, no evidence request.",
+      "whatTitle": "What we check",
+      "what": [
+        {
+          "code": "trn_01",
+          "title": "Interaction disclosure and timing",
+          "body": "Whether a person is told they are dealing with an AI system before their first exchange with it, in a clear and distinguishable form. We check this on a laptop and on a short mobile viewport, because a disclosure inside a scrolling panel can be carried out of view on a phone while looking perfect on a desktop."
+        },
+        {
+          "code": "trn_02",
+          "title": "Synthetic media labelling",
+          "body": "Whether published image, audio or video content that appears artificially generated is disclosed where a viewer first meets it, rather than in a caption further down or a site-wide notice."
+        },
+        {
+          "code": "trn_03",
+          "title": "AI-generated text and the editorial carve-out",
+          "body": "Whether published text is labelled, and — where your public documents claim the Article 50(4) editorial exemption — whether a named person holding editorial responsibility appears anywhere in them."
+        },
+        {
+          "code": "pol_10",
+          "title": "Prohibited-practice indicators",
+          "body": "Whether your public AI features or their published descriptions show any indication of a practice prohibited under Article 5. A surface-level look: Article 5's tests turn on purpose and context that are not visible from outside."
+        }
+      ],
+      "scopeTitle": "What an outside-in scan can and cannot see",
+      "scopeIntro": "This is the honest boundary of the product, and it belongs on this page rather than in the small print of the deliverable.",
+      "canTitle": "It can establish",
+      "can": [
+        "What a first-time visitor encounters, in what order and at what moment",
+        "The exact wording and placement of any AI disclosure, in each language you publish in",
+        "Whether published content carries AI-generation labelling",
+        "Whether claims relying on the editorial exemption appear in your public text"
+      ],
+      "cannotTitle": "It cannot establish",
+      "cannot": [
+        "Whether a decision file exists behind your disclosure",
+        "Whether the human review behind an editorial claim actually takes place",
+        "Which AI systems you run internally, or how AI is used where there is no public surface",
+        "Whether you act as provider or deployer for each system — which changes what applies"
+      ],
+      "scopeClose": "What a scan cannot see is what the Expert AI Governance Report assesses. If the Quick Check comes back clean, that is worth knowing and worth recording — passing without a record is undocumented rather than wrong.",
+      "methodTitle": "How it is scoped",
+      "methodBody": "The four controls above are not a marketing list. They are the subset of Cynify's control catalog marked as assessable without client system access, read directly from the catalog when the scan is run. If the catalog changes, the scan changes with it — a test fails otherwise.",
+      "honestyTitle": "What this is not",
+      "honestyBody": "Cynify is not an auditor, a certification body or a law firm. A Quick Check is an external scan, not an audit, and it is not a compliance determination: it does not establish whether your organisation complies with the EU AI Act. Findings are dated observations of public surfaces, not standing statements. Where interpretation is required — including whether a given system falls within Article 50 at all — consult legal counsel.",
+      "ctaTitle": "Request a Quick Check",
+      "ctaBody": "Tell us the URLs you want looked at. We will come back with the findings note.",
+      "ctaPrimary": "Request a Quick Check",
+      "ctaSecondary": "See how we evidence findings"
+    },
+    sampleIntegrity: {
+      "label": "This file:",
+      "pages": "pages",
+      "verify": "Verify your download with: shasum -a 256 <file>"
+    },
     evidence: {
       "seoTitle": "Evidence — what a defensible finding looks like | Cynify",
       "seoDesc": "The artefacts behind Cynify's findings: a disclosure decision file, a regulatory mapping that says \"requires legal review\" rather than guessing, and a citation basis note. Taken from our own files.",

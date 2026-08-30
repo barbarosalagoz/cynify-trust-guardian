@@ -17,6 +17,15 @@ export default {
       },
     },
     extend: {
+      screens: {
+        // The site header switches from the mobile menu to the full desktop
+        // row here rather than at `lg`. Measured, not guessed: at `lg`
+        // (1024px) the three zones need ~1224px in Turkish and the row
+        // overflowed the viewport, making the whole page scroll sideways.
+        // Collapsing later is the trade the layout is designed around --
+        // see SiteLayout's header.
+        navbar: "1240px",
+      },
       fontFamily: {
         display: ['"Space Grotesk"', '"Inter"', 'system-ui', 'sans-serif'],
         sans: ['"Inter"', 'system-ui', 'sans-serif'],

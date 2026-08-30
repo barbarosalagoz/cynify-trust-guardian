@@ -107,13 +107,22 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             : "border-transparent bg-background/95 backdrop-blur-sm"
         }`}
       >
-        <div className="container flex h-16 items-center justify-between gap-6">
-          <Link to="/" className="flex shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        {/* Three zones: logo flush left, nav as a centred group, controls
+            flush right. The side tracks take their content width first and
+            then split what is left equally, so the nav sits at the midpoint
+            between the two clusters and can never be overlapped by either.
+            (Equal `minmax(0,1fr)` tracks would centre the nav on the container
+            itself, but the control cluster is ~360px against the logo's ~95px:
+            mirroring it needs ~1520px of container, and this one is capped at
+            1280 -- so the buttons would paint straight over the last two
+            links. Measured, not assumed.) */}
+        <div className="container grid h-16 grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-6">
+          <Link to="/" className="flex w-fit shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <img src={lockupNavy} role="img" alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
             <img src={markNavy} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:flex items-center gap-5 text-[15px]">
+          <nav aria-label="Main" className="hidden navbar:flex items-center justify-center gap-5 text-[15px]">
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
                 {l.label}
@@ -140,48 +149,52 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
           </nav>
 
 
-          <div className="hidden lg:flex shrink-0 items-center gap-3">
-            <a
-              href={sampleReportPath(lang)}
-              download={sampleReportFileName(lang)}
-              aria-label={sampleReportText(lang).aria}
-              className="hidden 2xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {c.nav.sampleReport}
-            </a>
+          {/* Zone 3 -- language, session and the mobile menu trigger.
+              Both clusters live in this one track so the zone stays flush
+              right at every width. */}
+          <div className="flex items-center justify-end gap-3">
+            <div className="hidden navbar:flex shrink-0 items-center gap-3">
+              <a
+                href={sampleReportPath(lang)}
+                download={sampleReportFileName(lang)}
+                aria-label={sampleReportText(lang).aria}
+                className="hidden 2xl:inline whitespace-nowrap rounded-sm text-[15px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {c.nav.sampleReport}
+              </a>
 
-            <LangToggle />
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-9 rounded-full px-3 text-[14px] font-medium focus-visible:ring-2 focus-visible:ring-ring"
-              asChild
-            >
-              <Link to="/login">{c.nav.signIn}</Link>
-            </Button>
-            <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
-              <Link to="/signup">{c.nav.createWorkspace}</Link>
-            </Button>
-          </div>
+              <LangToggle />
+              <Button
+                size="sm"
+                variant="ghost"
+                className="h-9 rounded-full px-3 text-[14px] font-medium focus-visible:ring-2 focus-visible:ring-ring"
+                asChild
+              >
+                <Link to="/login">{c.nav.signIn}</Link>
+              </Button>
+              <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
+                <Link to="/signup">{c.nav.createWorkspace}</Link>
+              </Button>
+            </div>
 
-          <div className="flex lg:hidden items-center gap-2">
-
-            <LangToggle />
-            <button
-              type="button"
-              aria-label="Menu"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              onClick={() => setOpen((o) => !o)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+            <div className="flex navbar:hidden items-center gap-2">
+              <LangToggle />
+              <button
+                type="button"
+                aria-label="Menu"
+                aria-expanded={open}
+                aria-controls="mobile-nav"
+                onClick={() => setOpen((o) => !o)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+            </div>
           </div>
         </div>
 
         {open && (
-          <nav id="mobile-nav" aria-label="Mobile" className="reveal lg:hidden border-t border-border bg-background">
+          <nav id="mobile-nav" aria-label="Mobile" className="reveal navbar:hidden border-t border-border bg-background">
             <ul className="container flex flex-col py-2">
               {[...links, ...startupLinks, ...tailLinks].map((l) => (
                 <li key={l.to} className="border-b border-border/60">

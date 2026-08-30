@@ -39,6 +39,7 @@ import ConsentScriptLoader from "@/components/consent/ConsentScriptLoader";
 import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
 import CompliancePage from "./pages/site/CompliancePage";
 import SiteEvidencePage from "./pages/site/EvidencePage";
+import QuickCheckPage from "./pages/site/QuickCheckPage";
 import AboutUsPage from "./pages/site/AboutUsPage";
 import ContactUsPage from "./pages/site/ContactUsPage";
 import SiteBlogPage from "./pages/site/BlogPage";
@@ -86,6 +87,9 @@ function AppRoutes() {
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
       <Route path="/compliance" element={<CompliancePage />} />
       <Route path="/evidence" element={<SiteEvidencePage />} />
+      {/* Built at its final /services path per the approved route restructure,
+          so it does not need redirecting when the rest of the ladder moves. */}
+      <Route path="/services/article50-quick-check" element={<QuickCheckPage />} />
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactUsPage />} />
       <Route path="/blog" element={<SiteBlogPage />} />

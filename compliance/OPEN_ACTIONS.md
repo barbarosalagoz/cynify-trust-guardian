@@ -163,3 +163,34 @@ original defect appeared and on which a desktop-only check showed a false pass.
 
 Store under `compliance/evidence/` with the capture date in the filename, and
 reference them from decision log §1.
+
+---
+
+## OA-7 — Intro call has no booking infrastructure · **Low**
+
+**Status:** open · **Owner:** Founder · **Raised:** 30 August 2026
+
+The site assistant may now offer a **free 15-minute intro call**
+("ücretsiz 15 dakikalık tanışma görüşmesi"). There is no booking calendar, so
+the offer is routed through the existing contact form: the assistant tells
+people to write via /contact or hello@cynify.io and to mention the intro call in
+the message field. `LeadForm` already carries a free-text message field, so the
+claim is honest as it stands — nothing promises a scheduling link.
+
+**Why it is recorded rather than left implicit.** An offer the site cannot
+actually fulfil is the same failure mode as an unevidenced compliance claim: it
+reads as a capability and is not one. Routing through the contact form makes it
+true today at the cost of a manual scheduling round-trip.
+
+**Later improvement:** add a calendar-booking integration (Cal.com, Calendly or
+equivalent) and give the assistant a real booking link. When that lands, update
+`supabase/functions/site-chat/knowledge.ts` (FREE INTRO CALL section), the
+system prompt rule that currently says no booking calendar exists, and
+`src/components/site/chatFallback.ts`. The guard in
+`src/test/site-chat-knowledge.test.ts` asserts the "no calendar" wording, so it
+will fail until all three are updated together — which is the intent.
+
+**Guardrail that must survive any such change:** the call is a conversation, not
+a service. It must never be presented as a mini-audit, an assessment, a
+compliance check or an advice session. The paid ladder starts at the Article 50
+Quick Check.

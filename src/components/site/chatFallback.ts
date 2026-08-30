@@ -26,9 +26,29 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "Cynify, Türkiye ve AB'deki şirketler için AI yönetişimi çalışması yürütür: yapay zekâ kullanımınızın yönetişim hazırlığını inceler, öncelikli açıkları ve ilgili mevzuat eşleştirmesini raporlar, iyileştirme yol haritası önerir. Cynify hukuki danışmanlık veya sertifikasyon sunmaz ve resmî bir uyum tespiti yapmaz. Detay: [AI Governance](/ai-governance)",
     },
     {
-      keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif"],
+      keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif", "merdiven", "adim"],
       answer:
-        "Cynify'ın üç ana başlangıç seçeneği var:\n\n• Yapay Zekâ Yönetişimi Hızlı Taraması — Ücretsiz\n• Uzman Yapay Zekâ Yönetişimi Raporu — Erken Erişim €1.490; standart fiyat €2.490\n• Genişletilmiş Yönetişim İncelemesi — €4.900'dan başlayan\n\nUzman Raporu insan incelemesiyle hazırlanır; 1 kuruluş, en fazla 3 yapay zekâ sistemi ve en fazla 10 kanıt öğesini kapsar. İlk talep aşamasında belge yüklemeniz gerekmez. Detay: [AI Governance](/ai-governance)",
+        "Cynify'ın uyum merdiveni beş adımdır:\n\n1. Ücretsiz Mini Risk Testi — Ücretsiz\n2. Madde 50 Hızlı Kontrol — ₺4.900 + KDV / €149\n3. AI Okuryazarlığı Eğitimi — ₺34.900 + KDV (lansman ₺27.900)\n4. Cynify Uyum Programı — ₺59.900/yıl (üyelere ₺44.900)\n5. AI Kullanım Risk Denetimi — €1.490 / ₺74.900\n\nTüm fiyatlar KDV / uygulanabilir vergiler hariçtir. Detay: [Fiyatlandırma](/pricing)",
+    },
+    {
+      keys: ["hizli kontrol", "madde 50", "quick check", "disaridan tarama"],
+      answer:
+        "Madde 50 Hızlı Kontrol, ₺4.900 + KDV / €149 karşılığında dışarıdan yapılan bir taramadır: sistem erişimi, gizlilik sözleşmesi veya kanıt talebi yoktur — yalnızca herkese açık URL'lerinize bakarız. 1–2 saatlik değerlendirme, 3 iş günü içinde 2–3 sayfalık bulgu notu. Ücret, 90 gün içinde sipariş edilen herhangi bir Cynify hizmetinden düşülür.\n\nBu bir dış taramadır; denetim değildir ve uyumluluk tespiti değildir — kuruluşunuzun uyduğunu ortaya koymaz. Detay: [Madde 50 Hızlı Kontrol](/services/article50-quick-check)",
+    },
+    {
+      keys: ["tanisma", "15 dakika", "ucretsiz gorusme"],
+      answer:
+        "Ücretsiz 15 dakikalık bir tanışma görüşmesi yapıyoruz. Takvim üzerinden randevu sistemi yok: [iletişim formundan](/contact) veya hello@cynify.io adresinden yazıp mesajınızda tanışma görüşmesini belirtmeniz yeterli.\n\nBu bir sohbettir — mini denetim, değerlendirme veya danışmanlık oturumu değildir. Durumunuzun incelenmesini istiyorsanız Madde 50 Hızlı Kontrol ya da AI Kullanım Risk Denetimi doğru adımdır.",
+    },
+    {
+      keys: ["kanit sayfasi", "nasil kanitl"],
+      answer:
+        "Savunulabilir bir bulgunun neye benzediğini kendi dosyalarımızdan gerçek örneklerle gösteriyoruz: bildirim karar dosyası, hiçbir madde kurulmamışsa madde numarası uydurmak yerine \"Hukuki inceleme gerektirir\" yazan mevzuat eşleştirmesi ve atıf dayanağı notu. Detay: [Kanıt](/evidence)",
+    },
+    {
+      keys: ["odeme", "fatura", "kredi karti", "paddle"],
+      answer:
+        "Çevrimiçi ödemeler, kayıtlı satıcı (merchant of record) sıfatıyla Paddle.com Market Limited tarafından tahsil edilir; faturayı Paddle düzenler, uygulanabilir vergiyi hesaplar, tahsil eder ve ilgili idareye öder. Fiyatlar aksi belirtilmedikçe vergiler hariç gösterilir; nihai tutar ödeme adımında teyit edilir.",
     },
     {
       keys: ["uzman rapor", "rapor", "nasil isliyor", "sure", "kac gun", "kapsam"],
@@ -41,9 +61,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "Daha geniş kapsamlar (3'ten fazla yapay zekâ sistemi, birden fazla iş birimi, daha büyük kanıt setleri, derinlemesine tedarikçi incelemesi, ek paydaş oturumları veya yönetişim atölyeleri) için Genişletilmiş Yönetişim İncelemesi €4.900'dan başlar. Nihai kapsam ve fiyat karmaşıklığa göre belirlenir. Detay: [İletişim](/contact)",
     },
     {
-      keys: ["ucretsiz", "deneme", "hizli tarama", "quick scan", "dene"],
+      keys: ["ucretsiz", "deneme", "hizli tarama", "quick scan", "dene", "mini test"],
       answer:
-        "Yapay Zekâ Yönetişimi Hızlı Taraması ücretsizdir: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Hızlı Tarama](/quick-scan)",
+        "Ücretsiz Mini Risk Testi: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Mini Risk Testi](/mini-test)",
     },
     {
       keys: ["cerceve", "nis2", "soc 2", "soc2", "uyum", "nist", "hangi mevzuat"],
@@ -82,9 +102,29 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "Cynify works on AI governance for companies in Türkiye and the EU: we review how AI is used, surface priority governance gaps, map them to relevant regulation and propose a remediation roadmap. Cynify does not provide legal advice or certification and does not make a formal regulatory compliance determination. More: [AI Governance](/ai-governance)",
     },
     {
-      keys: ["price", "pricing", "cost", "how much", "package", "quote"],
+      keys: ["price", "pricing", "cost", "how much", "package", "quote", "ladder", "steps"],
       answer:
-        "Cynify has three public entry points:\n\n• AI Governance Quick Scan — Free\n• Expert AI Governance Report — Early Access €1,490; standard price €2,490\n• Extended Governance Review — from €4,900\n\nThe Expert Report is human-reviewed and covers one organisation, up to 3 AI systems and up to 10 evidence items, plus governance readiness review, priority gaps, regulatory mapping and a remediation roadmap. The public request form does not require document uploads. More: [AI Governance](/ai-governance)",
+        "Cynify's compliance ladder has five steps:\n\n1. Free mini risk test — Free\n2. Article 50 Quick Check — ₺4.900 + KDV / €149\n3. AI literacy training — ₺34,900 + VAT (launch ₺27,900)\n4. Cynify Compliance Programme — ₺59,900/year (members ₺44,900)\n5. AI Usage Risk Audit — €1,490 / ₺74,900\n\nAll prices exclude VAT / applicable taxes. More: [Pricing](/pricing)",
+    },
+    {
+      keys: ["quick check", "article 50", "outside-in", "external scan"],
+      answer:
+        "The Article 50 Quick Check is an outside-in scan for ₺4.900 + KDV / €149: no system access, no NDA, no evidence request — we look only at your public URLs. 1–2 hours of assessment, a 2–3 page findings note within 3 working days. The fee is deducted from any Cynify service commissioned within 90 days.\n\nIt is an external scan, not an audit, and not a compliance determination: it does not establish whether your organisation complies. More: [Article 50 Quick Check](/services/article50-quick-check)",
+    },
+    {
+      keys: ["intro call", "15 minute", "15-minute", "free call"],
+      answer:
+        "We offer a free 15-minute intro call. There is no booking calendar — write through [our contact page](/contact) or to hello@cynify.io and mention the intro call.\n\nIt is a conversation, not a mini-audit, assessment or advice session. If you want your situation actually assessed, that is the Article 50 Quick Check or the AI Usage Risk Audit.",
+    },
+    {
+      keys: ["how do you evidence", "evidence page", "defensible"],
+      answer:
+        "We show what a defensible finding looks like using real artefacts from our own files: the disclosure decision file, a regulatory mapping that prints \"Requires legal review\" instead of guessing an article number, and a citation basis note. More: [Evidence](/evidence)",
+    },
+    {
+      keys: ["payment", "invoice", "card", "paddle", "vat"],
+      answer:
+        "Online payments are taken by Paddle.com Market Limited as merchant of record. Paddle issues the invoice and calculates, collects and remits any applicable sales tax or VAT. Prices are shown exclusive of such taxes unless stated otherwise, and the final amount is confirmed at checkout.",
     },
     {
       keys: ["expert report", "report", "how does it work", "steps", "scope", "included"],
@@ -97,9 +137,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "For broader scopes — more than 3 AI systems, multiple business units, larger evidence sets, deeper vendor review, extra stakeholder sessions or governance workshops — the Extended Governance Review starts from €4,900. Final scope and price depend on complexity. More: [Contact](/contact)",
     },
     {
-      keys: ["free", "try", "quick scan", "free scan", "free assessment"],
+      keys: ["free", "try", "quick scan", "free scan", "free assessment", "mini test"],
       answer:
-        "The AI Governance Quick Scan is free: 10 fixed-choice questions, no account and no documents required. It gives an indicative readiness view only — not legal advice or a compliance determination. Start here: [Quick Scan](/quick-scan)",
+        "The free mini risk test is 10 fixed-choice questions, no account and no documents required. It gives an indicative readiness view only — not legal advice or a compliance determination. Start here: [Mini risk test](/mini-test)",
     },
     {
       keys: ["frameworks", "nis2", "soc 2", "soc2", "nist", "compliance", "which regulations"],

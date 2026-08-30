@@ -6,10 +6,12 @@ notices, and for the Article 50(4) carve-out if we ever rely on it.
 | | |
 |---|---|
 | **Responsible editor** | Barbaros Emre Alagöz, Founder |
+| **Authority to stop publication** | Yes — the Founder is the sole publisher of cynify.io and no item reaches the site without their approval |
 | **Scope** | All content published on cynify.io that is AI-generated or AI-assisted — articles, service copy, summaries, report text |
 | **Process established** | 30 August 2026 |
 | **Status** | Active — accepting entries |
 | **Related** | [`article50-decision-log.md`](./article50-decision-log.md) §4.2 |
+| **Methodology** | This is **our own** log. The assessment guidance and the client-facing template live in the engine repo at `cynify-ai-audit-report:compliance/editorial-review-log.md`. |
 
 ---
 
@@ -32,6 +34,23 @@ the disclosure duty for AI-generated text where the text
 holding editorial responsibility. This file is the second condition in writing
 and the record of the first.
 
+### The bar we hold ourselves to
+
+Our assessment methodology tests the carve-out with two questions, and we are
+assessed by it like any client:
+
+| | Question | Level | Our position |
+|---|---|---|---|
+| **Q1** | Does a documented process of human review or editorial control exist? | System | Yes — see [The process](#the-process) below, established 30 August 2026 |
+| **Q2** | For this specific item, was the named editor a person with authority to stop publication? | Item | The Founder holds that authority unconditionally; **but Q2 is answered per item, by an entry** |
+
+**Q1 alone is not evidence.** A process that exists, however well documented,
+establishes the process — not the accountability for any particular item. Where
+Q1 holds and Q2 is not evidenced at item level, the verdict is NEEDS-EVIDENCE
+and the finding reads *"control exists, item accountability not evidenced."*
+That is the verdict this file currently earns for everything published before
+30 August 2026, and it is recorded as such rather than smoothed over.
+
 A claim that is true in practice but unevidenced does not survive scrutiny. Our
 own audit engine treats an unevidenced carve-out claim as "exemption claimed but
 not evidenced; treated as undisclosed AI-generated text until evidenced" — and
@@ -47,8 +66,17 @@ where interpretation is required.
 
 1. **Before publishing** any content that was generated or materially assisted
    by an AI tool, the responsible editor reviews it in full.
-2. **Record an entry below** — one row per published item, at the time of
-   review. Entries are appended, never rewritten.
+2. **Record an entry below — every published item needs its own entry**, written
+   at the time of review. Entries are appended, never rewritten. One standing
+   statement about how we review content covers no individual item: a general
+   process claim is Q1 evidence and nothing more.
+
+   **Gaps revert the claim to unevidenced.** An item published without its own
+   entry is not covered by the carve-out and is treated as undisclosed
+   AI-generated text, however complete the surrounding process is — regardless
+   of whether the review actually happened. Where gaps are systemic rather than
+   isolated, the Q1 process claim itself fails too, since a process that is not
+   followed is not in force.
 3. **"Changes made" is the substance of the evidence.** An entry recording that
    nothing was changed is weak evidence of review. Where a draft was accepted
    essentially unaltered, say so and say what was checked (facts, citations,
@@ -69,7 +97,8 @@ Copy this block for each item.
 
 - **AI involvement:** [generated in full / drafted then edited / AI-assisted research only / specify tool]
 - **Reviewed by:** [name, role]
-- **Review date:** [YYYY-MM-DD]
+- **Authority to stop publication:** [Yes / No — and what establishes it]
+- **Review date:** [YYYY-MM-DD] — [before publication? Yes / No]
 - **Changes made:** [what was corrected, cut, rewritten or verified. Be specific.]
 - **Rejected draft retained:** [path, or "n/a"]
 - **Approved for publication:** [Yes / No] — [name]
@@ -119,3 +148,4 @@ out of scope. Recorded honestly rather than omitted.
 | Date | Change | By |
 |---|---|---|
 | 2026-08-30 | Log created; responsible editor named; process defined. No entries seeded — see Entries. | Founder |
+| 2026-08-30 | Raised to the two-question bar following a practitioner exchange with EU legal counsel: stop-authority stated explicitly, per-item entries required, gap consequence recorded. Methodology cross-referenced to the engine repo. | Founder |

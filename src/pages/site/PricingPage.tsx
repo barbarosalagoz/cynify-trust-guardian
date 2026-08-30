@@ -23,9 +23,9 @@ const copy = {
   tr: {
     seoTitle: "Fiyatlandırma — Eğitimden denetime yapay zekâ uyum yolu | Cynify",
     seoDesc:
-      "Ücretsiz mini risk testinden AI okuryazarlığı eğitimine, yıllık Cynify Uyum Programı'na ve AI Kullanım Risk Denetimi'ne kadar dört adımlı uyum yolu ve güncel fiyatlar.",
+      "Ücretsiz mini risk testinden Madde 50 Hızlı Kontrol'e, AI okuryazarlığı eğitiminden yıllık Cynify Uyum Programı ve AI Kullanım Risk Denetimi'ne kadar beş adımlı uyum yolu ve güncel fiyatlar.",
     eyebrow: "Fiyatlandırma",
-    title: "Dört adımda yapay zekâ uyumu",
+    title: "Beş adımda yapay zekâ uyumu",
     sub: "Ücretsiz testle başlayın, eğitimle temeli atın, yıllık programla sürdürün, denetimle kanıtlayın.",
     taxNote: "Tüm fiyatlar KDV / uygulanabilir vergiler hariçtir.",
     steps: [
@@ -40,6 +40,16 @@ const copy = {
       },
       {
         n: "2",
+        name: "Madde 50 Hızlı Kontrol",
+        price: "₺4.900",
+        badge: "Dışarıdan tarama",
+        body: "Dışarıdan tarama — sistem erişimi gerektirmez. Sitenize ilk kez gelen bir ziyaretçinin fiilen neyle karşılaştığını inceler.",
+        features: ["Sistem erişimi gerekmez", "1–2 saatlik değerlendirme", "2–3 sayfalık bulgu notu", "90 gün içinde herhangi bir hizmetten düşülür"],
+        cta: "Hızlı Kontrolü inceleyin",
+        to: "/services/article50-quick-check",
+      },
+      {
+        n: "3",
         name: "AI Okuryazarlığı Eğitimi",
         price: "₺34.900",
         offer: "Lansman: ₺27.900",
@@ -51,7 +61,7 @@ const copy = {
         primary: true,
       },
       {
-        n: "3",
+        n: "4",
         name: "Cynify Uyum Programı",
         price: "₺59.900/yıl",
         offer: "Üyelere: ₺44.900",
@@ -62,7 +72,7 @@ const copy = {
         to: "/uyum-programi",
       },
       {
-        n: "4",
+        n: "5",
         name: "AI Kullanım Risk Denetimi",
         price: "€1.490 / ₺74.900",
         strike: "€2.490",
@@ -74,7 +84,7 @@ const copy = {
       },
     ] as Step[],
     ladderTitle: "Uyum Merdiveni",
-    ladderSub: "Kurumlar için: yükümlülüğü kapatan, kanıtlanabilir dört adım.",
+    ladderSub: "Kurumlar için: yükümlülüğü kapatan, kanıtlanabilir beş adım.",
     startupTitle: "Girişimler & Ekipler",
     startupSub: "Hız için: önce darboğaz, sonra iş akışı, sonra ekip yetkinliği.",
     startups: [
@@ -112,9 +122,9 @@ const copy = {
   en: {
     seoTitle: "Pricing — from training to audit | Cynify",
     seoDesc:
-      "A four-step AI compliance path: free mini risk test, AI literacy training, the annual Cynify Compliance Programme and the AI Usage Risk Audit.",
+      "A five-step AI compliance path: free mini risk test, the Article 50 Quick Check, AI literacy training, the annual Cynify Compliance Programme and the AI Usage Risk Audit.",
     eyebrow: "Pricing",
-    title: "AI compliance in four steps",
+    title: "AI compliance in five steps",
     sub: "Start with the free test, build the base with training, sustain it with the annual programme, evidence it with the audit.",
     taxNote: "All prices exclude VAT / applicable taxes.",
     steps: [
@@ -129,6 +139,16 @@ const copy = {
       },
       {
         n: "2",
+        name: "Article 50 Quick Check",
+        price: "€149",
+        badge: "Outside-in scan",
+        body: "An outside-in scan — no system access required. It examines what a first-time visitor to your site actually encounters.",
+        features: ["No system access needed", "1–2 hours of assessment", "2–3 page findings note", "Deducted from any service within 90 days"],
+        cta: "See the Quick Check",
+        to: "/services/article50-quick-check",
+      },
+      {
+        n: "3",
         name: "AI literacy training",
         price: "₺34,900",
         offer: "Launch: ₺27,900",
@@ -140,7 +160,7 @@ const copy = {
         primary: true,
       },
       {
-        n: "3",
+        n: "4",
         name: "Cynify Compliance Programme",
         price: "₺59,900/year",
         offer: "Members: ₺44,900",
@@ -151,7 +171,7 @@ const copy = {
         to: "/uyum-programi",
       },
       {
-        n: "4",
+        n: "5",
         name: "AI Usage Risk Audit",
         price: "€1,490 / ₺74,900",
         strike: "€2,490",
@@ -163,7 +183,7 @@ const copy = {
       },
     ] as Step[],
     ladderTitle: "Compliance ladder",
-    ladderSub: "For organisations: four evidenced steps that close the obligation.",
+    ladderSub: "For organisations: five evidenced steps that close the obligation.",
     startupTitle: "Startups & teams",
     startupSub: "For speed: the bottleneck first, then the workflow, then the team.",
     startups: [

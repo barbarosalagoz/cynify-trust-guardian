@@ -5,6 +5,7 @@ import LeadForm from "@/components/site/LeadForm";
 import { Button } from "@/components/ui/button";
 import SampleReportButton from "@/components/site/SampleReportButton";
 import { sampleReportText } from "@/lib/sampleReport";
+import SampleIntegrity from "@/components/site/SampleIntegrity";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
 const FRAMEWORKS = ["EU AI Act", "KVKK", "GDPR", "NIST AI RMF"];
@@ -106,7 +107,13 @@ const ExpertReportPage = () => {
             <p className="max-w-[62ch] text-[14px] leading-relaxed text-muted-foreground">
               {sampleReportText(lang).note}
             </p>
-            <SampleReportButton className="h-11 w-full shrink-0 sm:w-auto" />
+            <div className="shrink-0">
+              <SampleReportButton className="h-11 w-full sm:w-auto" />
+              {/* Published so a reader can verify the file they downloaded is
+                  the file we published -- the report's internal integrity
+                  hashes made externally checkable. */}
+              <SampleIntegrity className="mt-3" />
+            </div>
           </div>
         </div>
       </section>
