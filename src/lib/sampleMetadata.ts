@@ -15,14 +15,14 @@ export type SampleMetadata = {
 export const SAMPLE_METADATA: Record<string, SampleMetadata> = {
   tr: {
     file: "cynify-ornek-rapor-tr.pdf",
-    sha256: "50d13d71d0c72e7ee856c5a228f2e2e6b4441b8ee3c3049933ade991d51db091",
-    bytes: 206577,
-    pages: 20,
+    sha256: "03be689d021e0090ed942a19290c76f126525c9a146ecd42153c6ed535934bc2",
+    bytes: 110531,
+    pages: 21,
   },
   en: {
     file: "cynify-sample-report-en.pdf",
-    sha256: "5b8445695f9460e77575aa3d36a01dcb6629a0a3f607141d23d6982f6921384c",
-    bytes: 198884,
+    sha256: "80cb420c9d05ba2c53ef1f0c90a6bfa64d2fd9b4dfee5e702b0d864137b86d5e",
+    bytes: 107198,
     pages: 21,
   },
 };
