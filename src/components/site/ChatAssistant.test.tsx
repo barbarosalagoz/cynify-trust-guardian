@@ -19,13 +19,35 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
+const invoke = vi.hoisted(() =>
+  vi.fn().mockResolvedValue({ data: { reply: "ok" }, error: null }),
+);
+
 vi.mock("@/integrations/supabase/db", () => ({
-  supabase: { functions: { invoke: vi.fn().mockResolvedValue({ data: { reply: "ok" }, error: null }) } },
+  supabase: { functions: { invoke } },
 }));
 
-vi.mock("@/components/security/TurnstileWidget", () => ({
-  default: () => <div data-testid="turnstile-stub" />,
-}));
+// The real widget hands back a token asynchronously; `send()` refuses to call
+// the backend without one. The stub supplies it on mount and on every reset, so
+// tests exercise the same code path a verified visitor does.
+vi.mock("@/components/security/TurnstileWidget", async () => {
+  const { useEffect } = await vi.importActual<typeof import("react")>("react");
+  return {
+    default: function TurnstileStub({
+      onTokenChange,
+      resetKey,
+    }: {
+      onTokenChange: (token: string | null) => void;
+      resetKey?: number;
+    }) {
+      useEffect(() => {
+        onTokenChange("test-turnstile-token");
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [resetKey]);
+      return <div data-testid="turnstile-stub" />;
+    },
+  };
+});
 
 vi.mock("@/assets/brand", () => ({ lockupWhite: "lockup.svg", markWhite: "mark.svg" }));
 
@@ -212,5 +234,83 @@ describe("Article 50 launcher marking", () => {
 
     expect(screen.queryByTestId("ai-launcher-badge")).toBeNull();
     expect(screen.getByTestId("ai-disclosure")).toBeVisible();
+  });
+});
+
+describe("assistant markdown rendering", () => {
+  /**
+   * The assistant is instructed to write bold and markdown links, and it does.
+   * The widget used to print the asterisks: `**Article 50**` reached the DOM
+   * literally, and every link to a path missing from ALLOWED_PATHS lost its
+   * href and rendered as bare label text.
+   *
+   * These assert on the DOM the visitor actually gets, not on the parser.
+   */
+  const reply = async (markdown: string) => {
+    invoke.mockResolvedValueOnce({ data: { reply: markdown }, error: null });
+    openPanel("en");
+    fireEvent.click(screen.getByRole("button", { name: /asking for my company/i }));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "hi" } });
+    fireEvent.submit(screen.getByRole("textbox").closest("form") as HTMLFormElement);
+    return await screen.findByTestId("assistant-message");
+  };
+
+  it("renders **bold** as an element and never as literal asterisks", async () => {
+    const message = await reply("The **Article 50** Quick Check is an outside-in scan.");
+
+    expect(within(message).getByText("Article 50").tagName).toBe("STRONG");
+    // The regression, stated as the visitor sees it.
+    expect(message.textContent).not.toContain("*");
+    expect(message.textContent).toContain("Article 50 Quick Check");
+  });
+
+  it("renders a markdown list as a list, not as dashes in a paragraph", async () => {
+    const message = await reply("We offer:\n\n- A Quick Check\n- An Audit");
+
+    const items = within(message).getAllByRole("listitem");
+    expect(items.map((li) => li.textContent)).toEqual(["A Quick Check", "An Audit"]);
+    expect(message.textContent).not.toContain("- A Quick Check");
+  });
+
+  it("links every path the system prompt is allowed to emit", async () => {
+    // /pricing was the live failure: allowed in the prompt, missing from the
+    // widget's allowlist, so it rendered as plain text.
+    const message = await reply("See [Pricing](/pricing) and [Quick Check](/services/article50-quick-check).");
+
+    expect(within(message).getByRole("link", { name: "Pricing" })).toHaveAttribute("href", "/pricing");
+    expect(within(message).getByRole("link", { name: "Quick Check" })).toHaveAttribute(
+      "href",
+      "/services/article50-quick-check",
+    );
+  });
+
+  it("keeps an unknown destination as text and never emits its href", async () => {
+    const message = await reply("Try [this](https://evil.example/steal).");
+
+    expect(within(message).queryByRole("link")).toBeNull();
+    expect(message.textContent).toContain("Try this.");
+    expect(message.innerHTML).not.toContain("evil.example");
+  });
+
+  it("does not turn model output into markup", async () => {
+    // A prompt injection that persuades the model to emit a tag must produce
+    // visible text. There is no HTML parsing step for it to reach.
+    const message = await reply('<img src=x onerror="alert(1)"> <b>bold</b>');
+
+    expect(message.querySelector("img")).toBeNull();
+    expect(message.querySelector("b")).toBeNull();
+    expect(message.textContent).toContain("<img src=x");
+  });
+
+  it("does not parse the visitor's own message as markdown", async () => {
+    invoke.mockResolvedValueOnce({ data: { reply: "ok" }, error: null });
+    openPanel("en");
+    fireEvent.click(screen.getByRole("button", { name: /asking for my company/i }));
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "**hi** [x](/pricing)" } });
+    fireEvent.submit(screen.getByRole("textbox").closest("form") as HTMLFormElement);
+
+    const echoed = await screen.findByText("**hi** [x](/pricing)");
+    expect(echoed.querySelector("strong")).toBeNull();
+    expect(echoed.querySelector("a")).toBeNull();
   });
 });
