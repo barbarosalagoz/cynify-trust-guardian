@@ -7,6 +7,7 @@ import { fallbackAnswer, DEGRADED_NOTICE, TOO_LONG, type FallbackLang } from "./
 import { lockupWhite, markWhite } from "@/assets/brand";
 import TurnstileWidget from "@/components/security/TurnstileWidget";
 import { webinarConfig } from "@/lib/webinar";
+import { ALLOWED_FILES, isAllowedPath } from "./chatLinks";
 
 type Msg = { role: "user" | "assistant"; content: string };
 type Mode = "company" | "individual" | null;
@@ -14,52 +15,150 @@ type Mode = "company" | "individual" | null;
 const MAX_USER_MESSAGES = 20;
 const MAX_INPUT_CHARS = 1500;
 
-const ALLOWED_PATHS = ["/", "/ai-governance", "/compliance", "/about", "/contact", "/blog", "/webinar"];
-
 /** The single permitted external destination: the webinar registration page. */
 const ALLOWED_EXTERNAL = webinarConfig.registrationUrl;
 
-const isAllowedPath = (href: string) => {
-  if (!href.startsWith("/")) return false;
-  const path = href.split(/[?#]/)[0].replace(/\/$/, "") || "/";
-  return ALLOWED_PATHS.includes(path) || path.startsWith("/blog/");
-};
+const LINK_CLASS = "font-medium text-accent underline underline-offset-2";
 
-/** Renders plain text plus markdown links, restricted to whitelisted internal paths. */
-const RichText = ({ text }: { text: string }) => {
+/**
+ * Inline markdown: `[label](path)` links and `**bold**`.
+ *
+ * Everything is emitted as React elements with the text passed as children, so
+ * it is escaped by React on the way to the DOM. There is no HTML parsing step
+ * and no `dangerouslySetInnerHTML` anywhere in this file — which matters more
+ * than usual here, because the text being rendered is model output on a public
+ * widget, and a prompt injection that persuades the model to emit `<script>`
+ * must produce visible text and never markup.
+ */
+const renderInline = (text: string, keyPrefix: string): React.ReactNode[] => {
   const nodes: React.ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)]+)\)/g;
+  // One alternation so links and bold are matched in a single left-to-right
+  // pass; matching them in two passes would let a link label containing
+  // asterisks be rewritten after the link was already built.
+  const re = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*\n]+)\*\*/g;
   let last = 0;
   let m: RegExpExecArray | null;
   let i = 0;
+
   while ((m = re.exec(text)) !== null) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
-    const [, label, href] = m;
-    if (href === ALLOWED_EXTERNAL) {
+    const key = `${keyPrefix}i${i++}`;
+    const bold = m[3];
+
+    if (bold !== undefined) {
       nodes.push(
-        <a
-          key={`e${i++}`}
-          href={ALLOWED_EXTERNAL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-medium text-accent underline underline-offset-2"
-        >
-          {label}
-        </a>,
-      );
-    } else if (isAllowedPath(href)) {
-      nodes.push(
-        <Link key={`l${i++}`} to={href} className="font-medium text-accent underline underline-offset-2">
-          {label}
-        </Link>,
+        <strong key={key} className="font-semibold">
+          {bold}
+        </strong>,
       );
     } else {
-      nodes.push(label);
+      const label = m[1];
+      const href = m[2];
+      if (href === ALLOWED_EXTERNAL || ALLOWED_FILES.includes(href)) {
+        nodes.push(
+          <a key={key} href={href} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+            {label}
+          </a>,
+        );
+      } else if (isAllowedPath(href)) {
+        nodes.push(
+          <Link key={key} to={href} className={LINK_CLASS}>
+            {label}
+          </Link>,
+        );
+      } else {
+        // Unknown destination: keep the words, drop the link. Never render the
+        // raw href, which is the part an injection would control.
+        nodes.push(label);
+      }
     }
     last = m.index + m[0].length;
   }
+
   if (last < text.length) nodes.push(text.slice(last));
-  return <>{nodes}</>;
+  return nodes;
+};
+
+const UL_RE = /^\s*[-*•]\s+(.*)$/;
+const OL_RE = /^\s*\d+[.)]\s+(.*)$/;
+
+/**
+ * The safe markdown subset the assistant is allowed to use: bold, ordered and
+ * unordered lists, links, and blank-line paragraph breaks. Nothing else —
+ * headings, tables, images, code fences and raw HTML all fall through as text.
+ *
+ * Deliberately hand-rolled rather than pulled from a library: the widget ships
+ * on every page of the public site, and the subset is small enough that a
+ * markdown parser plus a sanitiser would be far more bytes and far more attack
+ * surface than the four constructs the assistant actually emits.
+ */
+const RichText = ({ text }: { text: string }) => {
+  const blocks: React.ReactNode[] = [];
+  let para: string[] = [];
+  let list: { ordered: boolean; items: string[] } | null = null;
+  let k = 0;
+
+  const flushPara = () => {
+    if (para.length === 0) return;
+    const key = `p${k++}`;
+    // pre-wrap so single newlines inside a paragraph survive, as they did
+    // before this component understood blocks.
+    blocks.push(
+      <p key={key} className="whitespace-pre-wrap">
+        {renderInline(para.join("\n"), key)}
+      </p>,
+    );
+    para = [];
+  };
+
+  const flushList = () => {
+    if (!list) return;
+    const { ordered, items } = list;
+    const key = `l${k++}`;
+    const className = `${ordered ? "list-decimal" : "list-disc"} space-y-1 pl-5`;
+    const children = items.map((item, n) => <li key={n}>{renderInline(item, `${key}n${n}`)}</li>);
+    blocks.push(
+      ordered ? (
+        <ol key={key} className={className}>
+          {children}
+        </ol>
+      ) : (
+        <ul key={key} className={className}>
+          {children}
+        </ul>
+      ),
+    );
+    list = null;
+  };
+
+  for (const line of text.split("\n")) {
+    const ol = OL_RE.exec(line);
+    const ul = ol ? null : UL_RE.exec(line);
+
+    if (ol || ul) {
+      flushPara();
+      const ordered = ol !== null;
+      const item = ol ? ol[1] : (ul as RegExpExecArray)[1];
+      // A change of list type closes the current list and opens a new one,
+      // rather than silently rendering ordered items with bullets.
+      if (list && list.ordered !== ordered) flushList();
+      if (!list) list = { ordered, items: [] };
+      list.items.push(item);
+      continue;
+    }
+
+    flushList();
+    if (line.trim() === "") {
+      flushPara();
+      continue;
+    }
+    para.push(line);
+  }
+
+  flushList();
+  flushPara();
+
+  return <div className="space-y-2">{blocks}</div>;
 };
 
 const copy = {
@@ -302,15 +401,21 @@ const ChatAssistant = () => {
             )}
             {messages.map((m, i) => (
               <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
-                <div
-                  className={
-                    m.role === "user"
-                      ? "max-w-[85%] whitespace-pre-wrap rounded-2xl bg-[hsl(var(--cynify-navy))] px-3.5 py-2.5 text-sm leading-relaxed text-white"
-                      : "max-w-full whitespace-pre-wrap text-sm leading-relaxed text-foreground"
-                  }
-                >
-                  <RichText text={m.content} />
-                </div>
+                {m.role === "user" ? (
+                  // The visitor's own words are never parsed as markdown. Their
+                  // text is echoed verbatim, so treating it as markup would let
+                  // someone type a link into their own transcript for no gain.
+                  <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl bg-[hsl(var(--cynify-navy))] px-3.5 py-2.5 text-sm leading-relaxed text-white">
+                    {m.content}
+                  </div>
+                ) : (
+                  <div
+                    data-testid="assistant-message"
+                    className="max-w-full text-sm leading-relaxed text-foreground"
+                  >
+                    <RichText text={m.content} />
+                  </div>
+                )}
               </div>
             ))}
             {loading && (
