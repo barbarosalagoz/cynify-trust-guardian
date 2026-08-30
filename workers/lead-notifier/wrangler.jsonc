@@ -1,0 +1,21 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cynify-lead-notifier",
+  "main": "index.ts",
+  "compatibility_date": "2026-08-06",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The send_email binding can only deliver to addresses already verified as
+  // Email Routing destinations on this account. That is the whole reason this
+  // path is free and needs no third-party provider — and the reason it can
+  // notify the Founder but can never reply to a lead.
+  "send_email": [
+    {
+      "name": "LEAD_MAILER",
+      "destination_address": "REPLACE_WITH_VERIFIED_DESTINATION"
+    }
+  ]
+
+  // LEAD_MAILER_SECRET and LEAD_FROM_ADDRESS are secrets, set with
+  // `wrangler secret put` — never in this file, which is committed.
+}
