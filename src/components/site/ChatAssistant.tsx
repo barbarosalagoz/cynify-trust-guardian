@@ -222,6 +222,21 @@ const ChatAssistant = () => {
             </div>
           </div>
 
+          {/* Article 50(5): the disclosure must reach the user at the latest at
+              the time of the first interaction, in a clear and distinguishable
+              form. It is deliberately OUTSIDE the scrolling message area below
+              -- inside it, the scroll-to-bottom effect could carry it out of
+              view before the first message was ever sent. Do not move this
+              back into the scroll container. See
+              compliance/article50-decision-log.md. */}
+          <p
+            data-testid="ai-disclosure"
+            role="note"
+            className="shrink-0 border-b border-accent/40 bg-accent/10 px-4 py-2.5 text-[12px] font-medium leading-relaxed text-foreground"
+          >
+            {t.disclosure}
+          </p>
+
           {degraded && (
             <p className="border-b border-border bg-muted px-4 py-2 text-xs text-muted-foreground">
               {DEGRADED_NOTICE[fallbackLang]}
@@ -229,12 +244,6 @@ const ChatAssistant = () => {
           )}
 
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
-            <p
-              role="note"
-              className="rounded-xl border border-accent/40 bg-accent/10 px-3 py-2.5 text-[12px] font-medium leading-relaxed text-foreground"
-            >
-              {t.disclosure}
-            </p>
             <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
             {!mode && (
               <div className="flex flex-col gap-2">
