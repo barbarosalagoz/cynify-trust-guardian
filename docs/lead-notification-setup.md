@@ -7,7 +7,86 @@ Last updated: 30 August 2026
 
 ---
 
-## The path
+## Status — READ THIS FIRST
+
+**The notification path is NOT wired up. No lead notification email has ever
+been sent, and none can be until the blocker below is resolved.**
+
+Deployed and working:
+
+- `demo-request` — records leads, notifies nothing. Deployed 30 Aug 2026.
+- `notify-lead` — deployed, authenticating correctly, refusing to send because
+  no mailer is configured.
+- `LEAD_WEBHOOK_SECRET` — generated and set on the Supabase project.
+
+Not built:
+
+- The Cloudflare Worker `cynify-lead-notifier` has **never been deployed**.
+  `wrangler.jsonc` still carries the `REPLACE_WITH_VERIFIED_DESTINATION`
+  placeholder, because no valid value for it exists (see below).
+- `LEAD_MAILER_URL` and `LEAD_MAILER_SECRET` are unset.
+- The database webhook does not exist. It was held back deliberately: creating
+  it with no mailer would stamp `notification_status: failed` on every new
+  lead, which is the same defect the Resend removal fixed.
+
+Live probe results against the deployed `notify-lead`, 30 Aug 2026:
+
+| Probe | Result |
+| --- | --- |
+| no secret | `401` |
+| wrong secret | `401` |
+| `GET` | `405` |
+| valid secret, non-lead payload | `200 {"ok":true,"ignored":true}` |
+| valid secret, lead-shaped payload | `503 {"error":"mailer_not_configured"}` |
+
+## The blocker — the Cloudflare email premise was wrong
+
+This design assumed cynify.io's email was on Cloudflare Email Routing. It is
+not. Read from the account on 30 August 2026:
+
+```
+zone cynify.io -> email/routing: enabled=False, status=unconfigured
+                  rules: 1 -> [disabled] catch-all: drop
+account -> email/routing/addresses: 0 verified destinations
+public DNS -> MX   1 smtp.google.com
+              TXT  v=spf1 include:_spf.google.com ~all
+```
+
+So `hello@cynify.io` is a **Google Workspace mailbox**. The `send_email`
+binding delivers only to verified Email Routing destination addresses, and
+there are none — there is no correct value for `destination_address`.
+
+**Do not "fix" this by enabling Email Routing on cynify.io.** That rewrites the
+zone's MX records and would break delivery of live business mail to
+`hello@cynify.io` while Google is authoritative. Separately, sending *from*
+`hello@cynify.io` via Cloudflare would not be authorised by the domain's own
+SPF record, which lists Google and not Cloudflare.
+
+**Open decision.** Because the domain is already on Google, the route where
+`From: hello@cynify.io` is genuinely SPF-valid is Gmail — either SMTP with an
+app password (the Worker keeps its place, swapping the `send_email` binding for
+SMTP over Workers' `connect()`), or the Gmail REST API over HTTPS (which drops
+the Worker entirely but needs a Google Cloud project). Awaiting the Founder's
+choice.
+
+## Unrelated finding: `wrangler deploy` does not reach the live site
+
+Recorded here so it is not rediscovered. On the Cloudflare account:
+
+```
+workers scripts: 1 -> cynify-staging   (0 custom domains, 0 zone routes)
+pages projects:  0
+www.cynify.io -> 185.158.133.1          (outside Cloudflare proxy ranges)
+```
+
+`npx wrangler deploy` from the repo root publishes to `cynify-staging`, which
+serves no traffic. The frontend deploy path for cynify.io is something else,
+most likely the Lovable host. **The assistant markdown-rendering fix is
+committed but has not reached production**, and cannot via wrangler.
+
+---
+
+## The intended path (not yet operational past the first block)
 
 ```
 visitor submits the form
