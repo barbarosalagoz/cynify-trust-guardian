@@ -43,7 +43,8 @@ drift. **Low** = hygiene.
 |---|---|---|---|
 | **A-1** | Expert Report PDF carries no AI-generation notice | **High** | AI Act Art. 50(4); our own catalog control `trn_03` |
 | **B-1** | Two different privacy policies at different URLs; the Turkish-routed one has no AI transparency section | **High** | KVKK Art. 10; GDPR Arts. 13–14; AI Act Art. 50 |
-| **B-2** | "EU representative" section exists in EN privacy notice, absent from TR | **High** | GDPR Art. 27 |
+| **B-2** | Unresolved internal action item published in the EN privacy notice | **High** | GDPR Art. 27 |
+| **B-6** | Payment processor named inconsistently across legal documents | **High** | GDPR Art. 13(1)(e); KVKK Art. 10 |
 | **C-1** | Authenticated workspace is English-only | **High** | KVKK Art. 10 (clear and plain language); commercial |
 | **A-3** | Workspace renders demo governance data to signed-in users | **Medium** | Trust; honesty |
 | **B-3** | Cookie text tells users to manage cookies "through browser settings" while the site ships a preferences modal | **Medium** | Cookie consent; ePrivacy/KVKK |
@@ -261,10 +262,20 @@ Section-by-section comparison of the privacy notice:
 | 15. Changes | 14. Değişiklikler |
 | 16. AI transparency | 15. Yapay zekâ şeffaflığı |
 
-The EU representative disclosure is a GDPR Article 27 matter. Turkish-language
-readers — the primary audience — do not receive it. Either the TR notice is
-missing a required section, or the EN notice claims a representative that does
-not exist. **Both possibilities need checking**, and the second is worse.
+**Correction, added on resolution (30 Aug 2026).** The audit framed this as
+either a missing TR section or a false EN claim. Reading the section text
+showed it was **neither**. It said:
+
+> "Where Article 27 GDPR requires an EU representative, the representative's
+> identity and contact details must be published on this page before the
+> relevant processing begins. This point must be resolved as part of Cynify's
+> EU-market legal deployment review."
+
+That is an **unresolved internal action item published in a customer-facing
+legal document** — no representative was ever claimed, so nothing false was
+published, but an internal to-do was. Removed from the EN notice, restoring
+parity at 15 sections each; the Article 27 question itself is tracked as
+[`OPEN_ACTIONS.md` OA-1](../../compliance/OPEN_ACTIONS.md).
 
 Everything else is structurally matched: privacy 10/10 headings, terms 13/13,
 cookie policy 23/23, refunds 8/8.
@@ -286,6 +297,27 @@ Phase 1 fixed: the document describes behaviour the product does not have.
 
 **Fix:** point at the preferences modal. Resolved automatically if B-1 retires
 this key block.
+
+### B-6 — Payment processor named inconsistently across legal documents · **High**
+
+*Found on 30 Aug 2026 while consolidating B-1; not in the original finding set.*
+
+The legal documents disagree about who processes payments, and both statements
+are live:
+
+| Document family | Says |
+|---|---|
+| Privacy policy (markdown), terms, refunds | **Paddle**, merchant of record |
+| Both privacy notices, distance sales agreement, shipped footer badges | **iyzico** |
+
+One family is wrong. A privacy notice naming the wrong recipient of payment data
+misstates a GDPR Article 13(1)(e) / KVKK Article 10 disclosure; terms naming the
+wrong merchant of record misstate who the customer contracts with.
+
+Tracked as [`OPEN_ACTIONS.md` OA-2](../../compliance/OPEN_ACTIONS.md). The
+consolidated policy names iyzico on the Founder's instruction, which leaves a
+visible conflict with `terms-*.md` and `refunds-*.md` — left visible
+deliberately, because harmonising it would mean guessing.
 
 ### B-4 — Chat data handling matches the code · **Pass**
 
@@ -324,8 +356,17 @@ Beyond the commercial problem, KVKK Article 10 expects information in clear and
 plain language; a governance workspace whose audit-log and evidence screens are
 untranslated works against that for the audience it serves.
 
-Largest single item in this audit by effort. Sequence it against whether the
-workspace is customer-facing yet — see A-3.
+**Confirmed not yet customer-facing**, so this is scheduled rather than urgent.
+`CUSTOMER_ONBOARDING_BLOCKERS.md`: *"Can we onboard a real customer today?
+**No — partially.**"* — demos and lead capture only. `SignUpPage` says so in the
+product: *"Workspace self-registration is being prepared. During early access,
+new workspaces are created by invitation."* No real customer data flows.
+
+Worth noting all the same: three public pages already link to `/signup`
+(`HomePage`, `AiGovernanceServicePage`, `QuickScanPage`), so the invitation gate
+is the only thing holding this back. Tracked as
+[`OPEN_ACTIONS.md` OA-3](../../compliance/OPEN_ACTIONS.md), triggered by the
+first Turkish customer onboarding.
 
 ### C-2 — Public site key parity · **Pass**
 
