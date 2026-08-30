@@ -38,6 +38,7 @@ import CookiePreferencesModal from "@/components/consent/CookiePreferencesModal"
 import ConsentScriptLoader from "@/components/consent/ConsentScriptLoader";
 import AiGovernanceServicePage from "./pages/site/AiGovernanceServicePage";
 import CompliancePage from "./pages/site/CompliancePage";
+import SiteEvidencePage from "./pages/site/EvidencePage";
 import AboutUsPage from "./pages/site/AboutUsPage";
 import ContactUsPage from "./pages/site/ContactUsPage";
 import SiteBlogPage from "./pages/site/BlogPage";
@@ -84,6 +85,7 @@ function AppRoutes() {
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
       <Route path="/compliance" element={<CompliancePage />} />
+      <Route path="/evidence" element={<SiteEvidencePage />} />
       <Route path="/about" element={<AboutUsPage />} />
       <Route path="/contact" element={<ContactUsPage />} />
       <Route path="/blog" element={<SiteBlogPage />} />
