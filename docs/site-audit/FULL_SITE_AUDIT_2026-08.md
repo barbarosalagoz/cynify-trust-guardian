@@ -5,7 +5,24 @@
 | **Date** | 30 August 2026 |
 | **Scope** | Every route and surface in `cynify-trust-guardian`, including the authenticated workspace, Supabase edge functions, and the interface with the audit report engine |
 | **Branch** | `feature/article50-disclosure-timing` |
-| **Status** | **Audit only.** No changes made beyond the separately approved Phase 1 items. |
+| **Status** | Audit complete. **Wave 1 and part of Wave 2 are now fixed in this branch** — see below. |
+
+**Resolved in this branch since the audit was written:**
+
+| Finding | Status |
+|---|---|
+| **A-1** Expert Report AI notice | ✅ Fixed in the engine repo, `feature/article50-controls` (catalog 1.3.0) |
+| **B-1** Two privacy policies | ✅ Consolidated onto `/privacy` with 301s |
+| **B-2** Published internal to-do | ✅ Removed; tracked as `OPEN_ACTIONS.md` OA-1 |
+| **B-3** Cookie management wording | ✅ Resolved as a side effect of B-1 |
+| **B-6** Payment processor conflict | ⚠️ Interim position taken; tracked as OA-2 — **needs a decision** |
+| **C-1** Workspace English-only | 📋 Deferred to `OPEN_ACTIONS.md` OA-3, gated on first Turkish customer |
+| **D-5** `SelfServiceSignUpPage` | 📋 Parked in `docs/BACKLOG.md` |
+| **E-2** `/evidence` page | ✅ Built (structure and content; visual polish left for Lovable) |
+| **E-1** Route restructure | 📋 `/services/article50-quick-check` approved; rest scheduled |
+
+Still open from Wave 2: **D-1** (chat dialog focus), **D-2** (12px disclosure),
+**A-3** (demo-data banner), **A-8**, and the browser-dependent checks.
 
 This is an assessment of our own site against the standard we apply to clients.
 It records findings and evidence. It does not give legal advice; where
