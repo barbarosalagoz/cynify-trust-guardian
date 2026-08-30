@@ -115,7 +115,22 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
             itself, but the control cluster is ~360px against the logo's ~95px:
             mirroring it needs ~1520px of container, and this one is capped at
             1280 -- so the buttons would paint straight over the last two
-            links. Measured, not assumed.) */}
+            links. Measured, not assumed.)
+
+            Accepted trade-off -- decided, not outstanding. The nav therefore
+            sits left of true container centre and stays there. Measured live
+            against the deployed site, 1240-1920px:
+
+              EN   -85px @1240   -65px @1280-1440   -170px @>=1536
+              TR  -129px @1240  -109px @1280-1440   -157px @>=1536
+
+            The step at 1536 is the `2xl:` sample-report link joining the
+            control cluster (+~100px) while both gaps are already down to
+            their 24px floor, so the nav has nowhere to go but left. True
+            centring is not a tuning problem: it needs either a wider header
+            container or a much later collapse, and both cost more than the
+            offset does. Do not "fix" this by giving the side tracks equal
+            `1fr` -- that is precisely the overlap described above. */}
         <div className="container grid h-16 grid-cols-[minmax(max-content,1fr)_auto_minmax(max-content,1fr)] items-center gap-6">
           <Link to="/" className="flex w-fit shrink-0 items-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <img src={lockupNavy} role="img" alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />

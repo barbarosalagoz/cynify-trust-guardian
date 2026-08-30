@@ -67,3 +67,32 @@ Console errors, live 404s against the deployed site, real-device mobile
 rendering, and automated axe/Lighthouse passes. These need a running browser and
 were outside the static audit. Run them **before** the design wave, since a
 redesign invalidates the results.
+
+---
+
+## Closed
+
+### Header nav true-centring — **closed 30 August 2026, will not do**
+
+Commit `026ad30` restructured the header into three zones and left one note
+open: *"True centring is still open: it needs either a wider header container
+or a much later collapse."* **That question is now answered: the offset is
+accepted and the item is closed.** It is not deferred work and should not be
+re-raised by a future reader of that commit message.
+
+The nav sits left of true container centre by a measured 65–170px, depending on
+locale and width (EN is the narrower nav and so the better case; the step at
+1536px is the `2xl:` sample-report link widening the control cluster while both
+gaps are already at their 24px floor). The full table lives in the code comment
+in `SiteLayout.tsx`, next to the grid it explains, which is where anyone
+tempted to change the tracks will actually be looking.
+
+**Why closed rather than fixed.** Both real remedies — a wider header container,
+or collapsing to the mobile menu much later than the current `navbar: 1240px` —
+change the header's whole shape to buy back an offset nobody perceives as
+misalignment. The current grid is stable, has zero horizontal overflow at every
+width tested, and can never let the control cluster overlap the nav. That is
+worth more than symmetry.
+
+Founder decision: the three-zone structure is what was asked for; the residual
+offset is accepted.
