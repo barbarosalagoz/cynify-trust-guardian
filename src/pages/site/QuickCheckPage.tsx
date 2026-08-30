@@ -36,7 +36,7 @@ const QuickCheckPage = () => {
 
           <dl className="mt-9 grid gap-5 sm:grid-cols-2">
             {[
-              [q.priceLabel, q.pricePlaceholder, q.priceNote],
+              [q.priceLabel, q.price, q.priceNote],
               [q.turnaroundLabel, q.turnaround, null],
               [q.outputLabel, q.output, null],
               [q.accessLabel, q.access, null],
