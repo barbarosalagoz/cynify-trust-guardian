@@ -155,6 +155,31 @@ describe("Article 50(5) disclosure timing", () => {
   });
 });
 
+describe("Disclosure accessibility (audit D-1, D-2)", () => {
+  it("moves focus into the dialog when it opens", () => {
+    openPanel("en");
+    // Without this the launcher keeps focus and a screen-reader user is never
+    // taken to the disclosure.
+    expect(document.activeElement).toBe(screen.getByRole("dialog"));
+  });
+
+  it("announces the disclosure as the dialog's description", () => {
+    openPanel("en");
+
+    const dialog = screen.getByRole("dialog");
+    const disclosure = screen.getByTestId("ai-disclosure");
+
+    expect(disclosure.id).toBeTruthy();
+    expect(dialog).toHaveAttribute("aria-describedby", disclosure.id);
+  });
+
+  it("renders the disclosure no smaller than the surrounding conversational copy", () => {
+    openPanel("en");
+    // The legally significant text must not be the smallest text in the panel.
+    expect(screen.getByTestId("ai-disclosure").className).not.toMatch(/text-\[1[012]px\]/);
+  });
+});
+
 describe("Article 50 launcher marking", () => {
   it.each(["tr", "en"] as const)("names the assistant as AI in the launcher's accessible name (%s)", (lang) => {
     localStorage.setItem("cynify_lang", lang);

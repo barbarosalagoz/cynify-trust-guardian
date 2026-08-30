@@ -144,7 +144,7 @@ export const siteCopy = {
       frameworksTitle: "Birincil düzenleyici çerçeveler",
       frameworksSub: "Kontroller ve bulgular, aşağıdaki çerçevelerle ilişkilendirilerek raporlanır.",
       frameworks: [
-        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler." },
+        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
         { name: "KVKK (Türkiye)", body: "Kişisel veri işleyen yapay zekâ kullanımlarında kontrol boşluklarının ve potansiyel düzenleyici maruziyetin görünür kılınması." },
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
         { name: "NIST AI RMF / GenAI Profile", body: "Gönüllü rehberlik olarak ele alınır; olgunluk çalışmasını yapılandırmak için kullanılır." },
@@ -273,7 +273,7 @@ export const siteCopy = {
       body: "Cynify, değerlendirme sonuçlarını ve bulguları ilgili çerçevelerle ilişkilendirir; hangi yükümlülüğün bugün geçerli olduğunu, hangisinin yaklaşan bir yükümlülük olduğunu ve hangi konunun hukuki inceleme gerektirdiğini ayırt eder. Cynify uyumluluk sertifikası düzenlemez.",
       frameworksTitle: "Birincil çerçeveler",
       frameworks: [
-        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler." },
+        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
         { name: "KVKK (Türkiye)", body: "Yapay zekâ kullanımında kişisel veri işleme kontrollerinin gözden geçirilmesi ve kanıtlanması." },
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
         { name: "NIST AI RMF / GenAI Profile", body: "Gönüllü rehberlik; olgunluk çalışmasını yapılandırmak için kullanılır." },
@@ -759,7 +759,7 @@ export const siteCopy = {
       frameworksTitle: "Primary regulatory frameworks",
       frameworksSub: "Controls and findings are mapped to the frameworks that apply to your organisation.",
       frameworks: [
-        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations." },
+        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations. The Article 50 transparency duties that have applied since 2 August 2026 — interaction disclosure, synthetic content marking and AI-generated text labelling — are assessed as their own control group." },
         { name: "KVKK (Türkiye)", body: "Surfaces control gaps and potential regulatory exposure where AI processes personal data." },
         { name: "GDPR", body: "Ties data protection controls to the AI processes they are designed to support." },
         { name: "NIST AI RMF / GenAI Profile", body: "Used as voluntary guidance to structure governance maturity work." },
@@ -872,7 +872,7 @@ export const siteCopy = {
       body: "Cynify maps assessment results and findings to the relevant frameworks, separating what is a current obligation, what is an upcoming obligation, and what requires legal review. Cynify does not certify compliance.",
       frameworksTitle: "Primary frameworks",
       frameworks: [
-        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations." },
+        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations. The Article 50 transparency duties that have applied since 2 August 2026 — interaction disclosure, synthetic content marking and AI-generated text labelling — are assessed as their own control group." },
         { name: "KVKK (Türkiye)", body: "Review and evidence for personal data processing controls in AI use." },
         { name: "GDPR", body: "Ties data protection controls to the AI processes they are designed to support." },
         { name: "NIST AI RMF / GenAI Profile", body: "Voluntary guidance used to structure governance maturity work." },

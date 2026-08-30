@@ -25,6 +25,24 @@ async function isOnline(): Promise<boolean> {
   return backendOnline;
 }
 
+/**
+ * Whether the app is currently serving demo scaffolding rather than real data.
+ *
+ * Derived from the same condition fetchOrDemo uses, so the banner cannot drift
+ * from reality: a hardcoded "Demo Workspace" label is wrong in both directions
+ * -- it would keep claiming demo in production, and it would say nothing
+ * per-page while fabricated governance figures are on screen. For a firm
+ * selling evidence integrity, made-up numbers have to be marked where they are
+ * read.
+ */
+export function useIsDemoData() {
+  return useQuery({
+    queryKey: ["is-demo-data"],
+    queryFn: async () => !(await isOnline()),
+    staleTime: Infinity,
+  });
+}
+
 async function fetchOrDemo<T>(path: string, demo: T): Promise<T> {
   if (await isOnline()) return api.get<T>(path);
   if (STRICT_BACKEND) {

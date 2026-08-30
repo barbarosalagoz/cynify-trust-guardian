@@ -2,12 +2,16 @@ import { Outlet } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
-import { Bell, Search } from "lucide-react";
+import { AlertTriangle, Bell, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { useIsDemoData } from "@/hooks/useAutomationHooks";
 
-const AppLayout = () => (
+const AppLayout = () => {
+  const { data: isDemo = false } = useIsDemoData();
+
+  return (
   <SidebarProvider>
     <div className="min-h-screen flex w-full bg-background">
       <AppSidebar />
@@ -30,19 +34,39 @@ const AppLayout = () => (
               <Bell className="h-4 w-4" />
               <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" />
             </Button>
-            <Badge variant="outline" className="hidden md:inline-flex text-xs font-normal bg-muted/40 border-border/50">
-              Cynify Demo Workspace
-            </Badge>
+            {isDemo && (
+              <Badge variant="outline" className="hidden md:inline-flex text-xs font-normal bg-muted/40 border-border/50">
+                Cynify Demo Workspace
+              </Badge>
+            )}
           </div>
         </header>
 
         <main className="flex-1 overflow-auto bg-background p-4 md:p-6 pb-24 md:pb-6">
+          {/* Site audit A-3. The figures below are demo scaffolding whenever the
+              backend is unreachable, and they look exactly like real governance
+              data. Marked at the point they are read, not only in the header. */}
+          {isDemo && (
+            <div
+              role="status"
+              data-testid="demo-data-banner"
+              className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-[13px] leading-relaxed text-foreground"
+            >
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+              <span>
+                <strong className="font-semibold">Demo data.</strong> The figures on this page are sample
+                scaffolding, not your organisation&rsquo;s governance data. Connect the backend to see real
+                records.
+              </span>
+            </div>
+          )}
           <Outlet />
         </main>
         <MobileBottomNav />
       </div>
     </div>
-  </SidebarProvider>
-);
+    </SidebarProvider>
+  );
+};
 
 export default AppLayout;

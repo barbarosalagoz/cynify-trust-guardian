@@ -114,6 +114,7 @@ const ChatAssistant = () => {
   const [verificationError, setVerificationError] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const fallbackLang: FallbackLang = lang === "en" ? lang : "tr";
 
@@ -132,6 +133,15 @@ const ChatAssistant = () => {
   useEffect(() => {
     if (open && mode) inputRef.current?.focus();
   }, [open, mode, loading]);
+
+  // Move focus into the panel on open. Without this, focus stays on the
+  // launcher and a screen-reader user is never taken to the disclosure --
+  // which, with aria-describedby below, is announced with the dialog's name.
+  // A disclosure assistive technology never surfaces is hard to defend as
+  // "clear and distinguishable", however well it renders visually.
+  useEffect(() => {
+    if (open) dialogRef.current?.focus();
+  }, [open]);
 
   const send = async (text: string) => {
     const clean = text.trim();
@@ -215,8 +225,12 @@ const ChatAssistant = () => {
 
       {open && (
         <div
+          ref={dialogRef}
           role="dialog"
+          aria-modal="false"
           aria-label={t.title}
+          aria-describedby="cynify-ai-disclosure"
+          tabIndex={-1}
           className="fixed inset-x-0 bottom-0 z-[65] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl"
         >
           <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
@@ -247,9 +261,10 @@ const ChatAssistant = () => {
               back into the scroll container. See
               compliance/article50-decision-log.md. */}
           <p
+            id="cynify-ai-disclosure"
             data-testid="ai-disclosure"
             role="note"
-            className="shrink-0 border-b border-accent/40 bg-accent/10 px-4 py-2.5 text-[12px] font-medium leading-relaxed text-foreground"
+            className="shrink-0 border-b border-accent/40 bg-accent/10 px-4 py-3 text-[13px] font-medium leading-relaxed text-foreground"
           >
             {t.disclosure}
           </p>
