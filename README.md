@@ -37,7 +37,7 @@ Cynify addresses this by providing:
 - **Role-based access** with a strict superadmin / admin / staff hierarchy.
 - **Tenant-aware design** so clinics and partner hospitals operate in isolated workspaces.
 
-The product is positioned for serious customer conversations: payment-safe (iyzico-aligned), audit-aware, and architecturally separated so business-critical logic is **never** the frontend's responsibility.
+The product is positioned for serious customer conversations: payment-safe (Paddle merchant-of-record), audit-aware, and architecturally separated so business-critical logic is **never** the frontend's responsibility.
 
 ---
 
@@ -368,7 +368,7 @@ Cynify is built with the assumption that the database and the backend are in sco
 
 ### Data classification
 - PII (patient records, contact data) lives in tenant-scoped tables.
-- Payment data is **out of scope**: card collection is delegated to **iyzico** (PCI-DSS handled by the provider). Cynify never stores PAN or CVV.
+- Payment data is **out of scope**: **Paddle** is the merchant of record, so card collection, invoicing and tax remittance sit with Paddle under its own responsibility. Cynify never stores PAN or CVV.
 
 ### Compliance posture
 Cynify is an **operational** compliance tool. It does not provide legal advice and does not guarantee certification. It does provide the evidentiary backbone (immutable logs, role-attributed actions, workflow runs, evidence registry) that customers can present to auditors.
@@ -386,7 +386,7 @@ Cynify is an **operational** compliance tool. It does not provide legal advice a
 - Superadmin seeding (idempotent).
 - Frontend STRICT-mode integration via `VITE_API_BASE_URL`.
 - Bilingual EN/TR landing site, pricing page, legal pages.
-- iyzico-aligned payment surface (no PAN handling on Cynify).
+- Paddle merchant-of-record payment surface (no PAN handling on Cynify).
 
 ### 🔄 In Progress
 - Forced password-change UI on first login (`must_change_password`).

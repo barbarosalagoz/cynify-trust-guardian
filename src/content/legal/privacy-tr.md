@@ -36,26 +36,46 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”), 6
 
 Her sağlayıcıyla veri işleme sözleşmeleri yapılmış olup, Türkiye dışına aktarım gereken hâllerde KVKK Madde 9 ve GDPR Bölüm V mekanizmaları (standart sözleşme hükümleri dâhil) uygulanır.
 
-## 5. Saklama süreleri
+## 5. Ödemeler
+
+Çevrimiçi ödemeler, **kayıtlı satıcı (merchant of record)** sıfatıyla
+**Paddle.com Market Limited** tarafından yürütülür. Bu, işlemin satıcısının
+Cynify değil Paddle olduğu anlamına gelir: ödemeyi Paddle tahsil eder, faturayı
+Paddle düzenler ve uygulanabilir satış vergisi ya da KDV'yi kendi
+sorumluluğunda hesaplar, tahsil eder ve ilgili idareye öder. İadeler ve ters
+ibraz (chargeback) işlemleri de aynı kanaldan yürütülür.
+
+Paddle, talimatlarımızla hareket eden bir veri işleyen değil, satıcının kendisi
+olduğundan, ödeme verilerinizin işlenme amaç ve vasıtalarını kendi belirler ve
+bu veriler bakımından bağımsız bir veri sorumlusudur. Ödeme verilerinizi nasıl
+işlediği [Paddle'ın kendi gizlilik bildirimine](https://www.paddle.com/legal/privacy)
+tabidir.
+
+Cynify, kart numaranızı, son kullanma tarihinizi veya güvenlik kodunuzu hiçbir
+zaman almaz ve saklamaz. Yalnızca satın aldığınız hizmeti sunmak ve kendi yasal
+kayıt saklama yükümlülüklerimizi yerine getirmek için gereken sipariş ve fatura
+özetini alırız — bkz. §6.
+
+## 6. Saklama süreleri
 
 - Talep formu kayıtları: son iletişimden itibaren 24 ay.
 - Hesap ve çalışma alanı verileri: hesap aktif olduğu sürece ve kapanıştan sonra 12 ay.
 - Değerlendirme yanıtları ve raporlar: teslimden itibaren 36 ay.
 - Fatura ve mali kayıtlar: mevzuat gereği 10 yıl.
 
-## 6. Haklarınız
+## 7. Haklarınız
 
 KVKK Madde 11 ve GDPR Madde 15–22 kapsamında; verilerinize erişme, düzeltme, silme, işlemeyi kısıtlama, itiraz etme, taşınabilirlik ve rızanızı geri alma haklarına sahipsiniz. Talebinizi hello@cynify.io adresine iletebilirsiniz; en geç 30 gün içinde yanıt veririz. Ayrıca Kişisel Verileri Koruma Kurumu’na veya AB’de bulunuyorsanız yerel denetim otoritesine şikâyette bulunabilirsiniz.
 
-## 7. Çerezler
+## 8. Çerezler
 
 Çerez kategorileri ve tercih yönetimi için [Çerez Politikası](/tr/cerez-politikasi) sayfasına bakabilirsiniz. Zorunlu olmayan çerezler yalnızca onayınızla çalışır.
 
-## 8. Yapay zekâ şeffaflığı
+## 9. Yapay zekâ şeffaflığı
 
 Sitedeki asistan bir yapay zekâ sistemidir ve bu durum arayüzde açıkça belirtilir (Yapay Zekâ Yasası Madde 50). Asistana hassas kişisel veri yazmamanızı öneririz.
 
-## 9. Güvenlik
+## 10. Güvenlik
 
 Aktarımda TLS, dinlenme hâlinde şifreleme, rol tabanlı erişim, satır düzeyinde yetkilendirme ve denetim kaydı uygularız. Veri ihlali hâlinde mevzuatın öngördüğü sürelerde bildirim yaparız.
 

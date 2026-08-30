@@ -1,0 +1,165 @@
+# Open Compliance Actions — cynify.io
+
+Actions arising from the [full site audit](../docs/site-audit/FULL_SITE_AUDIT_2026-08.md)
+and the [Article 50 decision log](./article50-decision-log.md) that are **not
+resolved in code** and need a decision, an appointment, or work outside this
+repository.
+
+Kept as a register rather than as scattered TODOs, because an unresolved action
+recorded here is defensible; the same action left as a placeholder inside a
+published legal document is not — see OA-1.
+
+**This register does not give legal advice.** Where an item turns on
+interpretation, consult legal counsel.
+
+Last updated: 30 August 2026
+
+---
+
+## OA-1 — EU representative under GDPR Article 27 · **High**
+
+**Status:** open · **Owner:** Founder · **Raised:** 30 August 2026
+
+The EN privacy notice carried a section 14, "EU representative", reading:
+
+> "Where Article 27 GDPR requires an EU representative, the representative's
+> identity and contact details must be published on this page before the
+> relevant processing begins. This point must be resolved as part of Cynify's
+> EU-market legal deployment review."
+
+**Correction to the audit finding.** The audit recorded this as a possible false
+claim of a representative. It was neither a claim nor a translation gap: it was
+an **unresolved internal action item published in a customer-facing legal
+document**. The Turkish notice did not carry it, which is why the section counts
+diverged.
+
+**Action taken:** the section was removed from the EN notice, restoring EN/TR
+parity at 15 sections each. No representative was ever claimed, so nothing false
+was published — but an internal to-do was, and that undermines the document.
+
+**What remains to be decided:**
+
+1. Does Cynify offer services to, or monitor the behaviour of, people in the EU
+   without an establishment there? If so, Article 27 requires a representative
+   unless an exemption applies.
+2. If required — appoint one and publish identity and contact details in **both**
+   language versions of the notice.
+3. If not required, or an exemption applies — record the basis here, so the
+   question is answered rather than silently dropped.
+
+Restoring a published section is a one-line change in each locale once the
+answer is known.
+
+---
+
+## OA-2 — Payment processor inconsistency · **Closed**
+
+**Status:** closed 30 August 2026 · **Resolved by:** Founder decision — **Paddle only**
+
+The legal documents disagreed about who processes payments: the privacy policy,
+terms and refunds said **Paddle** as merchant of record, while both privacy
+notices and the distance sales agreement said **iyzico**.
+
+**Resolution: Paddle is the merchant of record. Every iyzico reference has been
+removed from the repository.**
+
+This was not a find-and-replace. Under a merchant-of-record model the legal
+relationship is different from a payment-processor one, and the documents now
+say so:
+
+- **Paddle is the seller of record**, not a vendor acting on Cynify's
+  instructions. It takes the payment, issues the invoice, and calculates,
+  collects and remits applicable sales tax or VAT under its own responsibility.
+- **Paddle is therefore an independent controller** for payment data, not a
+  processor. The privacy notice's Recipients section says this explicitly,
+  because listing it as a processor would misdescribe the relationship.
+- Refunds and chargebacks run through the same channel, consistent with
+  `refunds-*.md`, which already said so.
+- The distance sales agreement's tax wording was corrected as a consequence: it
+  previously said prices were inclusive of applicable taxes, which is wrong
+  under a model where Paddle calculates and adds tax at checkout.
+
+**One correction to the audit's evidence.** Finding B-6 cited "shipped footer
+badges" as one of three signals that iyzico was live. The three
+`iyzico-*.svg` files were **orphaned** — imported nowhere, rendered never. They
+have been deleted, but they were never evidence of anything.
+
+Also updated: `README.md`, `backend/README.md`, and the two
+`.lovable/memory/index.md` pointers that described iyzico virtual-POS rules.
+
+**Remaining action for the Founder:** the underlying Lovable memory entries
+(`mem://integration/payment-compliance` and `mem://landing/sales-positioning`)
+live in the Lovable editor, not in this repository. Update them there, or
+Lovable will keep applying iyzico rules to generated changes.
+
+---
+
+## OA-3 — Workspace localization required before Turkish customer onboarding · **High (gated)**
+
+**Status:** open · **Owner:** Founder / engineering · **Raised:** 30 August 2026
+
+The authenticated workspace is **English-only**: no locale mechanism exists
+anywhere in `src/pages/app/` or `AppLayout.tsx`. The public site is fully
+bilingual and defaults to Turkish.
+
+**Not urgent today, and the evidence supports that.** `CUSTOMER_ONBOARDING_BLOCKERS.md`
+states plainly: *"Can we onboard a real customer today? **No — partially.**"* —
+demos and lead capture only, no real company data until `SECURITY_READINESS.md`
+items are closed. `SignUpPage` confirms it in the product: *"Workspace
+self-registration is being prepared. During early access, new workspaces are
+created by invitation."* No real customer data flows, so no Turkish customer is
+currently reading an English-only workspace.
+
+**Trigger:** this becomes blocking **before the first Turkish customer is
+onboarded**, whichever comes first — self-registration opening, or an invited
+Turkish workspace going live.
+
+**Estimated effort:** 3–5 days. Nine pages plus layout; string extraction
+dominates. Note that three public pages already link to `/signup`
+(`HomePage`, `AiGovernanceServicePage`, `QuickScanPage`), so the invitation gate
+is the only thing holding this back.
+
+---
+
+## OA-4 — Editorial review coverage is forward-looking only · **Medium**
+
+**Status:** open · **Owner:** Founder (responsible editor) · **Raised:** 30 August 2026
+
+[`editorial-review-log.md`](./editorial-review-log.md) was established on
+30 August 2026 and is active from that date. It carries **no entries for content
+published before then**, deliberately: the repository holds no authorship or
+AI-assistance metadata, so there was no factual basis for a past entry, and
+inventing one would be the exact unevidenced claim the file exists to prevent.
+
+**Action:** review the five articles in `src/data/articles.ts` and the site
+service copy, and for each either record an entry or confirm it as
+human-authored and out of scope.
+
+Until then, the human-review claim in both privacy notices is evidenced for
+content published from 30 August 2026 onward and **unevidenced before it**. See
+[`article50-decision-log.md`](./article50-decision-log.md) §4.2.
+
+---
+
+## OA-5 — AI marker on the closed chat launcher · **Closed**
+
+**Status:** closed 30 August 2026 · Approved and implemented. The launcher
+carries an "AI" badge and an accessible name naming the assistant as AI in both
+locales. See decision log §5.
+
+---
+
+## OA-6 — Article 50 screenshots for the evidence file · **Medium**
+
+**Status:** open · **Owner:** Founder · **Raised:** 30 August 2026
+
+The decision log is written to receive screenshot evidence and does not yet hold
+it. Needed: the chat widget in **TR and EN**, on a **desktop viewport and a short
+mobile-landscape viewport**, showing the disclosure before the first message,
+plus the closed launcher showing the AI marker.
+
+The mobile-landscape capture matters most — that is the viewport on which the
+original defect appeared and on which a desktop-only check showed a false pass.
+
+Store under `compliance/evidence/` with the capture date in the filename, and
+reference them from decision log §1.

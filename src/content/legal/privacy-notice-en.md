@@ -46,7 +46,7 @@ The demo form may request full name, work email, company/organisation, role/titl
 - payment status, transaction and order references,
 - invoicing and records required by law.
 
-Cynify does not directly store your payment-card details. Where used, card payments are processed through **iyzico**.
+Cynify never receives or stores your payment-card details. Online payments are handled by **Paddle.com Market Limited** as **merchant of record**: Paddle is the seller of record for the transaction and issues the invoice, collects payment, and calculates and remits applicable sales tax or VAT under its own responsibility. We receive only the order and invoice summary.
 
 ### 2.4. Technical and security data
 
@@ -93,7 +93,7 @@ We disclose personal data only where necessary to:
 
 - authorised Cynify personnel and management,
 - providers of hosting, database, email, security, maintenance and technical support,
-- **iyzico**, where used for payment processing,
+- **Paddle.com Market Limited**, as merchant of record for online payments. Paddle is not a processor acting on our instructions: as the seller of record it is an independent controller for payment data, and its processing is governed by its own privacy notice,
 - accounting, legal, audit and professional advisers,
 - courts, regulators and public authorities where legally required.
 
@@ -168,15 +168,11 @@ For cookie choices and the current cookie inventory, see:
 - [Cookie Policy](https://cynify.io/en/cookie-policy)
 - the **Cookie Settings** link in the Website footer.
 
-## 14. EU representative
-
-Where Article 27 GDPR requires an EU representative, the representative’s identity and contact details must be published on this page before the relevant processing begins. This point must be resolved as part of Cynify’s EU-market legal deployment review.
-
-## 15. Changes
+## 14. Changes
 
 We may update this Notice when data flows, providers, Website features or legal requirements change. Material changes will be announced through the Website.
 
-## 16. AI transparency
+## 15. AI transparency
 
 The Website runs a chat assistant ("Cynify Assistant") that is an AI system. It uses a large language model provided by Anthropic to answer questions about Cynify's services from a fixed knowledge base. The assistant states clearly, at the top of every conversation before you type, that you are interacting with an AI and not a human agent.
 

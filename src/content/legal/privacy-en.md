@@ -36,26 +36,44 @@ BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”) is
 
 Data-processing agreements are in place with each provider. Where a transfer outside Türkiye or the EEA is required, we rely on the mechanisms of KVKK Article 9 and GDPR Chapter V, including standard contractual clauses.
 
-## 5. Retention
+## 5. Payments
+
+Online payments are handled by **Paddle.com Market Limited** acting as
+**merchant of record**. This means Paddle, not Cynify, is the seller of record
+for the transaction: it takes the payment, issues the invoice, and calculates,
+collects and remits any applicable sales tax or VAT under its own
+responsibility. Refunds and chargebacks are processed through the same channel.
+
+Because Paddle is the seller rather than a processor acting on our
+instructions, it determines the purposes and means of processing your payment
+data in its own right and is an independent controller for that data. Its
+handling of your payment data is governed by
+[Paddle's own privacy notice](https://www.paddle.com/legal/privacy).
+
+Cynify never receives or stores your card number, expiry date or security code.
+We receive the order and invoice summary needed to provide the service you
+bought and to meet our own statutory record-keeping obligations — see §6.
+
+## 6. Retention
 
 - Enquiry form records: 24 months from the last contact.
 - Account and workspace data: for the life of the account and 12 months after closure.
 - Assessment answers and reports: 36 months from delivery.
 - Invoices and financial records: 10 years, as required by law.
 
-## 6. Your rights
+## 7. Your rights
 
 Under KVKK Article 11 and GDPR Articles 15–22 you may access, rectify, erase, restrict or object to processing, request portability, and withdraw consent at any time. Write to hello@cynify.io; we respond within 30 days. You may also complain to the Turkish Personal Data Protection Authority or, in the EU, to your local supervisory authority.
 
-## 7. Cookies
+## 8. Cookies
 
 Cookie categories and preference management are described in our [Cookie Policy](/en/cookie-policy). Non-essential cookies run only with your consent.
 
-## 8. AI transparency
+## 9. AI transparency
 
 The assistant on this site is an AI system and is labelled as such in the interface (AI Act Article 50). Please do not enter sensitive personal data into the assistant.
 
-## 9. Security
+## 10. Security
 
 We apply TLS in transit, encryption at rest, role-based access, row-level authorisation and audit logging. In the event of a personal data breach we notify within the deadlines set by applicable law.
 

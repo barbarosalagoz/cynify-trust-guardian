@@ -64,7 +64,7 @@ const RichText = ({ text }: { text: string }) => {
 
 const copy = {
   tr: {
-    open: "Cynify Asistanı'nı aç",
+    open: "Cynify yapay zekâ asistanını aç",
     close: "Kapat",
     title: "Cynify Asistanı",
     aiBadge: "Yapay zekâ",
@@ -81,7 +81,7 @@ const copy = {
     verification: "Lütfen güvenlik doğrulamasının tamamlanmasını bekleyin.",
   },
   en: {
-    open: "Open the Cynify Assistant",
+    open: "Open the Cynify AI assistant",
     close: "Close",
     title: "Cynify Assistant",
     aiBadge: "AI",
@@ -114,6 +114,7 @@ const ChatAssistant = () => {
   const [verificationError, setVerificationError] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   const fallbackLang: FallbackLang = lang === "en" ? lang : "tr";
 
@@ -132,6 +133,15 @@ const ChatAssistant = () => {
   useEffect(() => {
     if (open && mode) inputRef.current?.focus();
   }, [open, mode, loading]);
+
+  // Move focus into the panel on open. Without this, focus stays on the
+  // launcher and a screen-reader user is never taken to the disclosure --
+  // which, with aria-describedby below, is announced with the dialog's name.
+  // A disclosure assistive technology never surfaces is hard to defend as
+  // "clear and distinguishable", however well it renders visually.
+  useEffect(() => {
+    if (open) dialogRef.current?.focus();
+  }, [open]);
 
   const send = async (text: string) => {
     const clean = text.trim();
@@ -192,14 +202,35 @@ const ChatAssistant = () => {
         {open ? (
           <X className="h-6 w-6 text-[hsl(var(--cynify-navy))]" />
         ) : (
-          <img src={markWhite} role="img" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
+          <>
+            <img src={markWhite} role="img" alt="" aria-hidden="true" width={28} height={28} className="h-7 w-7 object-contain" />
+            {/* The launcher is the first point of exposure to the assistant.
+                Article 50(5) speaks of "first interaction OR exposure", and on
+                the stricter reading opening the widget is the exposure. Marking
+                the launcher costs nothing and removes the ambiguity, so the
+                visitor meets an AI marker before anything else on either
+                reading. aria-hidden because the button's accessible name
+                already names the assistant as AI in the active locale --
+                without this it would be announced twice. */}
+            <span
+              data-testid="ai-launcher-badge"
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1 -right-1 rounded-full border border-white/30 bg-[hsl(var(--cynify-navy))] px-1.5 py-0.5 text-[10px] font-semibold leading-none tracking-wide text-white"
+            >
+              AI
+            </span>
+          </>
         )}
       </button>
 
       {open && (
         <div
+          ref={dialogRef}
           role="dialog"
+          aria-modal="false"
           aria-label={t.title}
+          aria-describedby="cynify-ai-disclosure"
+          tabIndex={-1}
           className="fixed inset-x-0 bottom-0 z-[65] flex max-h-[85dvh] flex-col overflow-hidden rounded-t-2xl border border-border bg-background shadow-2xl md:inset-x-auto md:bottom-24 md:right-6 md:h-[560px] md:w-[380px] md:rounded-2xl"
         >
           <div className="flex items-center justify-between gap-3 bg-[hsl(var(--cynify-navy))] px-4 py-3">
@@ -222,6 +253,22 @@ const ChatAssistant = () => {
             </div>
           </div>
 
+          {/* Article 50(5): the disclosure must reach the user at the latest at
+              the time of the first interaction, in a clear and distinguishable
+              form. It is deliberately OUTSIDE the scrolling message area below
+              -- inside it, the scroll-to-bottom effect could carry it out of
+              view before the first message was ever sent. Do not move this
+              back into the scroll container. See
+              compliance/article50-decision-log.md. */}
+          <p
+            id="cynify-ai-disclosure"
+            data-testid="ai-disclosure"
+            role="note"
+            className="shrink-0 border-b border-accent/40 bg-accent/10 px-4 py-3 text-[13px] font-medium leading-relaxed text-foreground"
+          >
+            {t.disclosure}
+          </p>
+
           {degraded && (
             <p className="border-b border-border bg-muted px-4 py-2 text-xs text-muted-foreground">
               {DEGRADED_NOTICE[fallbackLang]}
@@ -229,12 +276,6 @@ const ChatAssistant = () => {
           )}
 
           <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
-            <p
-              role="note"
-              className="rounded-xl border border-accent/40 bg-accent/10 px-3 py-2.5 text-[12px] font-medium leading-relaxed text-foreground"
-            >
-              {t.disclosure}
-            </p>
             <p className="text-sm leading-relaxed text-muted-foreground">{t.intro}</p>
             {!mode && (
               <div className="flex flex-col gap-2">

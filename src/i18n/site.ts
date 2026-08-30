@@ -4,6 +4,70 @@ export type Lang = "tr" | "en";
 
 export const siteCopy = {
   tr: {
+    evidence: {
+      "seoTitle": "Kanıt — savunulabilir bir bulgu neye benzer | Cynify",
+      "seoDesc": "Cynify bulgularının arkasındaki belgeler: bir bildirim karar dosyası, tahmin yürütmek yerine \"hukuki inceleme gerektirir\" diyen bir mevzuat eşlemesi ve bir atıf dayanağı notu. Kendi dosyalarımızdan alınmıştır.",
+      "eyebrow": "Nasıl kanıtlıyoruz",
+      "title": "Savunulabilir bir bulgu gerçekte neye benzer",
+      "sub": "Uyum iddialarının çoğu yalnızca iddiadır. Aşağıdakiler bizimkilerin arkasındaki belgelerdir — müşterilerimizden tutmasını istediğimiz belgelerin aynısı, bu sayfa için hazırlanmış örnekler değil, kendi dosyalarımızdan alınmıştır.",
+      "intro": "Bir denetim, ancak sorgulandığında ayakta kalabildiği kadar değerlidir. Aşağıdaki her şey, Cynify'ın kendi uyum çalışmasından veya raporlarımızı üreten rapor motorundan alınmış gerçek belgelerdir. Kendi konumumuzun eksik olduğu yerlerde bunu da yazıyoruz.",
+      "principlesTitle": "Kendimize uyguladığımız üç kural",
+      "principles": [
+        {
+          "title": "Bir bulgu kaynağını gösterir ya da gösteremediğini söyler",
+          "body": "Cynify raporundaki her mevzuat referansı ya hukuk müşaviri tarafından onaylanmıştır ya da kayıtlı bir tarihte birincil kaynağa karşı doğrulanmıştır. İkisi de yoksa rapor, madde numarası yerine \"Hukuki inceleme gerektirir\" yazar. Tahmin edilmiş bir atıf, kabul edilmiş bir boşluktan daha kötüdür."
+        },
+        {
+          "title": "Bir iddia tarihlidir ve sahibi bellidir",
+          "body": "Konumlandırma gerekçesi, onaylanan metin, reddedilen alternatifler, kimin ne zaman onayladığı ve yeniden incelemeyi neyin tetikleyeceği. Alınmış ancak kayda geçirilmemiş bir kararı, inceleme altında, hiç alınmamış bir karardan ayırmak güçtür."
+        },
+        {
+          "title": "Kendi eksiklerimizi de yayımlarız",
+          "body": "Madde 50 karar kaydımız, Cynify'a yönelik bulguları da taşır ve bunlar kapatılmak yerine açık bırakılmıştır — henüz elimizde olmayan bir kanıta ilişkin olan da dâhil. Başkalarını denetlerken kendi boşluklarını gizlemek savunulabilir bir konum değildir."
+        }
+      ],
+      "artefactsTitle": "Üç belge, olduğu gibi",
+      "artefact1Label": "Belge 1 — bildirim karar dosyası",
+      "artefact1Body": "Madde 50(5), bir yapay zekâ bildiriminin kullanıcıya en geç ilk etkileşim anında, açık ve ayırt edilebilir biçimde ulaşmasını gerektirir. Bu, konumlandırmayı bir zamanlama testi hâline getirir; bir tasarım tercihi değil. Aşağıdaki, kendi sohbet asistanımız için tuttuğumuz kaydın ve müşterilere verdiğimiz şablonun omurgasıdır:",
+      "artefact1Items": [
+        "Bildirimin kullanıcı yolculuğunda nerede göründüğü, adım adım, ve nedeni",
+        "Onaylandığı hâliyle tam metin, yayımlandığı her dilde",
+        "Değerlendirilen en az iki alternatif ve her birinin reddedilme gerekçesi",
+        "Kimin, hangi tarihte onayladığı",
+        "Yeniden incelemeyi neyin tetiklediği — yalnızca mevzuata değil, yapısal bir değişikliğe bağlı bir tetikleyici de dâhil"
+      ],
+      "artefact1Note": "Kendi kaydımız, bu bileşende bulup giderdiğimiz bir zamanlama kusurunu içerir: bildirim doğru yazılmış ve görsel olarak ayırt edilebilirdi, yine de kısa bir ekranda başarısız oluyordu; çünkü otomatik kayan bir alanın içindeydi. Masaüstü ekranda sorunsuz görünüyordu. Bir metin incelemesinin asla yakalayamayacağı türden bir kusur.",
+      "artefact2Label": "Belge 2 — mevzuat eşleme satırı",
+      "artefact2Body": "Bir rapordaki mevzuat eşleme tablosundan bir satır. Asıl nokta üçüncü sütun: bir çerçeve için hiçbir şey tespit edilmemişse motor madde numarası yazamaz, çünkü numara uydurmasına izin verecek bir veri yolu yoktur.",
+      "artefact2Head": [
+        "Kontrol alanı",
+        "AB Yapay Zekâ Yasası",
+        "KVKK"
+      ],
+      "artefact2Rows": [
+        [
+          "Yapay zekâ şeffaflığı (Madde 50)",
+          "Madde 50(1), 50(2), 50(3), 50(4)",
+          "Hukuki inceleme gerektirir"
+        ],
+        [
+          "Veri girişi uygulamaları",
+          "Hukuki inceleme gerektirir",
+          "Madde 12 (veri güvenliği)"
+        ]
+      ],
+      "artefact2Note": "\"Hukuki inceleme gerektirir\", \"incelendi ve uygulanabilir değil\" ifadesinden ayrı, bilinçli bir üçüncü durumdur. İkisini birleştirmek, yanıtlanmış bir soru ile hiç sorulmamış bir soru arasındaki farkı gizlerdi.",
+      "artefact3Label": "Belge 3 — atıf dayanağı notu",
+      "artefact3Body": "Her mevzuat eşleme tablosunun altında yazar. Her madde referansının hangi dayanağa oturduğunu belirtir; çünkü kaynak doğrulaması ile hukuki onay farklı iddialardır ve aynı şekilde okunmamalıdır:",
+      "artefact3Quote": "Madde 50(1), Madde 50(2), Madde 50(4) — Komisyon Rehberi C(2026) 5054 final, 20 Tem 2026 kaynağına karşı 2026-08-30 tarihinde doğrulandı. Kaynak doğrulamasıdır, hukuki görüş değildir; yorum gerektiren durumlarda hukuk müşavirinize danışın.",
+      "artefact3Note": "Rapor motoru, tarihi ve adı belirtilmiş bir kaynağı olmayan doğrulama iddiasını kabul etmez. Müşterilere uyguladığımız kural, önce kendi verimize karşı işletilir.",
+      "honestyTitle": "Bu sayfanın iddia etmediği şeyler",
+      "honestyBody": "Cynify bir denetçi, sertifikasyon kuruluşu veya hukuk bürosu değildir. Buradaki hiçbir şey hukuki danışmanlık değildir ve ürettiğimiz hiçbir rapor, bir kuruluşun AB Yapay Zekâ Yasası, KVKK veya GDPR'a uyumlu olup olmadığını belirlemez. Ürettiğimiz şey kanıttır: kaynağına kadar izlenebilen bulgular ve arkalarındaki kararların kaydı. Yorum gerektiren yerlerde bu, hukuk müşavirine ait bir sorudur ve raporlarımız bunu açıkça yazar.",
+      "ctaTitle": "Kendi sistemlerinize uygulanmış hâlini görün",
+      "ctaBody": "Uzman Yapay Zekâ Yönetişimi Raporu, bu belgeleri kuruluşunuz için üretir: çerçevelerle ilişkilendirilmiş, her biri dayanağına kadar izlenebilen bulgular ve üzeri örtülmek yerine açıkça yazılmış boşluklar.",
+      "ctaPrimary": "Uzman Yapay Zekâ Yönetişimi Raporu",
+      "ctaSecondary": "Bize ulaşın"
+    },
     nav: {
       home: "Ana sayfa",
       aiGovernance: "Yapay zekâ yönetişimi",
@@ -80,7 +144,7 @@ export const siteCopy = {
       frameworksTitle: "Birincil düzenleyici çerçeveler",
       frameworksSub: "Kontroller ve bulgular, aşağıdaki çerçevelerle ilişkilendirilerek raporlanır.",
       frameworks: [
-        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler." },
+        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
         { name: "KVKK (Türkiye)", body: "Kişisel veri işleyen yapay zekâ kullanımlarında kontrol boşluklarının ve potansiyel düzenleyici maruziyetin görünür kılınması." },
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
         { name: "NIST AI RMF / GenAI Profile", body: "Gönüllü rehberlik olarak ele alınır; olgunluk çalışmasını yapılandırmak için kullanılır." },
@@ -209,7 +273,7 @@ export const siteCopy = {
       body: "Cynify, değerlendirme sonuçlarını ve bulguları ilgili çerçevelerle ilişkilendirir; hangi yükümlülüğün bugün geçerli olduğunu, hangisinin yaklaşan bir yükümlülük olduğunu ve hangi konunun hukuki inceleme gerektirdiğini ayırt eder. Cynify uyumluluk sertifikası düzenlemez.",
       frameworksTitle: "Birincil çerçeveler",
       frameworks: [
-        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler." },
+        { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
         { name: "KVKK (Türkiye)", body: "Yapay zekâ kullanımında kişisel veri işleme kontrollerinin gözden geçirilmesi ve kanıtlanması." },
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
         { name: "NIST AI RMF / GenAI Profile", body: "Gönüllü rehberlik; olgunluk çalışmasını yapılandırmak için kullanılır." },
@@ -558,6 +622,70 @@ export const siteCopy = {
   },
 
   en: {
+    evidence: {
+      "seoTitle": "Evidence — what a defensible finding looks like | Cynify",
+      "seoDesc": "The artefacts behind Cynify's findings: a disclosure decision file, a regulatory mapping that says \"requires legal review\" rather than guessing, and a citation basis note. Taken from our own files.",
+      "eyebrow": "How we evidence",
+      "title": "What a defensible finding actually looks like",
+      "sub": "Most compliance claims are assertions. These are the artefacts behind ours — the same ones we ask clients to hold, taken from our own files rather than mocked up for this page.",
+      "intro": "An audit is only worth what survives being questioned. Everything below is a real artefact from Cynify's own compliance work or from the report engine that produces our reports. Where our own position is incomplete, the page says so.",
+      "principlesTitle": "Three rules we hold ourselves to",
+      "principles": [
+        {
+          "title": "A finding cites its source, or says it cannot",
+          "body": "Every regulatory reference in a Cynify report is either signed off by counsel or verified against a primary source on a recorded date. Where neither is true, the report prints \"Requires legal review\" instead of an article number. A guessed citation is worse than an admitted gap."
+        },
+        {
+          "title": "A claim is dated and attributable",
+          "body": "Placement rationale, approved wording, rejected alternatives, who approved it and when, and what triggers a re-review. A decision that was made but never recorded is, under scrutiny, hard to tell apart from a decision that was never made."
+        },
+        {
+          "title": "We publish our own gaps",
+          "body": "Our Article 50 decision log carries findings against Cynify, left open rather than tidied away — including one about evidence we do not yet hold. Auditing others while hiding your own gaps is not a defensible position."
+        }
+      ],
+      "artefactsTitle": "Three artefacts, unedited",
+      "artefact1Label": "Artefact 1 — the disclosure decision file",
+      "artefact1Body": "Article 50(5) requires an AI disclosure to reach the user at the latest at the time of first interaction, in a clear and distinguishable form. That makes placement a timing test, not a design preference. This is the spine of the record we keep for our own chat assistant, and the template we hand to clients:",
+      "artefact1Items": [
+        "Where the disclosure appears in the journey, step by step, and why",
+        "The exact wording as approved, in every language it ships in",
+        "At least two alternatives considered, with the reason each was rejected",
+        "Who approved it, and on what date",
+        "What triggers a re-review — including a structural trigger, not only a legal one"
+      ],
+      "artefact1Note": "Our own log records a timing defect we found and fixed in this widget: the disclosure was correctly worded and visually distinct, and still failed on a short viewport because it sat inside a scrolling area that auto-scrolled. It passed on a desktop screen. That is exactly the kind of failure a wording review never catches.",
+      "artefact2Label": "Artefact 2 — the regulatory mapping row",
+      "artefact2Body": "A row from a report's regulatory mapping table. The third column is the point: where nothing has been established for a framework, the engine cannot print an article number, because there is no data path that would let it invent one.",
+      "artefact2Head": [
+        "Control area",
+        "EU AI Act",
+        "KVKK"
+      ],
+      "artefact2Rows": [
+        [
+          "AI Act transparency (Article 50)",
+          "Article 50(1), 50(2), 50(3), 50(4)",
+          "Requires legal review"
+        ],
+        [
+          "Data input practices",
+          "Requires legal review",
+          "Article 12 (data security)"
+        ]
+      ],
+      "artefact2Note": "\"Requires legal review\" is a deliberate third state, distinct from \"reviewed, and not applicable\". Collapsing the two would hide the difference between a question that was answered and one that was never asked.",
+      "artefact3Label": "Artefact 3 — the citation basis note",
+      "artefact3Body": "Printed beneath every regulatory mapping table. It states which basis each article reference rests on, because a source check and a legal sign-off are different claims and must not read identically:",
+      "artefact3Quote": "Article 50(1), Article 50(2), Article 50(4) — verified against Commission Guidelines C(2026) 5054 final, 20 Jul 2026, on 2026-08-30. Source-verified, not a legal opinion; consult legal counsel where interpretation is required.",
+      "artefact3Note": "The report engine refuses to record a verification claim that has no date and no named source. The rule we apply to clients is enforced against our own data first.",
+      "honestyTitle": "What this page does not claim",
+      "honestyBody": "Cynify is not an auditor, a certification body or a law firm. Nothing here is legal advice, and no report we produce determines whether an organisation complies with the EU AI Act, KVKK or the GDPR. What we produce is evidence: findings you can trace to their source, and a record of the decisions behind them. Where interpretation is required, that is a question for legal counsel, and our reports say so.",
+      "ctaTitle": "See it applied to your own systems",
+      "ctaBody": "The Expert AI Governance Report produces these artefacts for your organisation — findings mapped to the frameworks, each traceable to its basis, with the gaps stated rather than smoothed over.",
+      "ctaPrimary": "Expert AI Governance Report",
+      "ctaSecondary": "Talk to us"
+    },
     nav: {
       home: "Home",
       aiGovernance: "AI governance",
@@ -631,7 +759,7 @@ export const siteCopy = {
       frameworksTitle: "Primary regulatory frameworks",
       frameworksSub: "Controls and findings are mapped to the frameworks that apply to your organisation.",
       frameworks: [
-        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations." },
+        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations. The Article 50 transparency duties that have applied since 2 August 2026 — interaction disclosure, synthetic content marking and AI-generated text labelling — are assessed as their own control group." },
         { name: "KVKK (Türkiye)", body: "Surfaces control gaps and potential regulatory exposure where AI processes personal data." },
         { name: "GDPR", body: "Ties data protection controls to the AI processes they are designed to support." },
         { name: "NIST AI RMF / GenAI Profile", body: "Used as voluntary guidance to structure governance maturity work." },
@@ -744,7 +872,7 @@ export const siteCopy = {
       body: "Cynify maps assessment results and findings to the relevant frameworks, separating what is a current obligation, what is an upcoming obligation, and what requires legal review. Cynify does not certify compliance.",
       frameworksTitle: "Primary frameworks",
       frameworks: [
-        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations." },
+        { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations. The Article 50 transparency duties that have applied since 2 August 2026 — interaction disclosure, synthetic content marking and AI-generated text labelling — are assessed as their own control group." },
         { name: "KVKK (Türkiye)", body: "Review and evidence for personal data processing controls in AI use." },
         { name: "GDPR", body: "Ties data protection controls to the AI processes they are designed to support." },
         { name: "NIST AI RMF / GenAI Profile", body: "Voluntary guidance used to structure governance maturity work." },
