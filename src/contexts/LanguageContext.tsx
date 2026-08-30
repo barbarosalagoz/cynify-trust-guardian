@@ -67,7 +67,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       title: "Privacy Policy",
       metaDesc: "Cynify Privacy Policy — learn how we collect, use, and protect your personal data.",
       lastUpdated: "Last Updated: April 2026",
-      intro: "At Cynify (operated by BlockForge), we are committed to protecting your privacy and ensuring the security of your personal data. This Privacy Policy explains how we collect, use, store, and protect information when you use our platform and services.",
+      intro: "At Cynify (operated by BlockForge Akademi Eğitim Ltd. Şti.), we are committed to protecting your privacy and ensuring the security of your personal data. This Privacy Policy explains how we collect, use, store, and protect information when you use our platform and services.",
       dataCollectedTitle: "1. Data We Collect",
       dataCollectedDesc: "We may collect the following categories of personal data:",
       dataCollectedList: [
@@ -198,7 +198,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       title: "Gizlilik Politikası",
       metaDesc: "Cynify Gizlilik Politikası — kişisel verilerinizin nasıl toplandığı, kullanıldığı ve korunduğu hakkında bilgi edinin.",
       lastUpdated: "Son Güncelleme: Nisan 2026",
-      intro: "Cynify (BlockForge tarafından işletilmektedir) olarak, gizliliğinizi korumayı ve kişisel verilerinizin güvenliğini sağlamayı taahhüt ediyoruz. Bu Gizlilik Politikası, platformumuzu ve hizmetlerimizi kullandığınızda bilgilerinizi nasıl topladığımızı, kullandığımızı, sakladığımızı ve koruduğumuzu açıklamaktadır.",
+      intro: "Cynify (BlockForge Akademi Eğitim Ltd. Şti. tarafından işletilmektedir) olarak, gizliliğinizi korumayı ve kişisel verilerinizin güvenliğini sağlamayı taahhüt ediyoruz. Bu Gizlilik Politikası, platformumuzu ve hizmetlerimizi kullandığınızda bilgilerinizi nasıl topladığımızı, kullandığımızı, sakladığımızı ve koruduğumuzu açıklamaktadır.",
       dataCollectedTitle: "1. Topladığımız Veriler",
       dataCollectedDesc: "Aşağıdaki kişisel veri kategorilerini toplayabiliriz:",
       dataCollectedList: [
