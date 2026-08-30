@@ -79,6 +79,26 @@ Two things follow, and both are the point of keeping this log:
 **Do not move the disclosure back inside the scroll container.** There is a
 comment in `ChatAssistant.tsx` saying so, and a regression test asserting it.
 
+### Browser verification (30 August 2026)
+
+Verified in headless Chromium against a production build, in **both locales**,
+at four viewports including the two the original defect depended on:
+
+| Viewport | Launcher AI marker | Disclosure visible | Fully in view | Focus in dialog | Survives mode selection |
+|---|---|---|---|---|---|
+| Desktop 1440×900 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Mobile portrait 390×844 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Mobile landscape 844×390** | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Tiny landscape 740×320** | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+"Fully in view" is measured geometrically — the disclosure's bounding box lies
+inside both the dialog's visible area and the viewport — rather than by
+`isVisible()`, which returns true for an element scrolled out of its container's
+view. That distinction is the entire original defect.
+
+This is automated verification, not a substitute for the screenshot evidence in
+OPEN_ACTIONS OA-6, which remains open for the file.
+
 ---
 
 ## 2. Wording as approved
