@@ -20,7 +20,7 @@ const copy = {
     taxNote: "Fiyatlar vergiler hariçtir; nihai tutar ödeme adımında teyit edilir.",
     digitalTitle: "Dijital ürün",
     digitalBody:
-      "Sabit fiyatlı, dijital olarak teslim edilen yazılı rapor. Fiziksel teslimat yoktur. Rapor, satın alma sonrasında 3 iş günü içinde e-posta ile gönderilir. Abonelik değildir; tek seferlik satın almadır.",
+      "Bu rapor, Cynify'ın denetim motoru tarafından üretilir ve PDF olarak e-postayla teslim edilir. Sabit fiyatlı dijital üründür; fiziksel teslimat yoktur. Rapor, satın alma sonrasında 3 iş günü içinde gönderilir. Abonelik değildir; tek seferlik satın almadır.",
   },
   en: {
     buy: "Buy now",
@@ -31,7 +31,7 @@ const copy = {
     taxNote: "Prices exclude tax; the final amount is confirmed at checkout.",
     digitalTitle: "Digital product",
     digitalBody:
-      "A fixed-price, digitally delivered written report. There is no physical delivery. The report is sent by email within 3 business days of purchase. This is a one-time purchase, not a subscription.",
+      "This report is produced by Cynify's audit engine and delivered as a PDF by email. It is a fixed-price digital product; there is no physical delivery. The report is sent within 3 business days of purchase. This is a one-time purchase, not a subscription.",
   },
 } as const;
 
