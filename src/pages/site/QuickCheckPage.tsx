@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BuyNowButton } from "@/components/site/BuyNowButton";
 import SiteLayout from "@/components/site/SiteLayout";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
@@ -128,13 +129,19 @@ const QuickCheckPage = () => {
         <div className="container mt-16 max-w-4xl border-t border-border pt-12">
           <h2 className="font-display text-xl font-semibold text-foreground md:text-2xl">{q.ctaTitle}</h2>
           <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{q.ctaBody}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild>
-              <Link to="/contact">{q.ctaPrimary}</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/evidence">{q.ctaSecondary}</Link>
-            </Button>
+          {/* Buy now sits beside the contact CTA, not instead of it: the Quick
+              Check is bought online, but a buyer who wants to talk first still
+              can. Trust line renders under the button (approved placement 1). */}
+          <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
+            <BuyNowButton sku="quick-check" />
+            <div className="flex flex-wrap gap-3">
+              <Button asChild variant="outline">
+                <Link to="/contact">{q.ctaPrimary}</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/evidence">{q.ctaSecondary}</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>

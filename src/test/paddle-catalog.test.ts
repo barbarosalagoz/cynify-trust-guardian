@@ -9,21 +9,74 @@
 import { describe, expect, it } from "vitest";
 import {
   PADDLE_CATALOG_FOR_TEST,
-  PADDLE_ENVIRONMENT,
   catalogIsConfigured,
   currencyForLanguage,
   priceIdFor,
   productIdFor,
+  resolvePaddleConfig,
   type PaddleSku,
 } from "@/lib/paddleCatalog";
 
 const SKUS: PaddleSku[] = ["quick-check", "founder-diagnostic"];
 
-describe("environment defaults to sandbox", () => {
-  it("is sandbox unless production is explicitly requested", () => {
-    // Going live must be deliberate. A missing or typo'd env var pointing a
-    // real checkout at real money is the one outcome worth a test.
-    expect(PADDLE_ENVIRONMENT).toBe("sandbox");
+describe("the environment is never guessed", () => {
+  // A silent default makes an unset variable indistinguishable from a correct
+  // one, and the failure only shows up when money reaches the wrong account.
+  it("refuses an unset environment", () => {
+    const r = resolvePaddleConfig({ VITE_PADDLE_CLIENT_TOKEN: "test_abc" });
+    expect(r.error).toMatch(/VITE_PADDLE_ENVIRONMENT is not set/);
+    expect(r.environment).toBeNull();
+    expect(r.clientToken).toBeNull();
+  });
+
+  it("refuses an unrecognised environment rather than falling back", () => {
+    const r = resolvePaddleConfig({
+      VITE_PADDLE_ENVIRONMENT: "staging",
+      VITE_PADDLE_CLIENT_TOKEN: "test_abc",
+    });
+    expect(r.error).toMatch(/must be "sandbox" or "production"/);
+  });
+
+  it("refuses a missing client token", () => {
+    const r = resolvePaddleConfig({ VITE_PADDLE_ENVIRONMENT: "sandbox" });
+    expect(r.error).toMatch(/VITE_PADDLE_CLIENT_TOKEN is not set/);
+  });
+
+  it("refuses a live token in a sandbox build", () => {
+    // The wrong-account mistake this whole function exists to prevent.
+    const r = resolvePaddleConfig({
+      VITE_PADDLE_ENVIRONMENT: "sandbox",
+      VITE_PADDLE_CLIENT_TOKEN: "live_realmoney",
+    });
+    expect(r.error).toMatch(/does not match/);
+    expect(r.clientToken).toBeNull();
+  });
+
+  it("refuses a sandbox token in a production build", () => {
+    const r = resolvePaddleConfig({
+      VITE_PADDLE_ENVIRONMENT: "production",
+      VITE_PADDLE_CLIENT_TOKEN: "test_abc",
+    });
+    expect(r.error).toMatch(/does not match/);
+  });
+
+  it("accepts a matched pair", () => {
+    const r = resolvePaddleConfig({
+      VITE_PADDLE_ENVIRONMENT: "sandbox",
+      VITE_PADDLE_CLIENT_TOKEN: "test_abc",
+    });
+    expect(r.error).toBeNull();
+    expect(r.environment).toBe("sandbox");
+    expect(r.clientToken).toBe("test_abc");
+  });
+
+  it("trims surrounding whitespace rather than failing on it", () => {
+    const r = resolvePaddleConfig({
+      VITE_PADDLE_ENVIRONMENT: " sandbox ",
+      VITE_PADDLE_CLIENT_TOKEN: " test_abc ",
+    });
+    expect(r.error).toBeNull();
+    expect(r.environment).toBe("sandbox");
   });
 });
 
@@ -45,8 +98,12 @@ describe("the sandbox catalog is complete and well-formed", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  it("reports production as NOT configured until its catalog exists", () => {
+    expect(catalogIsConfigured("production")).toBe(false);
+  });
+
   it("reports the catalog as configured", () => {
-    expect(catalogIsConfigured()).toBe(true);
+    expect(catalogIsConfigured("sandbox")).toBe(true);
   });
 });
 
@@ -96,14 +153,14 @@ describe("locale picks the currency the page quoted", () => {
 
 describe("lookups resolve", () => {
   it.each(SKUS)("%s resolves in both currencies", (sku) => {
-    expect(priceIdFor(sku, "TRY")).toMatch(/^pri_/);
-    expect(priceIdFor(sku, "EUR")).toMatch(/^pri_/);
-    expect(productIdFor(sku)).toMatch(/^pro_/);
+    expect(priceIdFor("sandbox", sku, "TRY")).toMatch(/^pri_/);
+    expect(priceIdFor("sandbox", sku, "EUR")).toMatch(/^pri_/);
+    expect(productIdFor("sandbox", sku)).toMatch(/^pro_/);
   });
 
   it("TRY and EUR never resolve to the same price", () => {
     for (const sku of SKUS) {
-      expect(priceIdFor(sku, "TRY")).not.toBe(priceIdFor(sku, "EUR"));
+      expect(priceIdFor("sandbox", sku, "TRY")).not.toBe(priceIdFor("sandbox", sku, "EUR"));
     }
   });
 });

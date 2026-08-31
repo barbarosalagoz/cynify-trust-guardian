@@ -18,12 +18,76 @@ export type PaddleSku = "quick-check" | "founder-diagnostic";
 export type PaddleCurrency = "TRY" | "EUR";
 
 /**
- * Which Paddle account the site talks to. Defaults to sandbox: going live has
- * to be a deliberate act, and a missing env var should never silently point a
- * checkout at real money.
+ * Which Paddle account the site talks to.
+ *
+ * There is deliberately **no default**. An earlier revision defaulted to
+ * sandbox on the reasoning that it is the safe direction to fail — but a silent
+ * default is still a silent default: it makes an unset or misspelled variable
+ * indistinguishable from a correct one, and the failure only becomes visible
+ * when a customer's money goes to the wrong account. Resolution returns an
+ * error the caller must handle instead.
  */
-export const PADDLE_ENVIRONMENT: PaddleEnvironment =
-  import.meta.env.VITE_PADDLE_ENVIRONMENT === "production" ? "production" : "sandbox";
+/**
+ * Deliberately a flat shape with an `error` field rather than a discriminated
+ * union. This project compiles with `strict: false` (tsconfig.app.json), and
+ * without strictNullChecks TypeScript will not narrow `{ok:true}|{ok:false}` —
+ * so a union here would type-check at the definition and fail at every call
+ * site. Checking `error` first works under the settings this repo actually has.
+ */
+export interface PaddleConfig {
+  environment: PaddleEnvironment | null;
+  clientToken: string | null;
+  /** Non-null when the configuration is unusable. Check this first. */
+  error: string | null;
+}
+
+const TOKEN_PREFIX: Record<PaddleEnvironment, string> = {
+  sandbox: "test_",
+  production: "live_",
+};
+
+/**
+ * Resolves the Paddle environment and client token, or explains why it cannot.
+ *
+ * Called at the point of use rather than at module load. A marketing page must
+ * still render with Paddle unconfigured — the checkout button degrades, the
+ * site does not white-screen — but nothing ever guesses which account to bill.
+ */
+export function resolvePaddleConfig(
+  env: Record<string, unknown> = import.meta.env as unknown as Record<string, unknown>,
+): PaddleConfig {
+  const rawEnvironment = typeof env.VITE_PADDLE_ENVIRONMENT === "string"
+    ? env.VITE_PADDLE_ENVIRONMENT.trim()
+    : "";
+  const clientToken = typeof env.VITE_PADDLE_CLIENT_TOKEN === "string"
+    ? env.VITE_PADDLE_CLIENT_TOKEN.trim()
+    : "";
+
+  const fail = (error: string): PaddleConfig => ({
+    environment: null,
+    clientToken: null,
+    error,
+  });
+
+  if (rawEnvironment === "") return fail("VITE_PADDLE_ENVIRONMENT is not set");
+  if (rawEnvironment !== "sandbox" && rawEnvironment !== "production") {
+    return fail(
+      `VITE_PADDLE_ENVIRONMENT must be "sandbox" or "production", got "${rawEnvironment}"`,
+    );
+  }
+  if (clientToken === "") return fail("VITE_PADDLE_CLIENT_TOKEN is not set");
+
+  // A live token in a sandbox build (or the reverse) is the exact wrong-account
+  // mistake this function exists to prevent, and the prefixes make it checkable.
+  const expected = TOKEN_PREFIX[rawEnvironment];
+  if (!clientToken.startsWith(expected)) {
+    return fail(
+      `VITE_PADDLE_CLIENT_TOKEN does not match VITE_PADDLE_ENVIRONMENT=${rawEnvironment} (expected a ${expected}… token)`,
+    );
+  }
+
+  return { environment: rawEnvironment, clientToken, error: null };
+}
 
 interface CatalogEntry {
   productId: string;
@@ -67,21 +131,25 @@ export function currencyForLanguage(lang: string): PaddleCurrency {
   return lang === "tr" ? "TRY" : "EUR";
 }
 
-/** Returns the price ID for a product in the current environment, or null. */
-export function priceIdFor(sku: PaddleSku, currency: PaddleCurrency): string | null {
-  const id = CATALOG[PADDLE_ENVIRONMENT][sku].prices[currency];
+/** Returns the price ID for a product in the given environment, or null. */
+export function priceIdFor(
+  environment: PaddleEnvironment,
+  sku: PaddleSku,
+  currency: PaddleCurrency,
+): string | null {
+  const id = CATALOG[environment][sku].prices[currency];
   return id === "" ? null : id;
 }
 
-export function productIdFor(sku: PaddleSku): string | null {
-  const id = CATALOG[PADDLE_ENVIRONMENT][sku].productId;
+export function productIdFor(environment: PaddleEnvironment, sku: PaddleSku): string | null {
+  const id = CATALOG[environment][sku].productId;
   return id === "" ? null : id;
 }
 
-/** True when the current environment has a complete, usable catalog. */
-export function catalogIsConfigured(): boolean {
-  return (Object.keys(CATALOG[PADDLE_ENVIRONMENT]) as PaddleSku[]).every((sku) =>
-    (["TRY", "EUR"] as PaddleCurrency[]).every((c) => priceIdFor(sku, c) !== null),
+/** True when the given environment has a complete, usable catalog. */
+export function catalogIsConfigured(environment: PaddleEnvironment): boolean {
+  return (Object.keys(CATALOG[environment]) as PaddleSku[]).every((sku) =>
+    (["TRY", "EUR"] as PaddleCurrency[]).every((c) => priceIdFor(environment, sku, c) !== null),
   );
 }
 
