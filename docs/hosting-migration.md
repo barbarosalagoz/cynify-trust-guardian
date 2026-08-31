@@ -346,6 +346,7 @@ The preview must reach **0**.
 == 3. _headers applied ==                         7/7  PASS
 == 4. Sample PDFs byte-identical to main ==       2/2  PASS
 == 5. Bundle carries the expected code ==         6/6  PASS
+== 6. CSP ==                                      7/7  PASS + browser clean
 failures: 0
 ```
 
@@ -389,6 +390,76 @@ OPTIONS .../functions/v1/demo-request
 Turnstile challenge requires a real browser, so a headless check cannot prove it.
 Submit the form once on `https://preview.cynify.io/contact` and confirm the lead row
 and the notification email before cutover.
+
+---
+
+## 5a. CSP is enforced here for the first time
+
+Lovable never applied `_headers`, so Pages is the first host on which the CSP does
+anything at all. It was investigated in headless Chromium against the preview
+(`scripts/csp-browser-check.mjs`) rather than from symptom descriptions, and the
+result was the opposite of what the symptoms suggested: **the policy needed
+narrowing, not widening.**
+
+### What the browser reported on `/contact`, widget rendered
+
+| Reported symptom | What the browser actually showed |
+|---|---|
+| "CSP blocks some resources" | **One** violation: `static.cloudflareinsights.com/beacon.min.js` — Cloudflare's own RUM beacon, injected by the proxy. Unrelated to the form. |
+| "CSP blocks eval" | **No eval violation, ever.** No `eval(` or `new Function(` in the built bundle either. |
+| OTS font parsing error | **No font violation.** All four Google Fonts woff2 returned `200 font/woff2`. Did not reproduce. |
+
+Consequently **neither `'unsafe-eval'` nor `'wasm-unsafe-eval'` was added.** Nothing
+was shown to need one, and `parity-check.sh` section 6 now *fails* if either ever
+appears, so a later speculative edit is caught rather than inherited.
+
+### The two changes, both narrowings
+
+- `font-src`: blanket `https:` → `https://fonts.gstatic.com`. There are **no
+  self-hosted fonts**; `src/index.css:1` is
+  `@import "https://fonts.googleapis.com/css2?..."`, so the stylesheet needs
+  `fonts.googleapis.com` in `style-src` and the woff2 files need `fonts.gstatic.com`
+  in `font-src`. (The `@import"…"` string form is why a `url(` grep finds nothing.)
+- `connect-src`: `https://*.supabase.co` → `https://iapbtqceoubkigcurkdk.supabase.co`.
+  **No `wss:`** — the app opens no websocket. The only `.subscribe()` in `src/` is
+  `onAuthStateChange`, an in-process emitter, not a realtime channel.
+
+Paddle will need `js.paddle.com` and `buy.paddle.com` in `script-src`, `frame-src`
+and `connect-src` when Part C lands. Not before.
+
+### 🔑 Open decision — the Cloudflare RUM beacon
+
+It is **deliberately left blocked**, not allowlisted. It is an analytics script that
+loads before consent, which is precisely the objection this document raises to the
+previous host's injected `/~flock.js` in §2. Allowlisting it would swap one
+unconsented beacon for another and quietly undo that finding. Blocking it is
+functionally harmless.
+
+It is not ours and not configured by us — `grep dist/index.html` finds nothing and the
+Pages project reports `web_analytics_tag: None`, so it comes from the zone's automatic
+Web Analytics injection. The clean fix removes it at source: **Cloudflare → cynify.io
+→ Analytics → Web Analytics → disable automatic setup.** Until then it appears as one
+`ACCEPTED` line in parity section 6.
+
+### The likelier cause of the form failure is environmental, not CSP
+
+```
+turnstile hidden input present: true | token length: 0 | iframes: 1
+requestfailed: brunhild.challenges.cloudflare.com :: net::ERR_NAME_NOT_RESOLVED
+
+challenges.cloudflare.com           A ['104.18.95.41','104.18.94.41']  AAAA [...]
+brunhild.challenges.cloudflare.com  A NONE                             AAAA ['2606:4700::6812:1192']
+IPv6 egress from this machine: BROKEN
+```
+
+The widget renders and its iframe loads, but no token is issued, and a Turnstile
+challenge subdomain is **IPv6-only** on a network with **no working IPv6** — the same
+fault behind `*.pages.dev` resolving AAAA-only in §5.
+
+**Caveat, stated because it matters:** headless Chromium is exactly what Turnstile
+exists to challenge, so `token length: 0` is not on its own proof that a human fails.
+The distinguishing test is cheap — **if the form fails in a normal browser but
+succeeds on mobile data, the cause is this network's IPv6, not our CSP.**
 
 ---
 
