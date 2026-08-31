@@ -290,6 +290,45 @@ applied, so realised revenue on the TRY prices is exchange-rate dependent and wi
 not be ₺4.900 net. Worth a deliberate decision before launch, since the alternative
 is quoting EUR to Turkish buyers too.
 
+### Live catalog — created 31 August 2026, and the sandbox→live mapping
+
+Created via `https://api.paddle.com`. Same two products, same `custom_data`
+SKUs, same four amounts, same `tax_mode: external`. Verified by reading back and
+by Paddle's own formatted totals, which match sandbox exactly:
+
+```
+TRY / TR   net    ₺4,900.00   + tax     ₺980.00   =    ₺5,880.00
+EUR / DE   net      €149.00   + tax      €28.31   =      €177.31
+TRY / TR   net   ₺12,900.00   + tax   ₺2,580.00   =   ₺15,480.00
+EUR / DE   net      €349.00   + tax      €66.31   =      €415.31
+```
+
+**The mapping. Every id differs — this is the table to diff against if a
+checkout ever charges the wrong thing.**
+
+| Product | Cur | Sandbox `pri_` | Live `pri_` |
+|---|---|---|---|
+| Quick Check | TRY | `pri_01m1c9k1adkndk41wjeaq8jzzx` | `pri_01m1cchgeq1gjhg3zb2vegv6d1` |
+| Quick Check | EUR | `pri_01m1c9m38wrczx53gc1e9mncxz` | `pri_01m1cchgpcbrqnqnj8fm11s3gf` |
+| Founder Diagnostic | TRY | `pri_01m1c9m3s4tj6w92nbvwjg4wc2` | `pri_01m1cchgxhdkx98jkfwsyb94c1` |
+| Founder Diagnostic | EUR | `pri_01m1c9m4076yq4165b4prcdr1t` | `pri_01m1cchh72r6m4w8qfp5yhjjxj` |
+
+| Product | Sandbox `pro_` | Live `pro_` |
+|---|---|---|
+| Quick Check | `pro_01m1c9jqcsa4m9bfqetsh8hd08` | `pro_01m1cchfx0ecjn9nqx3v9yzrky` |
+| Founder Diagnostic | `pro_01m1c9m3hv4tjysk4d1e686619` | `pro_01m1cchg6tz6n1507seqjv6mpm` |
+
+A test asserts the two sets share no id. Shipping a sandbox id to production is
+the one mistake here that charges nobody and still looks like it worked.
+
+#### The live API key is not a function secret
+
+`PADDLE_LIVE_API_KEY` is deliberately **not** in `supabase/.env.functions`. That
+file is pushed wholesale by `supabase secrets set --env-file`, and no edge
+function reads the live API key — putting it there would upload a
+catalog-and-money-capable credential to a place nothing uses it. It is held for
+the session only, outside the repo.
+
 #### Where the IDs live in the codebase
 
 `src/lib/paddleCatalog.ts` — mapping is locale → currency → price ID, keyed by

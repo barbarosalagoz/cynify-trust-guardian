@@ -98,25 +98,23 @@ describe("the sandbox catalog is complete and well-formed", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("reports production as NOT configured until its catalog exists", () => {
-    expect(catalogIsConfigured("production")).toBe(false);
-  });
-
   it("reports the catalog as configured", () => {
     expect(catalogIsConfigured("sandbox")).toBe(true);
   });
 });
 
-describe("the production catalog is empty until the live catalog exists", () => {
-  it("holds no sandbox ids", () => {
-    // Mirroring sandbox ids into production would fail obscurely inside Paddle.
-    // An empty string fails loudly at the call site instead.
+describe("the production catalog is complete and distinct from sandbox", () => {
+  it("has a pro_ id and both pri_ ids for each product", () => {
     const prod = PADDLE_CATALOG_FOR_TEST.production;
     for (const sku of SKUS) {
-      expect(prod[sku].productId).toBe("");
-      expect(prod[sku].prices.TRY).toBe("");
-      expect(prod[sku].prices.EUR).toBe("");
+      expect(prod[sku].productId).toMatch(/^pro_[a-z0-9]+$/);
+      expect(prod[sku].prices.TRY).toMatch(/^pri_[a-z0-9]+$/);
+      expect(prod[sku].prices.EUR).toMatch(/^pri_[a-z0-9]+$/);
     }
+  });
+
+  it("reports production as configured", () => {
+    expect(catalogIsConfigured("production")).toBe(true);
   });
 
   it("shares no id with sandbox", () => {
@@ -132,6 +130,9 @@ describe("the production catalog is empty until the live catalog exists", () => 
       PADDLE_CATALOG_FOR_TEST.production[s].prices.TRY,
       PADDLE_CATALOG_FOR_TEST.production[s].prices.EUR,
     ]).filter(Boolean);
+    // The single most expensive mistake available here: a sandbox id shipped to
+    // production charges nobody and looks like it worked.
+    expect(prodIds.length).toBe(6);
     for (const id of prodIds) expect(sandboxIds.has(id)).toBe(false);
   });
 });
