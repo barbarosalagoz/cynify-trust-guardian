@@ -1,5 +1,112 @@
 # Paddle integration — reality check and build spec
 
+
+---
+
+## STATUS — parked 1 September 2026, blocked solely on Paddle
+
+**Everything on our side is built, deployed and proven. Nothing is pending
+internally.** The single blocker is Paddle's live checkout-domain approval.
+
+### Blocker
+
+```
+GET https://api.paddle.com/checkout-domains
+  chedom_01m1cc0n31646mc0381eay61mz  cynify.io  status = rejected
+                                     (updated 2026-08-31T17:06:11Z)
+  preview.cynify.io                  not submitted for live
+```
+
+Rejection reason was generic. Appeal submitted 1 September 2026; Paddle quote
+three working days. Sandbox, by contrast, has both hostnames `approved`.
+
+The symptom, if anyone sees it again: the overlay iframe loads from
+`buy.paddle.com` correctly, then `checkout-service.paddle.com/transaction-checkout`
+returns **HTTP 400** and no checkout renders. That 400 is domain rejection, not
+a wiring fault — check `/checkout-domains` before debugging anything else.
+
+**Poll for the flip:**
+```bash
+curl -s https://api.paddle.com/checkout-domains \
+  -H "Authorization: Bearer $PADDLE_LIVE_API_KEY" -H "Paddle-Version: 1" \
+  | python3 -c "import sys,json;[print(x['domain'],x['status']) for x in json.load(sys.stdin)['data']]"
+```
+
+### Proven end to end in sandbox
+
+A real card purchase, driven in headless Chromium on `preview.cynify.io` — not a
+simulation of the checkout:
+
+| | Evidence |
+|---|---|
+| Checkout | card `4242…`, landed on `/purchase/success`; Turkish overlay showed Ara toplam ₺4.900,00 · KDV ₺980,00 · Toplam ₺5.880,00 |
+| Paddle transaction | `txn_01m1cct765qb135zwv5n22f4jv` `status=completed`, `custom_data={"sku":"quick-check"}`, invoice `124755-10001` |
+| Webhook | signed delivery → `200`, row upserted, `588000 TRY`, sku and email captured |
+| Notification | `notification_status=sent` — trigger fired, SMTP accepted |
+| Idempotency | identical event replayed → `200`, **row count unchanged at 1** |
+| Negative: failed payment | separate row, `status=payment_failed`, `notification_status=pending` — no email |
+| Negative: tampered body, valid signature | **`401 invalid_signature`** |
+| Negative: stale event | `payment_failed` after `completed` → `200` but status stayed `completed` |
+
+The signed deliveries were signed by us with the real `endpoint_secret_key`,
+which is byte-equivalent to Paddle's. **What remains unproven is Paddle's own
+delivery to us** — their `/notifications` and `/events` returned empty
+throughout, so their retry queue was never observed succeeding. First live
+purchase will confirm it.
+
+Test rows were deleted afterwards by exact transaction id (2 → 0). The Paddle
+transaction record itself was left intact.
+
+### Three defects this stage caught, all of which would have reached customers
+
+1. **`PADDLE_WEBHOOK_SECRET` was the destination ID, not the signing secret.**
+   `ntfset_…` instead of `endpoint_secret_key`'s `pdl_ntfset_…`. Every delivery
+   would have failed signature verification and returned 401: money taken, no
+   row, no notification, nobody aware a customer was waiting. Wrong **three
+   separate times** across sandbox and live. **Always read this value from the
+   API, never from a dashboard copy-paste**, and verify by digest:
+   `sha256(endpoint_secret_key)` must equal the digest in `supabase secrets list`.
+
+2. **`Permissions-Policy: payment=(self)` silently disabled Apple Pay and Google
+   Pay** inside Paddle's cross-origin iframe. Card payment kept working, so
+   nothing surfaced — the wallet buttons simply never appeared. Fixed by naming
+   the two Paddle checkout origins explicitly; asserted in parity §6.
+
+3. **A sandbox-measured CSP is not sufficient for production.** The live build
+   requests Paddle Retain from `public.profitwell.com`; the sandbox build never
+   does. `script-src` is now measured from a live attempt. The `connect-src`
+   entry for the same host is **precautionary and still unverified** — narrow or
+   confirm it during the next live flip.
+
+### The flip, once approved — about five minutes
+
+1. Set the live signing secret **from the API**, and verify the digests match:
+   ```bash
+   npx supabase secrets set --env-file supabase/.env.functions --project-ref iapbtqceoubkigcurkdk
+   ```
+2. Flip both Pages environments (production *and* preview) to
+   `VITE_PADDLE_ENVIRONMENT=production` + the `live_` client token.
+3. Trigger a deployment and wait for `deploy: success`.
+4. Verify the served bundle: `live_` present, `test_` **absent**.
+5. Open a checkout in headless Chromium: host must be `buy.paddle.com`, and
+   the CSP violation list must be empty.
+6. Run `scripts/parity-check.sh` against all three hostnames.
+7. Create the single-use 100% discount, complete one €0 purchase, verify the
+   row, the email and the success page, then archive **only** the discount.
+
+> `preview.cynify.io` cannot stage this ahead of `cynify.io`. Both are custom
+> domains on the same Pages project and share one build and one set of
+> environment variables, so they flip together. A genuine pre-production gate
+> needs a second Pages project on a non-production branch.
+
+### One thing never verified, and it is not ours to verify
+
+**Whether `🔔 Yeni Satın Alma` actually arrives in the hello@cynify.io inbox.**
+`notification_status=sent` proves the SMTP handoff was accepted; it does not
+prove Gmail delivered. Asked three times and not yet answered. It is the signal
+that tells the Founder a paying customer is waiting, so it is worth confirming
+before the first real sale rather than after.
+
 _Written 31 August 2026. Status: **nothing implemented**. This document is the
 reality check (Part C step 1), the dashboard spec you need to action (step 3), and
 the trust-signal copy awaiting your approval (step 5). No code has been written —
