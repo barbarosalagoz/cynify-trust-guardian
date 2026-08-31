@@ -73,6 +73,21 @@
 # unavailable, with no error a customer or we would ever see. The origins are
 # named explicitly rather than widened to `*`.
 #
+# public.profitwell.com -- Paddle Retain, and a correction to the note above.
+# The measurement that produced this policy was taken against SANDBOX, and the
+# sandbox build never requests it. The first live checkout attempt immediately
+# reported:
+#
+#   script-src-elem | https://public.profitwell.com/js/profitwell.js?auth=paddletoken_live_…
+#
+# So a sandbox-measured CSP is NOT sufficient evidence for production, which is
+# worth remembering the next time a policy is called "measured".
+#
+# script-src is measured. connect-src is PRECAUTIONARY and unverified: Retain
+# will plausibly report back, but it never got far enough to try, and the site
+# is on sandbox again so it cannot be measured now. Narrow or confirm it during
+# the next live flip rather than leaving it as an assumption.
+#
 # Re-measure after any Paddle SDK upgrade. Requests made from inside the
 # checkout iframe are governed by Paddle's own CSP, not ours, and will not
 # appear in our violation log.
@@ -86,7 +101,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://public.profitwell.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://public.profitwell.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
