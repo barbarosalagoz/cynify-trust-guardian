@@ -70,6 +70,85 @@ The honest structure for MoR is a two-party description: BlockForge Akademi is t
 me — flagging it as the thing that must be settled before real money moves, because
 a Turkish consumer's cayma hakkı is asserted against whoever the agreement names.
 
+#### Draft replacement clause — ⚠️ PENDING COUNSEL REVIEW, DO NOT SHIP
+
+Founder instruction, 31 August 2026: draft it, mark it pending, do not ship it
+unreviewed. It is reproduced here and **not** applied to
+`src/contexts/LanguageContext.tsx`. `deliveryDesc` (L-3) was fixed in commit
+`843c0f8`; `sellerName` / `sellerTitle` / `subjectDesc` are deliberately untouched.
+
+**The thing the current clause gets structurally wrong** is that it assumes one
+seller. There are two channels and they have different sellers:
+
+- **Online checkout** (Quick Check, Founder Diagnostic) — Paddle is the seller of
+  record. Paddle contracts with the buyer for the payment, issues the invoice, and
+  is responsible for VAT/KDV.
+- **Invoice-led corporate purchases** (training, compliance programme, expert
+  reports, audits) — BlockForge Akademi sells and invoices directly. Paddle is not
+  involved at all.
+
+A single "Satıcı" field cannot describe both, which is why naming only BlockForge
+reads as a contradiction against §4 and would read as a misdescription to a consumer
+who paid Paddle. The draft below splits the identity by channel and keeps the
+*service provider* constant.
+
+> **1. Taraflar ve Satıcı Bilgileri**
+>
+> **Hizmet Sağlayıcı:** BlockForge Akademi Eğitim Ltd. Şti. ("Cynify"), İstanbul,
+> Türkiye. E-posta: info@cynify.io. Telefon: _[L-2 — beklemede]_. Sözleşme konusu
+> hizmetleri fiilen ifa eden taraftır.
+>
+> **Satıcı:** Satıcı sıfatı, ödemenin yapıldığı kanala göre belirlenir:
+>
+> **(a) Çevrimiçi satın almalarda**, işlemin satıcısı **Paddle.com Market Limited**
+> ("Paddle") olup, kayıtlı satıcı (merchant of record) sıfatıyla hareket eder.
+> Paddle, Alıcı ile ödeme ilişkisi bakımından sözleşme kuran taraftır; faturayı
+> düzenler, ödemeyi tahsil eder ve uygulanabilir satış vergisi ile KDV'yi kendi
+> sorumluluğunda hesaplayıp ilgili idareye öder. Bu hâlde ödemeye, faturaya ve
+> ödemenin iadesine ilişkin talepler Paddle'ın satış koşullarına tabidir.
+>
+> **(b) Kurumsal ve faturalı satın almalarda**, satıcı doğrudan **BlockForge Akademi
+> Eğitim Ltd. Şti.**'dir; faturayı ve tahsilatı kendisi yürütür ve taraflarca
+> imzalanan sözleşme hükümleri esastır.
+>
+> Her iki hâlde de hizmetin ifasından, içeriğinden ve ayıptan doğan sorumluluk
+> Hizmet Sağlayıcı'ya aittir. Alıcı, hizmete ilişkin her türlü talebini
+> info@cynify.io adresine iletebilir.
+
+> **1. Parties and Seller Information** _(EN reference translation)_
+>
+> **Service provider:** BlockForge Akademi Eğitim Ltd. Şti. ("Cynify"), İstanbul,
+> Türkiye — the party that actually performs the services.
+>
+> **Seller:** determined by payment channel. **(a) For online purchases**, the seller
+> of the transaction is **Paddle.com Market Limited**, acting as merchant of record:
+> Paddle is the contracting party for the payment, issues the invoice, collects
+> payment, and calculates and remits applicable sales tax and VAT under its own
+> responsibility; payment, invoicing and refund matters are governed by Paddle's terms
+> of sale. **(b) For corporate and invoiced purchases**, the seller is BlockForge
+> Akademi Eğitim Ltd. Şti. directly, and the signed agreement governs.
+>
+> In both cases responsibility for performing the service, its content, and defects
+> remains with the service provider.
+
+**Three things for counsel to rule on specifically:**
+
+1. Whether splitting "Satıcı" by channel satisfies the Mesafeli Sözleşmeler
+   Yönetmeliği's seller-identification requirement, or whether the regulation
+   requires one named seller with a Turkish presence for consumers resident in
+   Türkiye.
+2. Against whom a Turkish consumer exercises the **cayma hakkı** under (a) — Paddle
+   as contracting seller, or the service provider — and whether the agreement must
+   say so explicitly.
+3. Whether §6 (cayma hakkı) and the refund policy need matching amendments, since
+   both currently assume Cynify is the refunding party (see L-4). A refund under (a)
+   is executed by Paddle on our authorisation.
+
+Also unresolved and dependent on the above: whether §3's *"BlockForge Akademi
+Eğitim Ltd. Şti. tarafından işletilen Cynify platformu üzerinden satın aldığı"*
+needs the same channel split, or whether describing BlockForge as the platform
+*operator* there is already accurate enough to stand.
+
 **L-2 — The mandatory seller phone number is a placeholder.** 🔴
 
 `LanguageContext.tsx:188`: `Telefon: +90 (XXX) XXX XX XX` — live, today. Seller
@@ -77,16 +156,20 @@ contact details are a required field of a Turkish Mesafeli Satış Sözleşmesi.
 survivable while nothing is for sale; it is not survivable the day checkout opens.
 
 **L-3 — Two delivery promises contradict each other, and neither matches the plan.**
-🟡
+✅ **Fixed 31 August 2026** — commit `843c0f8`.
 
 - Distance sales §5 (`LanguageContext.tsx:197`): *"Erişim, başarılı ödemenin ardından
   genellikle **24 saat** içinde sağlanmaktadır."*
 - Your intended confirmation copy: *"**3 iş günü** içinde teslim, e-posta ile."*
 
 Quick Check fulfilment is a human writing a report, so 3 business days is the true
-number and 24 hours is a promise we would break on the first order. Align the
-agreement to the real SLA **before** the first sale, and keep the buyer-facing
-confirmation identical to it.
+number and 24 hours is a promise we would break on the first order.
+
+Fixed in both locales and in **both** places that make the promise: the distance
+sales agreement §5, and the delivery timeline list on `/delivery-and-refund`, which
+had no row for a human-delivered report at all. The 24h/48h rows stay — they describe
+platform setup, which is still accurate. The buyer confirmation copy will use the same
+sentence.
 
 **L-4 — The refund policy positions Cynify as the refunding party.** 🔵
 
@@ -107,14 +190,14 @@ and audits are scoped per engagement and cannot be honestly sold from a button.
 | Product | TRY | EUR | Source |
 |---|---|---|---|
 | Article 50 Quick Check | ₺4.900 + KDV | €149 | `PricingPage.tsx:44` / `:143` |
-| Founder Diagnostic | ₺12.900 + KDV | **undecided** | `FounderDiagnosticPage.tsx:15` / `:43` |
+| Founder Diagnostic | ₺12.900 + KDV | **€349** | `FounderDiagnosticPage.tsx:15` / `:43` |
 
-> 🔑 **Decision needed: the Founder Diagnostic has no EUR price.** The English page
-> currently prints `₺12,900 + VAT` — a lira figure on an English page
-> (`FounderDiagnosticPage.tsx:43`). Quick Check's ₺4.900/€149 pairing implies roughly
-> ₺33/€, which would put the Diagnostic near €390. That is a positioning call, not an
-> arithmetic one — tell me the number and I will use it. Until then I can only build
-> the TRY variant for this product.
+**Decided 31 August 2026: the Founder Diagnostic EUR price is €349.** Founder
+rationale — it keeps the Quick Check → Diagnostic step proportional at ~2.3×, and
+sits under the ~€390 the exchange arithmetic would give, because EU founders anchor
+on round-ish sub-400 numbers. The English Founder Diagnostic page currently prints
+`₺12,900 + VAT` (`FounderDiagnosticPage.tsx:43`), a lira figure on an English page;
+that becomes `€349` when checkout ships.
 
 ---
 
@@ -135,14 +218,14 @@ after the sandbox proof in §6 and only with your explicit go.
 The `custom_data` SKU matters: it is what the webhook keys on, so the mapping never
 depends on a product name someone later edits.
 
-### 4b. Catalog → Prices (3, or 4 once §3 is decided)
+### 4b. Catalog → Prices (4)
 
 | Price | Product | Amount | Currency | Type |
 |---|---|---|---|---|
 | Quick Check TRY | Article 50 Quick Check | `4900` TRY (major units — enter 4900.00) | TRY | one-time |
 | Quick Check EUR | Article 50 Quick Check | `149` EUR | EUR | one-time |
 | Founder Diagnostic TRY | Founder Diagnostic | `12900` TRY | TRY | one-time |
-| Founder Diagnostic EUR | Founder Diagnostic | _pending §3_ | EUR | one-time |
+| Founder Diagnostic EUR | Founder Diagnostic | `349` EUR | EUR | one-time |
 
 All one-time, **not** subscriptions. Set **Tax mode: `external`** — i.e. prices are
 entered *excluding* tax and Paddle adds KDV/VAT at checkout. This is what every legal
@@ -232,7 +315,9 @@ accepting merchant — which, under MoR, is Paddle and not us. Recommendation: *
 only, no card logos.** I will confirm against Paddle's current brand page before
 building, and will not ship a mark we are not licensed to show.
 
-> 🔑 **Approve or amend the placement and the three copy lines before I build them.**
+**Approved 31 August 2026** as drafted: text-only, three placements, no card marks.
+Standing condition on the approval — confirm Paddle's current brand rules before
+building, which I will do as the first step of the implementation branch.
 
 ---
 
