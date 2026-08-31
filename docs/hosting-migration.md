@@ -140,7 +140,7 @@ Then, in this shell only:
  export CLOUDFLARE_API_TOKEN='...'     # leading space keeps it out of bash history
 ```
 
-### ⚠️ Token attempt 1 — rejected, `not_before` is in the future
+### ⚠️ Token attempts 1 and 2 — still rejected, `not_before` unchanged
 
 Issued 31 August 2026, token id `42a4a9b387a343f08cfc71093e712f35`. It verifies as
 `"status": "active"` but **cannot authenticate any real call**:
@@ -158,10 +158,23 @@ Today is 2026-08-31, so the token becomes usable in seven days. The TTL block on
 create-token form has **two** date fields, Start Date and End Date; the ~7 days went
 into the start rather than the end.
 
-**Fix without reissuing:** the token secret does not change when its TTL is edited, so
-the pasted value stays valid. My Profile → API Tokens → the token → **Edit** → under
-TTL set **Start Date to today (or clear it)** and **End Date to 7 September 2026** →
-Save.
+**Re-checked after the founder reported editing it — unchanged**, same token id, three
+consecutive calls:
+
+```
+status: active | not_before: 2026-09-07T00:00:00Z | expires_on: <none>
+```
+
+`expires_on: <none>` is the tell. **No end date is set at all**, so the one date
+entered is still sitting in the *Start Date* field — the edit did not save, or a
+different token was edited.
+
+**Recommended fix: clear the TTL entirely.** Leave *both* date fields empty and rely
+on manual revocation, which is already on the post-cutover checklist in §7. Two
+attempts have now been lost to this field, the token's blast radius is small (DNS on
+one zone, Pages, Workers read), and the migration is measured in hours rather than
+days. The token secret does not change when its TTL is edited, so the value already
+supplied stays valid either way.
 
 *Additional note, recorded because it affects handling:* the token value was pasted
 into the Claude conversation rather than exported in the shell, so it exists in the
@@ -173,6 +186,18 @@ rather than relying on the TTL.
 
 ## 4. Pages project plan
 
+### The Git connection must be made in the dashboard, not by me
+
+Connecting the GitHub repository is a **GitHub App install-and-authorize handshake**:
+Cloudflare's docs describe it only as a dashboard action (*Connect to Git → Add
+account → Install & Authorize*), and it requires consent granted in a browser session
+against the GitHub account. An API token cannot perform it. The Pages API can create
+a project, but not establish that authorization.
+
+This is not a workaround for the token problem — it would be true with a perfectly
+working token. It also means **project creation is not blocked by the token**, so it
+can happen in parallel with fixing it.
+
 | Setting | Value | Verified how |
 |---|---|---|
 | Project name | `cynify-site` | — |
@@ -180,6 +205,34 @@ rather than relying on the TTL.
 | Build command | `npm run build` | `package.json` scripts |
 | Build output directory | **`dist`** | Vite default; confirmed by `vite.config.ts:19` (`prerenderSeo` resolves `dist`) and by a real build emitting `dist/` |
 | Node version | 20 | set via `NODE_VERSION` build env var |
+| Repository | `barbarosalagoz/cynify-trust-guardian` | `git remote -v` |
+| Framework preset | None | the repo builds with plain `vite build` |
+
+### Build environment variables: none required
+
+Verified rather than assumed. A build with **no `.env` file present at all** produces
+a bundle carrying both public keys through their in-source literal fallbacks, and
+those values are byte-identical to the ones in the currently deployed bundle:
+
+```
+$ ls .env                                    → No such file or directory
+$ grep -oE "0x4AAAAAA[..]|sb_publishable_[..]" dist/assets/index-*.js
+0x4AAAAAAEIonHAQu0bjdBGa                     ← Turnstile site key
+sb_publishable_DWKnQ7iFnLCN9oqFAXFL8w_A0LQGclC  ← Supabase publishable key
+
+$ …same grep against https://cynify.io/assets/index-DRwZI7OB.js
+0x4AAAAAAEIonHAQu0bjdBGa
+sb_publishable_DWKnQ7iFnLCN9oqFAXFL8w_A0LQGclC
+```
+
+Both fallbacks are deliberate (`src/integrations/supabase/db.ts:15-17`,
+`src/components/security/TurnstileWidget.tsx:42`) and both keys are public by design.
+`VITE_GTM_ID` / `VITE_GA4_ID` / `VITE_META_PIXEL_ID` are intentionally empty — when
+empty the related script is never loaded under any circumstance — and
+`VITE_API_BASE_URL` is optional. So the only build variable to set is `NODE_VERSION`.
+
+Setting the `VITE_SUPABASE_*` variables explicitly in Pages is still worth doing as
+belt-and-braces, but nothing breaks without them.
 
 The build emits **21 prerendered per-route `index.html` files** (from
 `scripts/seo-routes.mjs` via the `prerenderSeo` plugin) plus an SPA shell. Pages will
