@@ -430,10 +430,61 @@ Cynify is an **operational** compliance tool. It does not provide legal advice a
                                 └───────────────────┘
 ```
 
-### Frontend
-- Build: `bun run build` → static assets in `dist/`.
-- Serve via CDN (Cloudflare Pages, S3 + CloudFront, Vercel static, etc.).
-- Set `VITE_API_BASE_URL` at build time to the production API URL.
+### Frontend — Cloudflare Pages, deployed from `main`
+
+**Deploy path: push to `main` → Cloudflare Pages auto-builds → live.** There is no
+manual deploy step and no upload command.
+
+| | |
+|---|---|
+| Pages project | `cynify-site` |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+| Build env vars | **none required** — both public keys have in-source fallbacks |
+| Staging URL | **https://preview.cynify.io** |
+| Production URL | https://cynify.io |
+
+#### Verify every deploy on `preview.cynify.io`
+
+`*.pages.dev` is unreachable from the founder's network — the hostname is reset
+upstream, while `cynify.io` on the same Cloudflare edge returns 200. This is a
+standing constraint, so `preview.cynify.io` exists permanently as the reachable
+hostname for checking a deploy. Do not delete it or its DNS record.
+
+```bash
+bash scripts/parity-check.sh https://preview.cynify.io
+```
+
+The script asserts every route returns 200 (proving SPA fallback), the four
+`_redirects` rules fire as real 301s, seven `_headers` values are applied, both
+sample PDFs are byte-identical to `main`, and the served bundle carries content
+markers from the expected commits. It prints evidence per assertion and exits with
+the failure count. **Expect `failures: 0`.**
+
+> `preview.cynify.io` is a Pages custom domain on the **same project**, so it serves
+> the **production** deployment. It answers *"did this deploy land correctly"*, not
+> *"is this change safe to release"* — by the time a change shows up there it is
+> already live on `cynify.io`. A true pre-production gate would need a second Pages
+> project tracking a non-production branch.
+
+#### After changing the sample PDFs
+
+The sample reports are served as static files with a one-year immutable cache
+(`public/_headers`). **After any deploy that changes them, verify the live hashes** —
+a stale CDN copy or a partial upload is otherwise invisible:
+
+```bash
+sha256sum public/samples/*.pdf
+curl -s https://cynify.io/samples/cynify-ornek-rapor-tr.pdf   | sha256sum
+curl -s https://cynify.io/samples/cynify-sample-report-en.pdf | sha256sum
+```
+
+The two sides must match exactly. `scripts/parity-check.sh` section 4 does this
+automatically against whichever origin you point it at.
+
+- Set `VITE_API_BASE_URL` at build time if the Rust API is in use (optional; unset in
+  the current static deployment).
 
 ### Rust API
 - Build the image: `docker build -t cynify-api ./backend`.

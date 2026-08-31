@@ -54,9 +54,19 @@ const prerenderSeo = () => ({
         fs.writeFileSync(templatePath, html);
         continue;
       }
-      const dir = path.join(outDir, route.path.replace(/^\//, ""));
-      fs.mkdirSync(dir, { recursive: true });
-      fs.writeFileSync(path.join(dir, "index.html"), html);
+
+      // Flat `<route>.html`, NOT `<route>/index.html`.
+      //
+      // Cloudflare Pages derives the canonical URL from the file layout:
+      // `/about.html` is served at `/about`, while `/about/index.html` is served
+      // at `/about/` and 308-redirects `/about` to it. Every canonical tag this
+      // plugin writes, and every URL in public/sitemap.xml, is the non-slash
+      // form -- so the directory layout made all 20 prerendered routes redirect
+      // away from their own canonical. Measured on the Pages preview before the
+      // cutover: 20 x 308.
+      const filePath = path.join(outDir, `${route.path.replace(/^\//, "")}.html`);
+      fs.mkdirSync(path.dirname(filePath), { recursive: true });
+      fs.writeFileSync(filePath, html);
     }
   },
 });

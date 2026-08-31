@@ -23,9 +23,26 @@ $ host 185.158.133.1         →  lovable-app-cd-1-4.p.l5e.io
 Confirmed independently by the `x-deployment-id: f0ccdf94-2f0a-439c-ac87-b2f28b421c48`
 response header served on every cynify.io route.
 
-> The authoritative record dump (record IDs, TTLs, proxy flags) goes here once the
-> API token exists. The above is public DNS, which is sufficient to identify the
-> rollback target but not to reproduce the records exactly.
+### Authoritative records — the exact rollback set
+
+Read from the Cloudflare API on 31 August 2026, zone `aa9ddcfa4e212097a0de671755d8987f`:
+
+```
+CNAME  cynify.io      -> cynify-trust-guardian.lovable.app   proxied=True   ttl=1     id=ee8df8ea
+A      www.cynify.io  -> 185.158.133.1                       proxied=False  ttl=3600  id=8e7553ef
+```
+
+Two corrections to what public DNS suggested:
+
+1. **The apex is a proxied CNAME, not an A record.** The `172.67.166.9` / `104.21.11.126`
+   answers are Cloudflare's flattening of `cynify-trust-guardian.lovable.app`. **Rollback
+   means restoring this CNAME**, not writing A records at the old IPs — those are
+   anycast addresses that belong to Cloudflare, not to Lovable, and pinning them would
+   produce a subtly broken site that appears to work.
+2. **`www` is a grey-clouded A record straight at Lovable's IP.** That is the whole
+   explanation for the 403 documented above: unproxied to a host Lovable does not
+   recognise as one of its custom domains. Nothing is intercepting it — there is simply
+   nothing there.
 
 ### Pre-existing defect found while mapping the origin
 
@@ -258,6 +275,55 @@ exit code is the failure count. It covers: all 45 routes from `App.tsx` → 200
 rules → real 301 with the right Location, seven `_headers` values, both sample PDFs by
 size **and** sha256, and the served bundle hashes.
 
+### `*.pages.dev` is unreachable from the founder's network — permanently
+
+Discovered 31 August 2026 when the first parity run against
+`https://cynify-site.pages.dev` returned HTTP `000` on **every** assertion — no
+response at all, including a sha256 of `e3b0c442…`, which is the hash of an empty
+file. Diagnosed rather than guessed:
+
+```
+getent hosts cynify-site.pages.dev        → resolves (AAAA only locally)
+TCP 172.66.44.242:443                     → OPEN
+curl -4 https://cynify-site.pages.dev/    → (35) Recv failure: Connection reset by peer
+curl -4 https://cynify.io/                → 200
+curl -4 https://example.pages.dev/        → (35) Recv failure: Connection reset by peer
+```
+
+`cynify.io` and `cynify-site.pages.dev` resolve to the **same Cloudflare anycast
+edge**. One returns 200, the other is reset, over the same protocol from the same
+machine — so the discriminator is the hostname, and the block sits upstream of us.
+`example.pages.dev` failing too confirms it is the whole domain, not this project.
+(IPv6 is separately broken on this network — `cynify.io` over v6 also fails — but
+that is not the cause, since v4 works for `cynify.io` and not for `pages.dev`.)
+
+**This is a standing constraint, not an incident.** It cannot be fixed from this
+repository and it will apply to every future deploy.
+
+### `preview.cynify.io` — the permanent staging hostname
+
+Founder decision, 31 August 2026: **keep it after cutover, permanently.** Because
+`*.pages.dev` is unreachable, every future change is verified here first.
+
+```
+CNAME  preview.cynify.io -> cynify-site.pages.dev   proxied=True  ttl=1  id=5cb4f7df
+Pages custom domain id: 90e7de1f-cfa6-4cb8-8164-193d36d008fe
+```
+
+It resolves through `cynify.io`, which this network reaches normally, so the parity
+script runs against it unmodified. Attaching it also rehearsed the exact custom-domain
+mechanism the cutover uses.
+
+> ⚠️ **What this hostname is, precisely.** A Pages custom domain attached to a project
+> serves that project's **production** deployment. `preview.cynify.io` is therefore a
+> *reachable mirror of production*, **not** a pre-production gate: after cutover it
+> serves the same build as `cynify.io`, at the same moment. It is the right tool for
+> "did this deploy land correctly", and the wrong tool for "is this change safe to
+> release" — because by the time it appears there, it is already live. Making it a true
+> staging gate needs a second Pages project tracking a non-production branch, with this
+> hostname attached to that project instead. Recorded so the README's wording, and
+> anyone relying on it, matches what it actually does.
+
 **Baseline, current live host (Lovable), 31 August 2026 — 9 failures:**
 
 ```
@@ -319,5 +385,9 @@ These are third-party dashboard state. Nothing on the preview will pass without 
   subscription; delete `.lovable/`; delete the unused Lovable-generated
   `src/integrations/supabase/client.ts` and `types.ts`
   (`docs/auth-audit-phase1.md` P-3); remove the pages.dev hostname from the Turnstile
-  allowlist; remove the pages.dev origin from `ALLOWED_ORIGINS`; let the API token
-  expire.
+  allowlist; remove the pages.dev origin from `ALLOWED_ORIGINS`; revoke the API token.
+
+**Explicitly NOT on the cleanup list:** `preview.cynify.io`, its DNS record, its Pages
+custom-domain attachment, and its three allowlist entries. They are permanent by
+founder decision — see §5. Deleting them would leave no reachable way to verify a
+deploy from this network.
