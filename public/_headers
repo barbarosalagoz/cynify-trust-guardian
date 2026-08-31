@@ -31,22 +31,39 @@
 #   .subscribe() in src/ is onAuthStateChange, which is an in-process emitter,
 #   not a realtime channel.
 #
-# PADDLE -- ⚠️ PROVISIONAL, NOT YET VERIFIED IN A BROWSER.
+# PADDLE -- MEASURED in a real sandbox checkout, not inferred.
 #
-# Paddle publishes no authoritative CSP domain list. Their docs state only that
-# Paddle.js must be loaded from https://cdn.paddle.com, and the npm package
-# references that host and nothing else -- every other host is fetched at
-# runtime by paddle.js itself, so it cannot be discovered by reading the SDK.
+# scripts/csp-browser-check.mjs was pointed at an actual overlay checkout on
+# the preview host and the browser reported exactly one violation:
 #
-# The sandbox-* variants are included because sandbox and production are
-# genuinely different hosts, and a set that works in production while silently
-# failing in sandbox would be found at the worst possible moment.
+#   style-src-elem | https://sandbox-cdn.paddle.com/paddle/v2/assets/css/paddle.css
 #
-# These entries are a best-effort superset and are NOT evidence. They MUST be
-# confirmed the same way the Turnstile set was: open a real checkout with
-# scripts/csp-browser-check.mjs and read the violations the browser reports.
-# That needs VITE_PADDLE_CLIENT_TOKEN, so it is the first step of stage 04.
-# Narrow this list to what the browser actually requests once measured.
+# The provisional list had Paddle in script-src, connect-src and frame-src and
+# had missed style-src entirely -- Paddle loads a stylesheet, which no amount
+# of reading the SDK would have revealed, because paddle.js fetches it at
+# runtime. This is exactly why that list was marked as not-evidence.
+#
+# Hosts the browser actually requested, and where each belongs:
+#   script      cdn.paddle.com                     -> script-src
+#   stylesheet  sandbox-cdn.paddle.com             -> style-src  (was missing)
+#   document    sandbox-buy.paddle.com             -> frame-src
+#   xhr         sandbox-checkout-service.paddle.com -> connect-src
+#
+# Narrowed against the measurement rather than left as a superset:
+#   - sandbox-cdn.paddle.com removed from script-src: paddle.js is served from
+#     cdn.paddle.com even in a sandbox build. Confirmed in the same run.
+#   - api.paddle.com / sandbox-api.paddle.com removed from connect-src
+#     entirely: the browser never calls the Paddle API. Only our edge function
+#     does, server-side, where CSP does not apply.
+#   - cdn.paddle.com removed from connect-src: never requested as xhr/fetch.
+#
+# Production counterparts (cdn/buy/checkout-service without the sandbox- prefix)
+# are kept alongside the sandbox hosts so that going live does not need a CSP
+# change -- a change that would only be discovered by a customer.
+#
+# Re-measure after any Paddle SDK upgrade. Requests made from inside the
+# checkout iframe are governed by Paddle's own CSP, not ours, and will not
+# appear in our violation log.
 # ---------------------------------------------------------------------------
 
 /*
@@ -57,7 +74,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://api.paddle.com https://sandbox-api.paddle.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
