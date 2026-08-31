@@ -168,5 +168,40 @@ EOF
 fi
 
 echo
+echo "== 7. Host-dependent allowlists =="
+# Four lists must contain every hostname the site is served from. Only one can be
+# probed from outside; the rest are third-party dashboard state with no read API
+# available to this script. They are printed as explicit MANUAL items rather than
+# silently omitted -- a checklist that quietly covers 1 of 4 is worse than one that
+# says so, and it was the unlisted fourth that broke the preview contact form.
+HOST=$(printf '%s' "$BASE" | sed -E 's#^https?://##; s#/.*##')
+
+# (2) ALLOWED_ORIGINS -- probeable: the edge function echoes the origin it accepts.
+PRE=$(curl -s -m 25 -D - -o /dev/null -X OPTIONS   "https://iapbtqceoubkigcurkdk.supabase.co/functions/v1/demo-request"   -H "apikey: sb_publishable_DWKnQ7iFnLCN9oqFAXFL8w_A0LQGclC"   -H "Origin: $BASE" -H "Access-Control-Request-Method: POST" | tr -d '\r')
+if printf '%s' "$PRE" | grep -qi "^access-control-allow-origin: $BASE$"; then
+  pass "ALLOWED_ORIGINS accepts $BASE"
+else
+  fail "ALLOWED_ORIGINS does NOT accept $BASE (preflight: $(printf '%s' "$PRE" | head -1))"
+fi
+
+# Regression guard: the allowlist must stay an allowlist.
+REJ=$(curl -s -m 25 -o /dev/null -w '%{http_code}' -X OPTIONS   "https://iapbtqceoubkigcurkdk.supabase.co/functions/v1/demo-request"   -H "apikey: sb_publishable_DWKnQ7iFnLCN9oqFAXFL8w_A0LQGclC"   -H "Origin: https://not-allowed.example.com" -H "Access-Control-Request-Method: POST")
+if [ "$REJ" = "403" ]; then
+  pass "ALLOWED_ORIGINS still rejects an unknown origin (403)"
+else
+  fail "ALLOWED_ORIGINS accepted an unknown origin (got $REJ, want 403)"
+fi
+
+# The three that cannot be read from here.
+echo "  MANUAL  Turnstile widget hostname allowlist must include: $HOST"
+echo "          (Cloudflare -> Turnstile -> widget 0x4AAAAAAEIonHAQu0bjdBGa -> Hostname Management)"
+echo "  MANUAL  TURNSTILE_ALLOWED_HOSTNAMES must include: $HOST"
+echo "          (Supabase function secret -- NOT the same list as the widget's."
+echo "           Gates the siteverify hostname; a miss returns 400 bot_verification_failed"
+echo "           with no client-visible reason. This is what broke the preview form.)"
+echo "  MANUAL  Supabase Auth redirect allow-list must include: $BASE/reset-password"
+echo "  NOTE    Only a real browser submission proves all four together."
+
+echo
 echo "failures: $FAIL"
 exit "$FAIL"

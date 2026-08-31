@@ -347,8 +347,13 @@ The preview must reach **0**.
 == 4. Sample PDFs byte-identical to main ==       2/2  PASS
 == 5. Bundle carries the expected code ==         6/6  PASS
 == 6. CSP ==                                      7/7  PASS + browser clean
-failures: 0
+== 7. Host-dependent allowlists ==                2/2  PASS + 3 MANUAL
+failures: 0     (77 assertions, 0 failures)
 ```
+
+**Contact form: verified end to end by the founder on `preview.cynify.io` after
+`TURNSTILE_ALLOWED_HOSTNAMES` was corrected.** That was the last criterion the script
+cannot prove on its own.
 
 Both header failures that motivated the migration are gone: the preview serves the
 full CSP, `X-Frame-Options: DENY`, HSTS at `max-age=63072000; includeSubDomains;
@@ -608,6 +613,46 @@ These are third-party dashboard state. Nothing on the preview will pass without 
 5. **Supabase Auth Site URL / redirect allow-list** — needs the preview origin too,
    or any auth flow tested on the preview will redirect to the old host. See
    `docs/auth-audit-phase1.md` §4.
+
+---
+
+## 6a. Pre-cutover checklist — the four host-dependent allowlists
+
+Every hostname the site is served from must appear in **all four** of these. Three are
+third-party dashboard state with no read API available to the parity script, so they
+are checked by hand. Recorded as one list because the failure mode is silent: a
+missing entry produces a generic client-side error with no diagnostic.
+
+| # | List | Where | Probeable? |
+|---|---|---|---|
+| 1 | Turnstile **widget** hostname allowlist | Cloudflare → Turnstile → widget `0x4AAAAAAEIonHAQu0bjdBGa` → Hostname Management | ✗ manual |
+| 2 | `ALLOWED_ORIGINS` | Supabase function secret | ✅ `parity-check.sh` §7 |
+| 3 | `TURNSTILE_ALLOWED_HOSTNAMES` | Supabase function secret | ✗ manual |
+| 4 | Supabase Auth redirect allow-list | Supabase → Authentication → URL Configuration | ✗ manual |
+
+**Lists 1 and 3 are different lists with similar names.** List 1 decides whether the
+*widget renders and issues a token*. List 3 decides whether the *server accepts the
+token the widget issued*. Updating only the first is what broke the preview contact
+form — the widget worked perfectly and the server rejected its output.
+
+### Hostnames that must be in all four before cutover
+
+```
+cynify.io
+www.cynify.io        ← see the warning below
+preview.cynify.io    ← permanent staging, §5
+```
+
+> ⚠️ **`www.cynify.io` has never been exercised.** It returns 403 today (§1), so no
+> form submission has ever been made from it. Cutover makes it work for the first
+> time. If any of the four lists omits it, the failure appears only after cutover and
+> only for visitors who arrive on `www`.
+
+`parity-check.sh` §7 asserts list 2 for whichever origin it is pointed at, and
+additionally asserts that an unknown origin is still rejected 403 so the allowlist
+cannot silently degrade into a wildcard. It prints lists 1, 3 and 4 as explicit
+`MANUAL` lines. **Only a real browser submission proves all four together** — which is
+why the form test is a cutover criterion and not an optional extra.
 
 ---
 
