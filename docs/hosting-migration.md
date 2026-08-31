@@ -386,10 +386,32 @@ OPTIONS .../functions/v1/demo-request
   Origin: https://evil.example.com   → 403
 ```
 
-**Not verified, and it needs a human:** the contact form end to end. Completing a
-Turnstile challenge requires a real browser, so a headless check cannot prove it.
-Submit the form once on `https://preview.cynify.io/contact` and confirm the lead row
-and the notification email before cutover.
+**The contact form needs a human, and when tested it failed — root cause found.**
+Completing a Turnstile challenge requires a real browser, so no headless check can
+prove it. The founder's A/B on one PC and one network was decisive: `cynify.io/contact`
+submitted successfully, `preview.cynify.io/contact` returned *"Gönderilemedi."*
+
+Two theories were tested and **both were wrong**, which is worth recording so they are
+not revisited:
+
+- **Not the network / IPv6.** Same machine, same network, live works. The
+  `brunhild.challenges.cloudflare.com` `ERR_NAME_NOT_RESOLVED` reproduces identically
+  on **live** too, so it is background noise, not the cause. Constraint C-2 stands as
+  a description of this network but is **not** what broke the form.
+- **Not the CSP.** Headless Chromium was run against both origins and the Turnstile
+  request sets are identical — same resources, same order, same types — with **zero**
+  CSP violations on the preview:
+
+  ```
+  live    : api.js → b/…/api.js → challenge document → blob: scripts → fo/pat/ci fetches
+  preview : api.js → b/…/api.js → challenge document → blob: scripts → fo/pat/ci fetches
+  CSP violations on preview: []      turnstile error-callback codes: []
+  ```
+
+**Actual cause: `TURNSTILE_ALLOWED_HOSTNAMES` — see §6 item 4.** It is a *second*
+host-dependent function secret that the original §6 list omitted, so it was never
+updated alongside `ALLOWED_ORIGINS`. The failure is entirely server-side, which is
+precisely why the browser offered no clue.
 
 ---
 
@@ -538,7 +560,52 @@ These are third-party dashboard state. Nothing on the preview will pass without 
    pages.dev origin for testing; **keep both cynify.io entries** so the live site is
    never interrupted. The functions themselves are host-independent — only this
    allow-list is not.
-4. **Supabase Auth Site URL / redirect allow-list** — needs the pages.dev origin too,
+4. **Supabase edge-function `TURNSTILE_ALLOWED_HOSTNAMES`.** ⚠️ **This was missing
+   from the original list and it is what broke the preview contact form.**
+
+   There are **two** host-dependent function secrets, not one. `ALLOWED_ORIGINS`
+   gates the CORS/origin check; `TURNSTILE_ALLOWED_HOSTNAMES` gates the *hostname
+   Cloudflare reports back from siteverify*
+   (`_shared/public-endpoint-security.ts:154-160`):
+
+   ```ts
+   const allowedHostnames = csvEnv("TURNSTILE_ALLOWED_HOSTNAMES");
+   if (allowedHostnames.length > 0 &&
+       (!result.hostname || !allowedHostnames.includes(result.hostname))) {
+     return { ok: false, reason: "hostname_mismatch" };
+   }
+   ```
+
+   A submission from `preview.cynify.io` produces a token whose siteverify
+   `hostname` is `preview.cynify.io`. If that is not in the list, the check fails,
+   `demo-request` returns `400 bot_verification_failed`
+   (`demo-request/index.ts:230-234`), and the form shows *"Gönderilemedi."* —
+   which is exactly the observed symptom.
+
+   The specific `reason` is deliberately **not** returned to the browser, only the
+   generic `bot_verification_failed`. That is correct security design and it is also
+   why nothing in the browser hints at the cause: the network tab, the console and
+   the CSP are all clean, because the failure is entirely server-side.
+
+   **Full enumeration** — every env var read by every edge function was checked, and
+   exactly two are host-dependent. There is no third:
+
+   ```
+   ALLOWED_ORIGINS              ← CORS / origin gate
+   TURNSTILE_ALLOWED_HOSTNAMES  ← siteverify hostname gate
+   (ANTHROPIC_API_KEY, ANTHROPIC_MODEL, CYNIFY_EDGE_SUPABASE_KEY, LEAD_FROM_ADDRESS,
+    LEAD_NOTIFY_TO, LEAD_SMTP_*, LEAD_WEBHOOK_SECRET, RATE_LIMIT_SALT,
+    SUPABASE_URL, TURNSTILE_SECRET_KEY — none host-dependent)
+   ```
+
+   > ⚠️ **Cutover risk this exposes.** `www.cynify.io` returns 403 today, so **no
+   > form submission has ever been made from it**. After cutover it will work — and
+   > if `TURNSTILE_ALLOWED_HOSTNAMES` does not contain `www.cynify.io`, the contact
+   > form will fail for every visitor who arrives on `www`. Verify the value contains
+   > **all three** hostnames before cutover: `cynify.io`, `www.cynify.io`,
+   > `preview.cynify.io`.
+
+5. **Supabase Auth Site URL / redirect allow-list** — needs the preview origin too,
    or any auth flow tested on the preview will redirect to the old host. See
    `docs/auth-audit-phase1.md` §4.
 
