@@ -6,8 +6,7 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/contexts/AuthContext";
 import { useWorkspaceRouteContext } from "@/components/auth/WorkspaceRouteGate";
 import { markWhite } from "@/assets/brand";
-
-const MIN_LENGTH = 12;
+import { MIN_PASSWORD_LENGTH, checkNewPassword } from "@/lib/passwordPolicy";
 
 const VERIFY_FAILED =
   "Your password was updated, but we couldn't verify completion of the security requirement. Please try again.";
@@ -127,16 +126,15 @@ const ForcedPasswordPage = () => {
     setFormError("");
     setVerifyWarning("");
 
-    if (password.length === 0) {
-      setFormError("Please enter a new password.");
-      return;
-    }
-    if (password.length < MIN_LENGTH) {
-      setFormError(`Your new password must be at least ${MIN_LENGTH} characters.`);
-      return;
-    }
-    if (password !== confirm) {
-      setFormError("The two passwords do not match.");
+    const problem = checkNewPassword(password, confirm);
+    if (problem) {
+      setFormError(
+        problem === "empty"
+          ? "Please enter a new password."
+          : problem === "too-short"
+            ? `Your new password must be at least ${MIN_PASSWORD_LENGTH} characters.`
+            : "The two passwords do not match.",
+      );
       return;
     }
 
@@ -196,7 +194,7 @@ const ForcedPasswordPage = () => {
             aria-describedby="password-hint"
           />
           <p id="password-hint" className="text-xs text-muted-foreground">
-            At least {MIN_LENGTH} characters.
+            At least {MIN_PASSWORD_LENGTH} characters.
           </p>
         </div>
 
