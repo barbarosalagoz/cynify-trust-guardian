@@ -82,6 +82,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       timelineDesc: "Upon successful payment, access to Cynify services is typically activated within:",
       timelineList: [
         "Instant access for standard platform subscriptions",
+        "Within 3 business days, by email, for expert-prepared reports such as the Article 50 Quick Check and the Founder Diagnostic",
         "Up to 24 hours for custom configurations or enterprise setups",
         "Up to 48 hours for onboarding packages requiring manual setup",
       ],
@@ -113,7 +114,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       serviceTitle: "4. Service and Payment Details",
       serviceDesc: "The specific service package, pricing, and payment terms are presented to the Buyer prior to purchase confirmation. Online payments are taken by Paddle.com Market Limited as merchant of record, which issues the invoice and calculates, collects and remits any applicable sales tax or VAT. Prices are shown exclusive of such taxes unless otherwise stated, and the final amount is confirmed at checkout.",
       deliveryTitle: "5. Digital Delivery",
-      deliveryDesc: "Services are delivered digitally through account activation, email communication, and online platform access. No physical delivery is performed. Access is typically granted within 24 hours of successful payment.",
+      deliveryDesc: "Services are delivered digitally through account activation, email communication, and online platform access. No physical delivery is performed. Platform access is granted on successful payment. Services that include an expert-prepared report — such as the Article 50 Quick Check and the Founder Diagnostic — are prepared by a specialist and delivered by email within 3 business days.",
       cancellationTitle: "6. Right of Withdrawal",
       cancellationDesc: "In accordance with applicable consumer protection regulations, the Buyer acknowledges that:",
       cancellationList: [
@@ -164,6 +165,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       timelineDesc: "Başarılı ödeme sonrasında Cynify hizmetlerine erişim genellikle aşağıdaki sürelerde sağlanmaktadır:",
       timelineList: [
         "Standart platform abonelikleri için anında erişim",
+        "Madde 50 Hızlı Kontrol ve Kurucu Teşhisi gibi uzman tarafından hazırlanan raporlar için 3 iş günü içinde e-posta ile teslim",
         "Özel yapılandırma veya kurumsal kurulumlar için 24 saate kadar",
         "Manuel kurulum gerektiren katılım paketleri için 48 saate kadar",
       ],
@@ -195,7 +197,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       serviceTitle: "4. Hizmet ve Ödeme Detayları",
       serviceDesc: "Belirli hizmet paketi, fiyatlandırma ve ödeme koşulları, satın alma onayından önce Alıcıya sunulmaktadır. Çevrimiçi ödemeler, kayıtlı satıcı (merchant of record) sıfatıyla Paddle.com Market Limited tarafından tahsil edilir; faturayı Paddle düzenler, uygulanabilir satış vergisi veya KDV'yi hesaplar, tahsil eder ve ilgili idareye öder. Aksi belirtilmedikçe fiyatlar bu vergiler hariç gösterilir ve nihai tutar ödeme adımında teyit edilir.",
       deliveryTitle: "5. Dijital Teslimat",
-      deliveryDesc: "Hizmetler, hesap aktivasyonu, e-posta iletişimi ve çevrimiçi platform erişimi aracılığıyla dijital olarak teslim edilmektedir. Fiziksel teslimat yapılmamaktadır. Erişim, başarılı ödemenin ardından genellikle 24 saat içinde sağlanmaktadır.",
+      deliveryDesc: "Hizmetler, hesap aktivasyonu, e-posta iletişimi ve çevrimiçi platform erişimi aracılığıyla dijital olarak teslim edilmektedir. Fiziksel teslimat yapılmamaktadır. Platform erişimi, başarılı ödemenin ardından sağlanır. Uzman tarafından hazırlanan rapor içeren hizmetler — Madde 50 Hızlı Kontrol ve Kurucu Teşhisi gibi — bir uzman tarafından hazırlanır ve 3 iş günü içinde e-posta ile teslim edilir.",
       cancellationTitle: "6. Cayma Hakkı",
       cancellationDesc: "Yürürlükteki tüketici koruma mevzuatı uyarınca Alıcı aşağıdaki hususları kabul eder:",
       cancellationList: [
