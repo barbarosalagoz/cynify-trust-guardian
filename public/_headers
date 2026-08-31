@@ -61,6 +61,18 @@
 # are kept alongside the sandbox hosts so that going live does not need a CSP
 # change -- a change that would only be discovered by a customer.
 #
+# Permissions-Policy also had to change, and the browser is what revealed it.
+# During the first end-to-end sandbox checkout Chromium logged, repeatedly:
+#
+#   Permissions policy violation: payment is not allowed in this document.
+#
+# `payment=(self)` allows the Payment Request API on our own origin only, and
+# Paddle renders its checkout in a cross-origin iframe on buy.paddle.com. The
+# card form still worked -- which is exactly why this would have gone unnoticed
+# -- but Apple Pay and Google Pay inside the checkout would have been silently
+# unavailable, with no error a customer or we would ever see. The origins are
+# named explicitly rather than widened to `*`.
+#
 # Re-measure after any Paddle SDK upgrade. Requests made from inside the
 # checkout iframe are governed by Paddle's own CSP, not ours, and will not
 # appear in our violation log.
@@ -70,7 +82,7 @@
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://buy.paddle.com" "https://sandbox-buy.paddle.com")
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site

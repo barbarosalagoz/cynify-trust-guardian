@@ -147,6 +147,12 @@ frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
 frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
 connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
 EOF
+  # Permissions-Policy is not a CSP directive but fails the same way: silently.
+  if printf '%s' "$H" | grep -qi 'permissions-policy:.*payment=(self "https://buy.paddle.com"'; then
+    pass "Permissions-Policy allows payment in the Paddle checkout iframe"
+  else
+    fail "Permissions-Policy blocks payment in Paddle's iframe -- Apple Pay and Google Pay will be silently unavailable"
+  fi
   # Directives that must NOT be present. Nothing in the built bundle contains
   # eval( or new Function(, and no eval violation has ever been observed, so
   # either of these appearing means someone added it speculatively.
