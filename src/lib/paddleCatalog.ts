@@ -111,13 +111,24 @@ const CATALOG: Record<PaddleEnvironment, Record<PaddleSku, CatalogEntry>> = {
       },
     },
   },
-  // Populated when the live catalog is created, after the sandbox end-to-end
-  // proof. Deliberately left empty rather than mirroring the sandbox IDs:
-  // an empty string fails loudly at the call site, a wrong-environment ID
-  // fails obscurely inside Paddle.
+  // Live catalog, created 31 August 2026. Separate Paddle account, so every id
+  // differs from its sandbox counterpart -- the old->new mapping is recorded in
+  // docs/paddle-integration.md so a mis-swap is diffable rather than silent.
   production: {
-    "quick-check": { productId: "", prices: { TRY: "", EUR: "" } },
-    "founder-diagnostic": { productId: "", prices: { TRY: "", EUR: "" } },
+    "quick-check": {
+      productId: "pro_01m1cchfx0ecjn9nqx3v9yzrky",
+      prices: {
+        TRY: "pri_01m1cchgeq1gjhg3zb2vegv6d1",
+        EUR: "pri_01m1cchgpcbrqnqnj8fm11s3gf",
+      },
+    },
+    "founder-diagnostic": {
+      productId: "pro_01m1cchg6tz6n1507seqjv6mpm",
+      prices: {
+        TRY: "pri_01m1cchgxhdkx98jkfwsyb94c1",
+        EUR: "pri_01m1cchh72r6m4w8qfp5yhjjxj",
+      },
+    },
   },
 };
 
