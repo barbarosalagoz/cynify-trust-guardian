@@ -3,7 +3,7 @@ import {
   LayoutDashboard, ScrollText, ShieldAlert, Settings, LogOut, User, Building,
   ChevronsUpDown, ShieldCheck, FileText, FileCheck, BarChart3,
   GitBranch, ListChecks,
-  Inbox,
+  Inbox, CreditCard,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { NavLink } from "@/components/NavLink";
@@ -39,6 +39,7 @@ const systemItems = [
 const superadminItems = [
   { title: "Platform Admin", url: "/app/superadmin", icon: ShieldCheck },
   { title: "Leads", url: "/app/admin/leads", icon: Inbox },
+  { title: "Purchases", url: "/app/admin/purchases", icon: CreditCard },
 ];
 
 export function AppSidebar() {
