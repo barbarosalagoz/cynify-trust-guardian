@@ -4,7 +4,7 @@ Deferred engineering work. Compliance actions live in
 [`compliance/OPEN_ACTIONS.md`](../compliance/OPEN_ACTIONS.md); this file is for
 code that needs a decision or a scheduled slot.
 
-Last updated: 30 August 2026
+Last updated: 31 August 2026
 
 ---
 
@@ -50,6 +50,45 @@ in-app navigation never reaches the edge.
 
 See [`OPEN_ACTIONS.md` OA-3](../compliance/OPEN_ACTIONS.md). 3–5 days, gated on
 the first Turkish customer onboarding.
+
+---
+
+## Approved for Part C
+
+### Surface `too_many_submissions` to the client — approved 31 August 2026
+
+`LeadForm` collapses **six** distinct server rejections into one message,
+*"Gönderilemedi. Lütfen tekrar deneyin veya hello@cynify.io adresine yazın."*
+(`src/i18n/site.ts:416`): `bot_verification_failed`, `too_many_submissions`,
+`origin_not_allowed`, `abuse_protection_unavailable`, `lead_capture_unavailable` and
+`submission_not_recorded`.
+
+That collapse cost two debugging sessions during the hosting migration — a Turnstile
+hostname mismatch and a rate limit, both of which looked identical from the browser
+and neither of which was what the symptoms suggested.
+
+**Approved: surface `too_many_submissions` specifically. Keep the other five
+collapsed** — they leak whether bot verification, origin checking or storage failed,
+which is exactly what an attacker probes for. Rate limiting is safe to reveal: the
+limit is already discoverable by hitting it, and telling an honest visitor to wait is
+strictly better than telling them the form is broken.
+
+Copy:
+
+| | |
+|---|---|
+| TR | Çok fazla deneme. Lütfen birkaç dakika sonra tekrar deneyin. |
+| EN | Too many attempts. Please try again in a few minutes. |
+
+Ship alongside the Paddle purchase flow, which introduces its own error surface and
+should not repeat the same mistake.
+
+### Rate limits are documented in the testing checklist — done 31 August 2026
+
+`demo-request` allows **5 submissions per 10 minutes per IP** and **3 per 60 minutes
+per email**, keyed on salted hashes rather than hostname. Recorded in README's
+deployment section so nobody again spends an hour diagnosing a host-specific defect
+that is really a spent test budget. Use a fresh email per test submission.
 
 ---
 

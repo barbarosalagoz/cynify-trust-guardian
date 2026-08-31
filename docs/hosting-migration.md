@@ -656,12 +656,97 @@ why the form test is a cutover criterion and not an optional extra.
 
 ---
 
+## 6b. Cutover record — 31 August 2026
+
+**Done. `cynify.io` is served by Cloudflare Pages.**
+
+### What was executed
+
+```
+POST  pages/projects/cynify-site/domains  {"name":"cynify.io"}      → id 753b9950
+POST  pages/projects/cynify-site/domains  {"name":"www.cynify.io"}  → id 0cda4d85
+PATCH dns_records/ee8df8ea…  CNAME cynify.io -> cynify-site.pages.dev  proxied=true
+PUT   dns_records/8e7553ef…  A→CNAME www     -> cynify-site.pages.dev  proxied=true
+```
+
+`www` needed `PUT` rather than `PATCH`: changing an `A` record to a `CNAME` is a type
+change, which is a full replace. Both rollback values are stored in the records' own
+`comment` fields, so they travel with the records instead of living only in this file.
+
+Custom domains sat at `pending` for roughly two minutes while certificates were
+issued, during which the edge still served Lovable. Nothing was broken in that window
+— the old site simply kept serving.
+
+### Verified from outside
+
+All three hostnames, full suite, after cutover:
+
+```
+https://cynify.io          failures: 0
+https://www.cynify.io      failures: 0
+https://preview.cynify.io  failures: 0
+```
+
+Headers that never existed on the old host are now live:
+
+```
+content-security-policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; …
+x-frame-options: DENY
+strict-transport-security: max-age=63072000; includeSubDomains; preload   (was 31536000, no preload)
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=(self)
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-site
+x-deployment-id: <gone>          ← the Lovable fingerprint is off the site
+```
+
+Same build on every hostname: `/assets/index-BRQkX1ph.js` on apex, www and preview.
+
+**The injected analytics script is gone.** `grep -c flock.js` on live returns **0**.
+Together with the zone RUM injection being disabled, the site now loads **no**
+analytics before consent from any source — closing the §2 finding that was the
+sharpest reason to leave.
+
+**`www.cynify.io` works for the first time in its existence** (it returned 403 before
+— §1), and its contact form has now been submitted successfully.
+
+### Two false leads during post-cutover testing, recorded so they are not re-chased
+
+1. **`www/contact` showed the app's 404 once, then stopped.** Investigated at every
+   layer: no redirect chain on either host (`curl -L` follows nothing), the custom
+   domain was `active/verified/validated`, the served HTML was **byte-identical** to
+   apex (`sha256 e9250263a4a684a86343b4ef646404ba`) with the correct prerendered
+   `<title>İletişim — Cynify</title>`, and headless Chromium rendered `h1: İletişim`
+   correctly. No service worker exists in the app to cache anything. Concluded: a
+   stale browser cache entry from the `pending` window. `_redirects` was deliberately
+   **not** changed — inventing a rule to fix an unreproducible symptom risks creating
+   a real defect.
+
+2. **The `www` contact form failed while apex passed, from the same browser.** Not a
+   host problem at all: `demo-request` rate-limits **5 submissions per 10 minutes per
+   IP** and **3 per 60 minutes per email**, and a day of testing had exhausted the
+   email bucket. Confirmed by resubmitting on `www` with a different address, which
+   succeeded. This is why every host-level check came back clean — the limit is keyed
+   on an IP and email hash, not a hostname.
+
+### Standard post-deploy step
+
+Run the suite against **all three** hostnames, not just one. `www` diverging silently
+is exactly the class of thing this catches, and it costs nothing:
+
+```bash
+bash scripts/parity-check.sh https://cynify.io
+bash scripts/parity-check.sh https://www.cynify.io
+bash scripts/parity-check.sh https://preview.cynify.io
+```
+
+---
+
 ## 7. Rollback window
 
 **Nothing Lovable-related gets deleted for one week.**
 
-- Cutover date: _pending_
-- Rollback deadline: _cutover + 7 days_
+- **Cutover date: 31 August 2026**
+- **Rollback deadline: 7 September 2026**
 - Keep untouched until then: the Lovable project and deployment, the `.lovable/`
   directory in this repo, and the Lovable subscription.
 - Rollback procedure: point the apex A/AAAA records back at the Lovable origin. The

@@ -453,8 +453,14 @@ standing constraint, so `preview.cynify.io` exists permanently as the reachable
 hostname for checking a deploy. Do not delete it or its DNS record.
 
 ```bash
+bash scripts/parity-check.sh https://cynify.io
+bash scripts/parity-check.sh https://www.cynify.io
 bash scripts/parity-check.sh https://preview.cynify.io
 ```
+
+**Run all three, not just one.** `www` is a separate Pages custom domain and can
+diverge silently — it returned 403 for its entire existence before the migration and
+nobody noticed, because nothing checked it.
 
 The script asserts every route returns 200 (proving SPA fallback), the four
 `_redirects` rules fire as real 301s, seven `_headers` values are applied, both
@@ -467,6 +473,26 @@ the failure count. **Expect `failures: 0`.**
 > *"is this change safe to release"* — by the time a change shows up there it is
 > already live on `cynify.io`. A true pre-production gate would need a second Pages
 > project tracking a non-production branch.
+
+#### Testing the contact form: mind the rate limits
+
+`demo-request` rate-limits every submission. Testing burns real budget, and every
+rejection reaches the browser as the same generic *"Gönderilemedi."*:
+
+| Scope | Limit | Window | Keyed on |
+|---|---|---|---|
+| `demo-request:ip` | **5 submissions** | 10 minutes | salted hash of the client IP |
+| `demo-request:email` | **3 submissions** | 60 minutes | salted hash of the email address |
+
+The email limit is the one that bites: three submissions with the same address in an
+hour and the fourth is rejected, on **every** hostname, because the counter is keyed
+on an email hash rather than a host. This has already cost one debugging session that
+looked like a `www`-specific defect and was not.
+
+**Use a different email address for each test submission.** The buckets are separate
+salted hashes, so a fresh address is immediately available — no waiting. Note the IP
+limit is consumed *before* validation and the email limit *after*, so retrying with
+the same address still burns IP budget.
 
 #### After changing the sample PDFs
 
