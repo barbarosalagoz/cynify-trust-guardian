@@ -118,5 +118,55 @@ echo "    served:     $BUNDLE_PATH"
 ls dist/assets/ 2>/dev/null | grep -E '^index-.*\.js$' | sed 's|^|    local dist: /assets/|'
 
 echo
+echo "== 6. CSP =="
+CSP=$(printf '%s\n' "$H" | grep -i '^content-security-policy:' | tr -d '\r')
+if [ -z "$CSP" ]; then
+  fail "no Content-Security-Policy header to test"
+else
+  # Static assertion: every source the running app is known to need. These are
+  # not aspirational -- each was observed being fetched by headless Chromium on
+  # the preview. If a directive loses one, the app breaks in a way that is
+  # invisible until a real browser enforces it.
+  while IFS='|' read -r directive source why; do
+    seg=$(printf '%s' "$CSP" | tr ';' '\n' | grep -i "[[:space:]]*$directive[[:space:]]")
+    if printf '%s' "$seg" | grep -qF "$source"; then
+      pass "$directive allows $source ($why)"
+    else
+      fail "$directive is MISSING $source ($why)"
+    fi
+  done <<'EOF'
+script-src|https://challenges.cloudflare.com|Turnstile api.js
+frame-src|https://challenges.cloudflare.com|Turnstile challenge iframe
+connect-src|https://iapbtqceoubkigcurkdk.supabase.co|edge functions + auth
+style-src|https://fonts.googleapis.com|Google Fonts stylesheet (src/index.css @import)
+font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
+EOF
+  # Directives that must NOT be present. Nothing in the built bundle contains
+  # eval( or new Function(, and no eval violation has ever been observed, so
+  # either of these appearing means someone added it speculatively.
+  for banned in "'unsafe-eval'" "'wasm-unsafe-eval'"; do
+    if printf '%s' "$CSP" | grep -qF "$banned"; then
+      fail "CSP contains $banned -- nothing has been shown to need it"
+    else
+      pass "CSP does not contain $banned"
+    fi
+  done
+
+  # Live assertion: what the browser actually enforced. Skipped rather than
+  # failed when Playwright is unavailable, so the script still runs in CI or on
+  # a machine without browsers -- but the static checks above always run.
+  if [ -f node_modules/playwright/package.json ] || [ -d node_modules/playwright ]; then
+    echo "  -- headless Chromium --"
+    if node scripts/csp-browser-check.mjs "$BASE/contact"; then
+      pass "no unexpected CSP violations in a real browser"
+    else
+      fail "browser reported unexpected CSP violations (listed above)"
+    fi
+  else
+    echo "  -- headless Chromium unavailable, static header checks only --"
+  fi
+fi
+
+echo
 echo "failures: $FAIL"
 exit "$FAIL"
