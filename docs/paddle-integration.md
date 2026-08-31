@@ -235,6 +235,73 @@ adımında teyit edilir"), so anything else would make the copy wrong.
 Send me the four `pri_...` IDs. They are not secrets — they ship in the client bundle
 by design — so they go in the repo as config, not in env.
 
+### 4b-DONE. Sandbox catalog — created 31 August 2026 ✅
+
+Created via the Paddle REST API (`https://sandbox-api.paddle.com`, `Paddle-Version: 1`).
+There is no Paddle MCP server or plugin available, so this was direct REST.
+
+**Authoritative listing, read back from Paddle after creation:**
+
+| Product | `pro_` id | SKU (`custom_data`) | Tax category |
+|---|---|---|---|
+| Article 50 Quick Check | `pro_01m1c9jqcsa4m9bfqetsh8hd08` | `quick-check` | standard |
+| Founder Diagnostic | `pro_01m1c9m3hv4tjysk4d1e686619` | `founder-diagnostic` | standard |
+
+| Product | Currency | Amount | `pri_` id | Tax mode | Cycle | Trial |
+|---|---|---|---|---|---|---|
+| Quick Check | TRY | `490000` | `pri_01m1c9k1adkndk41wjeaq8jzzx` | external | — | — |
+| Quick Check | EUR | `14900` | `pri_01m1c9m38wrczx53gc1e9mncxz` | external | — | — |
+| Founder Diagnostic | TRY | `1290000` | `pri_01m1c9m3s4tj6w92nbvwjg4wc2` | external | — | — |
+| Founder Diagnostic | EUR | `34900` | `pri_01m1c9m4076yq4165b4prcdr1t` | external | — | — |
+
+All four are one-time (`billing_cycle: null`, `trial_period: null`), `quantity`
+min 1 / max 1, status `active`. No country overrides.
+
+#### The minor unit was verified, not assumed
+
+The docs' currency table would not render TRY's decimal places through any fetch, so
+it was confirmed empirically instead — which is stronger. The API echoes the amount
+string back unchanged on create, proving nothing, so `POST /pricing-preview` was used
+to get Paddle's own **formatted** rendering:
+
+```
+TRY / TR   net    ₺4,900.00   + tax     ₺980.00   =    ₺5,880.00
+EUR / DE   net      €149.00   + tax      €28.31   =      €177.31
+TRY / TR   net   ₺12,900.00   + tax   ₺2,580.00   =   ₺15,480.00
+EUR / DE   net      €349.00   + tax      €66.31   =      €415.31
+```
+
+**TRY is 2-decimal**, so `490000` = ₺4.900 as intended. Had it been zero-decimal the
+same value would have rendered ₺490.000 and exactly one object would have needed
+deleting — which is why the TRY price was created and checked *before* the other
+three.
+
+This also confirms `tax_mode: external` behaves as every legal page promises: **20%
+KDV is added on top** for a Turkish buyer, and the buyer's *own* local VAT applies
+elsewhere (19% for Germany in the sample). Prices are quoted exclusive of tax and the
+final amount is confirmed at checkout — exactly the wording already live in
+`terms-{tr,en}.md` and the distance-sales agreement.
+
+#### ⚠️ Business flag: Paddle does not pay out in TRY
+
+TRY is supported for *payment*, but payouts settle in USD/EUR/GBP/AUD/CAD. A ₺4.900
+sale is collected in lira and remitted to you in foreign currency with Paddle's FX
+applied, so realised revenue on the TRY prices is exchange-rate dependent and will
+not be ₺4.900 net. Worth a deliberate decision before launch, since the alternative
+is quoting EUR to Turkish buyers too.
+
+#### Where the IDs live in the codebase
+
+`src/lib/paddleCatalog.ts` — mapping is locale → currency → price ID, keyed by
+environment. Sandbox and production are separate Paddle accounts with separate
+catalogs, so the production block is deliberately **empty strings** rather than a
+mirror of the sandbox IDs: an empty string fails loudly at the call site, a
+wrong-environment ID fails obscurely inside Paddle. `PADDLE_ENVIRONMENT` defaults to
+`sandbox` unless `VITE_PADDLE_ENVIRONMENT=production`, so going live is a deliberate
+act. Covered by 14 tests in `src/test/paddle-catalog.test.ts`.
+
+---
+
 ### 4c. Developer Tools → Authentication
 
 - **Client-side token** (`live_...` / `test_...`). This one is public by design and
