@@ -9,3 +9,13 @@ verify_jwt = false
 
 [functions.notify-lead]
 verify_jwt = false
+
+[functions.paddle-webhook]
+# Paddle signs its own deliveries; the signature is the authentication.
+# A Supabase JWT gate would reject Paddle before our verification ever runs.
+verify_jwt = false
+
+[functions.notify-purchase]
+# Called by a database trigger, which cannot present a Supabase JWT.
+# Authenticated by the shared secret header instead.
+verify_jwt = false

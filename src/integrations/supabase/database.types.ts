@@ -1282,6 +1282,84 @@ export type Database = {
         }
         Relationships: []
       }
+      purchases: {
+        Row: {
+          amount_formatted: string | null
+          amount_minor: string | null
+          created_at: string
+          currency_code: string | null
+          customer_email: string | null
+          customer_name: string | null
+          fulfilled_at: string | null
+          fulfilled_by: string | null
+          fulfilment_status: string
+          id: string
+          internal_notes: string | null
+          last_event_at: string | null
+          last_event_type: string | null
+          notification_error: string | null
+          notification_status: string
+          paddle_customer_id: string | null
+          paddle_price_id: string | null
+          paddle_product_id: string | null
+          paddle_transaction_id: string
+          product_sku: string | null
+          raw_event: Json | null
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          amount_formatted?: string | null
+          amount_minor?: string | null
+          created_at?: string
+          currency_code?: string | null
+          customer_email?: string | null
+          customer_name?: string | null
+          fulfilled_at?: string | null
+          fulfilled_by?: string | null
+          fulfilment_status?: string
+          id?: string
+          internal_notes?: string | null
+          last_event_at?: string | null
+          last_event_type?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          paddle_customer_id?: string | null
+          paddle_price_id?: string | null
+          paddle_product_id?: string | null
+          paddle_transaction_id: string
+          product_sku?: string | null
+          raw_event?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          amount_formatted?: string | null
+          amount_minor?: string | null
+          created_at?: string
+          currency_code?: string | null
+          customer_email?: string | null
+          customer_name?: string | null
+          fulfilled_at?: string | null
+          fulfilled_by?: string | null
+          fulfilment_status?: string
+          id?: string
+          internal_notes?: string | null
+          last_event_at?: string | null
+          last_event_type?: string | null
+          notification_error?: string | null
+          notification_status?: string
+          paddle_customer_id?: string | null
+          paddle_price_id?: string | null
+          paddle_product_id?: string | null
+          paddle_transaction_id?: string
+          product_sku?: string | null
+          raw_event?: Json | null
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
