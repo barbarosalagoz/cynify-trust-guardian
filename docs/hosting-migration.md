@@ -463,6 +463,57 @@ succeeds on mobile data, the cause is this network's IPv6, not our CSP.**
 
 ---
 
+## 5b. Known environment constraints
+
+Properties of the network this project is operated from, not of the code. They will
+recur, so they are recorded once here rather than re-diagnosed each time.
+
+### C-1 — No working IPv6 egress
+
+```
+curl -6 https://cloudflare-dns.com/   → 000 (no connection)
+curl -6 https://cynify.io/            → 000 (no connection)
+curl -4 https://cynify.io/            → 200
+```
+
+Everything IPv4 works; IPv6 does not leave the network at all.
+
+### C-2 — Turnstile can fail here, because some challenge subdomains are IPv6-only
+
+Turnstile loads `api.js` from `challenges.cloudflare.com`, which is dual-stack and
+reachable. But the challenge itself is served from ephemeral per-challenge
+subdomains, and at least one observed on 31 August 2026 publishes **no A record at
+all**:
+
+```
+challenges.cloudflare.com           A ['104.18.95.41','104.18.94.41']   ← dual-stack
+brunhild.challenges.cloudflare.com  A NONE   AAAA ['2606:4700::6812:1192',…]  ← v6 only
+→ net::ERR_NAME_NOT_RESOLVED in the browser, and no token is issued
+```
+
+Combined with C-1, a challenge routed to such a subdomain cannot complete here.
+
+> **Scope of this claim, deliberately narrow.** This is **not** "Turnstile requires
+> IPv6." It plainly does not — Turnstile serves an enormous IPv4-only population and
+> its entry point is dual-stack. What is evidenced is narrower and still actionable:
+> *some* challenge-platform subdomains resolve AAAA-only, so on a network with no
+> IPv6 egress a challenge can land on one and fail. Recording the stronger claim
+> would mislead whoever later asks whether an IPv4-only production host can use
+> Turnstile — it can.
+
+**Practical effect:** a Turnstile failure observed from this network is not evidence
+of a site defect. Reproduce on a second network (mobile data is enough) before
+treating it as one.
+
+### C-3 — `*.pages.dev` is reset by hostname
+
+See §5. Note the cause is **not** DNS: the local resolver does return A records
+(`getent ahostsv4 cynify-site.pages.dev → 172.66.47.14`), and `curl -4` still gets
+`Connection reset by peer` while `curl -4 https://cynify.io/` returns 200 from the
+same Cloudflare edge. This is why `preview.cynify.io` is permanent.
+
+---
+
 ## 6. Blocking items that need the founder (🔑)
 
 These are third-party dashboard state. Nothing on the preview will pass without them.
