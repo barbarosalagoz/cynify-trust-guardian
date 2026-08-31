@@ -6,9 +6,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { OrganizationProvider } from "@/contexts/OrganizationContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
 import SignUpPage from "./pages/SignUpPage";
+import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
+import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import OnboardingPage from "./pages/OnboardingPage";
 import OrganizationSetupPage from "./pages/OrganizationSetupPage";
 import ForcedPasswordPage from "./pages/ForcedPasswordPage";
@@ -68,8 +73,39 @@ function GuestSignUpRoute() {
   return isAuthenticated ? <Navigate to="/app" replace /> : <SignUpPage />;
 }
 
+/**
+ * Audit finding B-2, the half of it the route table cannot express.
+ *
+ * A recovery link establishes a real session wherever it lands. Before this,
+ * nothing watched for that: supabase-js consumed the `type=recovery` fragment,
+ * the visitor ended up signed in on whatever page the project's Site URL
+ * pointed at — usually the marketing homepage — and the single-use token was
+ * spent with the password unchanged. The reset link appeared to do nothing.
+ *
+ * requestPasswordReset now sends people straight to /reset-password, so this
+ * is the backstop for links that predate that change or that arrive via a
+ * differently configured Site URL. It runs inside the router because it needs
+ * to navigate, and it holds the user on the reset page until the password is
+ * actually replaced.
+ */
+function PasswordRecoveryHold() {
+  const { isPasswordRecovery } = useAuth();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (isPasswordRecovery && pathname !== RESET_PASSWORD_PATH) {
+      navigate(RESET_PASSWORD_PATH, { replace: true });
+    }
+  }, [isPasswordRecovery, pathname, navigate]);
+
+  return null;
+}
+
 function AppRoutes() {
   return (
+    <>
+    <PasswordRecoveryHold />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
@@ -97,6 +133,12 @@ function AppRoutes() {
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
+      {/* Password recovery. Deliberately outside WorkspaceRouteGate: a recovery
+          session is authenticated, so the gate would route it to
+          /change-password or /organization-setup before the user ever gets to
+          set the password the link was issued for. */}
+      <Route path={FORGOT_PASSWORD_PATH} element={<ForgotPasswordPage />} />
+      <Route path={RESET_PASSWORD_PATH} element={<ResetPasswordPage />} />
 
       {/* Legal pages */}
       {/* Privacy consolidated onto /privacy (site audit B-1). Two different
@@ -152,6 +194,7 @@ function AppRoutes() {
       </Route>
       <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 }
 

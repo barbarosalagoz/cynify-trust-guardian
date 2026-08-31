@@ -6,6 +6,7 @@ import { Eye, EyeOff, Boxes, ShieldCheck, FileCheck2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { FORGOT_PASSWORD_PATH } from "@/lib/authRoutes";
 
 const GovernanceBackdrop = () => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -150,9 +151,17 @@ const LoginPage = () => {
                 />
               </div>
               <div>
-                <label htmlFor="login-password" className="text-sm font-medium text-foreground mb-1.5 block">
-                  {t("login.password")}
-                </label>
+                <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                  <label htmlFor="login-password" className="text-sm font-medium text-foreground">
+                    {t("login.password")}
+                  </label>
+                  <Link
+                    to={FORGOT_PASSWORD_PATH}
+                    className="rounded-sm text-xs text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {t("login.forgotPassword")}
+                  </Link>
+                </div>
                 <div className="relative">
                   <Input
                     id="login-password"

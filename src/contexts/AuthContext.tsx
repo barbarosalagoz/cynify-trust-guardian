@@ -1,12 +1,20 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/db";
+import { resetPasswordRedirectUrl } from "@/lib/authRoutes";
 
 interface AuthContextValue {
   isAuthenticated: boolean;
   loading: boolean;
   session: Session | null;
   user: User | null;
+  /**
+   * True from the moment supabase-js recognises a recovery link until the
+   * password is actually replaced. The session is real but is only good for
+   * setting a password, so the router uses this to hold the user on
+   * /reset-password instead of letting them into the workspace.
+   */
+  isPasswordRecovery: boolean;
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   signUp: (
@@ -14,8 +22,10 @@ interface AuthContextValue {
     password: string,
     options?: { displayName?: string; emailRedirectTo?: string },
   ) => Promise<{ requiresEmailConfirmation: boolean }>;
-  requestPasswordReset: (email: string, redirectTo: string) => Promise<void>;
+  requestPasswordReset: (email: string, redirectTo?: string) => Promise<void>;
   updatePassword: (password: string) => Promise<void>;
+  /** Called once the recovery password has been set, to release the router hold. */
+  clearPasswordRecovery: () => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -62,23 +72,77 @@ function sanitizeAuthError(message: string | undefined, op: AuthOperation): stri
   }
 }
 
+/**
+ * Survives the reload that a recovery landing can trigger.
+ *
+ * supabase-js emits PASSWORD_RECOVERY exactly once, when it consumes the
+ * `type=recovery` fragment from the URL. Refresh the page and the session is
+ * still there but the event never fires again — without this, a reload on
+ * /reset-password would look like an ordinary signed-in visit and the router
+ * would send the user to the workspace with their password still unchanged.
+ */
+const RECOVERY_FLAG = "cynify_password_recovery";
+
+function readRecoveryFlag(): boolean {
+  try {
+    return sessionStorage.getItem(RECOVERY_FLAG) === "1";
+  } catch {
+    // Private mode / blocked storage. Degrade to the in-memory flag only.
+    return false;
+  }
+}
+
+function writeRecoveryFlag(active: boolean): void {
+  try {
+    if (active) sessionStorage.setItem(RECOVERY_FLAG, "1");
+    else sessionStorage.removeItem(RECOVERY_FLAG);
+  } catch {
+    /* no-op */
+  }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState<boolean>(readRecoveryFlag);
 
   useEffect(() => {
     // Listener FIRST, then getSession (avoids missed events)
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, newSession) => {
+    const { data: sub } = supabase.auth.onAuthStateChange((event, newSession) => {
+      // Audit finding B-2. detectSessionInUrl is deliberately left on: the
+      // recovery link's session is what makes updateUser() possible at all.
+      // The bug was never that the session got established, it was that
+      // nothing noticed, so the user landed on the homepage silently signed in
+      // with the token already spent. Now we notice.
+      if (event === "PASSWORD_RECOVERY") {
+        setIsPasswordRecovery(true);
+        writeRecoveryFlag(true);
+      }
+      if (event === "SIGNED_OUT") {
+        setIsPasswordRecovery(false);
+        writeRecoveryFlag(false);
+      }
       setSession(newSession);
       setLoading(false);
     });
 
     supabase.auth.getSession().then(({ data: { session: existing } }) => {
+      // A recovery flag with no session left is stale — clear it rather than
+      // stranding a signed-out visitor on the reset page.
+      if (!existing) {
+        setIsPasswordRecovery(false);
+        writeRecoveryFlag(false);
+      }
       setSession(existing);
       setLoading(false);
     });
 
     return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const clearPasswordRecovery = useCallback(() => {
+    setIsPasswordRecovery(false);
+    writeRecoveryFlag(false);
   }, []);
 
   const login = useCallback(async (email: string, password: string) => {
@@ -116,7 +180,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const requestPasswordReset = useCallback<AuthContextValue["requestPasswordReset"]>(
     async (email, redirectTo) => {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+      // Defaulted rather than required so no caller can send a recovery link
+      // somewhere that cannot set a password — which is precisely how B-2
+      // stayed invisible.
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: redirectTo ?? resetPasswordRedirectUrl(),
+      });
       if (error) throw new Error(sanitizeAuthError(error.message, "reset"));
     },
     [],
@@ -131,7 +200,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut();
     // Clean up the legacy backend token if present
     localStorage.removeItem("cynify_token");
-  }, []);
+    clearPasswordRecovery();
+  }, [clearPasswordRecovery]);
 
   return (
     <AuthContext.Provider
@@ -140,11 +210,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         loading,
         session,
         user: session?.user ?? null,
+        isPasswordRecovery,
         login,
         logout,
         signUp,
         requestPasswordReset,
         updatePassword,
+        clearPasswordRecovery,
       }}
     >
       {children}
