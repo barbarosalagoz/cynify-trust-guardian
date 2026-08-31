@@ -227,29 +227,63 @@ seconds and without touching the website, provision a Cynify workspace and becom
 operational data yet; this path lets strangers start storing it. It also means the
 sentence on `/signup` is factually untrue.
 
-*Remedy is a decision, not a patch — pick one:* (a) set `disable_signup: true` in the
-Supabase dashboard and provision by invitation, which matches what the UI already
-promises; or (b) keep signups open but gate
-`create_organization_for_current_user` on a redeemed `invitations` row. (a) is one
-toggle and is consistent with today's copy; (b) is the real fix if self-service is the
-near-term plan. **This is your call — I have changed nothing.**
+**✅ CLOSED 31 August 2026 — founder flipped `disable_signup` to true. Verified:**
+
+```
+$ curl .../auth/v1/settings          →  "disable_signup": true
+$ curl -X POST .../auth/v1/signup -d '{"email":"…","password":"a"}'
+HTTP 422  {"error_code":"signup_disabled","msg":"Signups not allowed for this instance"}
+```
+
+That is the same request that returned `weak_password` before the flip. The endpoint
+now rejects on `signup_disabled` **before** it evaluates the password — the exact
+discriminator used to prove signups were open in the first place, now reading the
+other way. The hole is closed and the `/signup` copy is true.
+
+**Deferred by decision, not forgotten:** invitation-gated self-service is the intended
+long-term design and ships as a deliberate feature *after* Paddle — gating
+`create_organization_for_current_user` on a redeemed `invitations` row rather than on
+"are you logged in". `SelfServiceSignUpPage` is kept for it (P-4). Until then the RPC
+remains granted to `authenticated` with no invitation check, which is safe only
+because no new `authenticated` principals can be created. **That coupling is the
+thing to remember: re-enabling signups without gating the RPC reopens B-1 exactly.**
 
 **B-2 — Password reset is unreachable, and a recovery link silently burns itself.**
 Section 3. A customer who forgets their password today has no route back except
 emailing you. The `detectSessionInUrl` behaviour makes a dashboard-issued reset
 actively misleading: it appears to do nothing while consuming the token.
 
-*Remedy:* add a `/reset-password` route + a "Şifremi unuttum" link on `LoginPage`,
-wire the existing `requestPasswordReset`, and add the route to the Supabase redirect
-allow-list. Roughly half a day. Not a hosting dependency.
+**✅ FIXED 31 August 2026** — commit `de120fd`. `/forgot-password` and
+`/reset-password` now exist, bilingual, outside `WorkspaceRouteGate`;
+`requestPasswordReset` defaults `redirectTo` so no caller can send a link somewhere
+that cannot set a password; `AuthProvider` watches for `PASSWORD_RECOVERY` and holds
+the session on the reset page until the password is actually replaced.
+`detectSessionInUrl` deliberately stays on — that session is what makes
+`updateUser()` possible; the bug was never that it was established, it was that
+nothing noticed. 15 tests, verified against three mutations.
+
+🔑 **Still needs you:** add `/reset-password` to the Supabase Auth **redirect
+allow-list** for every origin we serve — `https://cynify.io/reset-password`,
+`https://www.cynify.io/reset-password`, and the pages.dev preview during the
+migration. Without it Supabase refuses the redirect and the link lands on the Site
+URL instead.
 
 **B-3 — Minimum password length is 6 in production, 12 in the UI.** The live probe
 returned `Password should be at least 6 characters`. `ForcedPasswordPage` enforces
 `MIN_LENGTH = 12` (`ForcedPasswordPage.tsx:10`) — but that is a client-side check on
 one page. Anything hitting the auth API directly, including the self-signup path in
 B-1, is held to 6. HIBP breach-checking *is* on (`"reasons":["length","pwned"]`),
-which is good. *Remedy: raise the project's minimum to 12 in the dashboard so the
-server matches the UI's own stated bar.*
+which is good.
+
+**Client side fixed 31 August 2026** — commit `de120fd`. `src/lib/passwordPolicy.ts`
+is now the single 12-character bar, imported by both `ForcedPasswordPage` and the new
+`ResetPasswordPage`, with a test asserting neither redeclares it.
+
+🔑 **Server side still needs you:** raise the project's password minimum to 12 in
+Supabase → Authentication → Policies. I can no longer verify this from outside — the
+probe that read it worked by calling `/auth/v1/signup`, and that endpoint now
+short-circuits on `signup_disabled` before reaching the password check. Please
+confirm once set.
 
 ### 🟡 Friction
 

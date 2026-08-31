@@ -137,11 +137,37 @@ Notes:
 Then, in this shell only:
 
 ```bash
-export CLOUDFLARE_API_TOKEN='...'      # leading space keeps it out of bash history
+ export CLOUDFLARE_API_TOKEN='...'     # leading space keeps it out of bash history
 ```
 
-I will verify it with `GET /client/v4/user/tokens/verify` before touching anything,
-and I will never echo it or write it to a file.
+### ⚠️ Token attempt 1 — rejected, `not_before` is in the future
+
+Issued 31 August 2026, token id `42a4a9b387a343f08cfc71093e712f35`. It verifies as
+`"status": "active"` but **cannot authenticate any real call**:
+
+```
+$ GET /client/v4/user/tokens/verify
+{"success":true,"result":{"status":"active","not_before":"2026-09-07T00:00:00Z"},
+ "messages":[{"code":10002,"message":"This API Token can not be used before 2026-09-07 00:00:00+00"}]}
+
+$ GET /client/v4/zones?name=cynify.io
+{"success":false,"errors":[{"code":9109,"message":"Invalid access token"}]}
+```
+
+Today is 2026-08-31, so the token becomes usable in seven days. The TTL block on the
+create-token form has **two** date fields, Start Date and End Date; the ~7 days went
+into the start rather than the end.
+
+**Fix without reissuing:** the token secret does not change when its TTL is edited, so
+the pasted value stays valid. My Profile → API Tokens → the token → **Edit** → under
+TTL set **Start Date to today (or clear it)** and **End Date to 7 September 2026** →
+Save.
+
+*Additional note, recorded because it affects handling:* the token value was pasted
+into the Claude conversation rather than exported in the shell, so it exists in the
+session transcript. It is stored here only in a mode-600 file under the session
+scratchpad, never in this repository. **Revoke it at the end of the migration**
+rather than relying on the TTL.
 
 ---
 
