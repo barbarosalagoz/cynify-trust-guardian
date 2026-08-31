@@ -14,7 +14,7 @@ ROUTES_200=(
   /services/article50-quick-check /about /contact /blog /webinar
   /blog/eu-ai-act-turkish-companies /blog/kvkk-ai-every-prompt-data-processing
   /blog/gdpr-turkish-companies-eu /login /signup /terms /privacy /refunds
-  /delivery-and-refund /distance-sales-agreement
+  /delivery-and-refund /distance-sales-agreement /forgot-password /reset-password
   /tr/teslimat-ve-iade-kosullari /tr/mesafeli-satis-sozlesmesi
   /tr/cerez-politikasi /en/cookie-policy
   /tr/gizlilik-ve-kvkk-aydinlatma-metni /en/privacy-notice
@@ -77,9 +77,45 @@ for f in cynify-ornek-rapor-tr.pdf cynify-sample-report-en.pdf; do
 done
 
 echo
-echo "== 5. Bundle identity =="
-curl -s -m 25 "$BASE/" | grep -oE '/assets/index-[A-Za-z0-9_-]+\.(js|css)' | sort -u | sed 's/^/  served: /'
-ls dist/assets/ | grep -E '^index-.*\.(js|css)$' | sed 's|^|  local dist: /assets/|'
+echo "== 5. Bundle carries the expected code =="
+# NOT a hash comparison. Vite filename hashes differ between build environments
+# for byte-identical source -- confirmed empirically against the Lovable build --
+# so comparing a local dist/ hash to a hosted one produces false negatives.
+# Compare content markers instead: strings that exist only in the code we expect.
+BUNDLE_PATH=$(curl -s -m 25 "$BASE/" | grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' | head -1)
+if [ -z "$BUNDLE_PATH" ]; then
+  fail "no bundle referenced from $BASE/"
+else
+  pass "bundle referenced: $BUNDLE_PATH"
+  BUNDLE=$(mktemp)
+  curl -s -m 60 -o "$BUNDLE" "$BASE$BUNDLE_PATH"
+  # Each marker below was validated to appear in a current build AND to be
+  # absent from the pre-migration live bundle, so a pass is real evidence the
+  # host is serving current code rather than an accident of a common substring.
+  #
+  # Two rejected candidates, kept as a warning to whoever edits this list:
+  #   "+90 533 817 70 01"  -- already present 6x in the bundled legal markdown,
+  #                           so it passes on ANY build. Needs the field prefix.
+  #   "PASSWORD_RECOVERY"  -- ships inside supabase-js itself. Always present.
+  while IFS='|' read -r marker name; do
+    if grep -qF "$marker" "$BUNDLE"; then
+      pass "$name"
+    else
+      fail "$name -- MISSING, host is serving an older commit"
+    fi
+  done <<'EOF'
+/reset-password|password recovery route (de120fd)
+Telefon: +90 533 817 70 01|seller phone, TR (d596f67)
+Phone: +90 533 817 70 01|seller phone, EN (d596f67)
+3 iş günü içinde e-posta ile teslim|3-day delivery SLA, TR (843c0f8)
+0x4AAAAAAEIonHAQu0bjdBGa|Turnstile site key inlined
+sb_publishable_DWKnQ7iFnLCN9oqFAXFL8w_A0LQGclC|Supabase publishable key inlined
+EOF
+  rm -f "$BUNDLE"
+fi
+echo "  (for reference only, hashes are NOT compared across build environments)"
+echo "    served:     $BUNDLE_PATH"
+ls dist/assets/ 2>/dev/null | grep -E '^index-.*\.js$' | sed 's|^|    local dist: /assets/|'
 
 echo
 echo "failures: $FAIL"
