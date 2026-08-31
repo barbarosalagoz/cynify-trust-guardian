@@ -63,7 +63,14 @@ const copy: Record<"tr" | "en", OfferPageContent> = {
 
 const FounderDiagnosticPage = () => {
   const { lang } = useLanguage();
-  return <OfferPage content={copy[lang] ?? copy.tr} serviceInterest="founder_diagnostic" messagePrefix="[founder-diagnostic]" />;
+  return (
+    <OfferPage
+      content={copy[lang] ?? copy.tr}
+      serviceInterest="founder_diagnostic"
+      messagePrefix="[founder-diagnostic]"
+      buySku="founder-diagnostic"
+    />
+  );
 };
 
 export default FounderDiagnosticPage;

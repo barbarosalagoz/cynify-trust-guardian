@@ -1,6 +1,8 @@
 import { type ComponentType, type ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BuyNowButton } from "@/components/site/BuyNowButton";
+import type { PaddleSku } from "@/lib/paddleCatalog";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo } from "@/hooks/useSite";
@@ -38,10 +40,17 @@ type Props = {
   serviceInterest: string;
   /** Prefix written into the message field, e.g. "[founder-diagnostic]". */
   messagePrefix: string;
+  /**
+   * When set, a Paddle "buy now" button renders in the price card beside the
+   * existing contact CTA. Only the two fixed-price self-serve products pass
+   * this; training, the compliance programme and audits stay invoice-led and
+   * deliberately have no checkout.
+   */
+  buySku?: PaddleSku;
   children?: ReactNode;
 };
 
-const OfferPage = ({ content: t, serviceInterest, messagePrefix, children }: Props) => {
+const OfferPage = ({ content: t, serviceInterest, messagePrefix, buySku, children }: Props) => {
   const { lang } = useLanguage();
   useSeo(t.seoTitle, t.seoDesc, lang);
 
@@ -94,6 +103,11 @@ const OfferPage = ({ content: t, serviceInterest, messagePrefix, children }: Pro
                 <p className="mt-5 border-t border-primary-foreground/15 pt-5 text-[14px] leading-relaxed text-primary-foreground/80">
                   {t.secondaryPrice}
                 </p>
+              )}
+              {buySku && (
+                <div className="mt-6 border-t border-primary-foreground/15 pt-6 [&_p]:text-primary-foreground/65">
+                  <BuyNowButton sku={buySku} />
+                </div>
               )}
             </div>
           </div>

@@ -31,9 +31,22 @@
 #   .subscribe() in src/ is onAuthStateChange, which is an in-process emitter,
 #   not a realtime channel.
 #
-# When Paddle checkout lands (Part C) this will need js.paddle.com and
-# buy.paddle.com in script-src, frame-src and connect-src. Add them with that
-# change, not before.
+# PADDLE -- ⚠️ PROVISIONAL, NOT YET VERIFIED IN A BROWSER.
+#
+# Paddle publishes no authoritative CSP domain list. Their docs state only that
+# Paddle.js must be loaded from https://cdn.paddle.com, and the npm package
+# references that host and nothing else -- every other host is fetched at
+# runtime by paddle.js itself, so it cannot be discovered by reading the SDK.
+#
+# The sandbox-* variants are included because sandbox and production are
+# genuinely different hosts, and a set that works in production while silently
+# failing in sandbox would be found at the worst possible moment.
+#
+# These entries are a best-effort superset and are NOT evidence. They MUST be
+# confirmed the same way the Turnstile set was: open a real checkout with
+# scripts/csp-browser-check.mjs and read the violations the browser reports.
+# That needs VITE_PADDLE_CLIENT_TOKEN, so it is the first step of stage 04.
+# Narrow this list to what the browser actually requests once measured.
 # ---------------------------------------------------------------------------
 
 /*
@@ -44,7 +57,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://api.paddle.com https://sandbox-api.paddle.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
