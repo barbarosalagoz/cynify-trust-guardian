@@ -629,6 +629,7 @@ missing entry produces a generic client-side error with no diagnostic.
 | 2 | `ALLOWED_ORIGINS` | Supabase function secret | ✅ `parity-check.sh` §7 |
 | 3 | `TURNSTILE_ALLOWED_HOSTNAMES` | Supabase function secret | ✗ manual |
 | 4 | Supabase Auth redirect allow-list | Supabase → Authentication → URL Configuration | ✗ manual |
+| 5 | Paddle **checkout domain approval** | Paddle → Checkout → Website approval | ✗ manual |
 
 **Lists 1 and 3 are different lists with similar names.** List 1 decides whether the
 *widget renders and issues a token*. List 3 decides whether the *server accepts the
@@ -639,9 +640,17 @@ form — the widget worked perfectly and the server rejected its output.
 
 ```
 cynify.io
-www.cynify.io        ← see the warning below
+www.cynify.io        ← lists 1-4 only; Paddle (list 5) covers it via the apex
 preview.cynify.io    ← permanent staging, §5
 ```
+
+> **List 5 behaves differently from the other four: `www` is not separately
+> submittable.** Paddle covers `www.cynify.io` under the apex `cynify.io` entry
+> and rejects a separate `www` submission as invalid, so list 5 holds **apex +
+> preview only**. This is a Paddle-side rule, confirmed by attempting it — do not
+> read the missing `www` row as an oversight and try to "fix" it. Sandbox
+> auto-approves domains; **live does not**, so this list must be re-checked
+> before the live cutover and is on the go-live checklist.
 
 > ⚠️ **`www.cynify.io` has never been exercised.** It returns 403 today (§1), so no
 > form submission has ever been made from it. Cutover makes it work for the first

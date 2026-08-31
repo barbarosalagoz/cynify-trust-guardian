@@ -140,8 +140,12 @@ frame-src|https://challenges.cloudflare.com|Turnstile challenge iframe
 connect-src|https://iapbtqceoubkigcurkdk.supabase.co|edge functions + auth
 style-src|https://fonts.googleapis.com|Google Fonts stylesheet (src/index.css @import)
 font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
-script-src|https://cdn.paddle.com|Paddle.js (the only host Paddle documents)
+script-src|https://cdn.paddle.com|Paddle.js
+style-src|https://cdn.paddle.com|Paddle checkout stylesheet (measured, was missed by inference)
+style-src|https://sandbox-cdn.paddle.com|Paddle checkout stylesheet, sandbox
 frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
+frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
+connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
 EOF
   # Directives that must NOT be present. Nothing in the built bundle contains
   # eval( or new Function(, and no eval violation has ever been observed, so
