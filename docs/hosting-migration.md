@@ -336,8 +336,59 @@ mechanism the cutover uses.
 failures: 9
 ```
 
-The preview must reach **0**. The sample-PDF hashes above are the canonical values and
-match `public/samples/` on `main` byte-for-byte.
+The preview must reach **0**.
+
+### Preview result, `https://preview.cynify.io` @ `92e47b7` — **failures: 0** ✅
+
+```
+== 1. Routes -> 200 (SPA fallback verified) ==   47/47 PASS
+== 2. _redirects fire as real 301s ==             4/4  PASS
+== 3. _headers applied ==                         7/7  PASS
+== 4. Sample PDFs byte-identical to main ==       2/2  PASS
+== 5. Bundle carries the expected code ==         6/6  PASS
+failures: 0
+```
+
+Both header failures that motivated the migration are gone: the preview serves the
+full CSP, `X-Frame-Options: DENY`, HSTS at `max-age=63072000; includeSubDomains;
+preload`, `Permissions-Policy`, COOP and CORP — none of which exist on the current
+live host — and all four `_redirects` rules return real 301s with the correct
+`Location`.
+
+#### One defect the preview caught, which would have shipped silently
+
+The first preview run failed 20 of 47 routes with `308`, and the split was exactly
+the set of prerendered routes: every non-prerendered route returned 200. Cloudflare
+Pages derives a page's canonical URL from the file layout — `/about/index.html` is
+served at `/about/` and 308-redirects `/about` to it, while `/about.html` is served
+at `/about` directly. `prerenderSeo` wrote the directory form, so **all 20 routes
+redirected away from the URL they themselves declare as canonical**, and every one of
+the 29 sitemap URLs would have taken a hop. Lovable served the directory form at
+`/about` with 200, so it had never surfaced.
+
+Fixed in `92e47b7` by emitting `<route>.html`. The redirect now points the other way:
+
+```
+/about                            → 200
+/about/                           → 308 → /about
+/blog/eu-ai-act-turkish-companies → 200
+served head: <link rel="canonical" href="https://cynify.io/about" />
+```
+
+#### Checks outside the script
+
+```
+OPTIONS .../functions/v1/demo-request
+  Origin: https://preview.cynify.io  → 204  access-control-allow-origin: https://preview.cynify.io
+  Origin: https://cynify.io          → 204
+  Origin: https://www.cynify.io      → 204
+  Origin: https://evil.example.com   → 403
+```
+
+**Not verified, and it needs a human:** the contact form end to end. Completing a
+Turnstile challenge requires a real browser, so a headless check cannot prove it.
+Submit the form once on `https://preview.cynify.io/contact` and confirm the lead row
+and the notification email before cutover.
 
 ---
 
