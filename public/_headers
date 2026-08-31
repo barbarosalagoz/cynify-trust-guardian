@@ -1,6 +1,41 @@
 # Security headers for static hosting (Netlify / Lovable / Cloudflare Pages syntax).
 # If deploying behind nginx/CloudFront, replicate these at the edge instead.
 
+# ---------------------------------------------------------------------------
+# The CSP below was verified against the running app in headless Chromium on
+# the Cloudflare Pages preview (31 August 2026), not written from assumption.
+# Lovable never enforced it, so Pages is the first host where it does anything.
+#
+# What the browser actually reported, on /contact with the widget rendered:
+#   * exactly ONE violation -- static.cloudflareinsights.com/beacon.min.js,
+#     Cloudflare's own RUM beacon, injected by the proxy at serve time. It is
+#     not in our HTML (grep dist/index.html: 0 matches) and is not configured
+#     on the Pages project (web_analytics_tag: None). It is deliberately NOT
+#     allowlisted -- see the note in docs/hosting-migration.md. Blocking it is
+#     functionally harmless; it has nothing to do with the form.
+#   * NO eval violation. There is no eval( or new Function( anywhere in the
+#     built bundle either. 'unsafe-eval' and 'wasm-unsafe-eval' are therefore
+#     deliberately absent -- nothing has been shown to need them, and adding
+#     either "to be safe" would give back most of what a CSP is for.
+#   * NO font violation. All four Google Fonts woff2 files returned
+#     200 font/woff2. The reported OTS parsing error did not reproduce.
+#
+# font-src: there are no self-hosted fonts. src/index.css line 1 does
+#   @import "https://fonts.googleapis.com/css2?..." which needs
+#   fonts.googleapis.com in style-src (the stylesheet) and fonts.gstatic.com
+#   in font-src (the woff2 files it references). Narrowed from a blanket
+#   `https:` to exactly that host.
+#
+# connect-src: narrowed from https://*.supabase.co to the one project we
+#   actually call. No `wss:` -- the app opens no websocket. The only
+#   .subscribe() in src/ is onAuthStateChange, which is an in-process emitter,
+#   not a realtime channel.
+#
+# When Paddle checkout lands (Part C) this will need js.paddle.com and
+# buy.paddle.com in script-src, frame-src and connect-src. Add them with that
+# change, not before.
+# ---------------------------------------------------------------------------
+
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -9,7 +44,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; connect-src 'self' https://*.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
