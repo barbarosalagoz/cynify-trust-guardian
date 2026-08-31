@@ -17,7 +17,7 @@ const copy = {
   tr: {
     title: "Ödemeniz alındı",
     lead: "Raporunuz 3 iş günü içinde e-posta ile teslim edilecek.",
-    body: "Siparişiniz bize ulaştı. Uzmanımız raporu hazırlayacak ve satın alma sırasında verdiğiniz e-posta adresine gönderecek. Bu otomatik bir teslimat değildir; raporu bir insan hazırlar.",
+    body: "Siparişiniz bize ulaştı. Raporunuz Cynify'ın denetim motoru tarafından üretilir, uzmanımız tarafından gözden geçirilir ve satın alma sırasında verdiğiniz e-posta adresine PDF olarak gönderilir. Teslimat anlık değildir: gözden geçirme nedeniyle 3 iş günü içinde ulaşır.",
     invoiceTitle: "Faturanız",
     invoice: "Ödemeniz kayıtlı satıcı (merchant of record) sıfatıyla Paddle tarafından alındı; faturanız Paddle tarafından e-posta ile gönderilir.",
     refTitle: "Sipariş referansı",
@@ -30,7 +30,7 @@ const copy = {
   en: {
     title: "Payment received",
     lead: "Your report will be delivered by email within 3 business days.",
-    body: "We have your order. A specialist will prepare the report and send it to the email address you used at checkout. This is not an automated delivery — a person writes the report.",
+    body: "We have your order. Your report is produced by Cynify's audit engine, reviewed by a specialist, and sent as a PDF to the email address you used at checkout. Delivery is not instant: the review step is why it takes up to 3 business days.",
     invoiceTitle: "Your invoice",
     invoice: "Your payment was taken by Paddle as merchant of record; Paddle emails your invoice.",
     refTitle: "Order reference",
