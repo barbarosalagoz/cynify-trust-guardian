@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Loader2, Lock, ShieldCheck } from "lucide-react";
+import { FileText, Loader2, Lock, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -18,6 +18,9 @@ const copy = {
     unavailableHint: "Satın almak için bize yazın — hello@cynify.io",
     trust: "Güvenli ödeme · Paddle · KDV dahil edilerek hesaplanır",
     taxNote: "Fiyatlar vergiler hariçtir; nihai tutar ödeme adımında teyit edilir.",
+    digitalTitle: "Dijital ürün",
+    digitalBody:
+      "Sabit fiyatlı, dijital olarak teslim edilen yazılı rapor. Fiziksel teslimat yoktur. Rapor, satın alma sonrasında 3 iş günü içinde e-posta ile gönderilir. Abonelik değildir; tek seferlik satın almadır.",
   },
   en: {
     buy: "Buy now",
@@ -26,6 +29,9 @@ const copy = {
     unavailableHint: "Write to us to purchase — hello@cynify.io",
     trust: "Secure payment · Paddle · VAT calculated at checkout",
     taxNote: "Prices exclude tax; the final amount is confirmed at checkout.",
+    digitalTitle: "Digital product",
+    digitalBody:
+      "A fixed-price, digitally delivered written report. There is no physical delivery. The report is sent by email within 3 business days of purchase. This is a one-time purchase, not a subscription.",
   },
 } as const;
 
@@ -110,6 +116,23 @@ export function BuyNowButton({ sku, showTrustLine = true, className }: Props) {
 
   return (
     <div className={className}>
+      {/*
+        Digital-product statement, immediately above the buy button.
+        Paddle's checkout-domain review reads the page around the CTA and has to
+        see a fixed-price digital product delivered by email -- not an open-ended
+        service engagement. It is placed before the button rather than after so
+        it is visible without scrolling past the CTA, and it says the same three
+        things the distance-sales agreement and /delivery-and-refund say: digital,
+        no physical delivery, three business days, one-time.
+      */}
+      <div className="mb-4 rounded-xl border border-border bg-muted/40 p-4">
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+          <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {c.digitalTitle}
+        </p>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{c.digitalBody}</p>
+      </div>
+
       <Button
         size="lg"
         className="h-12 w-full rounded-xl sm:w-auto"

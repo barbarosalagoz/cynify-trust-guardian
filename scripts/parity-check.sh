@@ -146,6 +146,7 @@ style-src|https://sandbox-cdn.paddle.com|Paddle checkout stylesheet, sandbox
 frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
 frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
 connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
+script-src|https://public.profitwell.com|Paddle Retain, only requested by the LIVE build
 EOF
   # Permissions-Policy is not a CSP directive but fails the same way: silently.
   if printf '%s' "$H" | grep -qi 'permissions-policy:.*payment=(self "https://buy.paddle.com"'; then
