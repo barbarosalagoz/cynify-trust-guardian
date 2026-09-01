@@ -113,10 +113,12 @@ Copy this block for each item.
 A log begins with a scope entry, never with its first item. This entry bounds
 what the entries below can evidence.
 
-- **Start date:** 30 August 2026 — the date the review process above was
-  established.
-- **What this log covers:** AI-generated and AI-assisted content published on
-  cynify.io — blog articles, service pages, and notices.
+- **Covers:** AI-generated and AI-assisted content published on cynify.io —
+  blog articles, service pages, and notices.
+- **Kept since:** 30 August 2026 — the date the review process above was
+  established and from which entries have been maintained. This field fixes
+  the start of the retention clock; unlike coverage, it cannot be
+  reconstructed later.
 - **Why it begins there:** the process was established on 30 August 2026, and a
   process claim cannot reach back before the process existed. Items published
   before that date are recorded as **NEEDS-EVIDENCE** per the methodology
@@ -124,8 +126,8 @@ what the entries below can evidence.
   exists, item accountability not evidenced"* — and no entry is backfilled for
   them.
 
-*No item entries yet. The log is active and accepting entries from the start
-date above.*
+*No item entries yet. The log is active and accepting entries from the
+Kept-since date above.*
 
 **Deliberately not seeded.** The repository carries no authorship or
 AI-assistance metadata on any published item — `src/data/articles.ts` records
@@ -166,3 +168,4 @@ out of scope. Recorded honestly rather than omitted.
 | 2026-08-30 | Log created; responsible editor named; process defined. No entries seeded — see Entries. | Founder |
 | 2026-08-30 | Raised to the two-question bar following a practitioner exchange with EU legal counsel: stop-authority stated explicitly, per-item entries required, gap consequence recorded. Methodology cross-referenced to the engine repo. | Founder |
 | 2026-09-01 | Scope statement added as entry #1 following practitioner input from EU legal counsel: a log begins with a scope entry (start date, coverage, why it begins there), never with its first item. | Founder |
+| 2026-09-01 | Scope entry restructured into two separate fields per the same counsel exchange: **Covers** (what the log records) and **Kept since** (the date from which entries have been maintained — fixes the retention clock; cannot be reconstructed later). | Founder |
