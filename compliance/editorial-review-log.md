@@ -108,8 +108,24 @@ Copy this block for each item.
 
 ## Entries
 
-*No entries yet. The process was established on 30 August 2026 and the log is
-active from that date.*
+### 2026-08-30 — Scope of this log (entry #1 — scope statement, not a content item)
+
+A log begins with a scope entry, never with its first item. This entry bounds
+what the entries below can evidence.
+
+- **Start date:** 30 August 2026 — the date the review process above was
+  established.
+- **What this log covers:** AI-generated and AI-assisted content published on
+  cynify.io — blog articles, service pages, and notices.
+- **Why it begins there:** the process was established on 30 August 2026, and a
+  process claim cannot reach back before the process existed. Items published
+  before that date are recorded as **NEEDS-EVIDENCE** per the methodology
+  (`cynify-ai-audit-report:compliance/editorial-review-log.md`) — *"control
+  exists, item accountability not evidenced"* — and no entry is backfilled for
+  them.
+
+*No item entries yet. The log is active and accepting entries from the start
+date above.*
 
 **Deliberately not seeded.** The repository carries no authorship or
 AI-assistance metadata on any published item — `src/data/articles.ts` records
@@ -149,3 +165,4 @@ out of scope. Recorded honestly rather than omitted.
 |---|---|---|
 | 2026-08-30 | Log created; responsible editor named; process defined. No entries seeded — see Entries. | Founder |
 | 2026-08-30 | Raised to the two-question bar following a practitioner exchange with EU legal counsel: stop-authority stated explicitly, per-item entries required, gap consequence recorded. Methodology cross-referenced to the engine repo. | Founder |
+| 2026-09-01 | Scope statement added as entry #1 following practitioner input from EU legal counsel: a log begins with a scope entry (start date, coverage, why it begins there), never with its first item. | Founder |
