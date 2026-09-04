@@ -190,7 +190,7 @@ export const siteCopy = {
       heroEyebrow: "Yapay zekâ yönetişimi hazırlığı",
       heroTitle: "Yapay zekâ kullanımınızın nerede kontrol boşluğu oluşturduğunu ve önce neyi düzelteceğinizi görün.",
       heroSub:
-        "Hangi kanıtın eksik olduğunu gösteren; müşterinize veya bir denetim otoritesine sunabileceğiniz, atıflı bir yönetişim raporu. AB Yapay Zekâ Yasası, KVKK ve GDPR ekseninde — hazırlık desteği, hukuki danışmanlık değil.",
+        "Hangi kanıtın eksik olduğunu gösteren, müşterinize ya da bir denetim otoritesine sunabileceğiniz atıflı bir yönetişim raporu. AB Yapay Zekâ Yasası, KVKK ve GDPR ekseninde hazırlık desteği — hukuki danışmanlık değil.",
       ctaPrimary: "Uzman Yapay Zekâ Yönetişimi Raporu talep et — Erken Erişim €1.490",
       ctaSecondary: "Örnek raporu indir",
       ctaExplore: "Hizmetleri inceleyin",
@@ -201,7 +201,7 @@ export const siteCopy = {
       trainingTeaser:
         "Uyum yolculuğu eğitimle başlar: yarım günlük kurum içi oturum ₺34.900 + KDV (20 kişiye kadar). Lansman fiyatı ₺27.900 + KDV — ilk 5 kurumsal müşteri için veya 30 Eylül 2026'ya kadar.",
       lifecycleTitle: "Uçtan uca yönetişim döngüsü",
-      lifecycleSub: "Envanter kaydından versiyonlu rapora kadar kanıta dayalı, tek bir metodolojiyle ilerleyen süreç.",
+      lifecycleSub: "Kullanım kapsamının belirlenmesinden versiyonlu rapora kadar kanıta dayalı, tek bir metodolojiyle ilerleyen süreç.",
       lifecycle: [
         { n: "01", title: "Envanter", body: "Kullanımdaki yapay zekâ sistemlerini, sağlayıcıları ve veri akışlarını tek bir kayıt altında toplayın." },
         { n: "02", title: "Değerlendirme", body: "Yönetişim kontrollerini hazırlık değerlendirmesiyle gözden geçirin; her yanıt bir kontrole bağlanır." },
@@ -216,7 +216,7 @@ export const siteCopy = {
         { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
         { name: "KVKK (Türkiye)", body: "Kişisel veri işleyen yapay zekâ kullanımlarında kontrol boşluklarının ve potansiyel düzenleyici maruziyetin görünür kılınması." },
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
-        { name: "Madde 4 — yapay zekâ okuryazarlığı", body: "2 Şubat 2025'ten bu yana geçerli olan okuryazarlık yükümlülüğü; eğitim ve Madde 4 kayıt paketiyle karşılanır." },
+        { name: "Madde 4 — yapay zekâ okuryazarlığı", body: "2 Şubat 2025'ten bu yana geçerli olan okuryazarlık yükümlülüğü; eğitim ve Madde 4 kayıt paketiyle belgelenir." },
       ],
       adjacentNote: "NIS2, DORA ve SOC 2 yalnızca komşu çerçeveler olarak çapraz eşlenir; Cynify'ın birincil konumlandırması değildir.",
       closingTitle: "Nereden başlayacağınızı bugün görün",

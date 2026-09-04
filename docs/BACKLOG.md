@@ -4,7 +4,7 @@ Deferred engineering work. Compliance actions live in
 [`compliance/OPEN_ACTIONS.md`](../compliance/OPEN_ACTIONS.md); this file is for
 code that needs a decision or a scheduled slot.
 
-Last updated: 31 August 2026
+Last updated: 4 September 2026
 
 ---
 
@@ -29,6 +29,23 @@ delete it — git history recovers it.
 ---
 
 ## Scheduled
+
+### Remove `automationDemoData` — after 7 September 2026
+
+Founder decision, 4 September 2026 (site-audit-sept review): the template-era
+NIS2 demo data behind the authenticated `/app` workspace stays for now and is
+removed after 7 September. Scope when picked up:
+
+- `src/data/automationDemoData.ts` — "NIS2 Quarterly Compliance Check"
+  workflows, runs, jobs and fake evidence rows.
+- `src/hooks/useAutomationHooks.ts` — serves that data to `/app` Dashboard,
+  Workflows, Jobs and Evidence pages (`useIsDemoData` is also imported by
+  `AppLayout`).
+- `src/types/domain.ts` — the `nis2_compliance` category entries.
+
+The `/app` pages consuming it need an empty-state (or removal) decision at the
+same time; deleting the data alone leaves them rendering nothing. Marketing
+surfaces no longer reference any of this (retired on `site-audit-sept`).
 
 ### Route restructure onto `/services/*` — approved, do before Phase 3
 

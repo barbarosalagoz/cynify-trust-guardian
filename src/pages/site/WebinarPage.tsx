@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import { useJsonLd, useSeo, useSiteCopy } from "@/hooks/useSite";
@@ -37,21 +36,9 @@ const WebinarPage = () => {
             <p className="mt-5 text-base leading-[1.8] text-primary-foreground/75">{t.past.body}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button className="btn-cyan h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-accent" asChild>
-                <a href={mailtoContact(t.past.recordingSubject)}>{t.past.recordingCta}</a>
-              </Button>
-              <Button
-                variant="outline"
-                className="h-11 rounded-full border-primary-foreground/25 px-6 text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-                asChild
-              >
                 <a href={mailtoContact(t.past.nextSubject)}>{t.past.nextCta}</a>
               </Button>
             </div>
-            <p className="mt-8 text-sm text-primary-foreground/60">
-              <Link to="/contact" className="underline underline-offset-4 hover:text-accent">
-                {t.past.nextCta}
-              </Link>
-            </p>
           </div>
         </section>
       </SiteLayout>

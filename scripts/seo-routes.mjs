@@ -45,7 +45,7 @@ export const seoRoutes = [
     path: "/webinar",
     title: "Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
     description:
-      "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — kaydı talep edebilir veya bir sonraki oturumdan haberdar olabilirsiniz.",
+      "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — bir sonraki oturumdan haberdar olmak için bize yazın.",
     image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
   },
   {

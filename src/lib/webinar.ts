@@ -35,8 +35,6 @@ type WebinarContent = {
   past: {
     title: string;
     body: string;
-    recordingCta: string;
-    recordingSubject: string;
     nextCta: string;
     nextSubject: string;
   };
@@ -96,12 +94,10 @@ export const webinarConfig = {
       footerLink: "Webinar",
       seoTitle: "Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
       seoDesc:
-        "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — kaydı talep edebilir veya bir sonraki oturumdan haberdar olabilirsiniz.",
+        "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — bir sonraki oturumdan haberdar olmak için bize yazın.",
       past: {
         title: "Bu oturum tamamlandı",
-        body: "19 Ağustos oturumu tamamlandı. Kaydı talep etmek veya bir sonraki oturumdan haberdar olmak için bizimle iletişime geçebilirsiniz.",
-        recordingCta: "Oturum kaydını talep et",
-        recordingSubject: "19 Ağustos Webinar Kaydı Talebi",
+        body: "19 Ağustos oturumu tamamlandı. Bir sonraki oturumdan haberdar olmak için bizimle iletişime geçebilirsiniz.",
         nextCta: "Bir sonraki oturumdan haberdar ol",
         nextSubject: "Bir sonraki Cynify webinarı",
       },
@@ -142,12 +138,10 @@ export const webinarConfig = {
       footerLink: "Webinar",
       seoTitle: "Webinar: Your Company's AI Risk | Cynify",
       seoDesc:
-        "The 19 August 2026 session has ended. A session for management, IT and HR teams on making internal AI risk visible — request the recording or hear about the next one.",
+        "The 19 August 2026 session has ended. A session for management, IT and HR teams on making internal AI risk visible — contact us to hear about the next one.",
       past: {
         title: "This session has ended",
-        body: "The 19 August session has ended. Contact us to request the recording or to hear about the next session.",
-        recordingCta: "Request the recording",
-        recordingSubject: "19 August Webinar Recording Request",
+        body: "The 19 August session has ended. Contact us to hear about the next session.",
         nextCta: "Hear about the next session",
         nextSubject: "Next Cynify webinar",
       },
