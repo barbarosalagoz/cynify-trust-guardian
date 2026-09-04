@@ -318,7 +318,7 @@ const QuickScanPage = () => {
                   <Link to="/expert-report">{q.cta.primary}</Link>
                 </Button>
                 <Button variant="outline" className="h-11 rounded-full px-6" asChild>
-                  <Link to="/signup">{q.cta.secondary}</Link>
+                  <Link to="/services/article50-quick-check">{q.cta.secondary}</Link>
                 </Button>
                 <SampleReportButton className="h-11 px-6 text-[14px]" />
               </div>

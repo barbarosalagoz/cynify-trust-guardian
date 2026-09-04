@@ -11,7 +11,7 @@ const copy = {
   tr: {
     seoTitle: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
     seoDesc:
-      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Webinar katılımcılarına özel lansman fiyatı ve yıllık Cynify Uyum Programı.",
+      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Lansman fiyatı ₺27.900 — ilk 5 kurumsal müşteri veya 30 Eylül 2026'ya kadar. Madde 4 kayıt paketi dâhil.",
     eyebrow: "Başlangıç adımı",
     title: "Yapay Zekâ Okuryazarlığı Eğitimi",
     sub:
@@ -109,7 +109,7 @@ const copy = {
     priceEyebrow: "Eğitim bedeli",
     price: "₺34.900 + KDV",
     priceNote: "(kurum içi, 20 kişiye kadar, yarım gün)",
-    launch: "Webinar katılımcılarına özel: ₺27.900 + KDV — 31 Ağustos'a kadar",
+    launch: "Lansman fiyatı: ₺27.900 + KDV — ilk 5 kurumsal müşteri için veya 30 Eylül 2026'ya kadar",
     english: "İngilizce oturum (çok uluslu ekipler için): ₺44.900 + KDV / €890",
     anchor:
       "Kişi başı yaklaşık ₺1.750 — açık kurumsal eğitimlerde benzer içerik kişi başı ₺19.000'den başlıyor.",
@@ -139,7 +139,7 @@ const copy = {
   en: {
     seoTitle: "AI Literacy Training | Cynify",
     seoDesc:
-      "Half-day in-house AI literacy training: ₺34,900 + VAT for up to 20 people, with an English delivery option and the annual Cynify Compliance Programme.",
+      "Half-day in-house AI literacy training: ₺34,900 + VAT for up to 20 people. Launch price ₺27,900 for the first 5 corporate customers or until 30 September 2026. English delivery available.",
     eyebrow: "Starting step",
     title: "AI Literacy Training",
     sub:
@@ -236,7 +236,7 @@ const copy = {
     priceEyebrow: "Training fee",
     price: "₺34,900 + VAT",
     priceNote: "(in-house, up to 20 people, half day)",
-    launch: "Webinar attendees only: ₺27,900 + VAT — until 31 August",
+    launch: "Launch price: ₺27,900 + VAT — for the first 5 corporate customers or until 30 September 2026",
     english: "English delivery (for multinational teams): ₺44,900 + VAT / €890",
     anchor: "About ₺1,750 per person — comparable open enrolment programmes start at ₺19,000 per person.",
     creditNote: "Your training fee is credited against a Comprehensive Audit purchased within 60 days.",

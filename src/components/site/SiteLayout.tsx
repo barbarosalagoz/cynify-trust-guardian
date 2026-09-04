@@ -188,7 +188,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 <Link to="/login">{c.nav.signIn}</Link>
               </Button>
               <Button size="sm" className="btn-cyan h-9 rounded-full px-4 shadow-sm transition-transform duration-200 hover:-translate-y-px" asChild>
-                <Link to="/signup">{c.nav.createWorkspace}</Link>
+                <Link to="/mini-test">{c.home.ctaMiniTest}</Link>
               </Button>
             </div>
 
@@ -242,8 +242,8 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                   </Link>
                 </Button>
                 <Button className="btn-cyan h-11 w-full rounded-full focus-visible:ring-2 focus-visible:ring-ring" asChild>
-                  <Link to="/signup" onClick={() => setOpen(false)}>
-                    {c.nav.createWorkspace}
+                  <Link to="/mini-test" onClick={() => setOpen(false)}>
+                    {c.home.ctaMiniTest}
                   </Link>
                 </Button>
               </li>
@@ -263,9 +263,10 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
               <img src={lockupWhite} role="img" alt="Cynify" width={150} height={38} className="hidden h-8 w-auto object-contain sm:block" />
               <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{c.footer.tagline}</p>
+              <p className="mt-5 text-sm text-muted-foreground">Ankara, Türkiye</p>
               <a
                 href="mailto:hello@cynify.io"
-                className="mt-5 inline-block rounded-sm text-sm font-medium text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-2 inline-block rounded-sm text-sm font-medium text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 hello@cynify.io
               </a>

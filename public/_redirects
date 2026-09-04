@@ -6,3 +6,8 @@
 # The retired version had no AI transparency section and was the one indexed.
 /privacy-policy           /privacy  301
 /tr/gizlilik-politikasi   /privacy  301
+
+# Legacy demo route (template era). The contact page hosts the demo-request
+# lead form, so the edge 301 matches the in-app <Navigate> target.
+/demo     /contact  301
+/tr/demo  /contact  301
