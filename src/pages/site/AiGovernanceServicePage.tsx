@@ -73,10 +73,10 @@ const AiGovernanceServicePage = () => {
             <p className="mt-2 text-sm text-muted-foreground">{c.ai.workspacePriceNote}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button className="btn-cyan h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
-                <Link to="/contact">{c.ai.workspaceCta}</Link>
+                <Link to="/mini-test">{c.ai.workspaceCta}</Link>
               </Button>
               <Button variant="outline" className="h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
-                <Link to="/signup">{c.nav.createWorkspace}</Link>
+                <Link to="/services/article50-quick-check">{c.quickCheck.title}</Link>
               </Button>
             </div>
           </div>

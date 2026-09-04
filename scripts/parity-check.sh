@@ -20,7 +20,7 @@ ROUTES_200=(
   /tr/gizlilik-ve-kvkk-aydinlatma-metni /en/privacy-notice
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
-  /compliance-programme /fiyatlandirma /demo /tr/demo /tr/ai-yonetisimi
+  /compliance-programme /fiyatlandirma /tr/ai-yonetisimi
   /tr/hakkimizda /tr/iletisim
   # SPA fallback proof: no file, no prerender, must still be 200 not 404.
   /app /change-password /organization-setup /onboarding
@@ -46,6 +46,8 @@ done <<'EOF'
 /tr/gizlilik-politikasi /privacy
 /fr /
 /fr/anything /
+/demo /contact
+/tr/demo /contact
 EOF
 
 echo

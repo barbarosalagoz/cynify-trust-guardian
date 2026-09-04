@@ -99,21 +99,21 @@ const HomePage = () => {
                 className="btn-cyan h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
                 asChild
               >
-                <Link to="/egitim">
-                  {c.home.ctaTraining} <ArrowRight className="ml-1.5 h-4 w-4" />
+                <Link to="/mini-test">
+                  {c.home.ctaMiniTest} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               </Button>
+              <SampleReportButton onDark className="w-full sm:w-auto" />
+            </div>
+            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
                 variant="outline"
                 className="h-12 w-full rounded-full border-primary-foreground/25 bg-primary-foreground/[0.04] px-6 text-[15px] text-primary-foreground backdrop-blur-sm transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
                 asChild
               >
-                <Link to="/mini-test">{c.home.ctaMiniTest}</Link>
+                <Link to="/egitim">{c.home.ctaTraining}</Link>
               </Button>
-            </div>
-            <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <SampleReportButton onDark className="w-full sm:w-auto" />
               <Button
                 size="lg"
                 variant="ghost"
@@ -310,7 +310,7 @@ const HomePage = () => {
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{c.home.closingBody}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button className="btn-cyan h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
-              <Link to="/signup">{c.home.ctaWorkspace}</Link>
+              <Link to="/mini-test">{c.home.ctaMiniTest}</Link>
             </Button>
             <Button variant="outline" className="h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
               <Link to="/ai-governance">{c.home.ctaExplore}</Link>

@@ -10,19 +10,19 @@ export const seoRoutes = [
     path: "/",
     title: "Cynify | Yapay zekâ yönetişimi, kanıt ve düzenleyici hazırlık",
     description:
-      "Yapay zekâ sistemlerinizi envanterleyin, yönetişim kontrollerini değerlendirin, kanıt ve iyileştirme aksiyonlarını yönetin; AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirilmiş savunulabilir raporlar üretin.",
+      "Yapay zekâ kullanımınızın oluşturduğu kontrol boşluklarını, eksik kanıtları ve öncelikli adımları gösteren atıflı yönetişim raporları. AB Yapay Zekâ Yasası hazırlığı, Madde 4 okuryazarlık, Madde 50 şeffaflık, KVKK ve GDPR.",
   },
   {
     path: "/ai-governance",
-    title: "Cynify AI Governance Workspace — ürün genel bakışı",
+    title: "Yapay Zekâ Yönetişimi Değerlendirmesi — Cynify",
     description:
-      "Yapay zekâ envanteri, yönetişim değerlendirmeleri, kanıt yönetimi, bulgular, iyileştirme aksiyonları, versiyonlu raporlar, denetim izi ve ekip rolleri tek bir güvenli çalışma alanında.",
+      "Kanıta dayalı değerlendirme, atıflı bulgular ve SHA-256 ile doğrulanabilir Türkçe/İngilizce yönetişim raporları. AB Yapay Zekâ Yasası, KVKK ve GDPR ekseninde hazırlık desteği.",
   },
   {
     path: "/compliance",
-    title: "Çerçeveler: AB Yapay Zekâ Yasası, KVKK, GDPR ve NIST AI RMF — Cynify",
+    title: "Çerçeveler: AB Yapay Zekâ Yasası, KVKK ve GDPR — Cynify",
     description:
-      "Cynify; kontrolleri ve bulguları AB Yapay Zekâ Yasası, KVKK, GDPR ve gönüllü rehberlik niteliğindeki NIST AI RMF ile ilişkilendirir.",
+      "Cynify; kontrolleri ve bulguları AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirir; neyin yürürlükte, neyin yaklaşan yükümlülük olduğunu ayırt eder.",
   },
   {
     path: "/about",
@@ -43,16 +43,16 @@ export const seoRoutes = [
   },
   {
     path: "/webinar",
-    title: "Ücretsiz Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
+    title: "Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
     description:
-      "19 Ağustos 2026 saat 13:00'te yönetim, IT ve İnsan Kaynakları ekipleri için ücretsiz online oturum: şirket içindeki yapay zekâ riskini 45 dakikada görünür hâle getirin.",
+      "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — kaydı talep edebilir veya bir sonraki oturumdan haberdar olabilirsiniz.",
     image: `${SITE_ORIGIN}/webinar/luma_cover_square.png`,
   },
   {
     path: "/egitim",
     title: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
     description:
-      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Webinar katılımcılarına özel lansman fiyatı ve yıllık Cynify Uyum Programı.",
+      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Lansman fiyatı ₺27.900 — ilk 5 kurumsal müşteri veya 30 Eylül 2026'ya kadar. Madde 4 kayıt paketi dâhil.",
   },
   {
     path: "/uyum-programi",
