@@ -264,6 +264,15 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
               <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 object-contain sm:hidden" />
               <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{c.footer.tagline}</p>
               <p className="mt-5 text-sm text-muted-foreground">Ankara, Türkiye</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground/80" data-testid="footer-address">
+                {c.contact.address} ·{" "}
+                <a
+                  href={`tel:${c.contact.phone.replace(/\s+/g, "")}`}
+                  className="rounded-sm transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {c.contact.phone}
+                </a>
+              </p>
               <a
                 href="mailto:hello@cynify.io"
                 className="mt-2 inline-block rounded-sm text-sm font-medium text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -1,4 +1,4 @@
-import { Mail, Linkedin } from "lucide-react";
+import { Mail, Linkedin, MapPin, Phone } from "lucide-react";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
@@ -37,6 +37,40 @@ const ContactUsPage = () => {
                   className="rounded-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {c.contact.linkedin}
+                </a>
+              </li>
+            </ul>
+
+            <h2 className="mt-10 text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground">
+              {c.contact.detailsTitle}
+            </h2>
+            <ul className="mt-4 space-y-3 text-sm" data-testid="contact-details">
+              <li className="flex items-start gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
+                  <MapPin className="h-4 w-4 text-accent" aria-hidden="true" />
+                </span>
+                <address className="not-italic leading-[1.7] text-muted-foreground">{c.contact.address}</address>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
+                  <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+                </span>
+                <a
+                  href={`tel:${c.contact.phone.replace(/\s+/g, "")}`}
+                  className="rounded-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {c.contact.phone}
+                </a>
+              </li>
+              <li className="flex items-center gap-3">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
+                  <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                </span>
+                <a
+                  href="mailto:hello@cynify.io"
+                  className="rounded-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {c.contact.email}
                 </a>
               </li>
             </ul>
