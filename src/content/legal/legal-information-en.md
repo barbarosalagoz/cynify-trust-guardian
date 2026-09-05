@@ -8,7 +8,7 @@ are offered under the "Cynify" brand.
 
 ## 1. Company details
 
-- **Registered name:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Registered name:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Brand:** Cynify
 - **Address:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Tax office:** Çankaya Vergi Dairesi

@@ -4,7 +4,7 @@
 
 ## 1. Veri sorumlusu
 
-BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”), 6698 sayılı Kişisel Verilerin Korunması Kanunu (“**KVKK**”) uyarınca veri sorumlusu, Avrupa Birliği Genel Veri Koruma Tüzüğü (“**GDPR**”) uyarınca “controller” sıfatını taşır.
+BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”), 6698 sayılı Kişisel Verilerin Korunması Kanunu (“**KVKK**”) uyarınca veri sorumlusu, Avrupa Birliği Genel Veri Koruma Tüzüğü (“**GDPR**”) uyarınca “controller” sıfatını taşır.
 
 - **Adres:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **İletişim:** hello@cynify.io

@@ -1286,6 +1286,8 @@ export type Database = {
         Row: {
           amount_formatted: string | null
           amount_minor: string | null
+          buyer_notification_error: string | null
+          buyer_notification_status: string
           created_at: string
           currency_code: string | null
           customer_email: string | null
@@ -1311,6 +1313,8 @@ export type Database = {
         Insert: {
           amount_formatted?: string | null
           amount_minor?: string | null
+          buyer_notification_error?: string | null
+          buyer_notification_status?: string
           created_at?: string
           currency_code?: string | null
           customer_email?: string | null
@@ -1336,6 +1340,8 @@ export type Database = {
         Update: {
           amount_formatted?: string | null
           amount_minor?: string | null
+          buyer_notification_error?: string | null
+          buyer_notification_status?: string
           created_at?: string
           currency_code?: string | null
           customer_email?: string | null

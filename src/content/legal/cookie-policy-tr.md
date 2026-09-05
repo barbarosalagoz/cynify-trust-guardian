@@ -4,13 +4,13 @@
 
 ## 1. Veri sorumlusu ve kapsam
 
-BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, “**Şirket**” veya “**biz**”), kişisel verilerin gizliliğine, güvenliğine ve korunmasına önem verir.
+BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”, “**Şirket**” veya “**biz**”), kişisel verilerin gizliliğine, güvenliğine ve korunmasına önem verir.
 
 Bu Çerez Politikası; `https://cynify.io` alan adı ve bu alan adına bağlı Türkçe ve İngilizce sayfalar (“**Web Sitesi**”) üzerinden kullanılan çerezler ve benzeri teknolojiler hakkında bilgi vermek; tercihlerinizi nasıl yönetebileceğinizi açıklamak amacıyla hazırlanmıştır.
 
 Şirket bilgileri:
 
-- **Ticaret unvanı:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Ticaret unvanı:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Adres:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Vergi dairesi:** Çankaya Vergi Dairesi
 - **VKN:** 1781826259

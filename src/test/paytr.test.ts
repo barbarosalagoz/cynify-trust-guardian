@@ -18,19 +18,27 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  asciiFoldTr,
   buildPaytrToken,
   makeMerchantOid,
   PAYTR_STATUS_RANK,
   resolveNextStatus,
   verifyPaytrCallback,
 } from "../../supabase/functions/_shared/paytr";
+import { bodyFor, buyerBodyFor, buyerSubjectFor, subjectFor } from "../../supabase/functions/notify-purchase/format";
 
 const ROOT = resolve(__dirname, "../..");
 const TOKEN_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-token/index.ts"), "utf-8");
 const CALLBACK_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-callback/index.ts"), "utf-8");
+const NOTIFY_FN = readFileSync(resolve(ROOT, "supabase/functions/notify-purchase/index.ts"), "utf-8");
+const MIGRATION = readFileSync(
+  resolve(ROOT, "supabase/migrations/20260905230000_purchase_buyer_notification.sql"),
+  "utf-8",
+);
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 const TOKEN_CODE = stripComments(TOKEN_FN);
 const CALLBACK_CODE = stripComments(CALLBACK_FN);
+const NOTIFY_CODE = stripComments(NOTIFY_FN);
 
 const KEY = "test_merchant_key";
 const SALT = "test_merchant_salt";
@@ -160,6 +168,60 @@ describe("callback idempotency (ranked status, first delivery wins)", () => {
   });
 });
 
+describe("asciiFoldTr (wire strings for PayTR)", () => {
+  it("folds every Turkish letter and circumflex to ASCII", () => {
+    expect(asciiFoldTr("KDV dâhil")).toBe("KDV dahil");
+    expect(asciiFoldTr("Madde 50 Hızlı Kontrol")).toBe("Madde 50 Hizli Kontrol");
+    expect(asciiFoldTr("Şeyma Çağlar Öztürk İğdır")).toBe("Seyma Caglar Ozturk Igdir");
+  });
+  it("leaves ASCII untouched and never emits a non-printable byte", () => {
+    expect(asciiFoldTr("Founder Diagnostic (KDV dahil)")).toBe("Founder Diagnostic (KDV dahil)");
+    expect(asciiFoldTr("Zoë ✓ 日本")).toMatch(/^[\x20-\x7E]*$/);
+  });
+});
+
+describe("notify-purchase: e-mail wording and the buyer send path", () => {
+  const record = {
+    id: "00000000-0000-0000-0000-000000000001",
+    paddle_transaction_id: "CYNQCTEST",
+    product_sku: "quick-check",
+    amount_minor: "588000",
+    currency_code: "TRY",
+    customer_email: "buyer@example.com",
+    status: "completed",
+  };
+
+  it("uses the Turkish product name and the transaction-reference label, VAT-inclusive", () => {
+    expect(subjectFor(record)).toContain("Madde 50 Hızlı Kontrol");
+    expect(subjectFor(record)).not.toContain("Article 50");
+    const body = bodyFor(record);
+    expect(body).toContain("İşlem referansı: CYNQCTEST");
+    expect(body).not.toContain("Paddle");
+    expect(body).toContain("(KDV dâhil)");
+    expect(buyerSubjectFor(record)).toContain("Siparişiniz alındı / Order received");
+    expect(buyerBodyFor(record)).toContain("3 iş günü");
+    expect(buyerBodyFor(record)).toContain("VAT included");
+  });
+
+  it("records the buyer outcome on the row, retries once, and never fails silently", () => {
+    // The first test payment (5 Sep 2026) sent the Founder mail but not the
+    // buyer mail, and the row could not say so. Pin the visibility contract.
+    expect(MIGRATION).toContain("buyer_notification_status");
+    expect(MIGRATION).toContain("buyer_notification_error");
+    expect(NOTIFY_CODE).toContain("buyer_notification_status: status");
+    expect(NOTIFY_CODE).toMatch(/markBuyerNotified\(record\.id, buyerError \? "failed" : "sent", buyerError\)/);
+    expect(NOTIFY_CODE).toMatch(/markBuyerNotified\(record\.id, "skipped", "no_buyer_email"\)/);
+    expect(NOTIFY_CODE).toMatch(/attempt <= 2/);
+    expect(NOTIFY_CODE).toContain("notify_purchase_buyer_failed");
+    expect(NOTIFY_CODE).toContain("purchase_buyer_confirmed");
+    // The buyer send must not be able to fail the request before the outcome is recorded.
+    const buyerBlock = NOTIFY_CODE.slice(NOTIFY_CODE.indexOf("const buyerEmail"));
+    expect(buyerBlock.indexOf("markBuyerNotified(record.id, buyerError")).toBeLessThan(
+      buyerBlock.lastIndexOf("return json(200"),
+    );
+  });
+});
+
 describe("merchant_oid", () => {
   it("is alphanumeric only and at most 64 characters, as PayTR requires", () => {
     for (const sku of ["quick-check", "founder-diagnostic", "unknown"]) {
@@ -211,8 +273,17 @@ describe("handler grep-guards", () => {
     expect(TOKEN_CODE).toContain("amountMinor: 1548000");
     expect(TOKEN_CODE).not.toContain("amountMinor: 490000");
     expect(TOKEN_CODE).not.toContain("amountMinor: 1290000");
-    expect(TOKEN_CODE).toMatch(/basketName: "Madde 50 Hizli Kontrol \(KDV dâhil\)"/);
-    expect(TOKEN_CODE).toMatch(/basketName: "Founder Diagnostic \(KDV dâhil\)"/);
+    expect(TOKEN_CODE).toMatch(/basketName: "Madde 50 Hizli Kontrol \(KDV dahil\)"/);
+    expect(TOKEN_CODE).toMatch(/basketName: "Founder Diagnostic \(KDV dahil\)"/);
+  });
+
+  it("everything sent to PayTR is ASCII-only; the row keeps the buyer's Turkish name", () => {
+    // PayTR rendered "KDV dâhil" as "KDV d?hil" on the hosted page (5 Sep 2026).
+    const basketNames = [...TOKEN_CODE.matchAll(/basketName: "([^"]*)"/g)].map((m) => m[1]);
+    expect(basketNames.length).toBe(2);
+    for (const n of basketNames) expect(n, n).toMatch(/^[\x20-\x7E]+$/);
+    expect(TOKEN_CODE).toContain("user_name: nameForPaytr");
+    expect(TOKEN_CODE).toContain("customer_name: name,");
   });
 
   it("paytr-token calls consumeRateLimit with the full five-argument signature and fails closed", () => {

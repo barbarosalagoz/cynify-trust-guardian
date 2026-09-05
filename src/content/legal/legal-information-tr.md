@@ -8,7 +8,7 @@ sunulmaktadır.
 
 ## 1. Şirket bilgileri
 
-- **Ticaret unvanı:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Ticaret unvanı:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Marka:** Cynify
 - **Adres:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Vergi dairesi:** Çankaya Vergi Dairesi

@@ -4,13 +4,13 @@
 
 ## 1. Controller and scope
 
-BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, the “**Company**”, “**we**”, “**us**” or “**our**”) values the privacy, security and protection of personal data.
+BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”, the “**Company**”, “**we**”, “**us**” or “**our**”) values the privacy, security and protection of personal data.
 
 This Cookie Policy explains the cookies and similar technologies used on `https://cynify.io` and its Turkish and English pages (the “**Website**”), as well as how you can manage your choices.
 
 Company details:
 
-- **Legal name:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Legal name:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Address:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Tax office:** Çankaya Tax Office
 - **Tax number:** 1781826259

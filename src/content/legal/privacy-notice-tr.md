@@ -6,7 +6,7 @@
 
 6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) kapsamında veri sorumlusu:
 
-**BlockForge Akademi Eğitim Danışmanlık Limited Şirketi**  
+**BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ**  
 Adres: Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye  
 Vergi Dairesi: Çankaya Vergi Dairesi  
 VKN: 1781826259  

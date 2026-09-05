@@ -53,6 +53,24 @@ async function markNotified(id: string, status: string, error: string | null): P
   }
 }
 
+/** Buyer confirmation outcome, on its own columns so a miss is visible. */
+async function markBuyerNotified(id: string, status: string, error: string | null): Promise<void> {
+  if (!SUPABASE_URL || !SERVICE_KEY) return;
+  try {
+    const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+    await supabase
+      .from("purchases")
+      .update({ buyer_notification_status: status, buyer_notification_error: error })
+      .eq("id", id);
+  } catch {
+    // Same rule: recording must never be the failure.
+  }
+}
+
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
 
@@ -126,32 +144,46 @@ Deno.serve(async (req) => {
   }
 
   // Buyer confirmation ("order received — report within 3 business days").
-  // Sent after the Founder notification and deliberately non-fatal: the
-  // Founder e-mail is the fulfilment trigger, this one is a courtesy, and the
-  // trigger's WHEN clause has already gone quiet once markNotified ran.
+  // Sent after the Founder notification and non-fatal for the request — the
+  // Founder e-mail is the fulfilment trigger — but never silent: the outcome
+  // is written to buyer_notification_status / buyer_notification_error, and a
+  // transient SMTP failure gets one retry after a short pause. (A row with no
+  // usable buyer address is 'skipped', which is also visible.)
   const buyerEmail = record.customer_email?.trim();
-  if (buyerEmail && isEmailAddress(buyerEmail)) {
+  if (!buyerEmail || !isEmailAddress(buyerEmail)) {
+    console.log(`purchase_buyer_skipped id=${record.id} reason=no_buyer_email`);
+    await markBuyerNotified(record.id, "skipped", "no_buyer_email");
+    return json(200, { ok: true, from: fromAddress, buyer: "skipped" });
+  }
+
+  const buyerMessage = buildMimeMessage({
+    fromAddress,
+    fromName: "Cynify",
+    to: buyerEmail,
+    subject: buyerSubjectFor(record),
+    text: buyerBodyFor(record),
+    replyTo: fromAddress,
+  });
+
+  let buyerError: string | null = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const buyerMessage = buildMimeMessage({
-        fromAddress,
-        fromName: "Cynify",
-        to: buyerEmail,
-        subject: buyerSubjectFor(record),
-        text: buyerBodyFor(record),
-        replyTo: fromAddress,
-      });
-      await sendMail(
+      const accepted = await sendMail(
         { hostname: SMTP_HOST, port: SMTP_PORT, username, password, timeoutMs: TIMEOUT_MS },
         username,
         buyerEmail,
         buyerMessage,
       );
-      console.log(`purchase_buyer_confirmed id=${record.id}`);
+      console.log(`purchase_buyer_confirmed id=${record.id} attempt=${attempt} smtp="${accepted.text}"`);
+      buyerError = null;
+      break;
     } catch (err) {
-      const reason = err instanceof SmtpError ? err.message : "smtp_failed";
-      console.error(`notify_purchase_buyer_failed id=${record.id} reason=${reason}`);
+      buyerError = err instanceof SmtpError ? err.message : "smtp_failed";
+      console.error(`notify_purchase_buyer_failed id=${record.id} attempt=${attempt} reason=${buyerError}`);
+      if (attempt === 1) await sleep(2000);
     }
   }
+  await markBuyerNotified(record.id, buyerError ? "failed" : "sent", buyerError);
 
-  return json(200, { ok: true, from: fromAddress });
+  return json(200, { ok: true, from: fromAddress, buyer: buyerError ? "failed" : "sent" });
 });

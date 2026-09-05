@@ -4,9 +4,9 @@
 
 ## 1. Parties and scope
 
-These terms form the agreement between BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, “**we**”, “**us**”) and the person or organisation using the services at `https://cynify.io` (“**you**”). By using the service you accept these terms.
+These terms form the agreement between BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”, “**we**”, “**us**”) and the person or organisation using the services at `https://cynify.io` (“**you**”). By using the service you accept these terms.
 
-- **Legal name:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Legal name:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Address:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Contact:** hello@cynify.io
 

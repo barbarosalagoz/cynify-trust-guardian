@@ -6,7 +6,7 @@
 
 The controller is:
 
-**BlockForge Akademi Eğitim Danışmanlık Limited Şirketi**  
+**BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ**  
 Address: Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye  
 Tax office: Çankaya Tax Office  
 Tax number: 1781826259  

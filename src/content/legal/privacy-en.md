@@ -4,7 +4,7 @@
 
 ## 1. Who we are
 
-BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”) is the data controller under the Turkish Personal Data Protection Law No. 6698 (“**KVKK**”) and under the EU General Data Protection Regulation (“**GDPR**”).
+BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”) is the data controller under the Turkish Personal Data Protection Law No. 6698 (“**KVKK**”) and under the EU General Data Protection Regulation (“**GDPR**”).
 
 - **Address:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **Contact:** hello@cynify.io

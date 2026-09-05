@@ -27,7 +27,7 @@ import {
   json,
   readJsonObject,
 } from "../_shared/public-endpoint-security.ts";
-import { buildPaytrToken, makeMerchantOid } from "../_shared/paytr.ts";
+import { asciiFoldTr, buildPaytrToken, makeMerchantOid } from "../_shared/paytr.ts";
 
 const GET_TOKEN_URL = "https://www.paytr.com/odeme/api/get-token";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,8 +40,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
  * and ₺12.900 + %20 KDV = ₺15.480. The basket line says so explicitly.
  */
 const PRICES: Record<string, { amountMinor: number; basketName: string }> = {
-  "quick-check": { amountMinor: 588000, basketName: "Madde 50 Hizli Kontrol (KDV dâhil)" },
-  "founder-diagnostic": { amountMinor: 1548000, basketName: "Founder Diagnostic (KDV dâhil)" },
+  // ASCII only: PayTR renders non-ASCII basket text as "?" on the hosted page.
+  "quick-check": { amountMinor: 588000, basketName: "Madde 50 Hizli Kontrol (KDV dahil)" },
+  "founder-diagnostic": { amountMinor: 1548000, basketName: "Founder Diagnostic (KDV dahil)" },
 };
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
@@ -85,7 +86,10 @@ Deno.serve(async (req) => {
   const email = typeof raw.email === "string" ? raw.email.trim().slice(0, 100) : "";
   if (!EMAIL_RE.test(email)) return json(req, 400, { error: "invalid_email" });
 
+  // The row keeps the buyer's name as typed; only the copy sent to PayTR is
+  // ASCII-folded (see asciiFoldTr).
   const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 60) : "Cynify Musterisi";
+  const nameForPaytr = asciiFoldTr(name) || "Cynify Musterisi";
   const lang = raw.lang === "en" ? "en" : "tr";
 
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
@@ -145,7 +149,7 @@ Deno.serve(async (req) => {
   const body = new URLSearchParams({
     ...fields,
     paytr_token: paytrToken,
-    user_name: name,
+    user_name: nameForPaytr,
     user_address: "Dijital teslimat",
     user_phone: "0000000000",
     merchant_ok_url: `https://cynify.io/purchase/success?oid=${merchantOid}`,

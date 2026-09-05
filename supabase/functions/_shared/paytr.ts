@@ -89,6 +89,28 @@ export async function verifyPaytrCallback(
 }
 
 /**
+ * Strings sent to PayTR (basket names, user_name, user_address) are treated
+ * as Latin-1 on their side: "KDV dâhil" rendered as "KDV d?hil" on the hosted
+ * page. Fold Turkish letters to ASCII for the wire only — e-mails and the
+ * site keep proper Turkish.
+ */
+const TR_ASCII: Record<string, string> = {
+  â: "a", Â: "A", î: "i", Î: "I", û: "u", Û: "U",
+  ç: "c", Ç: "C", ğ: "g", Ğ: "G", ı: "i", İ: "I",
+  ö: "o", Ö: "O", ş: "s", Ş: "S", ü: "u", Ü: "U",
+};
+
+export function asciiFoldTr(value: string): string {
+  return Array.from(value)
+    .map((ch) => TR_ASCII[ch] ?? ch)
+    .join("")
+    // Anything still outside printable ASCII becomes a plain space.
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
  * merchant_oid must be alphanumeric only (PayTR: "En fazla 64 karakter, Alfa
  * numerik") and unique per transaction. Prefix identifies the product family
  * so the id is readable in the purchases table and in PayTR's panel.

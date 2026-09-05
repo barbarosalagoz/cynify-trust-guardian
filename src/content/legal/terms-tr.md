@@ -4,9 +4,9 @@
 
 ## 1. Taraflar ve kapsam
 
-Bu koşullar, BlockForge Akademi Eğitim Danışmanlık Limited Şirketi (“**Cynify**”, “**biz**”) ile `https://cynify.io` üzerindeki hizmetleri kullanan kişi veya kurum (“**siz**”) arasındaki sözleşmeyi oluşturur. Siteyi kullanmanız, bu koşulları kabul ettiğiniz anlamına gelir.
+Bu koşullar, BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”, “**biz**”) ile `https://cynify.io` üzerindeki hizmetleri kullanan kişi veya kurum (“**siz**”) arasındaki sözleşmeyi oluşturur. Siteyi kullanmanız, bu koşulları kabul ettiğiniz anlamına gelir.
 
-- **Unvan:** BlockForge Akademi Eğitim Danışmanlık Limited Şirketi
+- **Unvan:** BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ
 - **Adres:** Kızılırmak Mahallesi, 1443. Cadde No: 25, 06530 Çankaya/Ankara, Türkiye
 - **İletişim:** hello@cynify.io
 
