@@ -14,6 +14,7 @@ import SignUpPage from "./pages/SignUpPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
+import PurchaseFailedPage from "./pages/PurchaseFailedPage";
 import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import OnboardingPage from "./pages/OnboardingPage";
 import OrganizationSetupPage from "./pages/OrganizationSetupPage";
@@ -125,6 +126,7 @@ function AppRoutes() {
       {/* Paddle returns the buyer here after a completed checkout. Not gated:
           the buyer is a customer, not necessarily a workspace user. */}
       <Route path="/purchase/success" element={<PurchaseSuccessPage />} />
+      <Route path="/purchase/failed" element={<PurchaseFailedPage />} />
 
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />

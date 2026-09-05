@@ -1,7 +1,8 @@
 import { type ComponentType, type ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { InvoiceRequestButton, type ProductSku } from "@/components/site/InvoiceRequestButton";
+import { type ProductSku } from "@/components/site/InvoiceRequestButton";
+import { PaytrCheckoutButton } from "@/components/site/PaytrCheckoutButton";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo } from "@/hooks/useSite";
@@ -105,7 +106,7 @@ const OfferPage = ({ content: t, serviceInterest, messagePrefix, buySku, childre
               )}
               {buySku && (
                 <div className="mt-6 border-t border-primary-foreground/15 pt-6 [&_p]:text-primary-foreground/65">
-                  <InvoiceRequestButton sku={buySku} />
+                  <PaytrCheckoutButton sku={buySku} />
                 </div>
               )}
             </div>

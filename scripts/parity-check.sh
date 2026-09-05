@@ -15,6 +15,7 @@ ROUTES_200=(
   /blog/eu-ai-act-turkish-companies /blog/kvkk-ai-every-prompt-data-processing
   /blog/gdpr-turkish-companies-eu /login /signup /terms /privacy /refunds
   /delivery-and-refund /distance-sales-agreement /forgot-password /reset-password
+  /purchase/success /purchase/failed
   /tr/teslimat-ve-iade-kosullari /tr/mesafeli-satis-sozlesmesi
   /tr/cerez-politikasi /en/cookie-policy
   /tr/gizlilik-ve-kvkk-aydinlatma-metni /en/privacy-notice
@@ -148,6 +149,7 @@ style-src|https://cdn.paddle.com|Paddle checkout stylesheet (measured, was misse
 style-src|https://sandbox-cdn.paddle.com|Paddle checkout stylesheet, sandbox
 frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
 frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
+frame-src|https://www.paytr.com|PayTR hosted checkout iframe
 connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
 script-src|https://public.profitwell.com|Paddle Retain, only requested by the LIVE build
 EOF

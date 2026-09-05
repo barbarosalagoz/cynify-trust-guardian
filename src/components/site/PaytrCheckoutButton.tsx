@@ -1,0 +1,184 @@
+import { useState } from "react";
+import { CreditCard, FileText, Loader2, Lock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { supabase } from "@/integrations/supabase/db";
+import { InvoiceRequestButton, type ProductSku } from "@/components/site/InvoiceRequestButton";
+
+/**
+ * PayTR hosted (iFrame) checkout for the two fixed-price products.
+ *
+ * Turkish locale only: PayTR collects the TRY price in TL as a single payment
+ * (no installments). The English locale keeps the invoice-request path — the
+ * EUR price is invoiced, not charged online. The iframe is PayTR's hosted
+ * payment page; card data never touches this site. The amount is decided by
+ * the paytr-token edge function's server-side price table, so nothing on this
+ * page can change what is charged.
+ *
+ * PayTR's iframeResizer script is deliberately not loaded (it would widen
+ * script-src to www.paytr.com); a fixed-height scrollable frame does the job.
+ */
+const prices: Record<ProductSku, { name: string; price: string }> = {
+  "quick-check": { name: "Madde 50 Hızlı Kontrol", price: "₺4.900 + KDV" },
+  "founder-diagnostic": { name: "Founder Diagnostic", price: "₺12.900 + KDV" },
+};
+
+const copy = {
+  buy: "Kart ile öde",
+  digitalTitle: "Dijital ürün",
+  digitalBody:
+    "Bu rapor, Cynify'ın denetim motoru tarafından üretilir ve PDF olarak e-postayla teslim edilir. Sabit fiyatlı dijital üründür; fiziksel teslimat yoktur. Rapor, ödemenin ardından 3 iş günü içinde gönderilir. Abonelik değildir; tek seferlik satın almadır.",
+  emailLabel: "E-posta (rapor bu adrese teslim edilir)",
+  nameLabel: "Ad soyad",
+  start: "Ödemeye geç",
+  opening: "Ödeme hazırlanıyor…",
+  testBanner: "Test modu — gerçek tahsilat yapılmaz.",
+  error: "Ödeme şu anda başlatılamadı. Lütfen tekrar deneyin veya hello@cynify.io adresine yazın.",
+  trust: "Güvenli ödeme · PayTR altyapısı · Tek çekim",
+  frameTitle: "PayTR güvenli ödeme",
+} as const;
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+interface Props {
+  sku: ProductSku;
+  className?: string;
+}
+
+export function PaytrCheckoutButton({ sku, className }: Props) {
+  const { lang } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [token, setToken] = useState<string | null>(null);
+  const [testMode, setTestMode] = useState(false);
+
+  // The PayTR path is TRY/TL and Turkish-locale only; everyone else keeps the
+  // invoice-request path with the EUR price.
+  if (lang !== "tr") return <InvoiceRequestButton sku={sku} className={className} />;
+
+  const product = prices[sku];
+
+  const startCheckout = async () => {
+    setError("");
+    if (!EMAIL_RE.test(email.trim())) {
+      setError(copy.error);
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data, error: fnError } = await supabase.functions.invoke("paytr-token", {
+        body: { sku, email: email.trim(), name: name.trim() || undefined, lang: "tr" },
+      });
+      const received = (data ?? {}) as { token?: string; test_mode?: boolean };
+      if (fnError || !received.token) throw fnError ?? new Error("no_token");
+      setTestMode(Boolean(received.test_mode));
+      setToken(received.token);
+    } catch {
+      setError(copy.error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (token) {
+    return (
+      <div className={className}>
+        {testMode && (
+          <p className="mb-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[13px] font-medium text-foreground">
+            {copy.testBanner}
+          </p>
+        )}
+        <iframe
+          src={`https://www.paytr.com/odeme/guvenli/${token}`}
+          title={copy.frameTitle}
+          className="h-[640px] w-full rounded-xl border border-border bg-background"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className={className}>
+      <div className="mb-4 rounded-xl border border-border bg-muted/40 p-4">
+        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground">
+          <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {copy.digitalTitle}
+        </p>
+        <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{copy.digitalBody}</p>
+      </div>
+
+      {open ? (
+        <div className="rounded-xl border border-border bg-card p-5">
+          <p className="font-display text-base font-semibold text-foreground">
+            {product.name} — {product.price}
+          </p>
+          <div className="mt-4 space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor={`paytr-${sku}-email`}>{copy.emailLabel}</Label>
+              <Input
+                id={`paytr-${sku}-email`}
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor={`paytr-${sku}-name`}>{copy.nameLabel}</Label>
+              <Input
+                id={`paytr-${sku}-name`}
+                autoComplete="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+          </div>
+          {error && (
+            <p role="alert" className="mt-3 text-sm text-destructive">
+              {error}
+            </p>
+          )}
+          <Button
+            size="lg"
+            className="mt-4 h-12 w-full rounded-xl sm:w-auto"
+            onClick={() => void startCheckout()}
+            disabled={loading}
+            data-testid={`paytr-start-${sku}`}
+          >
+            {loading ? (
+              <>
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
+                {copy.opening}
+              </>
+            ) : (
+              <>
+                <Lock className="mr-2 h-4 w-4" aria-hidden="true" />
+                {copy.start}
+              </>
+            )}
+          </Button>
+        </div>
+      ) : (
+        <Button
+          size="lg"
+          className="h-12 w-full rounded-xl sm:w-auto"
+          onClick={() => setOpen(true)}
+          data-testid={`paytr-buy-${sku}`}
+        >
+          <CreditCard className="mr-2 h-4 w-4" aria-hidden="true" />
+          {copy.buy}
+        </Button>
+      )}
+
+      <p className="mt-2.5 text-xs text-muted-foreground">{copy.trust}</p>
+    </div>
+  );
+}
+
+export default PaytrCheckoutButton;

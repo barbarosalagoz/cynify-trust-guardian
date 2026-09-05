@@ -1,0 +1,233 @@
+/**
+ * Guards for the PayTR integration.
+ *
+ * The callback hash check is the whole security boundary of paytr-callback:
+ * publicly reachable, unauthenticated by design (PayTR cannot present a
+ * Supabase JWT), and it writes rows that represent money. The hash helpers in
+ * _shared/paytr.ts are plain TypeScript and import cleanly; the two handlers
+ * use Deno globals, so they are read as text and grep-guarded, the same split
+ * the Paddle webhook tests use.
+ *
+ * The webcrypto implementation is cross-checked against an independent
+ * node:crypto HMAC rather than against itself, so a mistake in the shared
+ * helper cannot validate its own output.
+ */
+import { createHmac } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import {
+  buildPaytrToken,
+  makeMerchantOid,
+  PAYTR_STATUS_RANK,
+  resolveNextStatus,
+  verifyPaytrCallback,
+} from "../../supabase/functions/_shared/paytr";
+
+const ROOT = resolve(__dirname, "../..");
+const TOKEN_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-token/index.ts"), "utf-8");
+const CALLBACK_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-callback/index.ts"), "utf-8");
+const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const TOKEN_CODE = stripComments(TOKEN_FN);
+const CALLBACK_CODE = stripComments(CALLBACK_FN);
+
+const KEY = "test_merchant_key";
+const SALT = "test_merchant_salt";
+
+const nodeHmacBase64 = (key: string, data: string) =>
+  createHmac("sha256", key).update(data).digest("base64");
+
+describe("get-token hash (step 1)", () => {
+  const fields = {
+    merchant_id: "123456",
+    user_ip: "203.0.113.7",
+    merchant_oid: "CYNQCABC123",
+    email: "buyer@example.com",
+    payment_amount: "490000",
+    user_basket: Buffer.from(JSON.stringify([["Madde 50 Hizli Kontrol", "4900.00", 1]])).toString("base64"),
+    no_installment: "1",
+    max_installment: "0",
+    currency: "TL",
+    test_mode: "1",
+  };
+
+  it("matches an independent HMAC over the documented concatenation", async () => {
+    const expected = nodeHmacBase64(
+      KEY,
+      fields.merchant_id +
+        fields.user_ip +
+        fields.merchant_oid +
+        fields.email +
+        fields.payment_amount +
+        fields.user_basket +
+        fields.no_installment +
+        fields.max_installment +
+        fields.currency +
+        fields.test_mode +
+        SALT,
+    );
+    expect(await buildPaytrToken(fields, KEY, SALT)).toBe(expected);
+  });
+
+  it("changes when any hashed field changes", async () => {
+    const base = await buildPaytrToken(fields, KEY, SALT);
+    for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+      const tampered = { ...fields, [key]: fields[key] + "x" };
+      expect(await buildPaytrToken(tampered, KEY, SALT), `field ${key}`).not.toBe(base);
+    }
+  });
+
+  it("changes when the key or the salt changes", async () => {
+    const base = await buildPaytrToken(fields, KEY, SALT);
+    expect(await buildPaytrToken(fields, "other_key", SALT)).not.toBe(base);
+    expect(await buildPaytrToken(fields, KEY, "other_salt")).not.toBe(base);
+  });
+});
+
+describe("callback hash verification (step 2)", () => {
+  const good = (over: Partial<Record<string, string>> = {}) => {
+    const merchant_oid = over.merchant_oid ?? "CYNQCABC123";
+    const status = over.status ?? "success";
+    const total_amount = over.total_amount ?? "490000";
+    const hash = over.hash ?? nodeHmacBase64(KEY, merchant_oid + SALT + status + total_amount);
+    return { merchant_oid, status, total_amount, hash };
+  };
+
+  it("accepts a correctly signed callback", async () => {
+    expect(await verifyPaytrCallback(good(), KEY, SALT)).toBe(true);
+  });
+
+  it("accepts a correctly signed failed callback", async () => {
+    expect(await verifyPaytrCallback(good({ status: "failed" }), KEY, SALT)).toBe(true);
+  });
+
+  it("rejects a tampered amount", async () => {
+    const f = good();
+    f.total_amount = "1";
+    expect(await verifyPaytrCallback(f, KEY, SALT)).toBe(false);
+  });
+
+  it("rejects a tampered status (failed relabelled as success)", async () => {
+    const f = good({ status: "failed" });
+    f.status = "success";
+    expect(await verifyPaytrCallback(f, KEY, SALT)).toBe(false);
+  });
+
+  it("rejects a hash signed with the wrong key or salt", async () => {
+    const wrongKey = good({ hash: nodeHmacBase64("other_key", "CYNQCABC123" + SALT + "success" + "490000") });
+    expect(await verifyPaytrCallback(wrongKey, KEY, SALT)).toBe(false);
+    const wrongSalt = good({ hash: nodeHmacBase64(KEY, "CYNQCABC123" + "other_salt" + "success" + "490000") });
+    expect(await verifyPaytrCallback(wrongSalt, KEY, SALT)).toBe(false);
+  });
+
+  it("rejects when any field is missing", async () => {
+    for (const missing of ["merchant_oid", "status", "total_amount", "hash"] as const) {
+      const f = good();
+      f[missing] = "";
+      expect(await verifyPaytrCallback(f, KEY, SALT), `missing ${missing}`).toBe(false);
+    }
+  });
+});
+
+describe("callback idempotency (ranked status, first delivery wins)", () => {
+  it("a fresh order completes on success and fails on failure", () => {
+    expect(resolveNextStatus(null, "success")).toEqual({ status: "completed", changed: true });
+    expect(resolveNextStatus(null, "failed")).toEqual({ status: "payment_failed", changed: true });
+  });
+
+  it("a duplicate success is a no-op", () => {
+    expect(resolveNextStatus("completed", "success")).toEqual({ status: "completed", changed: false });
+  });
+
+  it("a late or duplicate failure never regresses a completed order", () => {
+    expect(resolveNextStatus("completed", "failed")).toEqual({ status: "completed", changed: false });
+  });
+
+  it("a success after a recorded failure upgrades (retry paid)", () => {
+    expect(resolveNextStatus("payment_failed", "success")).toEqual({ status: "completed", changed: true });
+  });
+
+  it("pending upgrades on either outcome", () => {
+    expect(resolveNextStatus("pending", "success").status).toBe("completed");
+    expect(resolveNextStatus("pending", "failed").status).toBe("payment_failed");
+  });
+
+  it("refunded and canceled outrank everything a callback can send", () => {
+    expect(resolveNextStatus("refunded", "success").changed).toBe(false);
+    expect(resolveNextStatus("canceled", "success").changed).toBe(false);
+    expect(PAYTR_STATUS_RANK.refunded).toBeGreaterThan(PAYTR_STATUS_RANK.completed);
+  });
+});
+
+describe("merchant_oid", () => {
+  it("is alphanumeric only and at most 64 characters, as PayTR requires", () => {
+    for (const sku of ["quick-check", "founder-diagnostic", "unknown"]) {
+      const oid = makeMerchantOid(sku);
+      expect(oid).toMatch(/^[A-Za-z0-9]{1,64}$/);
+    }
+  });
+
+  it("is unique across calls at the same timestamp", () => {
+    const now = Date.now();
+    const seen = new Set(Array.from({ length: 50 }, () => makeMerchantOid("quick-check", now)));
+    expect(seen.size).toBe(50);
+  });
+});
+
+describe("handler grep-guards", () => {
+  it("paytr-token reads secrets from the environment and never hardcodes or logs them", () => {
+    expect(TOKEN_CODE).toContain('Deno.env.get("PAYTR_MERCHANT_ID")');
+    expect(TOKEN_CODE).toContain('Deno.env.get("PAYTR_MERCHANT_KEY")');
+    expect(TOKEN_CODE).toContain('Deno.env.get("PAYTR_MERCHANT_SALT")');
+    // No console line may interpolate a secret-bearing identifier.
+    for (const line of TOKEN_CODE.split("\n")) {
+      if (line.includes("console.")) {
+        expect(line, `secret in log line: ${line.trim()}`).not.toMatch(
+          /merchantKey|merchantSalt|paytrToken|merchantId/,
+        );
+      }
+    }
+  });
+
+  it("paytr-token is single-payment only, in TL", () => {
+    expect(TOKEN_CODE).toContain('no_installment: "1"');
+    expect(TOKEN_CODE).toContain('max_installment: "0"');
+    expect(TOKEN_CODE).toContain('currency: "TL"');
+  });
+
+  it("paytr-token defaults test_mode to TEST unless explicitly set to 0", () => {
+    expect(TOKEN_CODE).toContain('rawTestMode === "0" ? "0" : "1"');
+  });
+
+  it("paytr-token prices come from the server-side table, not the request", () => {
+    expect(TOKEN_CODE).toContain("PRICES[sku]");
+    expect(TOKEN_CODE).not.toMatch(/raw\.(amount|price|payment_amount)/);
+  });
+
+  it("paytr-token success and fail URLs are on cynify.io", () => {
+    expect(TOKEN_CODE).toContain("https://cynify.io/purchase/success");
+    expect(TOKEN_CODE).toContain("https://cynify.io/purchase/failed");
+  });
+
+  it("paytr-callback verifies the hash before touching storage", () => {
+    const verifyAt = CALLBACK_CODE.indexOf("verifyPaytrCallback");
+    const storageAt = CALLBACK_CODE.indexOf('from("purchases")');
+    expect(verifyAt).toBeGreaterThan(-1);
+    expect(storageAt).toBeGreaterThan(-1);
+    expect(verifyAt).toBeLessThan(storageAt);
+  });
+
+  it("paytr-callback answers a verified delivery with exactly OK and a bad hash without OK", () => {
+    expect(CALLBACK_CODE).toContain('new Response("OK"');
+    expect(CALLBACK_CODE).toContain("invalid_hash");
+    // The rejection path returns via fail(), never via OK().
+    expect(CALLBACK_CODE).toMatch(/return fail\(401, "invalid_hash"\)/);
+  });
+
+  it("paytr-callback stores the merchant_oid as the transaction key and never stores the hash", () => {
+    expect(CALLBACK_CODE).toContain("paddle_transaction_id: merchantOid");
+    expect(CALLBACK_CODE).not.toMatch(/rawEvent\[\s*"hash"/);
+    expect(CALLBACK_CODE).not.toContain('"hash",');
+  });
+});

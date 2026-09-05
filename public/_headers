@@ -91,6 +91,14 @@
 # Re-measure after any Paddle SDK upgrade. Requests made from inside the
 # checkout iframe are governed by Paddle's own CSP, not ours, and will not
 # appear in our violation log.
+#
+# PAYTR (5 Sep 2026) -- www.paytr.com added to frame-src only. The PayTR
+# hosted checkout is a single iframe at www.paytr.com/odeme/guvenli/<token>;
+# the token request goes through our edge function (server-side, no CSP), and
+# PayTR's iframeResizer script is deliberately not loaded, so script-src and
+# connect-src stay untouched. Requests made inside the iframe are governed by
+# PayTR's own CSP. Verify in a real browser on the first test payment, as the
+# Paddle notes above demonstrate is necessary.
 # ---------------------------------------------------------------------------
 
 /*
@@ -101,7 +109,7 @@
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://public.profitwell.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://public.profitwell.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://public.profitwell.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://public.profitwell.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com https://www.paytr.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html
