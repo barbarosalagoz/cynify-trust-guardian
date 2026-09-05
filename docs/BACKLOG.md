@@ -30,6 +30,25 @@ delete it — git history recovers it.
 
 ## Scheduled
 
+### Bring notify-lead / notify-purchase into `typecheck:functions`
+
+`npm run typecheck:functions` (added 5 Sep 2026) runs `deno check` on the
+edge-function entry points — Deno-side code sits outside `tsconfig.app.json`,
+which is how a wrong-arity `consumeRateLimit` call shipped and crashed
+paytr-token with a bare 500. The check caught that bug on its pre-fix code
+(TS2554 + TS2339) and now gates five of the seven functions.
+
+**notify-lead and notify-purchase are excluded**: their shared SMTP client
+(`notify-lead/smtp.ts`) uses `Deno.Reader`/`Deno.Writer`/`Deno.Closer`, types
+removed in Deno 2 — pre-existing, runs fine on the deployed edge runtime, but
+fails `deno check` under the Deno 2 CLI. Migrate the SMTP client to the
+`ReadableStream`/`WritableStream` APIs (or std/io equivalents), then add both
+entry points to the script. Do not edit the SMTP client casually — it is
+deployed, verified and carries the purchase/lead notification path.
+
+Run locally with `npm run typecheck:functions` (uses `npx deno@^2`; no global
+Deno install needed). Worth wiring into CI alongside `npm test`.
+
 ### Remove `automationDemoData` — after 7 September 2026
 
 Founder decision, 4 September 2026 (site-audit-sept review): the template-era

@@ -215,6 +215,20 @@ describe("handler grep-guards", () => {
     expect(TOKEN_CODE).toMatch(/basketName: "Founder Diagnostic \(KDV dâhil\)"/);
   });
 
+  it("paytr-token calls consumeRateLimit with the full five-argument signature and fails closed", () => {
+    // The helper throws when the rate-limit RPC is down; an uncaught throw
+    // crashed the function with a bare 500 on 5 Sep 2026. Pin the call shape
+    // and the catch. deno check (npm run typecheck:functions) guards the
+    // types; this guards the intent.
+    expect(TOKEN_CODE).toMatch(
+      /consumeRateLimit\(supabase, "paytr-token:ip", userIp, 10, 3600\)/,
+    );
+    expect(TOKEN_CODE).not.toMatch(/limited\.allowed/);
+    const rateBlock = TOKEN_CODE.slice(TOKEN_CODE.indexOf("consumeRateLimit"));
+    expect(rateBlock).toContain("catch");
+    expect(rateBlock).toContain("paytr_token_rate_limit_unavailable");
+  });
+
   it("paytr-token success and fail URLs are on cynify.io", () => {
     expect(TOKEN_CODE).toContain("https://cynify.io/purchase/success");
     expect(TOKEN_CODE).toContain("https://cynify.io/purchase/failed");

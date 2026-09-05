@@ -15,7 +15,10 @@
  * the PayTR path serves the Turkish-locale TRY prices; other locales stay on
  * the invoice-request path.
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+// npm: specifier, matching _shared/public-endpoint-security.ts — the client
+// created here is passed into consumeRateLimit, and mixing the esm.sh build
+// with the npm build gives two incompatible SupabaseClient types.
+import { createClient } from "npm:@supabase/supabase-js@2";
 import {
   consumeRateLimit,
   corsHeaders,
@@ -90,8 +93,16 @@ Deno.serve(async (req) => {
   });
 
   const userIp = getClientIp(req);
-  const limited = await consumeRateLimit(supabase, "paytr-token", userIp);
-  if (!limited.allowed) return json(req, 429, { error: "rate_limited" });
+  // 10 attempts per IP per hour: payment retries need more headroom than the
+  // lead form's 5. consumeRateLimit THROWS when the rate-limit RPC itself is
+  // unavailable — a payment endpoint fails closed, never open.
+  try {
+    const allowed = await consumeRateLimit(supabase, "paytr-token:ip", userIp, 10, 3600);
+    if (!allowed) return json(req, 429, { error: "rate_limited" });
+  } catch {
+    console.error("paytr_token_rate_limit_unavailable");
+    return json(req, 503, { error: "payment_unavailable" });
+  }
 
   const merchantOid = makeMerchantOid(sku);
   const amountStr = String(price.amountMinor);

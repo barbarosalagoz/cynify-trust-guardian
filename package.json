@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck:functions": "npx -y deno@^2 check supabase/functions/demo-request/index.ts supabase/functions/site-chat/index.ts supabase/functions/paddle-webhook/index.ts supabase/functions/paytr-token/index.ts supabase/functions/paytr-callback/index.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
