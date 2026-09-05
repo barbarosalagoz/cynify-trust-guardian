@@ -4,7 +4,7 @@
 
 ## 1. Kapsam
 
-Bu politika, Cynify’ın dijital ürün ve hizmetleri için geçerlidir: çevrimiçi değerlendirmeler, üretilen raporlar ve çalışma alanı abonelikleri. Ödemeler kayıtlı satıcı (merchant of record) sıfatıyla Paddle üzerinden alınır; iadeler de aynı kanaldan, ödemenin yapıldığı yönteme yapılır.
+Bu politika, Cynify’ın dijital ürün ve hizmetleri için geçerlidir: çevrimiçi değerlendirmeler, üretilen raporlar ve çalışma alanı abonelikleri. İadeler, ödemenin yapıldığı kanaldan, ödemenin yapıldığı yönteme yapılır.
 
 ## 2. 14 günlük cayma hakkı
 

@@ -14,7 +14,14 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildMimeMessage, isEmailAddress } from "../notify-lead/format.ts";
 import { sendMail, SmtpError } from "../notify-lead/smtp.ts";
-import { bodyFor, shouldNotify, subjectFor, type PurchaseRecord } from "./format.ts";
+import {
+  bodyFor,
+  buyerBodyFor,
+  buyerSubjectFor,
+  shouldNotify,
+  subjectFor,
+  type PurchaseRecord,
+} from "./format.ts";
 
 const SMTP_HOST = "smtp.gmail.com";
 const SMTP_PORT = 587;
@@ -111,11 +118,40 @@ Deno.serve(async (req) => {
     );
     console.log(`purchase_notified id=${record.id} smtp="${accepted.text}"`);
     await markNotified(record.id, "sent", null);
-    return json(200, { ok: true, from: fromAddress, smtp: accepted.text });
   } catch (err) {
     const reason = err instanceof SmtpError ? err.message : "smtp_failed";
     console.error(`notify_purchase_failed id=${record.id} reason=${reason}`);
     await markNotified(record.id, "failed", reason);
     return json(502, { error: "smtp_failed" });
   }
+
+  // Buyer confirmation ("order received — report within 3 business days").
+  // Sent after the Founder notification and deliberately non-fatal: the
+  // Founder e-mail is the fulfilment trigger, this one is a courtesy, and the
+  // trigger's WHEN clause has already gone quiet once markNotified ran.
+  const buyerEmail = record.customer_email?.trim();
+  if (buyerEmail && isEmailAddress(buyerEmail)) {
+    try {
+      const buyerMessage = buildMimeMessage({
+        fromAddress,
+        fromName: "Cynify",
+        to: buyerEmail,
+        subject: buyerSubjectFor(record),
+        text: buyerBodyFor(record),
+        replyTo: fromAddress,
+      });
+      await sendMail(
+        { hostname: SMTP_HOST, port: SMTP_PORT, username, password, timeoutMs: TIMEOUT_MS },
+        username,
+        buyerEmail,
+        buyerMessage,
+      );
+      console.log(`purchase_buyer_confirmed id=${record.id}`);
+    } catch (err) {
+      const reason = err instanceof SmtpError ? err.message : "smtp_failed";
+      console.error(`notify_purchase_buyer_failed id=${record.id} reason=${reason}`);
+    }
+  }
+
+  return json(200, { ok: true, from: fromAddress });
 });

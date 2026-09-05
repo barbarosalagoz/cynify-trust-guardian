@@ -49,7 +49,7 @@ export function bodyFor(r: PurchaseRecord): string {
     "Yeni bir satın alma kaydedildi.",
     "",
     `Ürün          : ${label} (${r.product_sku ?? "—"})`,
-    `Tutar         : ${formatAmount(r.amount_minor, r.currency_code)}`,
+    `Tutar         : ${formatAmount(r.amount_minor, r.currency_code)} (KDV dâhil)`,
     `Alıcı e-posta : ${r.customer_email ?? "—"}`,
     `Alıcı adı     : ${r.customer_name ?? "—"}`,
     `Paddle işlem  : ${r.paddle_transaction_id ?? "—"}`,
@@ -68,4 +68,41 @@ export function bodyFor(r: PurchaseRecord): string {
 /** A purchase is worth notifying only once it is actually paid. */
 export function shouldNotify(r: PurchaseRecord): boolean {
   return r.status === "completed";
+}
+
+/**
+ * Buyer-facing confirmation. Bilingual in one message: the callback that
+ * records the payment does not know the buyer's language, and a short TR+EN
+ * confirmation beats guessing. The promise matches the delivery terms page:
+ * order received, report by e-mail within 3 business days.
+ */
+export function buyerSubjectFor(r: PurchaseRecord): string {
+  const label = SKU_LABEL[r.product_sku ?? ""] ?? r.product_sku ?? "Cynify";
+  return `Siparişiniz alındı / Order received — ${label}`;
+}
+
+export function buyerBodyFor(r: PurchaseRecord): string {
+  const label = SKU_LABEL[r.product_sku ?? ""] ?? r.product_sku ?? "—";
+  const amount = formatAmount(r.amount_minor, r.currency_code);
+  return [
+    "Merhaba,",
+    "",
+    `Siparişiniz alındı: ${label} (${amount} — KDV dâhil).`,
+    "Raporunuz bir uzman tarafından hazırlanır ve bu e-posta adresinize",
+    "3 iş günü içinde PDF olarak gönderilir. Fiziksel teslimat yoktur.",
+    "",
+    "Sorunuz olursa bu e-postayı yanıtlamanız yeterli.",
+    "",
+    "— — —",
+    "",
+    "Hello,",
+    "",
+    `We received your order: ${label} (${amount} — VAT included).`,
+    "Your report is prepared by a specialist and sent to this e-mail address",
+    "as a PDF within 3 business days. There is no physical delivery.",
+    "",
+    "If you have any questions, just reply to this e-mail.",
+    "",
+    "Cynify · hello@cynify.io",
+  ].join("\n");
 }

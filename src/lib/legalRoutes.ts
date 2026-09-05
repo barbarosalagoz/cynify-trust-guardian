@@ -12,12 +12,18 @@ export const privacyNoticePaths: Record<Language, string> = {
   en: "/en/privacy-notice",
 };
 
+export const legalInformationPaths: Record<Language, string> = {
+  tr: "/tr/yasal-bilgiler",
+  en: "/en/legal-information",
+};
+
 export const cookiePolicyPath = (lang: Language) => cookiePolicyPaths[lang] ?? cookiePolicyPaths.en;
 export const privacyNoticePath = (lang: Language) => privacyNoticePaths[lang] ?? privacyNoticePaths.en;
+export const legalInformationPath = (lang: Language) => legalInformationPaths[lang] ?? legalInformationPaths.en;
 
 export const legalFooterLabels: Record<
   Language,
-  { cookiePolicy: string; privacyNotice: string; cookieSettings: string; terms: string; privacy: string; refunds: string }
+  { cookiePolicy: string; privacyNotice: string; cookieSettings: string; terms: string; privacy: string; refunds: string; legalInformation: string }
 > = {
   tr: {
     cookiePolicy: "Çerez Politikası",
@@ -26,6 +32,7 @@ export const legalFooterLabels: Record<
     terms: "Kullanım Koşulları",
     privacy: "Gizlilik Politikası",
     refunds: "İade Politikası",
+    legalInformation: "Yasal Bilgiler",
   },
   en: {
     cookiePolicy: "Cookie Policy",
@@ -34,5 +41,6 @@ export const legalFooterLabels: Record<
     terms: "Terms of Service",
     privacy: "Privacy Policy",
     refunds: "Refund Policy",
+    legalInformation: "Legal Information",
   },
 };

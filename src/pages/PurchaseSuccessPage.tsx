@@ -19,7 +19,7 @@ const copy = {
     lead: "Raporunuz 3 iş günü içinde e-posta ile teslim edilecek.",
     body: "Siparişiniz bize ulaştı. Raporunuz Cynify'ın denetim motoru tarafından üretilir, uzmanımız tarafından gözden geçirilir ve satın alma sırasında verdiğiniz e-posta adresine PDF olarak gönderilir. Teslimat anlık değildir: gözden geçirme nedeniyle 3 iş günü içinde ulaşır.",
     invoiceTitle: "Faturanız",
-    invoice: "Ödemeniz kayıtlı satıcı (merchant of record) sıfatıyla Paddle tarafından alındı; faturanız Paddle tarafından e-posta ile gönderilir.",
+    invoice: "Faturanız tarafımızca düzenlenir ve satın alma sırasında verdiğiniz e-posta adresine gönderilir.",
     refTitle: "Sipariş referansı",
     noRef: "Sipariş referansı görüntülenemiyor. Sorunuz olursa aşağıdaki adresten yazın.",
     contactTitle: "Sorunuz mu var?",
@@ -32,7 +32,7 @@ const copy = {
     lead: "Your report will be delivered by email within 3 business days.",
     body: "We have your order. Your report is produced by Cynify's audit engine, reviewed by a specialist, and sent as a PDF to the email address you used at checkout. Delivery is not instant: the review step is why it takes up to 3 business days.",
     invoiceTitle: "Your invoice",
-    invoice: "Your payment was taken by Paddle as merchant of record; Paddle emails your invoice.",
+    invoice: "Your invoice is issued by us and sent to the e-mail address you used at checkout.",
     refTitle: "Order reference",
     noRef: "No order reference to display. Write to us below if you have a question.",
     contactTitle: "Questions?",
@@ -46,8 +46,9 @@ const PurchaseSuccessPage = () => {
   const { lang } = useLanguage();
   const c = copy[lang] ?? copy.en;
   const [params] = useSearchParams();
-  // Paddle appends its own transaction id to the success URL.
-  const txn = params.get("txn") ?? params.get("_ptxn");
+  // PayTR redirects carry our merchant_oid as ?oid=; the Paddle-era params
+  // are kept so an old bookmarked confirmation still shows its reference.
+  const txn = params.get("oid") ?? params.get("txn") ?? params.get("_ptxn");
 
   return (
     <SiteLayout>

@@ -19,3 +19,13 @@ verify_jwt = false
 # Called by a database trigger, which cannot present a Supabase JWT.
 # Authenticated by the shared secret header instead.
 verify_jwt = false
+
+[functions.paytr-token]
+# Public checkout entry point, like demo-request: exact-origin CORS, strict
+# validation, server-side price table and a durable rate limit compensate.
+verify_jwt = false
+
+[functions.paytr-callback]
+# PayTR's server posts here and cannot present a Supabase JWT; the PayTR
+# HMAC hash is the authentication, verified before anything is written.
+verify_jwt = false

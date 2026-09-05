@@ -14,6 +14,7 @@ import SignUpPage from "./pages/SignUpPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
+import PurchaseFailedPage from "./pages/PurchaseFailedPage";
 import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import OnboardingPage from "./pages/OnboardingPage";
 import OrganizationSetupPage from "./pages/OrganizationSetupPage";
@@ -36,6 +37,7 @@ import HomePage from "./pages/site/HomePage";
 import WebinarPage from "./pages/site/WebinarPage";
 import CookiePolicyPage from "./pages/legal/CookiePolicyPage";
 import PrivacyNoticePage from "./pages/legal/PrivacyNoticePage";
+import LegalInformationPage from "./pages/legal/LegalInformationPage";
 import TermsPage from "./pages/legal/TermsPage";
 import PrivacyPage from "./pages/legal/PrivacyPage";
 import RefundsPage from "./pages/legal/RefundsPage";
@@ -124,6 +126,7 @@ function AppRoutes() {
       {/* Paddle returns the buyer here after a completed checkout. Not gated:
           the buyer is a customer, not necessarily a workspace user. */}
       <Route path="/purchase/success" element={<PurchaseSuccessPage />} />
+      <Route path="/purchase/failed" element={<PurchaseFailedPage />} />
 
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
@@ -169,6 +172,10 @@ function AppRoutes() {
       {/* Privacy notice (tr / en) */}
       <Route path="/tr/gizlilik-ve-kvkk-aydinlatma-metni" element={<PrivacyNoticePage lang="tr" />} />
       <Route path="/en/privacy-notice" element={<PrivacyNoticePage lang="en" />} />
+
+      {/* Legal information (tr / en) */}
+      <Route path="/tr/yasal-bilgiler" element={<LegalInformationPage lang="tr" />} />
+      <Route path="/en/legal-information" element={<LegalInformationPage lang="en" />} />
 
       {/* French locale retired — everything falls back to the Turkish homepage */}
       <Route path="/fr" element={<Navigate to="/" replace />} />

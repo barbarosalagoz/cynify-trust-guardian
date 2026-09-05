@@ -1,5 +1,11 @@
 import LegalPage from "@/components/LegalPage";
 
+// DRAFT PENDING LEGAL REVIEW (5 Sep 2026): the September 2026 revision of the
+// distance-sales copy in LanguageContext (seller identity switched from
+// Paddle-as-merchant-of-record to the company itself, registered address,
+// jurisdiction) has not yet been reviewed by counsel. Deliberately a comment
+// only — nothing on the rendered page says "draft".
+
 const distanceSalesSections = [
   { type: "intro" as const },
   { type: "section" as const, titleKey: "sellerTitle", descKey: "sellerName" },
