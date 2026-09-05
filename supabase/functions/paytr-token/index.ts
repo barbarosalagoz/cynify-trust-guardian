@@ -27,7 +27,7 @@ import {
   json,
   readJsonObject,
 } from "../_shared/public-endpoint-security.ts";
-import { asciiFoldTr, buildPaytrToken, makeMerchantOid } from "../_shared/paytr.ts";
+import { asciiFoldTr, buildPaytrToken, makeMerchantOid, repairMojibake } from "../_shared/paytr.ts";
 
 const GET_TOKEN_URL = "https://www.paytr.com/odeme/api/get-token";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -88,7 +88,10 @@ Deno.serve(async (req) => {
 
   // The row keeps the buyer's name as typed; only the copy sent to PayTR is
   // ASCII-folded (see asciiFoldTr).
-  const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 60) : "Cynify Musterisi";
+  const name =
+    typeof raw.name === "string" && raw.name.trim()
+      ? repairMojibake(raw.name.trim()).slice(0, 60)
+      : "Cynify Musterisi";
   const nameForPaytr = asciiFoldTr(name) || "Cynify Musterisi";
   const lang = raw.lang === "en" ? "en" : "tr";
 

@@ -38,7 +38,7 @@ const PurchaseFailedPage = () => {
   const { lang } = useLanguage();
   const c = copy[lang] ?? copy.en;
   const [params] = useSearchParams();
-  const oid = params.get("oid");
+  const oid = params.get("oid") ?? params.get("merchant_oid");
 
   return (
     <SiteLayout>

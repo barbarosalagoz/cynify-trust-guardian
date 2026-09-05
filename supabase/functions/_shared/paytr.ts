@@ -100,6 +100,28 @@ const TR_ASCII: Record<string, string> = {
   ö: "o", Ö: "O", ş: "s", Ş: "S", ü: "u", Ü: "U",
 };
 
+/**
+ * Repairs UTF-8 text that was decoded as Latin-1 once and re-encoded
+ * ("Alagöz" arriving as "AlagÃ¶z" — seen on test payment #2's customer_name,
+ * most likely browser autofill data). Only touches strings that carry the
+ * telltale "Ã"/"Ä"/"Å" lead bytes AND round-trip cleanly; anything else is
+ * returned untouched.
+ */
+export function repairMojibake(value: string): string {
+  // A UTF-8 lead byte 0xC3-0xC5 read as Latin-1, followed by a continuation
+  // byte 0x80-0xBF read the same way - escapes, because the second range
+  // is invisible control characters.
+  if (!/[Ã-Å][-¿]/.test(value)) return value;
+  try {
+    const bytes = Uint8Array.from(Array.from(value).map((ch) => ch.charCodeAt(0)));
+    if (bytes.some((b) => b > 0xff)) return value;
+    const repaired = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    return repaired;
+  } catch {
+    return value;
+  }
+}
+
 export function asciiFoldTr(value: string): string {
   return Array.from(value)
     .map((ch) => TR_ASCII[ch] ?? ch)

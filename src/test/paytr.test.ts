@@ -22,6 +22,7 @@ import {
   buildPaytrToken,
   makeMerchantOid,
   PAYTR_STATUS_RANK,
+  repairMojibake,
   resolveNextStatus,
   verifyPaytrCallback,
 } from "../../supabase/functions/_shared/paytr";
@@ -177,6 +178,27 @@ describe("asciiFoldTr (wire strings for PayTR)", () => {
   it("leaves ASCII untouched and never emits a non-printable byte", () => {
     expect(asciiFoldTr("Founder Diagnostic (KDV dahil)")).toBe("Founder Diagnostic (KDV dahil)");
     expect(asciiFoldTr("Zoë ✓ 日本")).toMatch(/^[\x20-\x7E]*$/);
+  });
+});
+
+describe("repairMojibake (double-encoded names at ingest)", () => {
+  it("repairs the exact form seen on test payment #2", () => {
+    expect(repairMojibake("Barbaros Emre AlagÃ¶z")).toBe("Barbaros Emre Alagöz");
+    // Latin-1 double encoding produced the way it happens rather than typed by
+    // hand: several continuation bytes are invisible control characters.
+    const latin1Mojibake = (s: string) =>
+      Array.from(new TextEncoder().encode(s), (b) => String.fromCharCode(b)).join("");
+    expect(repairMojibake(latin1Mojibake("Öztürk Çiğdem Işık"))).toBe("Öztürk Çiğdem Işık");
+    // cp1252-style mojibake (chars above U+00FF) is out of scope and left alone.
+    expect(repairMojibake("Ã‡aÄŸlar")).toBe("Ã‡aÄŸlar");
+  });
+  it("leaves correct Turkish and plain ASCII untouched", () => {
+    expect(repairMojibake("Barbaros Emre Alagöz")).toBe("Barbaros Emre Alagöz");
+    expect(repairMojibake("Diagnostic Probe")).toBe("Diagnostic Probe");
+  });
+  it("paytr-token applies it to the stored name, before the ASCII fold for PayTR", () => {
+    expect(TOKEN_CODE).toContain("repairMojibake(raw.name.trim())");
+    expect(TOKEN_CODE.indexOf("repairMojibake(raw.name")).toBeLessThan(TOKEN_CODE.indexOf("asciiFoldTr(name)"));
   });
 });
 

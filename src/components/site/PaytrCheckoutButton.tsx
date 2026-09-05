@@ -35,6 +35,7 @@ const copy = {
     "Bu rapor, Cynify'ın denetim motoru tarafından üretilir ve PDF olarak e-postayla teslim edilir. Sabit fiyatlı dijital üründür; fiziksel teslimat yoktur. Rapor, ödemenin ardından 3 iş günü içinde gönderilir. Abonelik değildir; tek seferlik satın almadır.",
   emailLabel: "E-posta (rapor bu adrese teslim edilir)",
   nameLabel: "Ad soyad",
+  deliverTo: "Rapor ve sipariş onayı şu adrese gönderilecek:",
   start: "Ödemeye geç",
   opening: "Ödeme hazırlanıyor…",
   testBanner: "Test modu — gerçek tahsilat yapılmaz.",
@@ -96,6 +97,9 @@ export function PaytrCheckoutButton({ sku, className }: Props) {
             {copy.testBanner}
           </p>
         )}
+        <p className="mb-3 text-[13px] text-muted-foreground" data-testid="paytr-deliver-to">
+          {copy.deliverTo} <span className="font-semibold text-foreground">{email.trim()}</span>
+        </p>
         <iframe
           src={`https://www.paytr.com/odeme/guvenli/${token}`}
           title={copy.frameTitle}
@@ -146,6 +150,16 @@ export function PaytrCheckoutButton({ sku, className }: Props) {
           {error && (
             <p role="alert" className="mt-3 text-sm text-destructive">
               {error}
+            </p>
+          )}
+          {/*
+            The typed address, echoed back before the payment step. Test
+            payment #2 (5 Sep 2026) went to an autofilled address the buyer
+            never noticed; the confirmation e-mail then "never arrived".
+          */}
+          {EMAIL_RE.test(email.trim()) && (
+            <p className="mt-3 text-[13px] text-muted-foreground" data-testid="paytr-deliver-to">
+              {copy.deliverTo} <span className="font-semibold text-foreground">{email.trim()}</span>
             </p>
           )}
           <Button

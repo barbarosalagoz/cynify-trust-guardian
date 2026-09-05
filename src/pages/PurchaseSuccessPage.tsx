@@ -46,9 +46,11 @@ const PurchaseSuccessPage = () => {
   const { lang } = useLanguage();
   const c = copy[lang] ?? copy.en;
   const [params] = useSearchParams();
-  // PayTR redirects carry our merchant_oid as ?oid=; the Paddle-era params
-  // are kept so an old bookmarked confirmation still shows its reference.
-  const txn = params.get("oid") ?? params.get("txn") ?? params.get("_ptxn");
+  // Our merchant_ok_url carries ?oid=; PayTR may also append its own
+  // merchant_oid on the redirect. The Paddle-era params are kept so an old
+  // bookmarked confirmation still shows its reference.
+  const txn =
+    params.get("oid") ?? params.get("merchant_oid") ?? params.get("txn") ?? params.get("_ptxn");
 
   return (
     <SiteLayout>
