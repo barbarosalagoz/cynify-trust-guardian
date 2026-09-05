@@ -20,9 +20,12 @@ import { InvoiceRequestButton, type ProductSku } from "@/components/site/Invoice
  * PayTR's iframeResizer script is deliberately not loaded (it would widen
  * script-src to www.paytr.com); a fixed-height scrollable frame does the job.
  */
-const prices: Record<ProductSku, { name: string; price: string }> = {
-  "quick-check": { name: "Madde 50 Hızlı Kontrol", price: "₺4.900 + KDV" },
-  "founder-diagnostic": { name: "Founder Diagnostic", price: "₺12.900 + KDV" },
+// VAT-inclusive totals mirror the paytr-token price table (588000 / 1548000
+// kuruş): the seller charges the final amount, and the distance-sales
+// contract §4 requires it to be shown before payment is confirmed.
+const prices: Record<ProductSku, { name: string; base: string; total: string }> = {
+  "quick-check": { name: "Madde 50 Hızlı Kontrol", base: "₺4.900 + KDV", total: "₺5.880 (KDV dâhil)" },
+  "founder-diagnostic": { name: "Founder Diagnostic", base: "₺12.900 + KDV", total: "₺15.480 (KDV dâhil)" },
 };
 
 const copy = {
@@ -114,8 +117,9 @@ export function PaytrCheckoutButton({ sku, className }: Props) {
 
       {open ? (
         <div className="rounded-xl border border-border bg-card p-5">
-          <p className="font-display text-base font-semibold text-foreground">
-            {product.name} — {product.price}
+          <p className="font-display text-base font-semibold text-foreground">{product.name}</p>
+          <p className="mt-1 text-[14px] text-muted-foreground">
+            {product.base} — <span className="font-semibold text-foreground">Toplam: {product.total}</span>
           </p>
           <div className="mt-4 space-y-3">
             <div className="space-y-1.5">

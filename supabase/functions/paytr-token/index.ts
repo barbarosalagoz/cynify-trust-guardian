@@ -29,10 +29,16 @@ import { buildPaytrToken, makeMerchantOid } from "../_shared/paytr.ts";
 const GET_TOKEN_URL = "https://www.paytr.com/odeme/api/get-token";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Server-side price table, minor units (kuruş). The client sends only a sku. */
+/**
+ * Server-side price table, minor units (kuruş). The client sends only a sku.
+ *
+ * Amounts are VAT-INCLUSIVE: the seller (not a merchant of record) charges
+ * the final total per distance-sales contract §4 — ₺4.900 + %20 KDV = ₺5.880
+ * and ₺12.900 + %20 KDV = ₺15.480. The basket line says so explicitly.
+ */
 const PRICES: Record<string, { amountMinor: number; basketName: string }> = {
-  "quick-check": { amountMinor: 490000, basketName: "Madde 50 Hizli Kontrol" },
-  "founder-diagnostic": { amountMinor: 1290000, basketName: "Founder Diagnostic" },
+  "quick-check": { amountMinor: 588000, basketName: "Madde 50 Hizli Kontrol (KDV dâhil)" },
+  "founder-diagnostic": { amountMinor: 1548000, basketName: "Founder Diagnostic (KDV dâhil)" },
 };
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";

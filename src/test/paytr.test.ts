@@ -44,8 +44,8 @@ describe("get-token hash (step 1)", () => {
     user_ip: "203.0.113.7",
     merchant_oid: "CYNQCABC123",
     email: "buyer@example.com",
-    payment_amount: "490000",
-    user_basket: Buffer.from(JSON.stringify([["Madde 50 Hizli Kontrol", "4900.00", 1]])).toString("base64"),
+    payment_amount: "588000",
+    user_basket: Buffer.from(JSON.stringify([["Madde 50 Hizli Kontrol (KDV dâhil)", "5880.00", 1]])).toString("base64"),
     no_installment: "1",
     max_installment: "0",
     currency: "TL",
@@ -203,6 +203,16 @@ describe("handler grep-guards", () => {
   it("paytr-token prices come from the server-side table, not the request", () => {
     expect(TOKEN_CODE).toContain("PRICES[sku]");
     expect(TOKEN_CODE).not.toMatch(/raw\.(amount|price|payment_amount)/);
+  });
+
+  it("paytr-token charges the VAT-inclusive totals and says so in the basket", () => {
+    // ₺4.900 + %20 KDV = ₺5.880 and ₺12.900 + %20 KDV = ₺15.480, in kuruş.
+    expect(TOKEN_CODE).toContain("amountMinor: 588000");
+    expect(TOKEN_CODE).toContain("amountMinor: 1548000");
+    expect(TOKEN_CODE).not.toContain("amountMinor: 490000");
+    expect(TOKEN_CODE).not.toContain("amountMinor: 1290000");
+    expect(TOKEN_CODE).toMatch(/basketName: "Madde 50 Hizli Kontrol \(KDV dâhil\)"/);
+    expect(TOKEN_CODE).toMatch(/basketName: "Founder Diagnostic \(KDV dâhil\)"/);
   });
 
   it("paytr-token success and fail URLs are on cynify.io", () => {
