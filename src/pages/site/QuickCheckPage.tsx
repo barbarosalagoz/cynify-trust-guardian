@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Check, Eye, EyeOff, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BuyNowButton } from "@/components/site/BuyNowButton";
+import { InvoiceRequestButton } from "@/components/site/InvoiceRequestButton";
 import SiteLayout from "@/components/site/SiteLayout";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 
@@ -133,7 +133,7 @@ const QuickCheckPage = () => {
               Check is bought online, but a buyer who wants to talk first still
               can. Trust line renders under the button (approved placement 1). */}
           <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start">
-            <BuyNowButton sku="quick-check" />
+            <InvoiceRequestButton sku="quick-check" />
             <div className="flex flex-wrap gap-3">
               <Button asChild variant="outline">
                 <Link to="/contact">{q.ctaPrimary}</Link>

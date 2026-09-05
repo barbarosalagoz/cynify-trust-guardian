@@ -18,6 +18,7 @@ ROUTES_200=(
   /tr/teslimat-ve-iade-kosullari /tr/mesafeli-satis-sozlesmesi
   /tr/cerez-politikasi /en/cookie-policy
   /tr/gizlilik-ve-kvkk-aydinlatma-metni /en/privacy-notice
+  /tr/yasal-bilgiler /en/legal-information
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
   /compliance-programme /fiyatlandirma /tr/ai-yonetisimi

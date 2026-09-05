@@ -1,8 +1,7 @@
 import { type ComponentType, type ReactNode } from "react";
 import { ArrowRight, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BuyNowButton } from "@/components/site/BuyNowButton";
-import type { PaddleSku } from "@/lib/paddleCatalog";
+import { InvoiceRequestButton, type ProductSku } from "@/components/site/InvoiceRequestButton";
 import SiteLayout from "@/components/site/SiteLayout";
 import LeadForm from "@/components/site/LeadForm";
 import { useSeo } from "@/hooks/useSite";
@@ -41,12 +40,12 @@ type Props = {
   /** Prefix written into the message field, e.g. "[founder-diagnostic]". */
   messagePrefix: string;
   /**
-   * When set, a Paddle "buy now" button renders in the price card beside the
+   * When set, an invoice-request action renders in the price card beside the
    * existing contact CTA. Only the two fixed-price self-serve products pass
    * this; training, the compliance programme and audits stay invoice-led and
    * deliberately have no checkout.
    */
-  buySku?: PaddleSku;
+  buySku?: ProductSku;
   children?: ReactNode;
 };
 
@@ -106,7 +105,7 @@ const OfferPage = ({ content: t, serviceInterest, messagePrefix, buySku, childre
               )}
               {buySku && (
                 <div className="mt-6 border-t border-primary-foreground/15 pt-6 [&_p]:text-primary-foreground/65">
-                  <BuyNowButton sku={buySku} />
+                  <InvoiceRequestButton sku={buySku} />
                 </div>
               )}
             </div>

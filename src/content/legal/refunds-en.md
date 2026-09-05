@@ -4,7 +4,7 @@
 
 ## 1. Scope
 
-This policy covers Cynify's digital products and services: online assessments, generated reports and workspace subscriptions. Payments are collected by Paddle as merchant of record, and refunds are issued through the same channel, back to the original payment method.
+This policy covers Cynify's digital products and services: online assessments, generated reports and workspace subscriptions. Refunds are issued through the channel the payment was made in, back to the original payment method.
 
 ## 2. The 14-day right of withdrawal
 

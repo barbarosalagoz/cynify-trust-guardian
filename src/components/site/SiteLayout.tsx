@@ -17,7 +17,7 @@ import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
 import { webinarText } from "@/lib/webinar";
 import { sampleReportFileName, sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
-import { cookiePolicyPath, legalFooterLabels, privacyNoticePath } from "@/lib/legalRoutes";
+import { cookiePolicyPath, legalFooterLabels, legalInformationPath, privacyNoticePath } from "@/lib/legalRoutes";
 
 function LangToggle() {
   const { lang, setLang } = useLanguage();
@@ -320,6 +320,11 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 <li>
                   <Link className="transition-colors hover:text-foreground" to="/refunds">
                     {legalFooterLabels[lang].refunds}
+                  </Link>
+                </li>
+                <li>
+                  <Link className="transition-colors hover:text-foreground" to={legalInformationPath(lang)}>
+                    {legalFooterLabels[lang].legalInformation}
                   </Link>
                 </li>
                 <li>
