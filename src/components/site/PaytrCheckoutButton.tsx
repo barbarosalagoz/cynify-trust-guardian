@@ -99,7 +99,7 @@ export function PaytrCheckoutButton({ sku, className }: Props) {
         <iframe
           src={`https://www.paytr.com/odeme/guvenli/${token}`}
           title={copy.frameTitle}
-          className="h-[640px] w-full rounded-xl border border-border bg-background"
+          className="block h-[700px] w-full rounded-xl border border-border bg-background md:h-[820px]"
         />
       </div>
     );

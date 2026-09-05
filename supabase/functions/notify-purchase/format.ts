@@ -18,8 +18,8 @@ export interface PurchaseRecord {
 }
 
 const SKU_LABEL: Record<string, string> = {
-  "quick-check": "Article 50 Hızlı Kontrol",
-  "founder-diagnostic": "Kurucu Teşhisi",
+  "quick-check": "Madde 50 Hızlı Kontrol",
+  "founder-diagnostic": "Founder Diagnostic",
 };
 
 /**
@@ -52,7 +52,7 @@ export function bodyFor(r: PurchaseRecord): string {
     `Tutar         : ${formatAmount(r.amount_minor, r.currency_code)} (KDV dâhil)`,
     `Alıcı e-posta : ${r.customer_email ?? "—"}`,
     `Alıcı adı     : ${r.customer_name ?? "—"}`,
-    `Paddle işlem  : ${r.paddle_transaction_id ?? "—"}`,
+    `İşlem referansı: ${r.paddle_transaction_id ?? "—"}`,
     `Ödeme durumu  : ${r.status ?? "—"}`,
     `Tarih         : ${r.created_at ?? "—"}`,
     "",
