@@ -277,9 +277,20 @@ async function browserCheck(routes) {
       await page.getByTestId("paytr-buy-quick-check").click({ timeout: 3000 }).catch(() => {});
       await page.evaluate(() => {
         const f = document.createElement("iframe");
+        f.id = "gate-csp-measure";
         f.src = "https://www.paytr.com/odeme/guvenli/GATEMEASURETOKEN";
         f.title = "gate-csp-measure";
         document.body.appendChild(f);
+      });
+      await page.waitForTimeout(SETTLE_MS);
+      // The 3-D Secure hop: after card entry PayTR navigates the SAME frame
+      // to the bank gateway, and frame-src governs that navigation too. The
+      // first live payment (6 Sep 2026) was blocked exactly here, because the
+      // dummy-token frame above never reaches the card step. Navigate the
+      // frame ourselves so the sweep exercises that entry.
+      await page.evaluate(() => {
+        const f = document.getElementById("gate-csp-measure");
+        if (f) f.src = "https://goguvenliodeme.bkm.com.tr/";
       });
       await page.waitForTimeout(SETTLE_MS);
     }

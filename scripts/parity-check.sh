@@ -147,6 +147,7 @@ connect-src|https://iapbtqceoubkigcurkdk.supabase.co|edge functions + auth
 style-src|https://fonts.googleapis.com|Google Fonts stylesheet (src/index.css @import)
 font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
 frame-src|https://www.paytr.com|PayTR hosted checkout iframe
+frame-src|https://goguvenliodeme.bkm.com.tr|3-D Secure hop inside the PayTR frame (measured live 6 Sep 2026)
 EOF
   # Retired hosts must stay gone: Paddle was parked on 1 Sep 2026 and every
   # paddle.com / profitwell.com source was removed from the policy on 6 Sep;
