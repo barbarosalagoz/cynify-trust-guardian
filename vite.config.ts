@@ -27,7 +27,11 @@ const prerenderSeo = () => ({
       const title = escapeHtml(route.title);
       const description = escapeHtml(route.description);
 
+      const lang = route.lang ?? "tr";
+
       const html = template
+        .replace(/<html lang="[a-z-]+">/, `<html lang="${lang}">`)
+        .replace(/<meta property="og:locale" content="[\s\S]*?" \/>/, `<meta property="og:locale" content="${lang === "en" ? "en_GB" : "tr_TR"}" />`)
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
         .replace(
           /<meta name="description" content="[\s\S]*?">/,

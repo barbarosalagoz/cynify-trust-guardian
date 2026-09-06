@@ -23,15 +23,16 @@ vi.mock("@/integrations/supabase/db", () => ({
 // Stand-in for the Cloudflare widget: hands over a token on mount unless the
 // test says otherwise, and records the action it was asked for.
 const turnstile = vi.hoisted(() => ({ token: "ts_tok" as string | null, actions: [] as string[] }));
-vi.mock("@/components/security/TurnstileWidget", () => ({
-  default: ({ action, onTokenChange }: { action: string; onTokenChange: (t: string | null) => void }) => {
+vi.mock("@/components/security/TurnstileWidget", () => {
+  function TurnstileStub({ action, onTokenChange }: { action: string; onTokenChange: (t: string | null) => void }) {
     useEffect(() => {
       turnstile.actions.push(action);
       onTokenChange(turnstile.token);
     }, [action, onTokenChange]);
     return <div data-testid="turnstile-stub" />;
-  },
-}));
+  }
+  return { default: TurnstileStub };
+});
 
 import { PaytrCheckoutButton } from "./PaytrCheckoutButton";
 

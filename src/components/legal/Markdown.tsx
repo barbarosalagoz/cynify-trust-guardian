@@ -9,6 +9,16 @@ import { Link } from "react-router-dom";
 
 export type Heading = { id: string; level: number; text: string };
 
+/**
+ * Line-ending agnostic. The legal markdown is LF in git, but a Windows
+ * checkout with core.autocrlf turns it into CRLF before `?raw` embeds it in
+ * the bundle; the heading regex then never matched a line ending in "\r",
+ * the paragraph loop refused the same line, and the renderer spun forever
+ * (every local emulator sweep of the legal pages hit the 15 s hard timeout
+ * until 6 September 2026). Production builds on Linux never saw it.
+ */
+export const splitLines = (markdown: string): string[] => markdown.replace(/\r\n?/g, "\n").split("\n");
+
 export function slugify(text: string) {
   return text
     .toLowerCase()
@@ -88,8 +98,7 @@ const splitRow = (line: string) =>
     .map((c) => c.trim());
 
 export function extractHeadings(markdown: string): Heading[] {
-  return markdown
-    .split("\n")
+  return splitLines(markdown)
     .filter((l) => /^#{2,3}\s+/.test(l))
     .map((l) => {
       const level = l.match(/^#+/)![0].length;
@@ -99,7 +108,7 @@ export function extractHeadings(markdown: string): Heading[] {
 }
 
 export function stripTitle(markdown: string) {
-  const lines = markdown.split("\n");
+  const lines = splitLines(markdown);
   const idx = lines.findIndex((l) => l.startsWith("# "));
   const title = idx >= 0 ? lines[idx].replace(/^#\s+/, "").trim() : "";
   const rest = idx >= 0 ? [...lines.slice(0, idx), ...lines.slice(idx + 1)] : lines;
@@ -107,13 +116,17 @@ export function stripTitle(markdown: string) {
 }
 
 const Markdown = ({ source }: { source: string }) => {
-  const lines = source.split("\n");
+  const lines = splitLines(source);
   const blocks: ReactNode[] = [];
   let i = 0;
   let key = 0;
 
   while (i < lines.length) {
     const line = lines[i];
+    // Every branch below must consume at least one line. If none does (a line
+    // that looks like a block opener to the paragraph exclusion but not to the
+    // block matcher), fall through as a one-line paragraph instead of looping.
+    const startedAt = i;
 
     if (!line.trim()) {
       i++;
@@ -201,6 +214,10 @@ const Markdown = ({ source }: { source: string }) => {
     const paragraph: string[] = [];
     while (i < lines.length && lines[i].trim() && !/^\s*[-*]\s+/.test(lines[i]) && !lines[i].trim().startsWith("|") && !/^#{1,6}\s/.test(lines[i])) {
       paragraph.push(lines[i].trim());
+      i++;
+    }
+    if (i === startedAt) {
+      paragraph.push(line.trim());
       i++;
     }
     blocks.push(

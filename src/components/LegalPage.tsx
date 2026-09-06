@@ -1,7 +1,16 @@
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAutoLang } from "@/hooks/useAutoLang";
+import { useSeo } from "@/hooks/useSite";
 import SiteLayout from "@/components/site/SiteLayout";
 
+/**
+ * Delivery/refund and distance-sales pages, rendered from the `delivery` and
+ * `distanceSales` copy in LanguageContext. The path decides the language
+ * (useAutoLang: /tr/* is Turkish, the rest English). Until 6 September 2026
+ * this shell set no document title, description or <html lang>, so the
+ * English pages carried the homepage title and lang="tr" -- fixed here with
+ * useSeo, and in the prerendered files via scripts/seo-routes.mjs.
+ */
 const LegalPage = ({
   prefix,
   sections,
@@ -9,8 +18,9 @@ const LegalPage = ({
   prefix: string;
   sections: { type: "intro" | "section" | "list"; titleKey?: string; descKey?: string; listKeys?: string[] }[];
 }) => {
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   useAutoLang();
+  useSeo(`${t(`${prefix}.title`)} | Cynify`, t(`${prefix}.metaDesc`), lang);
 
   return (
     <SiteLayout>

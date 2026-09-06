@@ -14,9 +14,8 @@ import {
   subjectHash,
   verifyTurnstile,
 } from "../_shared/public-endpoint-security.ts";
+import { validateAndNormalize } from "./validate.ts";
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+0-9 ()\-.]{6,32}$/;
 function getSupabaseAdminConfig(): { url: string; key: string } | null {
   const url = Deno.env.get("SUPABASE_URL")?.trim();
   const key = Deno.env.get("CYNIFY_EDGE_SUPABASE_KEY")?.trim();
@@ -54,129 +53,8 @@ function createApiKeyOnlyFetch(apiKey: string) {
   };
 }
 
-const PHI_BLOCKLIST = [
-  /\bdiagnos(is|ed)\b/i,
-  /\bICD[- ]?10\b/i,
-  /\bMRN\b/i,
-  /\bpatient\s+(id|number|record|file)\b/i,
-  /\bblood\s+(group|type|pressure)\b/i,
-  /\bHIV\b/i,
-  /\bbiopsy\b/i,
-  /\bprescription\b/i,
-];
-
-type FormType = "demo" | "contact";
-
-interface NormalizedPayload {
-  formType: FormType;
-  fullName: string;
-  workEmail: string;
-  company: string;
-  phone: string | null;
-  role: string | null;
-  organizationType: string | null;
-  userCount: string | null;
-  mainInterest: string | null;
-  serviceInterest: string | null;
-  subject: string | null;
-  message: string | null;
-  consent: boolean;
-  sourceLang: string | null;
-  sourceUrl: string | null;
-}
-
-const trimOrNull = (value: unknown, max = 500): string | null => {
-  if (typeof value !== "string") return null;
-  const trimmed = value.trim().slice(0, max);
-  return trimmed.length ? trimmed : null;
-};
-
-function validateAndNormalize(raw: Record<string, unknown>): {
-  payload?: NormalizedPayload;
-  error?: string;
-  field?: string;
-} {
-  if (typeof raw.website === "string" && raw.website.trim() !== "") {
-    return { error: "Submission rejected.", field: "website" };
-  }
-
-  const dwell = Number(raw.dwellMs ?? 0);
-  if (Number.isFinite(dwell) && dwell > 0 && dwell < 1500) {
-    return { error: "Submission rejected.", field: "dwellMs" };
-  }
-
-  const formType: FormType =
-    raw.formType === "contact" || raw.subject || raw.serviceInterest
-      ? "contact"
-      : "demo";
-
-  const fullName = trimOrNull(raw.fullName, 120);
-  if (!fullName || fullName.length < 2) {
-    return { error: "Please enter your full name.", field: "fullName" };
-  }
-
-  const emailRaw = trimOrNull(raw.workEmail ?? raw.email, 254);
-  if (!emailRaw || !EMAIL_RE.test(emailRaw)) {
-    return { error: "Please enter a valid email address.", field: "workEmail" };
-  }
-
-  const company = trimOrNull(raw.company ?? raw.organization, 200);
-  if (!company) {
-    return {
-      error: "Please enter your company or organization.",
-      field: "company",
-    };
-  }
-
-  const phone = trimOrNull(raw.phone, 32);
-  if (phone && !PHONE_RE.test(phone)) {
-    return { error: "Please enter a valid phone number.", field: "phone" };
-  }
-
-  const message = trimOrNull(raw.message, 4000);
-  const subject = trimOrNull(raw.subject, 200);
-  const combined = `${subject ?? ""}\n${message ?? ""}`;
-
-  if (PHI_BLOCKLIST.some((pattern) => pattern.test(combined))) {
-    return {
-      error:
-        "Please do not include patient or medical details in this public form. We'll set up a secure channel after first contact.",
-      field: "message",
-    };
-  }
-
-  let sourceUrl = trimOrNull(raw.sourceUrl, 500);
-  if (sourceUrl) {
-    try {
-      const parsed = new URL(sourceUrl);
-      if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-        sourceUrl = null;
-      }
-    } catch {
-      sourceUrl = null;
-    }
-  }
-
-  return {
-    payload: {
-      formType,
-      fullName,
-      workEmail: emailRaw.toLowerCase(),
-      company,
-      phone,
-      role: trimOrNull(raw.role, 120),
-      organizationType: trimOrNull(raw.organizationType, 120),
-      userCount: trimOrNull(raw.userCount, 60),
-      mainInterest: trimOrNull(raw.mainInterest, 120),
-      serviceInterest: trimOrNull(raw.serviceInterest, 120),
-      subject,
-      message,
-      consent: raw.consent === true,
-      sourceLang: trimOrNull(raw.sourceLang, 8),
-      sourceUrl,
-    },
-  };
-}
+// Validation lives in ./validate.ts (pure, unit-tested); this file is the
+// transport: CORS, Turnstile, rate limits, insert.
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
