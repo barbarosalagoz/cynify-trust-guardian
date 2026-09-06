@@ -52,7 +52,29 @@ with `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`,
 `form-action 'self' mailto:`. The exact policy lives in `public/_headers`;
 every source in it must be justified by a browser measurement, not inferred.
 
-## 6. Manual QA checklist
+## 6. Former team member: identity sweep (6 September 2026)
+
+The repository tree carries no reference to the former partner (name, Turkish
+spelling, or e-mail address) as of Phase 2 step A1b. Swept case-insensitively
+across tracked, untracked, ignored and hidden files: code, docs, migrations,
+seed SQL, tests, i18n, `compliance/`, `.lovable/`, comments and environment
+examples. The only place the identity ever lived in code was the seed
+configuration of the undeployed Rust backend (`backend/.env.example`,
+`backend/crates/api/src/config.rs`, `backend/README.md`) plus two lines of the
+old root README; all of it was removed in step A1 and survives only under the
+tag `archive/rust-backend` and in git history, which is deliberately **not**
+rewritten.
+
+No migration or seed file inserts a user or role under that identity;
+`handle_new_user` only mirrors whoever Supabase Auth creates, and sign-ups are
+disabled. The live database was read before deciding whether a removal
+migration was needed: `auth.users`, `profiles` and `user_roles` hold exactly
+one account (the Founder, roles `user` + `superadmin`), so none was written.
+There is no seed-superadmin mechanism left in this system: superadmin is
+granted by inserting a `user_roles` row for an existing Auth user, and nothing
+reads a default e-mail or password from configuration.
+
+## 7. Manual QA checklist
 
 - [ ] `bash scripts/parity-check.sh https://cynify.io` → `failures: 0` after every deploy (also `www.` and `preview.`).
 - [ ] A signed-out visit to `/app/admin/purchases` redirects to `/login`; a non-superadmin session sees no rows.
