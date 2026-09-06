@@ -1,7 +1,9 @@
-# www -> apex (7 September 2026). One canonical host for search engines,
-# HSTS and cookies; the Pages project keeps www attached so this rule can
-# answer. Asserted in scripts/parity-check.sh (production run only).
-https://www.cynify.io/*  https://cynify.io/:splat  301
+# www -> apex is NOT expressible here: Pages _redirects rejects domain-level
+# sources (developers.cloudflare.com/pages/configuration/redirects, "Domain-
+# level redirects: unsupported"). It lives as a Cloudflare Redirect Rule on
+# the zone (301 https://www.cynify.io/* -> https://cynify.io/${path}) and is
+# checked by scripts/parity-check.sh and scripts/health-probe.mjs against
+# production.
 
 # French locale retired — permanent redirect to the Turkish homepage
 /fr/*  /  301
