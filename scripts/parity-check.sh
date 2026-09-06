@@ -54,6 +54,19 @@ done <<'EOF'
 /tr/iletisim /contact
 EOF
 
+# www -> apex is a host-level rule; the emulator answers only for its own
+# host, so it is asserted against production (and any host that has a www).
+if [ "$BASE" = "https://cynify.io" ]; then
+  read -r code loc < <(curl -s -o /dev/null -m 25 -w '%{http_code} %{redirect_url}' "https://www.cynify.io/pricing")
+  if [ "$code" = "301" ] && [ "$loc" = "https://cynify.io/pricing" ]; then
+    pass "www.cynify.io/pricing -> 301 https://cynify.io/pricing"
+  else
+    fail "www.cynify.io/pricing -> $code ${loc:-<no location>} (want 301 https://cynify.io/pricing)"
+  fi
+else
+  echo "  SKIP  www -> apex redirect (host-level rule; checked on https://cynify.io only)"
+fi
+
 echo
 echo "== 3. _headers applied =="
 H=$(curl -s -D - -o /dev/null -m 25 "$BASE/")
