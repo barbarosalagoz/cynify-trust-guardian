@@ -1,9 +1,8 @@
 // Canonical Cynify Supabase client (hand-written application infrastructure).
 //
 // All application code MUST import `supabase` from this module.
-// Database typing comes from the canonical staging contract in ./database.types.
-// The Lovable-generated `client.ts` / `types.ts` files are disposable artifacts
-// that may be regenerated at any time and are NOT application sources of truth.
+// Database typing comes from ./database.types (regenerate it with
+// `npx supabase gen types typescript --project-ref iapbtqceoubkigcurkdk`).
 
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from './database.types';

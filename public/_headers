@@ -1,10 +1,11 @@
-# Security headers for static hosting (Netlify / Lovable / Cloudflare Pages syntax).
+# Security headers for Cloudflare Pages (_headers syntax; Netlify reads the same file).
 # If deploying behind nginx/CloudFront, replicate these at the edge instead.
 
 # ---------------------------------------------------------------------------
 # The CSP below was verified against the running app in headless Chromium on
 # the Cloudflare Pages preview (31 August 2026), not written from assumption.
-# Lovable never enforced it, so Pages is the first host where it does anything.
+# The previous host never applied this file, so Pages is the first host where it
+# does anything.
 #
 # What the browser actually reported, on /contact with the widget rendered:
 #   * exactly ONE violation -- static.cloudflareinsights.com/beacon.min.js,
