@@ -1,22 +1,29 @@
 import { NavLink, useLocation } from "react-router-dom";
-import { LayoutDashboard, GitBranch, FileCheck2, ShieldAlert, Settings } from "lucide-react";
+import { LayoutDashboard, Settings, Inbox, CreditCard } from "lucide-react";
+import { useUserRole } from "@/hooks/useUserRole";
 
-const items = [
+type Item = { to: string; label: string; icon: typeof LayoutDashboard; end?: boolean };
+
+const memberItems: Item[] = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, end: true },
-  { to: "/app/workflows", label: "Workflows", icon: GitBranch },
-  { to: "/app/evidence", label: "Evidence", icon: FileCheck2 },
-  { to: "/app/security-incidents", label: "Risks", icon: ShieldAlert },
   { to: "/app/settings", label: "Settings", icon: Settings },
+];
+
+const superadminItems: Item[] = [
+  { to: "/app/admin/leads", label: "Leads", icon: Inbox },
+  { to: "/app/admin/purchases", label: "Purchases", icon: CreditCard },
 ];
 
 export function MobileBottomNav() {
   const { pathname } = useLocation();
+  const { isSuperadmin } = useUserRole();
+  const items = isSuperadmin ? [...memberItems, ...superadminItems] : memberItems;
   return (
     <nav
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur border-t border-border/60 pb-[env(safe-area-inset-bottom)]"
       aria-label="Primary"
     >
-      <ul className="grid grid-cols-5">
+      <ul className={`grid ${items.length === 4 ? "grid-cols-4" : "grid-cols-2"}`}>
         {items.map(({ to, label, icon: Icon, end }) => {
           const active = end ? pathname === to : pathname === to || pathname.startsWith(to + "/");
           return (

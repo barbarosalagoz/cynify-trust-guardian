@@ -22,12 +22,7 @@ import ForcedPasswordPage from "./pages/ForcedPasswordPage";
 import { WorkspaceRouteGate } from "@/components/auth/WorkspaceRouteGate";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
-import AuditLogsPage from "./pages/app/AuditLogsPage";
-import SecurityIncidentsPage from "./pages/app/SecurityIncidentsPage";
 import SettingsPage from "./pages/app/SettingsPage";
-import WorkflowsPage from "./pages/app/WorkflowsPage";
-import JobsPage from "./pages/app/JobsPage";
-import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
 import LeadsPage from "./pages/app/LeadsPage";
 import PurchasesPage from "./pages/app/PurchasesPage";
@@ -194,12 +189,11 @@ function AppRoutes() {
         <Route path="/organization-setup" element={<OrganizationSetupPage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/app" element={<AppLayout />}>
+          {/* Workflows, Jobs, Evidence, Audit Logs and Security Incidents were
+              unrouted on 6 September 2026 (Phase 2 A4): they only ever rendered
+              demo scaffolding for a backend that was never deployed. They come
+              back when there is real data to show. */}
           <Route index element={<DashboardPage />} />
-          <Route path="workflows" element={<WorkflowsPage />} />
-          <Route path="jobs" element={<JobsPage />} />
-          <Route path="evidence" element={<EvidencePage />} />
-          <Route path="audit-logs" element={<AuditLogsPage />} />
-          <Route path="security-incidents" element={<SecurityIncidentsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="superadmin" element={<SuperadminPage />} />
           <Route path="admin/leads" element={<LeadsPage />} />

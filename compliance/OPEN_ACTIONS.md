@@ -229,3 +229,58 @@ will fail until all three are updated together — which is the intent.
 a service. It must never be presented as a mini-audit, an assessment, a
 compliance check or an advice session. The paid ladder starts at the Article 50
 Quick Check.
+
+---
+
+## OA-8 — Contract wording that describes "platform access" the product does not provide · **Medium**
+
+**Status:** open, for counsel · **Owner:** Founder · **Raised:** 6 September 2026 (Phase 2 A4)
+
+On 6 September the authenticated `/app` area lost its demo scaffolding
+(workflows, jobs, evidence, audit logs, security incidents). What a customer
+actually receives today is a **PDF report by e-mail within 3 business days**
+and an invitation-only account that holds nothing but the account itself.
+The contracts below still describe an account-based interface, platform
+subscriptions, instant platform access and workspace access as a delivered
+service. The marketing and auth-surface copy was corrected in code; **the
+contracts were deliberately not reworded** — that is counsel's call. Sentences
+to review, with the file and line as of commit A4 on `system-clean`:
+
+**Terms of use** (`src/content/legal/terms-en.md` / `terms-tr.md`)
+
+| Line | EN / TR sentence (abridged) |
+|---|---|
+| 19 | "**Workspace access** — an account-based interface where you manage findings, evidence and your action plan." / "Çalışma alanı erişimi: bulgularınızı, kanıtlarınızı ve eylem planınızı yönettiğiniz hesap tabanlı arayüz." |
+| 25 | "Workspace access is personal to the named user…" / "Çalışma alanı erişimi kişiye özeldir…" |
+| 38 | "The platform, our methodology, report templates and site content belong to Cynify… Data you upload remains yours." / "Platform, metodoloji… Yüklediğiniz veriler sizin mülkiyetinizde kalır." |
+| 58 | "You may end this agreement at any time by closing your account…" / "Sözleşmeyi dilediğiniz zaman hesabınızı kapatarak sona erdirebilirsiniz…" |
+
+**Refund policy** (`src/content/legal/refunds-en.md` / `refunds-tr.md`)
+
+| Line | Sentence |
+|---|---|
+| 7 | "…online assessments, generated reports and **workspace subscriptions**." / "…çevrimiçi değerlendirmeler, üretilen raporlar ve çalışma alanı abonelikleri." |
+| 19 | "workspace access has been provisioned and used." / "çalışma alanı erişimi açılmış ve kullanılmışsa." |
+
+**Delivery and refund terms** and **Distance sales agreement** (rendered from
+`src/contexts/LanguageContext.tsx`; EN then TR line)
+
+| EN | TR | Sentence |
+|---|---|---|
+| 73 | 154 | "Account activation and access to the Cynify platform" |
+| 75 | 156 | "Panel and dashboard access through web browsers" |
+| 83 | 164 | "Instant access for standard platform subscriptions" |
+| 84 | 165 | "Up to 24 hours for custom configurations or enterprise setups" |
+| 85 | 166 | "Up to 48 hours for onboarding packages requiring manual setup" |
+| 93 | 174 | "Subscription cancellations take effect at the end of the current billing period" |
+| 102 | 183 | Agreement "…for the purchase of digital services through the Cynify platform." |
+| 109 | 190 | "…recorded during the registration and payment process on the Cynify platform." |
+| 115 | 196 | "Services are delivered digitally through account activation, email communication, and online platform access… **Platform access is granted on successful payment.**" |
+| 119–121 | 200–202 | Withdrawal bullets keyed to a service being "activated" |
+| 126 | 207 | "By completing a purchase on the Cynify platform…" |
+
+**Question for counsel:** for the two products sold today (Article 50 Quick
+Check, Founder Diagnostic) the performance is the e-mailed report, not platform
+access. Either the "platform access / subscription / activation" language is
+narrowed to what is sold, or the account is defined as an ancillary service.
+The 14-day withdrawal mechanics (OA-2 history, refunds §) depend on which.

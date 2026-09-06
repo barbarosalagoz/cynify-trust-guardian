@@ -23,14 +23,14 @@ const GovernanceBackdrop = () => (
 
 const copy = {
   en: {
-    sideHeadline: "Build evidence-backed AI governance from one workspace",
+    sideHeadline: "A workspace for your assessment; the deliverable is a report",
     sideDescription:
-      "Inventory AI systems, run governance assessments, collect evidence, manage findings and prepare defensible reports mapped to the EU AI Act, KVKK and GDPR.",
+      "Cynify prepares attributed governance reports mapped to the EU AI Act, KVKK and GDPR. Workspace accounts are created by invitation for customers during an engagement; they hold your account and, as features ship, your assessment status.",
     bullets: [
-      "AI systems inventory and ownership",
-      "Governance assessments and control mapping",
-      "Evidence, findings and remediation",
-      "Versioned reports and audit trail",
+      "Invitation-only during early access",
+      "Reports delivered by e-mail within 3 business days",
+      "EU AI Act (Articles 4 and 50), KVKK and GDPR mapping",
+      "Secure sign-in with password recovery",
     ],
     title: "Create your Cynify Workspace",
     message:
@@ -41,14 +41,14 @@ const copy = {
     backHome: "← Back to homepage",
   },
   tr: {
-    sideHeadline: "Kanıta dayalı AI yönetişimini tek çalışma alanından kurun",
+    sideHeadline: "Değerlendirmeniz için bir çalışma alanı; teslimat bir rapor",
     sideDescription:
-      "AI sistemlerinizi envanterleyin, yönetişim değerlendirmeleri yürütün, kanıt toplayın, bulguları yönetin ve AB AI Yasası, KVKK ve GDPR ile eşleştirilmiş savunulabilir raporlar hazırlayın.",
+      "Cynify, AB Yapay Zekâ Yasası, KVKK ve GDPR ile eşleştirilmiş atıflı yönetişim raporları hazırlar. Çalışma alanı hesapları, bir çalışma süresince müşteriler için davetle oluşturulur; hesabınızı ve özellikler yayınlandıkça değerlendirme durumunuzu tutar.",
     bullets: [
-      "AI sistem envanteri ve sahiplik",
-      "Yönetişim değerlendirmeleri ve kontrol eşleştirme",
-      "Kanıt, bulgular ve düzeltici aksiyonlar",
-      "Sürümlenmiş raporlar ve denetim izi",
+      "Erken erişimde yalnızca davetle",
+      "Raporlar 3 iş günü içinde e-postayla teslim edilir",
+      "AB Yapay Zekâ Yasası (Madde 4 ve 50), KVKK ve GDPR eşlemesi",
+      "Şifre kurtarmalı güvenli giriş",
     ],
     title: "Cynify Çalışma Alanınızı Oluşturun",
     message:
@@ -81,7 +81,7 @@ const SignUpPage = () => {
             <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 shrink-0 object-contain sm:hidden" />
             <img src={lockupWhite} role="img" alt="Cynify" width={150} height={38} className="hidden h-9 w-auto object-contain sm:block" />
             <span className="min-w-0 border-l border-primary-foreground/20 pl-2.5 text-[10px] uppercase tracking-[0.14em] text-primary-foreground/60 sm:pl-3 sm:text-[11px] sm:tracking-[0.16em]">
-              AI Governance Workspace
+              Cynify Workspace
             </span>
           </div>
 
@@ -128,7 +128,7 @@ const SignUpPage = () => {
             </div>
 
             <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Cynify AI Governance Workspace
+              Cynify Workspace
             </p>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground mt-2 mb-3">{c.title}</h2>
             <p className="text-sm text-muted-foreground leading-relaxed">{c.message}</p>

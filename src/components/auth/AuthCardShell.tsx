@@ -30,7 +30,7 @@ export function AuthCardShell({
             />
           </div>
           <span className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-            AI Governance Workspace
+            Cynify Workspace
           </span>
         </div>
         <div className="rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">{children}</div>

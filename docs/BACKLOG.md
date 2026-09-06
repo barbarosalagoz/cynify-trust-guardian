@@ -10,21 +10,12 @@ Last updated: 4 September 2026
 
 ## Parked, awaiting a decision
 
-### `src/pages/SelfServiceSignUpPage.tsx` — parked, confirm with Founder before delete
+### `src/pages/SelfServiceSignUpPage.tsx` — **deleted 6 September 2026**
 
-407 lines, **unreferenced**. `/signup` routes to `SignUpPage`, not this
-component. Verified unreferenced by resolving every import specifier across
-`src/` and `supabase/` — not by filename matching.
-
-**Held deliberately, not deleted.** `CUSTOMER_ONBOARDING_BLOCKERS.md` describes
-self-service onboarding as pending, and `SignUpPage` currently tells visitors
-that *"Workspace self-registration is being prepared. During early access, new
-workspaces are created by invitation."* This component is plausibly the parked
-implementation of exactly that flow.
-
-**Confirm with the Founder before deleting.** If it is the parked self-service
-flow, keep it and note the intended activation date here. If it is superseded,
-delete it — git history recovers it.
+Was 407 unreferenced lines (`/signup` routes to `SignUpPage`). Founder decision
+in the Phase 2 approval: delete now (step A4 on `system-clean`). Git history
+recovers it if self-service sign-up is ever built; Supabase sign-ups stay
+disabled.
 
 ---
 
@@ -49,22 +40,15 @@ deployed, verified and carries the purchase/lead notification path.
 Run locally with `npm run typecheck:functions` (uses `npx deno@^2`; no global
 Deno install needed). Worth wiring into CI alongside `npm test`.
 
-### Remove `automationDemoData` — after 7 September 2026
+### Remove `automationDemoData` — **done 6 September 2026** (Phase 2 A4)
 
-Founder decision, 4 September 2026 (site-audit-sept review): the template-era
-NIS2 demo data behind the authenticated `/app` workspace stays for now and is
-removed after 7 September. Scope when picked up:
-
-- `src/data/automationDemoData.ts` — "NIS2 Quarterly Compliance Check"
-  workflows, runs, jobs and fake evidence rows.
-- `src/hooks/useAutomationHooks.ts` — serves that data to `/app` Dashboard,
-  Workflows, Jobs and Evidence pages (`useIsDemoData` is also imported by
-  `AppLayout`).
-- `src/types/domain.ts` — the `nis2_compliance` category entries.
-
-The `/app` pages consuming it need an empty-state (or removal) decision at the
-same time; deleting the data alone leaves them rendering nothing. Marketing
-surfaces no longer reference any of this (retired on `site-audit-sept`).
+Superseded the 4 September "after 7 September" plan by the Phase 2 approval.
+Removed: `automationDemoData`, `governanceDemoData`, `useAutomationHooks`,
+`useApiHooks`, `src/lib/api.ts`, `src/types/domain.ts`, the Workflows / Jobs /
+Evidence / Audit Logs / Security Incidents pages and their modals. `/app` now
+renders an honest account page (`DashboardPage`, `SettingsPage`); the removed
+routes return only when there is real data behind them. Guarded by
+`src/pages/app/DashboardPage.test.tsx`.
 
 ### Route restructure onto `/services/*` — approved, do before Phase 3
 
