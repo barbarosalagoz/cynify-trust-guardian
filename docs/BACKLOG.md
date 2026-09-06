@@ -114,11 +114,14 @@ that is really a spent test budget. Use a fresh email per test submission.
 
 ## Hygiene
 
-### Unused shadcn/ui primitives
+### Unused shadcn/ui primitives — **deleted 6 September 2026** (Phase 2 A5)
 
-27 files under `src/components/ui/` are unreferenced. **Expected and not a
-finding** — it is a vendored component library, and unused primitives are the
-normal state. Listed only so a future dead-code scan does not re-raise them.
+29 unreferenced files under `src/components/ui/` (28 first-order plus
+`toggle.tsx`, which only `toggle-group` imported) and the 29 packages only they
+imported were removed by Founder decision. `components.json` stays, so any
+primitive can be re-added with `npx shadcn add <name>` when a page needs it.
+`npm audit` went from 23 findings to 4; the 4 that remain need major bumps
+(vite 8, react-router-dom 7) and are deliberately left for a separate decision.
 
 ### Browser-dependent checks not yet run
 
