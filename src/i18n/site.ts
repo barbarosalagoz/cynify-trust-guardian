@@ -186,9 +186,7 @@ export const siteCopy = {
     },
     home: {
       heroEyebrow: "Yapay zekâ yönetişimi hazırlığı",
-      heroTitle: "Yapay zekâ kullanımınızın nerede kontrol boşluğu oluşturduğunu ve önce neyi düzelteceğinizi görün.",
-      heroSub:
-        "Hangi kanıtın eksik olduğunu gösteren, müşterinize ya da bir denetim otoritesine sunabileceğiniz atıflı bir yönetişim raporu. AB Yapay Zekâ Yasası, KVKK ve GDPR ekseninde hazırlık desteği — hukuki danışmanlık değil.",
+      // Hero headline/subline live in src/lib/hero.ts (three variants).
       ctaPrimary: "Uzman Yapay Zekâ Yönetişimi Raporu talep et — Erken Erişim €1.490",
       ctaSecondary: "Örnek raporu indir",
       ctaExplore: "Hizmetleri inceleyin",
@@ -840,9 +838,7 @@ export const siteCopy = {
     },
     home: {
       heroEyebrow: "AI governance readiness",
-      heroTitle: "See where your AI use creates control gaps — and what to fix first.",
-      heroSub:
-        "A cited governance report that shows which evidence you are missing — one you can hand to a customer or a regulator. Focused on the EU AI Act, KVKK and the GDPR: readiness support, not legal advice.",
+      // Hero headline/subline live in src/lib/hero.ts (three variants).
       ctaPrimary: "Request the Expert AI Governance Report — Early Access €1,490",
       ctaSecondary: "Download a sample report",
       ctaExplore: "Explore the services",

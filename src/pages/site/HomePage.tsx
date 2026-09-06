@@ -1,5 +1,8 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
+import { HERO_COPY, rememberHeroVariant, resolveHeroVariant } from "@/lib/hero";
+import { trackEvent } from "@/lib/cro";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
 import SampleReportButton from "@/components/site/SampleReportButton";
@@ -49,6 +52,13 @@ const audienceCopy = {
 
 const HomePage = () => {
   const { c, lang } = useSiteCopy();
+  const { search } = useLocation();
+  // Phase 3 hero variants: ?hero=N for review, VITE_HERO_VARIANT for the A/B
+  // default, otherwise 1. Remembered per session so the mini test can record
+  // which hero the visitor saw (mini_test_started, src/lib/cro.ts).
+  const heroVariant = resolveHeroVariant(search, import.meta.env.VITE_HERO_VARIANT);
+  const hero = HERO_COPY[heroVariant][lang];
+  useEffect(() => rememberHeroVariant(heroVariant), [heroVariant]);
   useSeo(c.seo.home.title, c.seo.home.desc, lang);
   const pills = c.home.frameworks.map((f) => f.name).slice(0, 4);
   const pipeline = c.home.lifecycle.slice(0, 6);
@@ -72,16 +82,22 @@ const HomePage = () => {
           <div className="absolute bottom-[-8rem] right-[-6rem] h-96 w-96 rounded-full bg-cynify-sky/25 blur-3xl" />
         </div>
         <div className="container grid gap-12 py-20 md:py-28 lg:grid-cols-12 lg:items-center lg:gap-16">
-          <div className="reveal relative lg:col-span-7">
+          <div className="reveal relative lg:col-span-7" data-hero-variant={heroVariant} data-testid="hero">
             <p className="eyebrow rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
               {c.home.heroEyebrow}
             </p>
             <h1 className="mt-6 max-w-[19ch] text-balance font-display text-[2.1rem] font-semibold leading-[1.1] text-primary-foreground sm:text-4xl md:text-5xl lg:text-[3.35rem]">
-              {c.home.heroTitle}
+              {hero.headline}
             </h1>
             <p className="mt-6 max-w-[58ch] text-base leading-[1.75] text-primary-foreground/75 md:text-lg">
-              {c.home.heroSub}
+              {hero.subline}
+            </p>
+            <p
+              className="mt-4 font-mono text-[12px] uppercase tracking-[0.12em] text-primary-foreground/60"
+              data-testid="hero-proof"
+            >
+              {hero.proof}
             </p>
             <ul className="mt-7 flex flex-wrap gap-2">
               {pills.map((p) => (
@@ -99,8 +115,12 @@ const HomePage = () => {
                 className="btn-cyan h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
                 asChild
               >
-                <Link to="/mini-test">
-                  {c.home.ctaMiniTest} <ArrowRight className="ml-1.5 h-4 w-4" />
+                <Link
+                  to="/mini-test"
+                  data-testid="hero-cta-mini-test"
+                  onClick={() => trackEvent("hero_cta_click", { hero_variant: heroVariant, lang })}
+                >
+                  {hero.ctaPrimary} <ArrowRight className="ml-1.5 h-4 w-4" />
                 </Link>
               </Button>
               <SampleReportButton onDark className="w-full sm:w-auto" />

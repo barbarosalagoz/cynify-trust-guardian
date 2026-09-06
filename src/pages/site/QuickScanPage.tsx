@@ -15,6 +15,8 @@ import {
   type QuickScanQuestionId,
 } from "@/data/quickScan";
 import { scoreQuickScan, type QuickScanStatus } from "@/lib/quickScanScoring";
+import { trackEvent } from "@/lib/cro";
+import { readHeroVariant } from "@/lib/hero";
 
 type Stage = "intro" | "questions" | "results";
 
@@ -131,7 +133,11 @@ const QuickScanPage = () => {
               <Button
                 size="lg"
                 className="btn-cyan mt-8 h-12 w-full rounded-full px-6 text-[15px] font-semibold shadow-lg transition-transform duration-200 hover:-translate-y-0.5 sm:w-auto"
-                onClick={() => setStage("questions")}
+                onClick={() => {
+                  // Which homepage hero this visitor saw, if any (Phase 3 A/B).
+                  trackEvent("mini_test_started", { hero_variant: readHeroVariant() ?? "none", lang });
+                  setStage("questions");
+                }}
               >
                 {q.start} <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
               </Button>
