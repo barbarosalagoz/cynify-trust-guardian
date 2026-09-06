@@ -189,6 +189,40 @@ EOF
     fail "Permissions-Policy payment delegation is not (self \"https://www.paytr.com\"): $PP"
   fi
 
+  # Checkout exception (6 Sep 2026): the two routes that embed the PayTR
+  # frame carry frame-src https: (the bank's 3-D Secure page opens inside
+  # that frame); every other directive must equal the site-wide policy, the
+  # header must appear exactly once (Pages merges duplicates into an
+  # intersection), and every other route keeps the explicit list.
+  SITE_FRAME_SRC="https://challenges.cloudflare.com https://www.paytr.com https://goguvenliodeme.bkm.com.tr"
+  csp_of() { curl -s -D - -o /dev/null -m 25 "$BASE$1" | tr -d '\r' | grep -i '^content-security-policy:'; }
+  directive_of() { printf '%s' "$1" | tr ';' '\n' | grep -i "^[[:space:]]*$2[[:space:]]" | sed -E "s/^[[:space:]]*$2[[:space:]]+//; s/[[:space:]]+$//"; }
+  strip_frame_src() { printf '%s' "$1" | sed -E 's/^[Cc]ontent-[Ss]ecurity-[Pp]olicy: //' | tr ';' '\n' | grep -vi '^[[:space:]]*frame-src[[:space:]]' | sed -E 's/^[[:space:]]+//' | tr '\n' ';'; }
+  SITE_REST=$(strip_frame_src "$CSP")
+  for r in /services/article50-quick-check /purchase/verify; do
+    C=$(csp_of "$r")
+    n=$(printf '%s\n' "$C" | grep -c .)
+    fs=$(directive_of "$C" frame-src)
+    if [ "$n" = "1" ] && [ "$fs" = "https:" ]; then
+      pass "$r: one CSP header, frame-src is https: (checkout exception)"
+    else
+      fail "$r: CSP headers=$n frame-src='$fs' (want exactly one header with frame-src https:)"
+    fi
+    if [ "$(strip_frame_src "$C")" = "$SITE_REST" ]; then
+      pass "$r: every other directive equals the site-wide policy"
+    else
+      fail "$r: policy differs from site-wide beyond frame-src"
+    fi
+  done
+  for r in / /pricing /founder-diagnostic /contact; do
+    fs=$(directive_of "$(csp_of "$r")" frame-src)
+    if [ "$fs" = "$SITE_FRAME_SRC" ]; then
+      pass "$r: frame-src is the explicit site-wide list"
+    else
+      fail "$r: frame-src='$fs' (want '$SITE_FRAME_SRC')"
+    fi
+  done
+
   # Live assertion: what the browser actually enforced. Skipped rather than
   # failed when Playwright is unavailable, so the script still runs in CI or on
   # a machine without browsers -- but the static checks above always run.

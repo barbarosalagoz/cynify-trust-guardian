@@ -194,6 +194,10 @@ function headersChanged() {
 }
 
 const CHECKOUT_ROUTE = "/services/article50-quick-check";
+/** A route on the site-wide policy where a probe frame must be blocked. */
+const SCOPE_PROBE_ROUTE = "/pricing";
+const PROBE_FRAME = "https://example.com/";
+const PROBE_VIOLATION = "frame-src blocked=https://example.com";
 
 /** 12 representative public routes. `checkout` opens the PayTR step. */
 const DEFAULT_ROUTES = [
@@ -241,6 +245,7 @@ async function browserCheck(routes) {
   const seen = new Map(); // violation -> [where]
   const skipped = [];
   const hosts = new Map(); // `${type} ${origin}` -> Set(where)
+  const scopeProbe = { pages: 0, blocked: 0 };
   const noteHost = (type, origin, where) => {
     const k = `${type} ${origin}`;
     if (!hosts.has(k)) hosts.set(k, new Set());
@@ -293,6 +298,23 @@ async function browserCheck(routes) {
         if (f) f.src = "https://goguvenliodeme.bkm.com.tr/";
       });
       await page.waitForTimeout(SETTLE_MS);
+      // Checkout exception (6 Sep 2026): frame-src is https: here, so an
+      // arbitrary https frame must NOT be blocked on this page...
+      await page.evaluate((src) => {
+        const f = document.getElementById("gate-csp-measure");
+        if (f) f.src = src;
+      }, PROBE_FRAME);
+      await page.waitForTimeout(SETTLE_MS);
+    } else if (route.path === SCOPE_PROBE_ROUTE) {
+      // ...while on every other route the explicit site-wide list must
+      // block that same frame. That violation is expected AND required.
+      await page.evaluate((src) => {
+        const f = document.createElement("iframe");
+        f.src = src;
+        f.title = "gate-scope-probe";
+        document.body.appendChild(f);
+      }, PROBE_FRAME);
+      await page.waitForTimeout(SETTLE_MS);
     }
     return page.evaluate(() => window.__csp);
   }
@@ -337,9 +359,14 @@ async function browserCheck(routes) {
         for (const p of inline) noteHost("image", p, where);
       }
       for (const v of violations) {
+        if (route.path === SCOPE_PROBE_ROUTE && v === PROBE_VIOLATION) {
+          scopeProbe.blocked++;
+          continue;
+        }
         if (!seen.has(v)) seen.set(v, []);
         seen.get(v).push(where);
       }
+      if (route.path === SCOPE_PROBE_ROUTE) scopeProbe.pages++;
       measured++;
     } catch (e) {
       skipped.push(`${where}: ${String(e.message || e).split("\n")[0].slice(0, 90)}`);
@@ -370,12 +397,23 @@ async function browserCheck(routes) {
     const line = `[${where.length}x] ${v}  e.g. ${where[0]}`;
     (ACCEPTED_VIOLATIONS.some((re) => re.test(v)) ? accepted : unexpected).push(line);
   }
+  // The scope probe must have been blocked on every measured probe page:
+  // a checkout-style frame-src leaking onto the site-wide policy is a failure
+  // even though it produces no violation at all.
+  if (scopeProbe.pages > 0 && scopeProbe.blocked < scopeProbe.pages) {
+    unexpected.push(
+      `site-wide frame-src did NOT block the probe frame on ${SCOPE_PROBE_ROUTE} (${scopeProbe.blocked}/${scopeProbe.pages} pages blocked it)`,
+    );
+  }
   const report = [
     `pages measured: ${measured}/${routes.length}, skipped: ${skipped.length}`,
     ...skipped.map((s) => `  SKIP ${s}`),
     ...accepted.map((l) => `  ACCEPTED ${l}`),
     ...unexpected.map((l) => `  UNEXPECTED ${l}`),
     seen.size === 0 ? "  no CSP violations on any measured page" : "",
+    scopeProbe.pages > 0
+      ? `  scope probe: site-wide frame-src blocked ${PROBE_FRAME} on ${scopeProbe.blocked}/${scopeProbe.pages} ${SCOPE_PROBE_ROUTE} page(s); checkout pages allowed it`
+      : "",
     timedOut ? `  BROWSER CAP ${CAPS.browser / MIN} min exceeded` : "",
     ...(HOSTS
       ? [
