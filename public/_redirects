@@ -11,3 +11,10 @@
 # lead form, so the edge 301 matches the in-app <Navigate> target.
 /demo     /contact  301
 /tr/demo  /contact  301
+
+# Legacy Turkish marketing URLs (template era). Edge 301s so crawlers and
+# old links get the canonical URL in one hop; the matching <Navigate> routes
+# in src/App.tsx stay for in-app navigation, which never reaches the edge.
+/tr/ai-yonetisimi  /ai-governance  301
+/tr/hakkimizda     /about          301
+/tr/iletisim       /contact        301

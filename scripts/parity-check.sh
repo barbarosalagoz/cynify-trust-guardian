@@ -22,8 +22,7 @@ ROUTES_200=(
   /tr/yasal-bilgiler /en/legal-information
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
-  /compliance-programme /fiyatlandirma /tr/ai-yonetisimi
-  /tr/hakkimizda /tr/iletisim
+  /compliance-programme /fiyatlandirma
   # SPA fallback proof: no file, no prerender, must still be 200 not 404.
   /app /change-password /organization-setup /onboarding
 )
@@ -50,6 +49,9 @@ done <<'EOF'
 /fr/anything /
 /demo /contact
 /tr/demo /contact
+/tr/ai-yonetisimi /ai-governance
+/tr/hakkimizda /about
+/tr/iletisim /contact
 EOF
 
 echo

@@ -66,14 +66,14 @@ const AiGovernanceServicePage = () => {
           <p className="mt-3 max-w-[60ch] text-[15px] leading-relaxed text-muted-foreground">{c.ai.pricingSub}</p>
 
           <div className="mt-12 card-surface border-accent/60 p-7 ring-1 ring-accent/20 md:p-8">
-            <p className="eyebrow text-accent">{c.ai.workspaceEyebrow}</p>
-            <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{c.ai.workspaceTitle}</h3>
-            <p className="mt-2.5 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.ai.workspaceSub}</p>
-            <p className="mt-6 font-display text-[1.6rem] font-semibold leading-none text-foreground">{c.ai.workspacePrice}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{c.ai.workspacePriceNote}</p>
+            <p className="eyebrow text-accent">{c.ai.entryEyebrow}</p>
+            <h3 className="mt-4 font-display text-xl font-semibold text-foreground">{c.ai.entryTitle}</h3>
+            <p className="mt-2.5 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.ai.entrySub}</p>
+            <p className="mt-6 font-display text-[1.6rem] font-semibold leading-none text-foreground">{c.ai.entryPrice}</p>
+            <p className="mt-2 text-sm text-muted-foreground">{c.ai.entryPriceNote}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button className="btn-cyan h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
-                <Link to="/mini-test">{c.ai.workspaceCta}</Link>
+                <Link to="/mini-test">{c.ai.entryCta}</Link>
               </Button>
               <Button variant="outline" className="h-11 rounded-full px-6 focus-visible:ring-2 focus-visible:ring-ring" asChild>
                 <Link to="/services/article50-quick-check">{c.quickCheck.title}</Link>
