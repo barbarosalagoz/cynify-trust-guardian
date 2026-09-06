@@ -74,6 +74,16 @@ function timingSafeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/**
+ * Shared-secret comparison for the server-to-server endpoints (webhook
+ * secret header, live-verification key). `!==` short-circuits on the first
+ * differing character and leaks the prefix through response timing.
+ */
+export function timingSafeEqualStrings(presented: string | null | undefined, expected: string): boolean {
+  if (typeof presented !== "string" || !expected) return false;
+  return timingSafeEqual(presented, expected);
+}
+
 /** Step-2 verification of the hash PayTR posts to the callback. */
 export async function verifyPaytrCallback(
   fields: { merchant_oid: string; status: string; total_amount: string; hash: string },
@@ -166,10 +176,41 @@ export function makeMerchantOid(sku: string, now: number = Date.now()): string {
 export const PAYTR_STATUS_RANK: Record<string, number> = {
   pending: 0,
   payment_failed: 1,
+  // A test-card callback that arrived while the merchant is live: recorded,
+  // never completed, never notified (the notify trigger fires on 'completed'
+  // only). Same rank as a failure so a later real success can still win.
+  test_mismatch: 1,
   completed: 2,
   canceled: 3,
   refunded: 4,
 };
+
+/**
+ * The status a verified callback intends, before the ranked compare that
+ * public.paytr_record_callback performs inside the row lock.
+ *
+ * Test-mode gate (Founder decision, 6 September 2026): a callback flagged
+ * test_mode=1 completes the order only while PAYTR_TEST_MODE is also 1. When
+ * the function runs live (PAYTR_TEST_MODE=0) a test_mode=1 callback is stored
+ * as test_mismatch so a test card can never look like revenue and never
+ * triggers the e-mails. A live callback (test_mode=0) always counts: money
+ * moved regardless of what the function was configured to expect.
+ */
+export function intendedCallbackStatus(
+  callbackStatus: string,
+  envTestMode: string | undefined,
+  callbackTestMode: string,
+): "completed" | "payment_failed" | "test_mismatch" {
+  const envIsLive = envTestMode?.trim() === "0";
+  if (callbackTestMode === "1" && envIsLive) return "test_mismatch";
+  return callbackStatus === "success" ? "completed" : "payment_failed";
+}
+
+/** Exact minor-unit comparison: "588000" vs "588000". Neither side is parsed as a float. */
+export function amountMatches(storedMinor: string | null | undefined, totalAmount: string): boolean {
+  if (!storedMinor || !totalAmount) return false;
+  return storedMinor.trim() === totalAmount.trim();
+}
 
 export function resolveNextStatus(
   existingStatus: string | null,

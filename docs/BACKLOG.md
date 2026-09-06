@@ -21,6 +21,20 @@ disabled.
 
 ## Scheduled
 
+### Remove the hidden `live-check` SKU — after the first real customer payment
+
+Added 6 September 2026 (Phase 2 B2) so live mode could be proven with a real
+card before the first customer: `live-check` (₺10,00, basket "Canli
+dogrulama") in `paytr-token`'s price table, gated by the `PAYTR_VERIFY_KEY`
+secret and rendered only by `/purchase/verify?key=...`
+(`src/pages/PurchaseVerifyPage.tsx`, unlisted, noindex). Same callback, same
+two e-mails with the subject prefix "[Canlı doğrulama]".
+
+Once a real customer payment has completed end to end, remove: the price-table
+entry and `VERIFY_ONLY_SKUS`, the page and its route, the `live-check` entries
+in `PaytrCheckoutButton` and `notify-purchase/format.ts`, the tests that pin
+them, and the `PAYTR_VERIFY_KEY` secret.
+
 ### Bring notify-lead / notify-purchase into `typecheck:functions`
 
 `npm run typecheck:functions` (added 5 Sep 2026) runs `deno check` on the

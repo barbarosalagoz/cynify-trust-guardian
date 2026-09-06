@@ -15,6 +15,7 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
 import PurchaseFailedPage from "./pages/PurchaseFailedPage";
+import PurchaseVerifyPage from "./pages/PurchaseVerifyPage";
 import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import OnboardingPage from "./pages/OnboardingPage";
 import OrganizationSetupPage from "./pages/OrganizationSetupPage";
@@ -122,6 +123,9 @@ function AppRoutes() {
           the buyer is a customer, not necessarily a workspace user. */}
       <Route path="/purchase/success" element={<PurchaseSuccessPage />} />
       <Route path="/purchase/failed" element={<PurchaseFailedPage />} />
+      {/* Hidden live-mode verification checkout: unlisted, noindex, key-gated
+          server side. Removed after the first real customer payment. */}
+      <Route path="/purchase/verify" element={<PurchaseVerifyPage />} />
 
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />

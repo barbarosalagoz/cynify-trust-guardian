@@ -18,12 +18,15 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  amountMatches,
   asciiFoldTr,
   buildPaytrToken,
+  intendedCallbackStatus,
   makeMerchantOid,
   PAYTR_STATUS_RANK,
   repairMojibake,
   resolveNextStatus,
+  timingSafeEqualStrings,
   verifyPaytrCallback,
 } from "../../supabase/functions/_shared/paytr";
 import { bodyFor, buyerBodyFor, buyerSubjectFor, subjectFor } from "../../supabase/functions/notify-purchase/format";
@@ -32,14 +35,22 @@ const ROOT = resolve(__dirname, "../..");
 const TOKEN_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-token/index.ts"), "utf-8");
 const CALLBACK_FN = readFileSync(resolve(ROOT, "supabase/functions/paytr-callback/index.ts"), "utf-8");
 const NOTIFY_FN = readFileSync(resolve(ROOT, "supabase/functions/notify-purchase/index.ts"), "utf-8");
+const NOTIFY_LEAD_FN = readFileSync(resolve(ROOT, "supabase/functions/notify-lead/index.ts"), "utf-8");
 const MIGRATION = readFileSync(
   resolve(ROOT, "supabase/migrations/20260905230000_purchase_buyer_notification.sql"),
   "utf-8",
 );
+const ATOMIC_MIGRATION = readFileSync(
+  resolve(ROOT, "supabase/migrations/20260906120000_paytr_callback_atomic.sql"),
+  "utf-8",
+);
 const stripComments = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const stripSqlComments = (s: string) => s.replace(/^\s*--.*$/gm, "");
 const TOKEN_CODE = stripComments(TOKEN_FN);
 const CALLBACK_CODE = stripComments(CALLBACK_FN);
 const NOTIFY_CODE = stripComments(NOTIFY_FN);
+const NOTIFY_LEAD_CODE = stripComments(NOTIFY_LEAD_FN);
+const ATOMIC_SQL = stripSqlComments(ATOMIC_MIGRATION);
 
 const KEY = "test_merchant_key";
 const SALT = "test_merchant_salt";
@@ -166,6 +177,151 @@ describe("callback idempotency (ranked status, first delivery wins)", () => {
     expect(resolveNextStatus("refunded", "success").changed).toBe(false);
     expect(resolveNextStatus("canceled", "success").changed).toBe(false);
     expect(PAYTR_STATUS_RANK.refunded).toBeGreaterThan(PAYTR_STATUS_RANK.completed);
+  });
+
+  it("the SQL rank table mirrors PAYTR_STATUS_RANK exactly", () => {
+    // public.paytr_record_callback ranks inside the row lock; the TS table is
+    // what the tests reason about. They must never drift apart.
+    const caseBlock = ATOMIC_SQL.slice(ATOMIC_SQL.indexOf("v_rank_current := case"), ATOMIC_SQL.indexOf("v_rank_next :="));
+    const sqlRank = Object.fromEntries(
+      [...caseBlock.matchAll(/when '([a-z_]+)'\s+then (\d+)/g)].map((m) => [m[1], Number(m[2])]),
+    );
+    expect(sqlRank).toEqual(PAYTR_STATUS_RANK);
+  });
+});
+
+describe("test-mode gate (M-4) and amount check (M-3)", () => {
+  it("a test_mode=1 callback completes while PAYTR_TEST_MODE=1", () => {
+    expect(intendedCallbackStatus("success", "1", "1")).toBe("completed");
+    expect(intendedCallbackStatus("failed", "1", "1")).toBe("payment_failed");
+  });
+
+  it("a test_mode=1 callback is test_mismatch only when the env is live (0)", () => {
+    expect(intendedCallbackStatus("success", "0", "1")).toBe("test_mismatch");
+    expect(intendedCallbackStatus("failed", "0", "1")).toBe("test_mismatch");
+  });
+
+  it("a live callback (test_mode=0) always counts: money moved", () => {
+    expect(intendedCallbackStatus("success", "0", "0")).toBe("completed");
+    expect(intendedCallbackStatus("success", "1", "0")).toBe("completed");
+    expect(intendedCallbackStatus("success", undefined, "0")).toBe("completed");
+  });
+
+  it("an unset PAYTR_TEST_MODE is test mode, so a test callback completes", () => {
+    expect(intendedCallbackStatus("success", undefined, "1")).toBe("completed");
+    expect(intendedCallbackStatus("success", "", "1")).toBe("completed");
+  });
+
+  it("test_mismatch never fires the e-mails: the trigger fires on completed only", () => {
+    const trigger = readFileSync(resolve(ROOT, "supabase/migrations/20260831140000_purchase_notification.sql"), "utf-8");
+    expect(trigger).toMatch(/when \(new\.status = 'completed' and new\.notification_status = 'pending'\)/);
+    expect(ATOMIC_SQL).toContain("'test_mismatch'");
+    expect(ATOMIC_SQL).toMatch(/check \(status in \('pending','completed','payment_failed','test_mismatch','refunded','canceled'\)\)/);
+    expect(PAYTR_STATUS_RANK.test_mismatch).toBeLessThan(PAYTR_STATUS_RANK.completed);
+  });
+
+  it("amounts are compared as exact minor-unit strings", () => {
+    expect(amountMatches("588000", "588000")).toBe(true);
+    expect(amountMatches("588000", "588000.0")).toBe(false);
+    expect(amountMatches("588000", "58800")).toBe(false);
+    expect(amountMatches(null, "588000")).toBe(false);
+    expect(amountMatches("588000", "")).toBe(false);
+  });
+
+  it("the callback write is one atomic RPC that locks the row and checks the amount", () => {
+    expect(CALLBACK_CODE).toContain('supabase.rpc("paytr_record_callback"');
+    expect(CALLBACK_CODE).not.toContain('from("purchases")');
+    expect(ATOMIC_SQL).toMatch(/where paddle_transaction_id = p_merchant_oid\s+for update/);
+    expect(ATOMIC_SQL).toContain("v_row.amount_minor <> p_total_amount");
+    expect(ATOMIC_SQL).toContain("'outcome', 'amount_mismatch'");
+    expect(ATOMIC_SQL).toContain("'outcome', 'not_found'");
+    expect(ATOMIC_SQL).toMatch(/grant execute on function public\.paytr_record_callback[\s\S]*?to service_role/);
+    expect(ATOMIC_SQL).toMatch(/revoke all on function public\.paytr_record_callback[\s\S]*?from public, anon, authenticated/);
+  });
+
+  it("the callback answers OK only for updated/duplicate; mismatches and unknown orders get no OK", () => {
+    expect(CALLBACK_CODE).toMatch(/case "updated":[\s\S]*?return OK\(\)/);
+    expect(CALLBACK_CODE).toMatch(/case "duplicate":[\s\S]*?return OK\(\)/);
+    expect(CALLBACK_CODE).toMatch(/case "amount_mismatch":[\s\S]*?return fail\(409, "amount_mismatch"\)/);
+    expect(CALLBACK_CODE).toMatch(/case "not_found":[\s\S]*?return fail\(404, "unknown_order"\)/);
+    expect(CALLBACK_CODE).toContain("intendedCallbackStatus(status, envTestMode, callbackTestMode)");
+    expect(CALLBACK_CODE).toContain('Deno.env.get("PAYTR_TEST_MODE")');
+  });
+
+  it("the rate-limit table prunes itself", () => {
+    expect(ATOMIC_SQL).toMatch(/delete from private\.edge_rate_limits\s+where window_start < clock_timestamp\(\) - interval '8 days'/);
+  });
+});
+
+describe("server-to-server hygiene (lows)", () => {
+  it("timingSafeEqualStrings rejects mismatches and non-strings without short-circuit semantics", () => {
+    expect(timingSafeEqualStrings("abc", "abc")).toBe(true);
+    expect(timingSafeEqualStrings("abd", "abc")).toBe(false);
+    expect(timingSafeEqualStrings("ab", "abc")).toBe(false);
+    expect(timingSafeEqualStrings(null, "abc")).toBe(false);
+    expect(timingSafeEqualStrings(undefined, "abc")).toBe(false);
+    expect(timingSafeEqualStrings("", "")).toBe(false);
+  });
+
+  it("notify-purchase compares the webhook secret in constant time and bounds its body", () => {
+    expect(NOTIFY_CODE).toContain("timingSafeEqualStrings(presented, expected)");
+    expect(NOTIFY_CODE).not.toMatch(/presented !== expected/);
+    expect(NOTIFY_CODE).toContain("readBoundedText(req, 64 * 1024)");
+  });
+
+  it("notify-lead and paytr-callback bound their bodies before parsing", () => {
+    expect(NOTIFY_LEAD_CODE).toContain("readBoundedText(req, 64 * 1024)");
+    expect(CALLBACK_CODE).toContain("readBoundedText(req, MAX_BODY_BYTES)");
+    expect(CALLBACK_CODE).toContain("MAX_BODY_BYTES = 16 * 1024");
+    expect(CALLBACK_CODE).not.toContain("req.formData()");
+  });
+
+  it("paytr-callback repairs PayTR's failure text the way buyer names are repaired", () => {
+    expect(CALLBACK_CODE).toContain("rawEvent.failed_reason_msg = repairMojibake(rawEvent.failed_reason_msg)");
+  });
+
+  it("cf-connecting-ip is used only as the rate-limit subject; PayTR gets the platform address", () => {
+    expect(TOKEN_CODE).toContain("const rateLimitIp = getClientIp(req)");
+    expect(TOKEN_CODE).toContain("const userIp = getUpstreamIp(req)");
+    expect(TOKEN_CODE).toContain("user_ip: userIp");
+    const shared = readFileSync(resolve(ROOT, "supabase/functions/_shared/public-endpoint-security.ts"), "utf-8");
+    const upstream = shared.slice(shared.indexOf("export function getUpstreamIp"));
+    expect(upstream).not.toContain("cf-connecting-ip");
+  });
+});
+
+describe("hidden live-verification SKU", () => {
+  it("is priced at 1000 kuruş with an ASCII basket name and is not a listed product", () => {
+    expect(TOKEN_CODE).toMatch(/"live-check": \{ amountMinor: 1000, basketName: "Canli dogrulama" \}/);
+    expect(TOKEN_CODE).toContain('VERIFY_ONLY_SKUS = new Set(["live-check"])');
+    // Not on any public page: only the verify page and the checkout component know it.
+    const site = readFileSync(resolve(ROOT, "src/i18n/site.ts"), "utf-8");
+    expect(site).not.toContain("live-check");
+    const sitemap = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf-8");
+    expect(sitemap).not.toContain("/purchase/verify");
+    const seoRoutes = readFileSync(resolve(ROOT, "scripts/seo-routes.mjs"), "utf-8");
+    expect(seoRoutes).not.toContain("/purchase/verify");
+  });
+
+  it("fails closed: needs PAYTR_VERIFY_KEY (>= 16 chars) and a constant-time match, else unknown_sku", () => {
+    const block = TOKEN_CODE.slice(TOKEN_CODE.indexOf("VERIFY_ONLY_SKUS.has(sku)"));
+    expect(block).toContain('Deno.env.get("PAYTR_VERIFY_KEY")');
+    expect(block).toContain("verifyKey.length < 16");
+    expect(block).toContain("timingSafeEqualStrings(presented, verifyKey)");
+    expect(block).toMatch(/return json\(req, 400, \{ error: "unknown_sku" \}\)/);
+    for (const line of TOKEN_CODE.split("\n")) {
+      if (line.includes("console.")) expect(line, line.trim()).not.toMatch(/verifyKey|presented/);
+    }
+  });
+
+  it("prefixes both e-mail subjects and keeps the ordinary products unprefixed", () => {
+    const live = { id: "1", product_sku: "live-check", amount_minor: "1000", currency_code: "TRY", status: "completed" };
+    expect(subjectFor(live)).toMatch(/^\[Canlı doğrulama\] /);
+    expect(subjectFor(live)).toContain("Canlı doğrulama");
+    expect(buyerSubjectFor(live)).toMatch(/^\[Canlı doğrulama\] Siparişiniz alındı/);
+    const ordinary = { ...live, product_sku: "quick-check" };
+    expect(subjectFor(ordinary)).not.toContain("[Canlı doğrulama]");
+    expect(buyerSubjectFor(ordinary)).not.toContain("[Canlı doğrulama]");
   });
 });
 
@@ -302,7 +458,7 @@ describe("handler grep-guards", () => {
   it("everything sent to PayTR is ASCII-only; the row keeps the buyer's Turkish name", () => {
     // PayTR rendered "KDV dâhil" as "KDV d?hil" on the hosted page (5 Sep 2026).
     const basketNames = [...TOKEN_CODE.matchAll(/basketName: "([^"]*)"/g)].map((m) => m[1]);
-    expect(basketNames.length).toBe(2);
+    expect(basketNames.length).toBe(3);
     for (const n of basketNames) expect(n, n).toMatch(/^[\x20-\x7E]+$/);
     expect(TOKEN_CODE).toContain("user_name: nameForPaytr");
     expect(TOKEN_CODE).toContain("customer_name: name,");
@@ -314,12 +470,31 @@ describe("handler grep-guards", () => {
     // and the catch. deno check (npm run typecheck:functions) guards the
     // types; this guards the intent.
     expect(TOKEN_CODE).toMatch(
-      /consumeRateLimit\(supabase, "paytr-token:ip", userIp, 10, 3600\)/,
+      /consumeRateLimit\(supabase, "paytr-token:ip", rateLimitIp, 10, 3600\)/,
     );
     expect(TOKEN_CODE).not.toMatch(/limited\.allowed/);
     const rateBlock = TOKEN_CODE.slice(TOKEN_CODE.indexOf("consumeRateLimit"));
     expect(rateBlock).toContain("catch");
     expect(rateBlock).toContain("paytr_token_rate_limit_unavailable");
+  });
+
+  it("paytr-token requires a Turnstile token bound to paytr_checkout and limits per e-mail (M-2)", () => {
+    expect(TOKEN_CODE).toContain('verifyTurnstile(raw.turnstileToken, rateLimitIp, "paytr_checkout")');
+    expect(TOKEN_CODE).toMatch(/if \(!turnstile\.ok\) return json\(req, 400, \{ error: "bot_verification_failed" \}\)/);
+    expect(TOKEN_CODE).toMatch(/consumeRateLimit\(supabase, "paytr-token:email", email\.toLowerCase\(\), 5, 3600\)/);
+    // Turnstile is checked before any rate-limit bucket is spent.
+    expect(TOKEN_CODE.indexOf("verifyTurnstile(")).toBeLessThan(TOKEN_CODE.indexOf('"paytr-token:ip"'));
+  });
+
+  it("paytr-token inserts the pending row only after PayTR returned a token, and returns the token only after the insert", () => {
+    const fetchAt = TOKEN_CODE.indexOf("fetch(GET_TOKEN_URL");
+    const insertAt = TOKEN_CODE.indexOf('from("purchases").insert(');
+    const returnAt = TOKEN_CODE.lastIndexOf("return json(req, 200");
+    expect(fetchAt).toBeGreaterThan(-1);
+    expect(fetchAt).toBeLessThan(insertAt);
+    expect(insertAt).toBeLessThan(returnAt);
+    // The stored amount is what the callback's amount check compares against.
+    expect(TOKEN_CODE).toContain("amount_minor: amountStr");
   });
 
   it("paytr-token success and fail URLs are on cynify.io", () => {
@@ -329,7 +504,7 @@ describe("handler grep-guards", () => {
 
   it("paytr-callback verifies the hash before touching storage", () => {
     const verifyAt = CALLBACK_CODE.indexOf("verifyPaytrCallback");
-    const storageAt = CALLBACK_CODE.indexOf('from("purchases")');
+    const storageAt = CALLBACK_CODE.indexOf('supabase.rpc("paytr_record_callback"');
     expect(verifyAt).toBeGreaterThan(-1);
     expect(storageAt).toBeGreaterThan(-1);
     expect(verifyAt).toBeLessThan(storageAt);
@@ -342,8 +517,9 @@ describe("handler grep-guards", () => {
     expect(CALLBACK_CODE).toMatch(/return fail\(401, "invalid_hash"\)/);
   });
 
-  it("paytr-callback stores the merchant_oid as the transaction key and never stores the hash", () => {
-    expect(CALLBACK_CODE).toContain("paddle_transaction_id: merchantOid");
+  it("paytr-callback keys the write on merchant_oid and never stores the hash", () => {
+    expect(CALLBACK_CODE).toContain("p_merchant_oid: merchantOid");
+    expect(ATOMIC_SQL).toContain("where paddle_transaction_id = p_merchant_oid");
     expect(CALLBACK_CODE).not.toMatch(/rawEvent\[\s*"hash"/);
     expect(CALLBACK_CODE).not.toContain('"hash",');
   });
