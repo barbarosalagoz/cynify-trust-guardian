@@ -765,6 +765,11 @@ bash scripts/parity-check.sh https://preview.cynify.io
   `src/integrations/supabase/client.ts` and `types.ts`
   (`docs/auth-audit-phase1.md` P-3); remove the pages.dev hostname from the Turnstile
   allowlist; remove the pages.dev origin from `ALLOWED_ORIGINS`; revoke the API token.
+- **Repository part done** (Phase 2 step A3 on `system-clean`, 6 September 2026, by
+  Founder decision): `.lovable/`, `client.ts`, `types.ts`, `previewAuthStorage.ts`,
+  `lovable-tagger`, `bun.lock` and the Lovable playwright config are removed; the
+  hero image moved out of `public/images/lovable/`. The subscription, the two
+  pages.dev allowlist entries and the API token remain Founder items.
 
 **Explicitly NOT on the cleanup list:** `preview.cynify.io`, its DNS record, its Pages
 custom-domain attachment, and its three allowlist entries. They are permanent by

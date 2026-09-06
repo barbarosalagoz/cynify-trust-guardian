@@ -22,8 +22,7 @@ ROUTES_200=(
   /tr/yasal-bilgiler /en/legal-information
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
-  /compliance-programme /fiyatlandirma /tr/ai-yonetisimi
-  /tr/hakkimizda /tr/iletisim
+  /compliance-programme /fiyatlandirma
   # SPA fallback proof: no file, no prerender, must still be 200 not 404.
   /app /change-password /organization-setup /onboarding
 )
@@ -50,6 +49,9 @@ done <<'EOF'
 /fr/anything /
 /demo /contact
 /tr/demo /contact
+/tr/ai-yonetisimi /ai-governance
+/tr/hakkimizda /about
+/tr/iletisim /contact
 EOF
 
 echo
@@ -144,20 +146,15 @@ frame-src|https://challenges.cloudflare.com|Turnstile challenge iframe
 connect-src|https://iapbtqceoubkigcurkdk.supabase.co|edge functions + auth
 style-src|https://fonts.googleapis.com|Google Fonts stylesheet (src/index.css @import)
 font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
-script-src|https://cdn.paddle.com|Paddle.js
-style-src|https://cdn.paddle.com|Paddle checkout stylesheet (measured, was missed by inference)
-style-src|https://sandbox-cdn.paddle.com|Paddle checkout stylesheet, sandbox
-frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
-frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
 frame-src|https://www.paytr.com|PayTR hosted checkout iframe
-connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
-script-src|https://public.profitwell.com|Paddle Retain, only requested by the LIVE build
 EOF
-  # Permissions-Policy is not a CSP directive but fails the same way: silently.
-  if printf '%s' "$H" | grep -qi 'permissions-policy:.*payment=(self "https://buy.paddle.com"'; then
-    pass "Permissions-Policy allows payment in the Paddle checkout iframe"
+  # Retired hosts must stay gone: Paddle was parked on 1 Sep 2026 and every
+  # paddle.com / profitwell.com source was removed from the policy on 6 Sep;
+  # the GTM/GA hosts went the same day (never requested, no ID configured).
+  if printf '%s' "$H" | grep -qiE 'paddle\.com|profitwell\.com|googletagmanager\.com|google-analytics\.com'; then
+    fail "CSP or Permissions-Policy still names a retired host (Paddle/profitwell/GTM/GA)"
   else
-    fail "Permissions-Policy blocks payment in Paddle's iframe -- Apple Pay and Google Pay will be silently unavailable"
+    pass "no retired Paddle/profitwell/GTM/GA host in the headers"
   fi
   # Directives that must NOT be present. Nothing in the built bundle contains
   # eval( or new Function(, and no eval violation has ever been observed, so
@@ -169,6 +166,27 @@ EOF
       pass "CSP does not contain $banned"
     fi
   done
+  # Phase 2 B1 (6 Sep 2026), each measured over the full sitemap in a browser:
+  # no inline scripts exist, so script-src carries no 'unsafe-inline'; images
+  # are self + data: only; payment is delegated to PayTR alone.
+  SCRIPT_SRC=$(printf '%s' "$CSP" | tr ';' '\n' | grep -i '[[:space:]]*script-src[[:space:]]')
+  if printf '%s' "$SCRIPT_SRC" | grep -qF "'unsafe-inline'"; then
+    fail "script-src contains 'unsafe-inline' (removed 6 Sep 2026; nothing inline exists)"
+  else
+    pass "script-src has no 'unsafe-inline'"
+  fi
+  IMG_SRC=$(printf '%s' "$CSP" | tr ';' '\n' | grep -i '[[:space:]]*img-src[[:space:]]' | sed -E 's/^[[:space:]]*img-src[[:space:]]+//; s/[[:space:]]+$//')
+  if [ "$IMG_SRC" = "'self' data:" ]; then
+    pass "img-src is exactly 'self' data: (measured: no external image host)"
+  else
+    fail "img-src is '$IMG_SRC' (want exactly 'self' data:)"
+  fi
+  PP=$(printf '%s\n' "$H" | grep -i '^permissions-policy:' | tr -d '\r')
+  if printf '%s' "$PP" | grep -qF 'payment=(self "https://www.paytr.com")'; then
+    pass "Permissions-Policy delegates payment to self and www.paytr.com only"
+  else
+    fail "Permissions-Policy payment delegation is not (self \"https://www.paytr.com\"): $PP"
+  fi
 
   # Live assertion: what the browser actually enforced. Skipped rather than
   # failed when Playwright is unavailable, so the script still runs in CI or on

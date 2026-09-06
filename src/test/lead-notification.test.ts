@@ -66,14 +66,16 @@ describe("spam is rejected before it can reach the table", () => {
    * of the leads table without needing a spam flag or a migration.
    */
   it("the honeypot check precedes the insert", () => {
-    const honeypot = DEMO_REQUEST.indexOf('typeof raw.website === "string"');
-    const dwell = DEMO_REQUEST.indexOf("dwellMs");
+    // Validation moved to demo-request/validate.ts on 6 Sep 2026 (Phase 2 C);
+    // the handler must call it before the insert, and the module must still
+    // carry both the honeypot and the dwell-time check.
+    const VALIDATE = readFileSync(resolve(ROOT, "supabase/functions/demo-request/validate.ts"), "utf-8");
+    expect(VALIDATE.indexOf('typeof raw.website === "string"')).toBeGreaterThan(-1);
+    expect(VALIDATE.indexOf("dwellMs")).toBeGreaterThan(-1);
+    const validate = DEMO_REQUEST.indexOf("validateAndNormalize(raw)");
     const insert = DEMO_REQUEST.indexOf('.from("lead_submissions")');
-
-    expect(honeypot).toBeGreaterThan(-1);
-    expect(dwell).toBeGreaterThan(-1);
-    expect(honeypot).toBeLessThan(insert);
-    expect(dwell).toBeLessThan(insert);
+    expect(validate).toBeGreaterThan(-1);
+    expect(validate).toBeLessThan(insert);
   });
 
   it("a failed validation returns before reaching the insert", () => {

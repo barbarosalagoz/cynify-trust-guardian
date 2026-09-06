@@ -34,8 +34,19 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, se
   const [error, setError] = useState("");
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [turnstileResetKey, setTurnstileResetKey] = useState(0);
+  // The Turnstile script (challenges.cloudflare.com) loads only once the
+  // visitor actually engages with the form. Before 6 September 2026 every
+  // page that merely displayed a form loaded it on arrival.
+  const [touched, setTouched] = useState(false);
 
   const set = (k: string, v: string) => setValues((p) => ({ ...p, [k]: v }));
+  const engage = () => setTouched(true);
+
+  // Echo of the address a reply will go to. A PayTR buyer once paid with an
+  // autofilled address they never noticed (5 Sep 2026); the lead form gets
+  // the same visible echo, before submit and on the confirmation.
+  const echo = lang === "en" ? "We will reply to:" : "Yanıtımız şu adrese gidecek:";
+  const emailValid = EMAIL_RE.test(values.workEmail.trim());
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -90,13 +101,18 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, se
     return (
       <div className={`flex items-start gap-3 rounded-xl border p-5 ${dark ? "border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground" : "border-border bg-card"}`}>
         <CheckCircle2 className="mt-0.5 h-5 w-5 text-accent" aria-hidden="true" />
-        <p className="text-sm">{withMessage ? c.contact.success : c.form.success}</p>
+        <div>
+          <p className="text-sm">{withMessage ? c.contact.success : c.form.success}</p>
+          <p className="mt-1 text-xs opacity-80" data-testid="lead-reply-to">
+            {echo} <span className="font-semibold">{values.workEmail.trim()}</span>
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4" noValidate>
+    <form onSubmit={onSubmit} onFocusCapture={engage} onPointerDownCapture={engage} className="space-y-4" noValidate>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor={`${interest}-name`} className={labelCls}>{c.form.name}</Label>
@@ -105,6 +121,11 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, se
         <div className="space-y-1.5">
           <Label htmlFor={`${interest}-email`} className={labelCls}>{c.form.email}</Label>
           <Input id={`${interest}-email`} type="email" className={inputCls} value={values.workEmail} onChange={(e) => set("workEmail", e.target.value)} autoComplete="email" required />
+          {emailValid && (
+            <p className={`text-xs ${dark ? "text-primary-foreground/70" : "text-muted-foreground"}`} data-testid="lead-reply-to">
+              {echo} <span className="font-semibold">{values.workEmail.trim()}</span>
+            </p>
+          )}
         </div>
       </div>
       <div className="space-y-1.5">
@@ -123,13 +144,15 @@ const LeadForm = ({ interest, withMessage = false, submitLabel, dark = false, se
         <input id={`${interest}-website`} tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
       </div>
 
-      <TurnstileWidget
-        action="demo_request"
-        onTokenChange={setTurnstileToken}
-        resetKey={turnstileResetKey}
-        theme={dark ? "dark" : "auto"}
-        lang={lang}
-      />
+      {touched && (
+        <TurnstileWidget
+          action="demo_request"
+          onTokenChange={setTurnstileToken}
+          resetKey={turnstileResetKey}
+          theme={dark ? "dark" : "auto"}
+          lang={lang}
+        />
+      )}
 
       {error && (
         <p role="alert" className={`text-sm ${dark ? "text-red-300" : "text-destructive"}`}>

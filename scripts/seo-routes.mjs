@@ -135,4 +135,76 @@ export const seoRoutes = [
     description:
       "Dijital ürünlerde 14 günlük cayma hakkı, ifanın başlamasıyla oluşan istisna, abonelikler, kurumsal satın almalar ve iade talebi süreci.",
   },
+
+  // Locale-bound legal pages (Phase 2 C, 6 September 2026). Until now these
+  // were served as the bare SPA shell -- homepage title, lang="tr" on the
+  // English pages -- which is what crawlers and the PayTR reviewer saw. `lang`
+  // sets <html lang> in the prerendered file; the values mirror each page's
+  // own meta object.
+  {
+    path: "/tr/cerez-politikasi",
+    lang: "tr",
+    title: "Çerez Politikası | Cynify",
+    description:
+      "Cynify’ın çerez ve benzeri teknolojileri nasıl kullandığını, hukuki dayanakları, çerez kategorilerini ve tercihlerinizi nasıl yönetebileceğinizi öğrenin.",
+  },
+  {
+    path: "/en/cookie-policy",
+    lang: "en",
+    title: "Cookie Policy | Cynify",
+    description:
+      "How Cynify uses cookies and similar technologies, the legal bases, the cookie categories in use and how you can manage or withdraw your choices.",
+  },
+  {
+    path: "/tr/gizlilik-ve-kvkk-aydinlatma-metni",
+    lang: "tr",
+    title: "Gizlilik ve KVKK Aydınlatma Metni | Cynify",
+    description:
+      "Cynify web sitesinde kişisel verilerin hangi amaçlarla işlendiği, hukuki sebepler, aktarımlar, saklama süreleri ve KVKK kapsamındaki haklarınız.",
+  },
+  {
+    path: "/en/privacy-notice",
+    lang: "en",
+    title: "Privacy Notice | Cynify",
+    description:
+      "How Cynify processes personal data through its website: purposes, legal bases, recipients, international transfers, retention and your GDPR and KVKK rights.",
+  },
+  {
+    path: "/tr/yasal-bilgiler",
+    lang: "tr",
+    title: "Yasal Bilgiler | Cynify",
+    description:
+      "cynify.io işleticisinin ticaret unvanı, kayıtlı adresi, vergi ve MERSİS bilgileri ile iletişim kanalları.",
+  },
+  {
+    path: "/en/legal-information",
+    lang: "en",
+    title: "Legal Information | Cynify",
+    description:
+      "The registered name, address, tax and MERSİS details and contact channels of the operator of cynify.io.",
+  },
+  {
+    path: "/tr/teslimat-ve-iade-kosullari",
+    lang: "tr",
+    title: "Teslimat ve İade Koşulları | Cynify",
+    description: "Cynify dijital hizmetler için teslimat ve iade politikası.",
+  },
+  {
+    path: "/delivery-and-refund",
+    lang: "en",
+    title: "Delivery and Refund Terms | Cynify",
+    description: "Cynify delivery and refund policy for digital services.",
+  },
+  {
+    path: "/tr/mesafeli-satis-sozlesmesi",
+    lang: "tr",
+    title: "Mesafeli Satış Sözleşmesi | Cynify",
+    description: "Cynify dijital hizmetler için Mesafeli Satış Sözleşmesi.",
+  },
+  {
+    path: "/distance-sales-agreement",
+    lang: "en",
+    title: "Distance Sales Agreement | Cynify",
+    description: "Cynify Distance Sales Agreement for digital services.",
+  },
 ];

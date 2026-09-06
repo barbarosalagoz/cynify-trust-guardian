@@ -14,6 +14,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildMimeMessage, isEmailAddress } from "../notify-lead/format.ts";
 import { sendMail, SmtpError } from "../notify-lead/smtp.ts";
+import { readBoundedText } from "../_shared/public-endpoint-security.ts";
+import { timingSafeEqualStrings } from "../_shared/paytr.ts";
 import {
   bodyFor,
   buyerBodyFor,
@@ -79,14 +81,15 @@ Deno.serve(async (req) => {
   const expected = Deno.env.get("LEAD_WEBHOOK_SECRET")?.trim();
   const presented = req.headers.get("x-lead-webhook-secret")?.trim();
   if (!expected) return json(503, { error: "webhook_secret_not_configured" });
-  if (presented !== expected) {
+  // Constant-time: this endpoint is reachable from the internet.
+  if (!timingSafeEqualStrings(presented, expected)) {
     console.error("notify_purchase_rejected reason=bad_secret");
     return json(401, { error: "unauthorized" });
   }
 
   let payload: { record?: PurchaseRecord };
   try {
-    payload = await req.json();
+    payload = JSON.parse(await readBoundedText(req, 64 * 1024));
   } catch {
     return json(400, { error: "invalid_json" });
   }

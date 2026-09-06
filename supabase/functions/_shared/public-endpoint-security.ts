@@ -83,9 +83,46 @@ export async function readJsonObject(
   return parsed as Record<string, unknown>;
 }
 
+/**
+ * Read a request body as text with a hard byte cap, before any parsing.
+ * Used by the server-to-server endpoints (PayTR callback, webhook receivers)
+ * whose bodies are not JSON objects from our own client.
+ */
+export async function readBoundedText(req: Request, maxBytes = DEFAULT_MAX_BODY_BYTES): Promise<string> {
+  const contentLength = Number(req.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > maxBytes) {
+    throw new Error("payload_too_large");
+  }
+  const raw = await req.text();
+  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
+    throw new Error("payload_too_large");
+  }
+  return raw;
+}
+
+/**
+ * Rate-limit subject only. cf-connecting-ip is honoured here because it is
+ * what the platform sets when the function sits behind Cloudflare; when it
+ * does not, a caller can set the header themselves and, at worst, spread
+ * their own attempts across buckets. It must not be used for anything that
+ * is sent to a third party as "the buyer's IP" -- see getUpstreamIp.
+ */
 export function getClientIp(req: Request): string {
   return (
     req.headers.get("cf-connecting-ip") ??
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    req.headers.get("x-real-ip") ??
+    "unknown"
+  ).slice(0, 128);
+}
+
+/**
+ * The address the edge runtime recorded for the caller (x-forwarded-for as
+ * the platform sets it, then x-real-ip). Never cf-connecting-ip, which a
+ * client can supply. This is what goes to PayTR as user_ip.
+ */
+export function getUpstreamIp(req: Request): string {
+  return (
     req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     req.headers.get("x-real-ip") ??
     "unknown"

@@ -7,9 +7,10 @@ import { useLanguage, type Language } from "@/contexts/LanguageContext";
 import { useOrganization } from "@/contexts/OrganizationContext";
 
 /**
- * Organisation/workspace bootstrap UI.
- * DORMANT: intentionally not routed and not mounted yet. Workspace creation is
- * delegated entirely to OrganizationContext.createOrganization().
+ * Organisation/workspace bootstrap UI, routed at /organization-setup under
+ * WorkspaceRouteGate (reached when a signed-in user has no organisation).
+ * Workspace creation is delegated entirely to
+ * OrganizationContext.createOrganization().
  */
 
 type WorkspaceLocale = "tr" | "en";
@@ -47,15 +48,15 @@ interface Copy {
 
 const COPY: Record<Language, Copy> = {
   tr: {
-    kicker: "Cynify AI Yönetişim Çalışma Alanı",
+    kicker: "Cynify Çalışma Alanı",
     sideText:
-      "Çalışma alanınız; değerlendirmeler, kanıtlar ve yönetişim çalışmaları için kuruluş sınırını tanımlar.",
+      "Çalışma alanınız; hesabınız ve gelecekteki değerlendirme kayıtları için kuruluş sınırını tanımlar.",
     pointBoundary: "Kuruluş Sınırı",
     pointBoundaryDesc: "Tüm kayıtlar tek bir kuruluş kapsamında toplanır.",
-    pointEvidence: "Kanıta Dayalı Kayıt",
-    pointEvidenceDesc: "Politikalar, incelemeler ve sözleşmeler kontrollere bağlanır.",
-    pointReports: "Sürümlenmiş Raporlar",
-    pointReportsDesc: "Değerlendirme ve bulgular incelemeye hazır çıktılara dönüşür.",
+    pointEvidence: "Rapor Teslimi",
+    pointEvidenceDesc: "Raporlar 3 iş günü içinde PDF olarak e-postayla gelir.",
+    pointReports: "Yalnızca Davetle",
+    pointReportsDesc: "Erişim, çalışma süresince Cynify tarafından açılır.",
     title: "Çalışma alanınızı oluşturun",
     subtitle: "Bu adım kuruluşunuzu tanımlar. Yönetişim kurulumu sonraki adımda devam eder.",
     nameLabel: "Kuruluş adı",
@@ -79,15 +80,15 @@ const COPY: Record<Language, Copy> = {
     successBody: "Yönetişim kurulumu bir sonraki adımda devam edecek.",
   },
   en: {
-    kicker: "Cynify AI Governance Workspace",
+    kicker: "Cynify Workspace",
     sideText:
-      "Your workspace defines the organisation boundary for assessments, evidence and governance work.",
+      "Your workspace defines the organisation boundary for your account and future assessment records.",
     pointBoundary: "Organisation Boundary",
     pointBoundaryDesc: "All records are scoped to a single organisation.",
-    pointEvidence: "Evidence-Backed Record",
-    pointEvidenceDesc: "Policies, reviews and contracts link to controls.",
-    pointReports: "Versioned Reports",
-    pointReportsDesc: "Assessments and findings become review-ready output.",
+    pointEvidence: "Report Delivery",
+    pointEvidenceDesc: "Reports arrive as PDFs by e-mail within 3 business days.",
+    pointReports: "Invitation-Only",
+    pointReportsDesc: "Access is provisioned by Cynify during an engagement.",
     title: "Create your workspace",
     subtitle: "This step defines your organisation. Governance setup continues in the next step.",
     nameLabel: "Organisation name",
@@ -266,7 +267,7 @@ const OrganizationSetupPage = () => {
             <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 shrink-0 object-contain sm:hidden" />
             <img src={lockupWhite} role="img" alt="Cynify" width={150} height={38} className="hidden h-9 w-auto object-contain sm:block" />
             <span className="min-w-0 border-l border-primary-foreground/20 pl-2.5 text-[10px] uppercase tracking-[0.14em] text-primary-foreground/60 sm:pl-3 sm:text-[11px] sm:tracking-[0.16em]">
-              AI Governance Workspace
+              Cynify Workspace
             </span>
           </div>
 

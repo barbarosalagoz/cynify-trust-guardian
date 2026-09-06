@@ -1,83 +1,72 @@
-import { Building, CreditCard, Shield, Bell } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Link } from "react-router-dom";
+import { Building, Shield, User } from "lucide-react";
+import { useOrganization } from "@/contexts/OrganizationContext";
+import { useUserRole } from "@/hooks/useUserRole";
+import { FORGOT_PASSWORD_PATH } from "@/lib/authRoutes";
 
-const SettingsPage = () => (
-  <div className="space-y-6 max-w-3xl">
-    <div>
-      <h1 className="font-display text-2xl font-bold text-foreground">Settings</h1>
-      <p className="text-sm text-muted-foreground mt-1">Manage your organization, branding, and subscription</p>
-    </div>
-
-    <div className="card-elevated p-6 space-y-4">
-      <div className="flex items-center gap-3 mb-2">
-        <Building className="h-5 w-5 text-primary" />
-        <h3 className="font-display font-semibold text-foreground">Organization</h3>
-      </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Organization Name</label><Input defaultValue="Istanbul Dental Excellence" /></div>
-        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Country</label><Input defaultValue="Turkey" /></div>
-      </div>
-      <div className="grid md:grid-cols-2 gap-4">
-        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Industry</label><Input defaultValue="AI Governance & Compliance" /></div>
-        <div><label className="text-sm font-medium text-foreground mb-1.5 block">Primary Contact</label><Input defaultValue="ayse@dentalexcellence.com" /></div>
-      </div>
-      <Button>Save Changes</Button>
-    </div>
-
-    <div className="card-elevated p-6">
-      <div className="flex items-center gap-3 mb-4">
-        <CreditCard className="h-5 w-5 text-primary" />
-        <h3 className="font-display font-semibold text-foreground">Subscription</h3>
-      </div>
-      <div className="flex items-center gap-3">
-        <span className="inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold bg-primary/10 text-primary border-primary/20">Professional Plan</span>
-        <span className="text-sm text-muted-foreground">$199/mo · 10 seats · Renews Apr 15, 2025</span>
-      </div>
-    </div>
-
-    <div className="card-elevated p-6">
-      <div className="flex items-center gap-3 mb-4">
-        <Bell className="h-5 w-5 text-primary" />
-        <h3 className="font-display font-semibold text-foreground">Notifications</h3>
-      </div>
-      <div className="space-y-3 text-sm">
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Email notifications for status changes</span>
-          <span className="text-xs text-cynify-success font-medium">Enabled</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Incident alerts</span>
-          <span className="text-xs text-cynify-success font-medium">Enabled</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Document upload notifications</span>
-          <span className="text-xs text-cynify-success font-medium">Enabled</span>
-        </div>
-      </div>
-    </div>
-
-    <div className="card-elevated p-6">
-      <div className="flex items-center gap-3 mb-4">
-        <Shield className="h-5 w-5 text-primary" />
-        <h3 className="font-display font-semibold text-foreground">Security</h3>
-      </div>
-      <div className="space-y-3 text-sm">
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Two-Factor Authentication</span>
-          <span className="text-xs text-cynify-success font-medium">Enabled</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Session Timeout</span>
-          <span className="text-muted-foreground">30 minutes</span>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-foreground">Password Policy</span>
-          <span className="text-muted-foreground">Strong (12+ chars, mixed)</span>
-        </div>
-      </div>
-    </div>
+/**
+ * Account page with only real state. The previous version showed a
+ * fictional organisation, a paid monthly plan with a renewal date, and
+ * two-factor authentication as "enabled" -- all static text, none of it
+ * true. Removed on 6 September 2026 (Phase 2 A4).
+ */
+const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
+  <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
+    <span className="text-sm text-muted-foreground">{label}</span>
+    <span className="text-sm text-foreground sm:text-right">{value}</span>
   </div>
 );
+
+const SettingsPage = () => {
+  const { email, roles, loading } = useUserRole();
+  const { currentOrganization } = useOrganization();
+
+  return (
+    <div className="space-y-6 max-w-3xl">
+      <div>
+        <h1 className="font-display text-2xl font-bold text-foreground">Settings</h1>
+        <p className="text-sm text-muted-foreground mt-1">Your account and organisation, as recorded.</p>
+      </div>
+
+      <section className="card-elevated p-6 space-y-3" aria-labelledby="account-heading">
+        <div className="flex items-center gap-3 mb-1">
+          <User className="h-5 w-5 text-primary" aria-hidden="true" />
+          <h2 id="account-heading" className="font-display font-semibold text-foreground">Account</h2>
+        </div>
+        <Row label="E-mail" value={email ?? "—"} />
+        <Row label="Roles" value={loading ? "…" : roles.length ? roles.join(", ") : "user"} />
+      </section>
+
+      <section className="card-elevated p-6 space-y-3" aria-labelledby="org-heading">
+        <div className="flex items-center gap-3 mb-1">
+          <Building className="h-5 w-5 text-primary" aria-hidden="true" />
+          <h2 id="org-heading" className="font-display font-semibold text-foreground">Organisation</h2>
+        </div>
+        <Row label="Name" value={currentOrganization?.name ?? "—"} />
+        <Row label="Workspace slug" value={currentOrganization?.slug ?? "—"} />
+        <p className="text-xs leading-relaxed text-muted-foreground pt-1">
+          Organisation details are managed by Cynify during early access. To change them, write to{" "}
+          <a href="mailto:hello@cynify.io" className="text-primary underline">hello@cynify.io</a>.
+        </p>
+      </section>
+
+      <section className="card-elevated p-6 space-y-3" aria-labelledby="security-heading">
+        <div className="flex items-center gap-3 mb-1">
+          <Shield className="h-5 w-5 text-primary" aria-hidden="true" />
+          <h2 id="security-heading" className="font-display font-semibold text-foreground">Security</h2>
+        </div>
+        <Row
+          label="Password"
+          value={
+            <Link to={FORGOT_PASSWORD_PATH} className="text-primary underline">
+              Set a new password by e-mail link
+            </Link>
+          }
+        />
+        <Row label="Sign-in policy" value="Invitation-only accounts; 12-character minimum password" />
+      </section>
+    </div>
+  );
+};
 
 export default SettingsPage;

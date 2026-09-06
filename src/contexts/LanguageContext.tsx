@@ -44,13 +44,11 @@ export function useLanguage() {
   return ctx;
 }
 
-const translations: Partial<Record<Language, Record<string, unknown>>> = {
+// Exported for the TR/EN key-parity test only.
+export const translations: Partial<Record<Language, Record<string, unknown>>> = {
   en: {
     login: {
-      sideText: "Manage AI governance from one secure workspace. Inventory AI systems, support controls with evidence, manage findings and generate versioned governance reports.",
-      protectedRecords: "AI Systems Inventory",
-      secureAccess: "Evidence-Backed Controls",
-      auditReady: "Audit-Ready Reports",
+      sideText: "Sign in to the Cynify workspace. During early access it holds your account; the reports you order arrive by e-mail as PDFs within 3 business days.",
       welcomeBack: "Welcome back",
       signInToWorkspace: "Sign in to your workspace",
       email: "Email",
@@ -58,7 +56,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       signingIn: "Signing in...",
       signIn: "Sign In",
       forgotPassword: "Forgot your password?",
-      orgCredentials: "Sign in to your Cynify AI Governance Workspace with your organization credentials.",
+      orgCredentials: "Sign in with the credentials Cynify issued to you.",
       newToCynify: "Don't have an account?",
       signUp: "Request access",
       requestAccess: "Request access",
@@ -131,10 +129,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
   },
   tr: {
     login: {
-      sideText: "AI yönetişiminizi tek güvenli çalışma alanında yönetin. AI sistemlerinizi envanterleyin, kontrollerinizi kanıtlarla destekleyin, bulguları yönetin ve sürümlenmiş yönetişim raporları oluşturun.",
-      protectedRecords: "AI Sistem Envanteri",
-      secureAccess: "Kanıt Destekli Kontroller",
-      auditReady: "Denetime Hazır Raporlar",
+      sideText: "Cynify çalışma alanına giriş yapın. Erken erişim döneminde yalnızca hesabınızı tutar; sipariş ettiğiniz raporlar 3 iş günü içinde PDF olarak e-postayla gelir.",
       welcomeBack: "Tekrar hoş geldiniz",
       signInToWorkspace: "Çalışma alanınıza giriş yapın",
       email: "E-posta",
@@ -142,7 +137,7 @@ const translations: Partial<Record<Language, Record<string, unknown>>> = {
       signingIn: "Giriş yapılıyor...",
       signIn: "Giriş Yap",
       forgotPassword: "Şifrenizi mi unuttunuz?",
-      orgCredentials: "Cynify AI Governance Workspace çalışma alanınıza kuruluş kimlik bilgilerinizle giriş yapın.",
+      orgCredentials: "Cynify'ın size verdiği kimlik bilgileriyle giriş yapın.",
       newToCynify: "Hesabınız yok mu?",
       signUp: "Erişim talep edin",
       requestAccess: "Erişim talep edin",

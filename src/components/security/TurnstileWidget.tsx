@@ -116,7 +116,7 @@ export function getTurnstileMessage(lang?: string): string {
 }
 
 type TurnstileWidgetProps = {
-  action: "demo_request" | "site_chat";
+  action: "demo_request" | "site_chat" | "paytr_checkout";
   onTokenChange: (token: string | null) => void;
   resetKey?: number;
   theme?: TurnstileTheme;

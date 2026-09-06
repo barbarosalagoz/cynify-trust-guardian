@@ -15,6 +15,7 @@
 
 import { bodyFor, buildMimeMessage, isEmailAddress, isLeadInsert, subjectFor } from "./format.ts";
 import { sendMail, SmtpError } from "./smtp.ts";
+import { readBoundedText } from "../_shared/public-endpoint-security.ts";
 
 const SMTP_HOST = "smtp.gmail.com";
 const SMTP_PORT = 587;
@@ -79,9 +80,10 @@ Deno.serve(async (req) => {
     return new Response(JSON.stringify({ error: "unauthorized" }), { status: 401 });
   }
 
+  // Bounded before parsing: a lead row is a few KB; 64 KB is generous.
   let payload: unknown;
   try {
-    payload = await req.json();
+    payload = JSON.parse(await readBoundedText(req, 64 * 1024));
   } catch {
     return new Response(JSON.stringify({ error: "invalid_json" }), { status: 400 });
   }

@@ -20,15 +20,23 @@ export interface PurchaseRecord {
 const SKU_LABEL: Record<string, string> = {
   "quick-check": "Madde 50 Hızlı Kontrol",
   "founder-diagnostic": "Founder Diagnostic",
+  "live-check": "Canlı doğrulama",
 };
+
+/**
+ * The hidden ₺10 live-mode verification SKU goes through the same callback
+ * and the same two e-mails; the subject says so, so a verification run can
+ * never be mistaken for a customer order in the inbox.
+ */
+const VERIFY_PREFIX: Record<string, string> = { "live-check": "[Canlı doğrulama] " };
+const prefixFor = (r: PurchaseRecord): string => VERIFY_PREFIX[r.product_sku ?? ""] ?? "";
 
 /**
  * Minor units to a human figure.
  *
- * Both currencies we sell in are two-decimal — verified against Paddle's own
- * formatted output when the catalog was created, not assumed. If a zero-decimal
- * currency is ever added this must learn about it; until then, dividing by 100
- * is correct and honest about its scope.
+ * Both currencies we sell in are two-decimal. If a zero-decimal currency is
+ * ever added this must learn about it; until then, dividing by 100 is correct
+ * and honest about its scope.
  */
 export function formatAmount(minor: string | null | undefined, currency: string | null | undefined): string {
   if (!minor || !currency) return "—";
@@ -40,7 +48,7 @@ export function formatAmount(minor: string | null | undefined, currency: string 
 
 export function subjectFor(r: PurchaseRecord): string {
   const label = SKU_LABEL[r.product_sku ?? ""] ?? r.product_sku ?? "Bilinmeyen ürün";
-  return `🔔 Yeni Satın Alma — ${label}`;
+  return `${prefixFor(r)}🔔 Yeni Satın Alma — ${label}`;
 }
 
 export function bodyFor(r: PurchaseRecord): string {
@@ -78,7 +86,7 @@ export function shouldNotify(r: PurchaseRecord): boolean {
  */
 export function buyerSubjectFor(r: PurchaseRecord): string {
   const label = SKU_LABEL[r.product_sku ?? ""] ?? r.product_sku ?? "Cynify";
-  return `Siparişiniz alındı / Order received — ${label}`;
+  return `${prefixFor(r)}Siparişiniz alındı / Order received — ${label}`;
 }
 
 export function buyerBodyFor(r: PurchaseRecord): string {

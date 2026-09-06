@@ -28,3 +28,7 @@ dist-ssr
 supabase/.temp/
 !supabase/.env.functions.example
 .wrangler/
+
+# Playwright output (npm run test:e2e)
+test-results/
+playwright-report/

@@ -15,6 +15,7 @@ import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import PurchaseSuccessPage from "./pages/PurchaseSuccessPage";
 import PurchaseFailedPage from "./pages/PurchaseFailedPage";
+import PurchaseVerifyPage from "./pages/PurchaseVerifyPage";
 import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import OnboardingPage from "./pages/OnboardingPage";
 import OrganizationSetupPage from "./pages/OrganizationSetupPage";
@@ -22,12 +23,7 @@ import ForcedPasswordPage from "./pages/ForcedPasswordPage";
 import { WorkspaceRouteGate } from "@/components/auth/WorkspaceRouteGate";
 import AppLayout from "./components/AppLayout";
 import DashboardPage from "./pages/app/DashboardPage";
-import AuditLogsPage from "./pages/app/AuditLogsPage";
-import SecurityIncidentsPage from "./pages/app/SecurityIncidentsPage";
 import SettingsPage from "./pages/app/SettingsPage";
-import WorkflowsPage from "./pages/app/WorkflowsPage";
-import JobsPage from "./pages/app/JobsPage";
-import EvidencePage from "./pages/app/EvidencePage";
 import SuperadminPage from "./pages/app/SuperadminPage";
 import LeadsPage from "./pages/app/LeadsPage";
 import PurchasesPage from "./pages/app/PurchasesPage";
@@ -123,10 +119,13 @@ function AppRoutes() {
       <Route path="/workflow-sprint" element={<WorkflowSprintPage />} />
       <Route path="/ai-enablement" element={<AiEnablementPage />} />
 
-      {/* Paddle returns the buyer here after a completed checkout. Not gated:
+      {/* PayTR returns the buyer here after a completed checkout. Not gated:
           the buyer is a customer, not necessarily a workspace user. */}
       <Route path="/purchase/success" element={<PurchaseSuccessPage />} />
       <Route path="/purchase/failed" element={<PurchaseFailedPage />} />
+      {/* Hidden live-mode verification checkout: unlisted, noindex, key-gated
+          server side. Removed after the first real customer payment. */}
+      <Route path="/purchase/verify" element={<PurchaseVerifyPage />} />
 
       <Route path="/pricing" element={<PricingPage />} />
       <Route path="/fiyatlandirma" element={<Navigate to="/pricing" replace />} />
@@ -194,12 +193,11 @@ function AppRoutes() {
         <Route path="/organization-setup" element={<OrganizationSetupPage />} />
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/app" element={<AppLayout />}>
+          {/* Workflows, Jobs, Evidence, Audit Logs and Security Incidents were
+              unrouted on 6 September 2026 (Phase 2 A4): they only ever rendered
+              demo scaffolding for a backend that was never deployed. They come
+              back when there is real data to show. */}
           <Route index element={<DashboardPage />} />
-          <Route path="workflows" element={<WorkflowsPage />} />
-          <Route path="jobs" element={<JobsPage />} />
-          <Route path="evidence" element={<EvidencePage />} />
-          <Route path="audit-logs" element={<AuditLogsPage />} />
-          <Route path="security-incidents" element={<SecurityIncidentsPage />} />
           <Route path="settings" element={<SettingsPage />} />
           <Route path="superadmin" element={<SuperadminPage />} />
           <Route path="admin/leads" element={<LeadsPage />} />

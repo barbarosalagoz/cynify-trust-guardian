@@ -1,139 +1,110 @@
 import { Link } from "react-router-dom";
-import { Badge } from "@/components/ui/badge";
-import {
-  GitBranch, ListChecks, FileCheck, ShieldAlert, ScrollText,
-  ArrowUpRight, Activity, AlertTriangle, CheckCircle2, Clock,
-} from "lucide-react";
-import { useAuditLogs, useSecurityIncidents } from "@/hooks/useApiHooks";
-import { useWorkflows, useJobs, useEvidence } from "@/hooks/useAutomationHooks";
-import { demoOrganization } from "@/data/governanceDemoData";
+import { ArrowUpRight, CreditCard, FileText, Inbox, Mail, ShieldCheck } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { useOrganization } from "@/contexts/OrganizationContext";
+import { useUserRole } from "@/hooks/useUserRole";
 
-const Card = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
-  <div className={`card-elevated p-5 ${className}`}>{children}</div>
-);
+/**
+ * Honest workspace landing page.
+ *
+ * Until 6 September 2026 this page rendered "governance overview" figures
+ * (active workflows, verified evidence, open risks, audit activity) from demo
+ * scaffolding whenever the Rust backend was unreachable -- and that backend
+ * was never deployed, so every number a signed-in customer saw was invented.
+ * Phase 2 step A4 removed the scaffolding. What is true today: the workspace
+ * holds the account; reports are prepared by a specialist and arrive by
+ * e-mail as PDFs within 3 business days of purchase.
+ */
+const copy = {
+  en: {
+    kicker: "Cynify workspace",
+    title: "Your workspace",
+    body: (org: string | null) =>
+      `During early access this workspace holds your account${org ? ` for ${org}` : ""}. The reports you order are prepared by a specialist and delivered as PDFs by e-mail within 3 business days; nothing is generated or stored here yet. New features will appear here as they ship.`,
+    quickCheck: "Article 50 Quick Check",
+    quickCheckDesc: "Fixed-price assessment of your AI-facing customer touchpoints; report within 3 business days.",
+    contact: "Write to us",
+    contactDesc: "hello@cynify.io — questions, invoices, or anything about your engagement.",
+    adminTitle: "Administration",
+    leads: "Leads",
+    leadsDesc: "Contact-form and invoice requests.",
+    purchases: "Purchases",
+    purchasesDesc: "PayTR orders and their delivery status.",
+    platform: "Platform admin",
+    platformDesc: "Accounts and roles.",
+  },
+  tr: {
+    kicker: "Cynify çalışma alanı",
+    title: "Çalışma alanınız",
+    body: (org: string | null) =>
+      `Erken erişim döneminde bu çalışma alanı yalnızca hesabınızı${org ? ` (${org})` : ""} tutar. Sipariş ettiğiniz raporlar bir uzman tarafından hazırlanır ve 3 iş günü içinde PDF olarak e-postayla gönderilir; burada henüz hiçbir şey üretilmez veya saklanmaz. Yeni özellikler yayınlandıkça burada görünecek.`,
+    quickCheck: "Madde 50 Hızlı Kontrol",
+    quickCheckDesc: "Müşteriye dönük yapay zekâ temas noktalarınız için sabit fiyatlı değerlendirme; rapor 3 iş günü içinde.",
+    contact: "Bize yazın",
+    contactDesc: "hello@cynify.io — sorular, faturalar veya çalışmanızla ilgili her konu.",
+    adminTitle: "Yönetim",
+    leads: "Talepler",
+    leadsDesc: "İletişim formu ve fatura talepleri.",
+    purchases: "Satın almalar",
+    purchasesDesc: "PayTR siparişleri ve teslimat durumları.",
+    platform: "Platform yönetimi",
+    platformDesc: "Hesaplar ve roller.",
+  },
+} as const;
 
-const Section = ({ icon: Icon, title, link, linkLabel, children }: { icon: any; title: string; link?: string; linkLabel?: string; children: React.ReactNode }) => (
-  <Card>
-    <div className="flex items-center justify-between mb-3">
-      <div className="flex items-center gap-2">
-        <Icon className="h-4 w-4 text-primary" />
-        <h3 className="font-display font-semibold text-sm text-foreground">{title}</h3>
-      </div>
-      {link && (
-        <Link to={link} className="text-xs text-primary hover:underline flex items-center gap-1">
-          {linkLabel ?? "View all"} <ArrowUpRight className="h-3 w-3" />
-        </Link>
-      )}
+const Tile = ({
+  to,
+  icon: Icon,
+  title,
+  desc,
+}: {
+  to: string;
+  icon: typeof FileText;
+  title: string;
+  desc: string;
+}) => (
+  <Link to={to} className="block card-elevated p-5 hover:border-primary/40 transition-colors">
+    <div className="flex items-center justify-between">
+      <Icon className="h-4 w-4 text-primary" aria-hidden="true" />
+      <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
     </div>
-    {children}
-  </Card>
+    <p className="mt-3 text-sm font-semibold text-foreground">{title}</p>
+    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{desc}</p>
+  </Link>
 );
-
-const severityTone: Record<string, string> = {
-  info: "bg-primary/10 text-primary border-primary/20",
-  warning: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
-  critical: "bg-destructive/10 text-destructive border-destructive/20",
-  low: "bg-muted text-muted-foreground",
-  medium: "bg-[hsl(var(--cynify-warning))]/10 text-[hsl(var(--cynify-warning))] border-[hsl(var(--cynify-warning))]/20",
-  high: "bg-destructive/10 text-destructive border-destructive/20",
-};
 
 const DashboardPage = () => {
-  const { data: auditLogs = [] } = useAuditLogs();
-  const { data: incidents = [] } = useSecurityIncidents();
-  const { data: workflows = [] } = useWorkflows();
-  const { data: jobs = [] } = useJobs();
-  const { data: evidence = [] } = useEvidence();
-
-  const activeWorkflows = workflows.filter((w) => w.status === "active");
-  const failedJobs = jobs.filter((j) => j.status === "failed" || j.status === "dead_letter");
-  const verifiedEvidence = evidence.filter((e) => e.status === "verified");
-  const expiringEvidence = evidence.filter((e) => e.status === "expired" || e.status === "failed");
-  const openIncidents = incidents.filter((i) => !["resolved", "closed"].includes(i.status));
-
-  const stats = [
-    { icon: GitBranch, label: "Active workflows", value: activeWorkflows.length, tone: "text-primary", link: "/app/workflows" },
-    { icon: FileCheck, label: "Verified evidence", value: verifiedEvidence.length, tone: "text-[hsl(var(--cynify-success))]", link: "/app/evidence" },
-    { icon: AlertTriangle, label: "Evidence needing action", value: expiringEvidence.length, tone: "text-[hsl(var(--cynify-warning))]", link: "/app/evidence" },
-    { icon: ShieldAlert, label: "Open risks", value: openIncidents.length, tone: "text-destructive", link: "/app/security-incidents" },
-  ];
+  const { lang } = useLanguage();
+  const c = copy[lang] ?? copy.en;
+  const { currentOrganization } = useOrganization();
+  const { isSuperadmin } = useUserRole();
+  const orgName = currentOrganization?.name ?? null;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-display text-2xl font-bold text-foreground">Governance overview</h1>
-          <p className="text-sm text-muted-foreground mt-1">
-            Readiness, evidence, actions and reporting for {demoOrganization.name}.
-          </p>
-        </div>
-        <Badge variant="outline" className="text-xs font-normal">
-          <Activity className="h-3 w-3 mr-1.5" /> {jobs.length} jobs tracked
-        </Badge>
+    <div className="space-y-6 max-w-3xl" data-testid="workspace-home">
+      <div>
+        <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">{c.kicker}</p>
+        <h1 className="font-display text-2xl font-bold text-foreground mt-1">{c.title}</h1>
+        <p className="text-sm leading-relaxed text-muted-foreground mt-2">{c.body(orgName)}</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map(({ icon: Icon, label, value, tone, link }) => (
-          <Link key={label} to={link} className="block">
-            <Card className="h-full hover:border-primary/40 transition-colors">
-              <Icon className={`h-4 w-4 ${tone}`} />
-              <p className="mt-3 text-2xl font-semibold text-foreground">{value}</p>
-              <p className="text-xs text-muted-foreground mt-1">{label}</p>
-            </Card>
-          </Link>
-        ))}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Tile to="/services/article50-quick-check" icon={FileText} title={c.quickCheck} desc={c.quickCheckDesc} />
+        <Tile to="/contact" icon={Mail} title={c.contact} desc={c.contactDesc} />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Section icon={ShieldAlert} title="Open risks" link="/app/security-incidents">
-          {openIncidents.length === 0 ? (
-            <p className="text-sm text-muted-foreground">No open risks. All findings are resolved or closed.</p>
-          ) : (
-            <ul className="space-y-3">
-              {openIncidents.slice(0, 4).map((i) => (
-                <li key={i.id} className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-sm text-foreground truncate">{i.title}</p>
-                    <p className="text-xs text-muted-foreground">{i.incident_type} · {i.id}</p>
-                  </div>
-                  <Badge variant="outline" className={`text-[10px] shrink-0 ${severityTone[i.severity] ?? ""}`}>{i.severity}</Badge>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
-
-        <Section icon={ListChecks} title="Automation health" link="/app/jobs" linkLabel="View jobs">
-          <ul className="space-y-3 text-sm">
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground flex items-center gap-2"><CheckCircle2 className="h-3.5 w-3.5 text-[hsl(var(--cynify-success))]" /> Completed jobs</span>
-              <span className="text-foreground">{jobs.filter((j) => j.status === "completed").length}</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground flex items-center gap-2"><Clock className="h-3.5 w-3.5" /> Queued / running</span>
-              <span className="text-foreground">{jobs.filter((j) => ["queued", "running", "retrying"].includes(j.status)).length}</span>
-            </li>
-            <li className="flex items-center justify-between">
-              <span className="text-muted-foreground flex items-center gap-2"><AlertTriangle className="h-3.5 w-3.5 text-destructive" /> Failed / dead letter</span>
-              <span className="text-foreground">{failedJobs.length}</span>
-            </li>
-          </ul>
-        </Section>
-      </div>
-
-      <Section icon={ScrollText} title="Recent audit activity" link="/app/audit-logs">
-        <ul className="divide-y divide-border/60">
-          {auditLogs.slice(0, 6).map((log) => (
-            <li key={log.id} className="py-2.5 flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="text-sm text-foreground truncate">{log.details ?? log.action}</p>
-                <p className="text-xs text-muted-foreground">{log.actor_name} · {new Date(log.timestamp).toLocaleString()}</p>
-              </div>
-              <Badge variant="outline" className={`text-[10px] shrink-0 ${severityTone[log.severity] ?? ""}`}>{log.severity}</Badge>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {isSuperadmin && (
+        <section aria-labelledby="admin-heading" data-testid="workspace-admin">
+          <h2 id="admin-heading" className="font-display text-base font-semibold text-foreground mb-3">
+            {c.adminTitle}
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Tile to="/app/admin/leads" icon={Inbox} title={c.leads} desc={c.leadsDesc} />
+            <Tile to="/app/admin/purchases" icon={CreditCard} title={c.purchases} desc={c.purchasesDesc} />
+            <Tile to="/app/superadmin" icon={ShieldCheck} title={c.platform} desc={c.platformDesc} />
+          </div>
+        </section>
+      )}
     </div>
   );
 };

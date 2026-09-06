@@ -1,5 +1,12 @@
 # Paddle integration — reality check and build spec
 
+> **SUPERSEDED BY PAYTR (6 September 2026).** Paddle never went live. Online
+> card payments run through PayTR's hosted checkout (`supabase/functions/paytr-*`,
+> `src/components/site/PaytrCheckoutButton.tsx`); the Paddle client, catalog,
+> webhook, tests and CSP entries were removed from the tree on `system-clean`.
+> This file is kept as the decision record for the parked integration and the
+> sandbox/live catalog ids; nothing in it describes the running system.
+
 
 ---
 

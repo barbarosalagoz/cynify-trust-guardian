@@ -1,85 +1,42 @@
-# Cynify — Customer Onboarding Blockers (Executive Summary)
+# Cynify — Customer Onboarding Notes
 
-_Audience: sales, founders, operations. Last reviewed: 2026-06-10._
+_Audience: founder, operations. Last reviewed: 2026-09-06 (rewritten; the
+2026-06-10 version described a healthcare/NIS2 product and a Rust backend that
+never shipped — see git history and the `archive/rust-backend` tag)._
 
-## Can we onboard a real customer today?
+## What runs for real customers today
 
-**No — partially.** We can run **demos and lead capture** safely. We
-**cannot** store real company data, real users, or any patient/health
-data until the items in `SECURITY_READINESS.md` are completed.
+- **Public site** (TR/EN): services, pricing, blog, legal pages, contact.
+- **Lead capture** (`/contact` and every service page): server-validated,
+  Turnstile-screened, rate-limited, persisted to `lead_submissions`; the
+  Founder is notified by e-mail via the `notify-lead` path. A lead is never
+  lost if e-mail is down — the row stays `pending` and is visible at
+  `/app/admin/leads`.
+- **Online purchase** of the Article 50 Quick Check and the Founder
+  Diagnostic through PayTR's hosted checkout (Cynify is the seller; card data
+  never reaches Cynify). Orders land in `purchases`; the Founder and the buyer
+  are e-mailed; fulfilment is manual — the report is produced by the audit
+  engine, reviewed, and sent by e-mail within 3 business days.
+- **Invoice-led services** (training, Compliance Programme, Expert Report):
+  proposal and invoice, no online checkout.
+- **Admin area** (`/app/admin/purchases`, `/app/admin/leads`): superadmin
+  only, enforced by RLS.
 
-## What can be safely shown as a demo today
+## What is not a product
 
-- Public marketing site (landing, pricing, blog, legal pages, contact).
-- **Demo / Contact lead capture is production-ready** for marketing use:
-  every submission is server-validated, anti-bot screened, rate-limited,
-  and persisted to the `lead_submissions` table. No lead is lost even
-  if email delivery is offline.
-- **Superadmin Leads console** (`/app/admin/leads`) is available to
-  authorized platform superadmins. It enforces access via Row Level
-  Security in the database — non-superadmins cannot read or update
-  leads even if they reach the route. Operators can search, filter,
-  mark reviewed, add internal notes, change pipeline status, and
-  export CSV.
-- Product UI walkthrough using built-in demo data only.
-- Pricing and feature conversations.
+There is no customer workspace, AI inventory tool, monitoring or discovery
+software. The `/app` area is an internal admin console. Do not describe or
+demo such features.
 
-> Operator note: until the Lovable Emails sender domain is set up, no
-> notification email is sent. The lead is still persisted and visible
-> in `/app/admin/leads`. Once the sender domain is configured and the
-> `lead-demo-notification` / `lead-contact-notification` templates are
-> registered, notifications resume automatically.
+## Before a customer's own documents are handled
 
-## Must be completed before storing real customer (non-clinical) data
+1. Signed engagement letter / order form and a data-processing agreement.
+2. Documents are received by e-mail or a shared folder the customer controls,
+   used for the engagement only, and deleted at the end (as the FAQ states).
+3. No personal data is requested for an assessment; process information only.
 
-1. Hosted Rust backend with HTTPS, secret management, and backups.
-2. Real authentication (no demo bypass; tokens in httpOnly cookies or
-   accepted XSS risk).
-3. Server-enforced RBAC and multi-tenant isolation.
-4. Customer-facing Terms, Privacy, DPA, KVKK clarification text reviewed
-   by counsel.
-5. Signed data-processing agreement with the customer.
-6. Rate limiting + bot protection on all public forms.
+## Standing legal items
 
-## Must be completed before storing patient / health data
-
-All of the above, plus:
-
-1. DPIA (Data Protection Impact Assessment) signed off.
-2. Encryption at rest for the database; field-level encryption for the
-   most sensitive columns.
-3. Append-only audit log wired end-to-end and tested.
-4. Document vault with private storage, signed URLs, malware scanning,
-   and per-tenant access logs.
-5. Consent versioning, revocation, and tamper-evident evidence export.
-6. Backup, restore drill, retention policy, and breach-notification
-   runbook.
-7. External penetration test report with no open critical/high findings.
-8. Cyber insurance in force.
-
-## Requires legal review (do NOT ship without)
-
-- Privacy Policy, Cookie Policy, Terms of Use, KVKK clarification text,
-  explicit consent text, DPA template, sub-processor list.
-- The current legal pages on the site are scaffolding / placeholders.
-
-## Requires infrastructure / backend work
-
-- Deploy Rust backend, Postgres, secret store, observability, backups.
-- CDN / WAF in front of the SPA and API.
-- CI/CD with dependency scanning and SAST.
-- Centralized log management with PII redaction.
-
-## Requires external review
-
-- Independent penetration test (web + API).
-- Legal review of all customer-facing legal text.
-- Optional: ISO 27001 / SOC 2 readiness assessment.
-
-## TL;DR for sales
-
-- **Sell, demo, collect leads:** ✅ today.
-- **Onboard a paying customer's _operational_ data:** ⚠️ only after the
-  "non-clinical" list above is done.
-- **Touch a single real patient record:** 🚫 until the "patient / health
-  data" list above is done **and** signed off by security + legal.
+See `compliance/OPEN_ACTIONS.md` — in particular the reopened OA-2 (payment
+wording realigned to PayTR, pending counsel review) and the September
+distance-sales revision.

@@ -5,7 +5,16 @@ const GTM_ID = (import.meta.env.VITE_GTM_ID ?? "").trim();
 const GA4_ID = (import.meta.env.VITE_GA4_ID ?? "").trim();
 const META_PIXEL_ID = (import.meta.env.VITE_META_PIXEL_ID ?? "").trim();
 
-/** Fixed allowlist of external script origins. Nothing else may ever be injected. */
+/**
+ * Fixed allowlist of external script origins. Nothing else may ever be injected.
+ *
+ * NOTE (Phase 2 B1, 6 September 2026): public/_headers no longer allows any of
+ * these origins -- no analytics ID has ever been configured, so none was ever
+ * requested, and the CSP is measured, not aspirational. Configuring VITE_GTM_ID,
+ * VITE_GA4_ID or VITE_META_PIXEL_ID without first adding the measured
+ * script-src / connect-src / img-src entries to _headers (and re-running the
+ * full CSP sweep) makes these tags fail silently. That is intended.
+ */
 const ALLOWED_ORIGINS = ["https://www.googletagmanager.com", "https://connect.facebook.net"];
 
 const isAllowed = (src: string) => {

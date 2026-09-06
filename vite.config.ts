@@ -2,7 +2,6 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import fs from "fs";
-import { componentTagger } from "lovable-tagger";
 import { seoRoutes, SITE_ORIGIN, DEFAULT_IMAGE } from "./scripts/seo-routes.mjs";
 
 const escapeHtml = (value: string) =>
@@ -28,7 +27,11 @@ const prerenderSeo = () => ({
       const title = escapeHtml(route.title);
       const description = escapeHtml(route.description);
 
+      const lang = route.lang ?? "tr";
+
       const html = template
+        .replace(/<html lang="[a-z-]+">/, `<html lang="${lang}">`)
+        .replace(/<meta property="og:locale" content="[\s\S]*?" \/>/, `<meta property="og:locale" content="${lang === "en" ? "en_GB" : "tr_TR"}" />`)
         .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
         .replace(
           /<meta name="description" content="[\s\S]*?">/,
@@ -72,7 +75,7 @@ const prerenderSeo = () => ({
 });
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(() => ({
   server: {
     host: "::",
     port: 8080,
@@ -80,7 +83,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), mode === "development" && componentTagger(), prerenderSeo()].filter(Boolean),
+  plugins: [react(), prerenderSeo()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

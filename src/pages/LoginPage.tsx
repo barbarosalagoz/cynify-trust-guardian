@@ -8,6 +8,26 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { FORGOT_PASSWORD_PATH } from "@/lib/authRoutes";
 
+/**
+ * Side-panel claims. Rewritten on 6 September 2026 (Phase 2 A4): the previous
+ * panel promised an AI systems inventory, evidence-backed controls and
+ * audit-ready reports inside the workspace, none of which exist there. What
+ * is true: invitation-only accounts, PDF reports by e-mail within 3 business
+ * days, mapping to the EU AI Act (Articles 4 and 50), KVKK and GDPR.
+ */
+const sidePoints = {
+  en: [
+    { icon: Boxes, label: "Invitation-only access", desc: "Accounts are created by Cynify for customers during an engagement." },
+    { icon: FileCheck2, label: "Reports by e-mail", desc: "Attributed PDF reports within 3 business days of purchase." },
+    { icon: ShieldCheck, label: "EU AI Act, KVKK, GDPR", desc: "Findings mapped to Articles 4 and 50, KVKK and GDPR." },
+  ],
+  tr: [
+    { icon: Boxes, label: "Yalnızca davetle erişim", desc: "Hesaplar, bir çalışma süresince müşteriler için Cynify tarafından oluşturulur." },
+    { icon: FileCheck2, label: "Raporlar e-postayla", desc: "Satın almadan sonra 3 iş günü içinde atıflı PDF raporlar." },
+    { icon: ShieldCheck, label: "AB Yapay Zekâ Yasası, KVKK, GDPR", desc: "Bulgular Madde 4 ve 50, KVKK ve GDPR ile eşlenir." },
+  ],
+} as const;
+
 const GovernanceBackdrop = () => (
   <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
     <div
@@ -45,7 +65,8 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const navigate = useNavigate();
   const { login } = useAuth();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
+  const points = sidePoints[lang] ?? sidePoints.en;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,7 +98,7 @@ const LoginPage = () => {
             <img src={markWhite} role="img" alt="Cynify" width={32} height={32} className="h-8 w-8 shrink-0 object-contain sm:hidden" />
             <img src={lockupWhite} role="img" alt="Cynify" width={150} height={38} className="hidden h-9 w-auto object-contain sm:block" />
             <span className="min-w-0 border-l border-primary-foreground/20 pl-2.5 text-[10px] uppercase tracking-[0.14em] text-primary-foreground/60 sm:pl-3 sm:text-[11px] sm:tracking-[0.16em]">
-              AI Governance Workspace
+              Cynify Workspace
             </span>
           </div>
 
@@ -97,11 +118,7 @@ const LoginPage = () => {
           </ul>
 
           <div className="mt-8 hidden lg:grid gap-3">
-            {[
-              { icon: Boxes, label: t("login.protectedRecords"), desc: "Know which AI systems are in use, who owns them and where risk sits." },
-              { icon: ShieldCheck, label: t("login.secureAccess"), desc: "Link governance claims to policies, reviews, contracts and evidence." },
-              { icon: FileCheck2, label: t("login.auditReady"), desc: "Turn assessments, findings and remediation into versioned reports." },
-            ].map((item) => (
+            {points.map((item) => (
               <div
                 key={item.label}
                 className="flex items-start gap-4 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.05] p-4 backdrop-blur-[2px]"
@@ -124,7 +141,7 @@ const LoginPage = () => {
         <div className="w-full max-w-md">
           <div className="rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-[0_24px_60px_-32px_hsl(var(--cynify-navy)/0.45)]">
             <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">
-              Cynify AI Governance Workspace
+              Cynify Workspace
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-foreground mt-2">{t("login.welcomeBack")}</h1>
             <p className="text-sm text-muted-foreground mt-1.5 mb-7">{t("login.signInToWorkspace")}</p>

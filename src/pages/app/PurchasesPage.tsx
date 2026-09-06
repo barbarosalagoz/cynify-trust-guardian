@@ -56,7 +56,7 @@ function fulfilmentBadge(s: string) {
   return map[s] ?? "bg-zinc-500/10 text-zinc-700 border-zinc-200";
 }
 
-/** Both currencies sold are two-decimal, verified against Paddle's own output. */
+/** Both currencies sold are two-decimal. */
 function money(minor: string | null, currency: string | null): string {
   if (!minor || !currency) return "—";
   const n = Number(minor);

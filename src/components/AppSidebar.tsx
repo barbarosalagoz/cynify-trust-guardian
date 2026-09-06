@@ -1,8 +1,6 @@
 import { lockupNavy, markNavy } from "@/assets/brand";
 import {
-  LayoutDashboard, ScrollText, ShieldAlert, Settings, LogOut, User, Building,
-  ChevronsUpDown, ShieldCheck, FileText, FileCheck, BarChart3,
-  GitBranch, ListChecks,
+  LayoutDashboard, Settings, LogOut, User, ChevronsUpDown, ShieldCheck,
   Inbox, CreditCard,
 } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -17,22 +15,13 @@ import {
 import { useAuth } from "@/contexts/AuthContext";
 import { useUserRole } from "@/hooks/useUserRole";
 
-const operationsItems = [
+/**
+ * Only routes that exist and show real data are listed. The former
+ * Workflows / Jobs / Evidence / Audit Logs / Security Incidents entries were
+ * removed with their demo scaffolding on 6 September 2026 (Phase 2 A4).
+ */
+const workspaceItems = [
   { title: "Dashboard", url: "/app", icon: LayoutDashboard },
-  { title: "Workflows", url: "/app/workflows", icon: GitBranch },
-  { title: "Jobs", url: "/app/jobs", icon: ListChecks },
-];
-
-const evidenceItems = [
-  { title: "Evidence", url: "/app/evidence", icon: FileCheck },
-];
-
-const governanceItems = [
-  { title: "Audit Logs", url: "/app/audit-logs", icon: ScrollText },
-  { title: "Security Incidents", url: "/app/security-incidents", icon: ShieldAlert },
-];
-
-const systemItems = [
   { title: "Settings", url: "/app/settings", icon: Settings },
 ];
 
@@ -42,21 +31,31 @@ const superadminItems = [
   { title: "Purchases", url: "/app/admin/purchases", icon: CreditCard },
 ];
 
+/** "ab" for a@b.co style addresses; never a made-up name. */
+function initialsFor(email: string | null): string {
+  if (!email) return "·";
+  const local = email.split("@")[0] ?? "";
+  const parts = local.split(/[._-]+/).filter(Boolean);
+  const letters = parts.length >= 2 ? parts[0][0] + parts[1][0] : local.slice(0, 2);
+  return letters.toUpperCase();
+}
+
 export function AppSidebar() {
   const { state } = useSidebar();
   const collapsed = state === "collapsed";
   const location = useLocation();
   const navigate = useNavigate();
   const { logout } = useAuth();
-  const { isSuperadmin } = useUserRole();
+  const { isSuperadmin, isAdmin, email } = useUserRole();
   const isActive = (path: string) => location.pathname === path || (path !== "/app" && location.pathname.startsWith(path + "/"));
+  const roleLabel = isSuperadmin ? "Superadmin" : isAdmin ? "Admin" : "Member";
 
   const handleLogout = () => {
     logout();
     navigate("/login", { replace: true });
   };
 
-  const renderGroup = (label: string, items: typeof operationsItems) => (
+  const renderGroup = (label: string, items: typeof workspaceItems) => (
     <SidebarGroup>
       {!collapsed && (
         <SidebarGroupLabel className="text-sidebar-foreground/40 text-[10px] uppercase tracking-[0.18em] font-semibold px-3 mb-1">
@@ -107,25 +106,25 @@ export function AppSidebar() {
       </SidebarHeader>
 
       <SidebarContent className="px-2">
-        {renderGroup("Operations", operationsItems)}
-        {renderGroup("Evidence", evidenceItems)}
-        {renderGroup("Governance", governanceItems)}
-        {renderGroup("System", systemItems)}
+        {renderGroup("Workspace", workspaceItems)}
         {isSuperadmin && renderGroup("Platform", superadminItems)}
       </SidebarContent>
 
       <SidebarFooter className="p-4">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <button className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-sidebar-accent/60 border border-sidebar-border/40 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0">
+            <button
+              className="w-full flex items-center gap-2.5 p-2.5 rounded-xl bg-sidebar-accent/60 border border-sidebar-border/40 hover:bg-sidebar-accent transition-colors text-left focus:outline-none focus:ring-2 focus:ring-sidebar-ring/50 focus:ring-offset-0"
+              data-testid="sidebar-account"
+            >
               <div className="h-8 w-8 rounded-full bg-gradient-to-br from-sidebar-primary/30 to-accent/30 flex items-center justify-center text-sidebar-primary text-xs font-bold shrink-0">
-                AK
+                {initialsFor(email)}
               </div>
               {!collapsed && (
                 <>
                   <div className="flex-1 min-w-0">
-                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">Deniz Yıldırım</p>
-                    <p className="text-[10px] text-sidebar-foreground/40 truncate">Company Admin</p>
+                    <p className="text-xs font-medium text-sidebar-accent-foreground truncate">{email ?? "Signed in"}</p>
+                    <p className="text-[10px] text-sidebar-foreground/40 truncate">{roleLabel}</p>
                   </div>
                   <ChevronsUpDown className="h-3.5 w-3.5 text-sidebar-foreground/40 shrink-0" />
                 </>
@@ -134,17 +133,11 @@ export function AppSidebar() {
           </DropdownMenuTrigger>
           <DropdownMenuContent side="top" align="start" className="w-56">
             <div className="px-3 py-2 border-b">
-              <p className="text-sm font-medium text-foreground">Deniz Yıldırım</p>
-              <p className="text-xs text-muted-foreground">deniz@cynify.io</p>
+              <p className="text-sm font-medium text-foreground truncate">{email ?? "Signed in"}</p>
+              <p className="text-xs text-muted-foreground">{roleLabel}</p>
             </div>
             <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <User className="h-4 w-4 mr-2" /> Profile
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <Settings className="h-4 w-4 mr-2" /> Account Settings
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => navigate("/app/settings")} className="cursor-pointer">
-              <Building className="h-4 w-4 mr-2" /> Organization Settings
+              <User className="h-4 w-4 mr-2" /> Account
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout} className="cursor-pointer text-destructive focus:text-destructive">

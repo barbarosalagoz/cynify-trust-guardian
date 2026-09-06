@@ -69,8 +69,7 @@ const renderWidget = (lang: "tr" | "en") => {
 };
 
 // fireEvent rather than user-event: the latter is not a dependency of this
-// repo, and adding one to package.json would ripple into the Lovable sync for
-// no benefit these tests need.
+// repo, and these tests do not need it.
 const openPanel = (lang: "tr" | "en") => {
   renderWidget(lang);
   fireEvent.click(

@@ -10,25 +10,30 @@ Last updated: 4 September 2026
 
 ## Parked, awaiting a decision
 
-### `src/pages/SelfServiceSignUpPage.tsx` — parked, confirm with Founder before delete
+### `src/pages/SelfServiceSignUpPage.tsx` — **deleted 6 September 2026**
 
-407 lines, **unreferenced**. `/signup` routes to `SignUpPage`, not this
-component. Verified unreferenced by resolving every import specifier across
-`src/` and `supabase/` — not by filename matching.
-
-**Held deliberately, not deleted.** `CUSTOMER_ONBOARDING_BLOCKERS.md` describes
-self-service onboarding as pending, and `SignUpPage` currently tells visitors
-that *"Workspace self-registration is being prepared. During early access, new
-workspaces are created by invitation."* This component is plausibly the parked
-implementation of exactly that flow.
-
-**Confirm with the Founder before deleting.** If it is the parked self-service
-flow, keep it and note the intended activation date here. If it is superseded,
-delete it — git history recovers it.
+Was 407 unreferenced lines (`/signup` routes to `SignUpPage`). Founder decision
+in the Phase 2 approval: delete now (step A4 on `system-clean`). Git history
+recovers it if self-service sign-up is ever built; Supabase sign-ups stay
+disabled.
 
 ---
 
 ## Scheduled
+
+### Remove the hidden `live-check` SKU — after the first real customer payment
+
+Added 6 September 2026 (Phase 2 B2) so live mode could be proven with a real
+card before the first customer: `live-check` (₺10,00, basket "Canli
+dogrulama") in `paytr-token`'s price table, gated by the `PAYTR_VERIFY_KEY`
+secret and rendered only by `/purchase/verify?key=...`
+(`src/pages/PurchaseVerifyPage.tsx`, unlisted, noindex). Same callback, same
+two e-mails with the subject prefix "[Canlı doğrulama]".
+
+Once a real customer payment has completed end to end, remove: the price-table
+entry and `VERIFY_ONLY_SKUS`, the page and its route, the `live-check` entries
+in `PaytrCheckoutButton` and `notify-purchase/format.ts`, the tests that pin
+them, and the `PAYTR_VERIFY_KEY` secret.
 
 ### Bring notify-lead / notify-purchase into `typecheck:functions`
 
@@ -49,22 +54,15 @@ deployed, verified and carries the purchase/lead notification path.
 Run locally with `npm run typecheck:functions` (uses `npx deno@^2`; no global
 Deno install needed). Worth wiring into CI alongside `npm test`.
 
-### Remove `automationDemoData` — after 7 September 2026
+### Remove `automationDemoData` — **done 6 September 2026** (Phase 2 A4)
 
-Founder decision, 4 September 2026 (site-audit-sept review): the template-era
-NIS2 demo data behind the authenticated `/app` workspace stays for now and is
-removed after 7 September. Scope when picked up:
-
-- `src/data/automationDemoData.ts` — "NIS2 Quarterly Compliance Check"
-  workflows, runs, jobs and fake evidence rows.
-- `src/hooks/useAutomationHooks.ts` — serves that data to `/app` Dashboard,
-  Workflows, Jobs and Evidence pages (`useIsDemoData` is also imported by
-  `AppLayout`).
-- `src/types/domain.ts` — the `nis2_compliance` category entries.
-
-The `/app` pages consuming it need an empty-state (or removal) decision at the
-same time; deleting the data alone leaves them rendering nothing. Marketing
-surfaces no longer reference any of this (retired on `site-audit-sept`).
+Superseded the 4 September "after 7 September" plan by the Phase 2 approval.
+Removed: `automationDemoData`, `governanceDemoData`, `useAutomationHooks`,
+`useApiHooks`, `src/lib/api.ts`, `src/types/domain.ts`, the Workflows / Jobs /
+Evidence / Audit Logs / Security Incidents pages and their modals. `/app` now
+renders an honest account page (`DashboardPage`, `SettingsPage`); the removed
+routes return only when there is real data behind them. Guarded by
+`src/pages/app/DashboardPage.test.tsx`.
 
 ### Route restructure onto `/services/*` — approved, do before Phase 3
 
@@ -116,7 +114,7 @@ Copy:
 | TR | Çok fazla deneme. Lütfen birkaç dakika sonra tekrar deneyin. |
 | EN | Too many attempts. Please try again in a few minutes. |
 
-Ship alongside the Paddle purchase flow, which introduces its own error surface and
+Ship alongside the PayTR purchase flow, which introduces its own error surface and
 should not repeat the same mistake.
 
 ### Rate limits are documented in the testing checklist — done 31 August 2026
@@ -130,11 +128,14 @@ that is really a spent test budget. Use a fresh email per test submission.
 
 ## Hygiene
 
-### Unused shadcn/ui primitives
+### Unused shadcn/ui primitives — **deleted 6 September 2026** (Phase 2 A5)
 
-27 files under `src/components/ui/` are unreferenced. **Expected and not a
-finding** — it is a vendored component library, and unused primitives are the
-normal state. Listed only so a future dead-code scan does not re-raise them.
+29 unreferenced files under `src/components/ui/` (28 first-order plus
+`toggle.tsx`, which only `toggle-group` imported) and the 29 packages only they
+imported were removed by Founder decision. `components.json` stays, so any
+primitive can be re-added with `npx shadcn add <name>` when a page needs it.
+`npm audit` went from 23 findings to 4; the 4 that remain need major bumps
+(vite 8, react-router-dom 7) and are deliberately left for a separate decision.
 
 ### Browser-dependent checks not yet run
 

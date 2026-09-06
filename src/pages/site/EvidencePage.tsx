@@ -13,8 +13,7 @@ import { useSeo, useSiteCopy } from "@/hooks/useSite";
  * form, and the verbatim citation basis note the report engine prints. Nothing
  * on this page is mocked up, which is the whole point of it.
  *
- * Structure and content only. Visual refinement is deliberately left for the
- * Lovable editor.
+ * Structure and content first; visual refinement is a separate design pass.
  */
 
 /** Rows whose value is the "no article established" state get the muted,
