@@ -27,14 +27,21 @@ backend that was never deployed — see git history and the tag
 - **Edge-function type safety**: `npm run typecheck:functions` runs `deno check` on the entry points (a wrong-arity call to the rate limiter shipped once and crashed `paytr-token`; the check catches that class).
 - **Payments**: amount never taken from the client; `merchant_oid` alphanumeric and random; callback hash verified with a timing-safe compare before any read; duplicate or late deliveries cannot regress a completed order; buyer address echoed before payment (an autofilled address once sent a confirmation to the wrong inbox).
 
-## 3. Open items (from the 6 September 2026 review, tracked on `system-clean`)
+## 3. Status of the 6 September 2026 review items (Phase 2, `system-clean`)
 
-- Turnstile and a per-e-mail limit on `paytr-token`; insert the pending row only after PayTR returns a token.
-- Callback: compare `total_amount` with the stored amount and `test_mode` with `PAYTR_TEST_MODE`; mismatches must not complete an order or fire notifications.
-- Constant-time secret compare in `notify-purchase`; bounded bodies on every server-to-server endpoint; `cf-connecting-ip` only for rate-limit subjects; atomic status upsert; pruning job for `edge_rate_limits`.
-- Column-scoped grant for `lead_submissions` so the admin Leads page and the migrations agree.
-- CSP: drop `'unsafe-inline'` from `script-src`, remove the unused Paddle/profitwell/GTM/GA sources, name PayTR in `payment=`, narrow `img-src` to measured hosts — each change re-measured in a real browser and asserted in `parity-check.sh`.
+Done on the branch, each behind a regression test and the per-step gate (`npm run gate`):
+
+- **PayTR** (`6409d51`): Turnstile (action `paytr_checkout`) and a per-e-mail limit on `paytr-token`; pending row inserted only after PayTR returns a token; callback compares `total_amount` with the stored amount (mismatch: 409, no "OK", never completed) and `test_mode` with `PAYTR_TEST_MODE` (test callback while live → status `test_mismatch`, never notified); the callback write is one atomic RPC (`paytr_record_callback`, row lock + ranked status); constant-time webhook-secret compare; bounded bodies on `paytr-callback`, `notify-purchase`, `notify-lead`; `cf-connecting-ip` used only as the rate-limit subject; `edge_rate_limits` prunes itself.
+- **Leads grants** (`5ce9896`): `lead_submissions` — SELECT plus UPDATE on the four review columns for `authenticated`, superadmin RLS policies restated in one migration.
+- **CSP** (`9079d93`): no `'unsafe-inline'` in `script-src`, no GTM/GA/Paddle/profitwell sources, `img-src 'self' data:`, `payment=(self "https://www.paytr.com")` — every source measured over the full sitemap in headless Chromium and asserted in `parity-check.sh`.
+- **Hidden live-verification SKU** `live-check` (₺10,00) behind `PAYTR_VERIFY_KEY` and `/purchase/verify?key=…`; removed after the first real customer payment (`docs/BACKLOG.md`).
+
+Still open (Founder side or later):
+
 - Rotate the seed credential that the archived Rust backend carried in `backend/.env.example` (it is in git history permanently).
+- Contract wording that describes platform access the product does not provide — `compliance/OPEN_ACTIONS.md` OA-8, for counsel.
+- The four remaining `npm audit` findings need major upgrades (vite 8, react-router-dom 7).
+- Live-mode verification with a real card through `/purchase/verify` after merge (see the merge-time list in `docs/system-clean-summary.md`).
 
 ## 4. Needs the Supabase / Cloudflare / PayTR dashboards (not verifiable from the repo)
 

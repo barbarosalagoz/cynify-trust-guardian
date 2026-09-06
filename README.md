@@ -108,8 +108,10 @@ Edge-function secrets live in the Supabase project, never in the repo:
 `RATE_LIMIT_SALT`, `TURNSTILE_SECRET_KEY`, `TURNSTILE_ALLOWED_HOSTNAMES`,
 `ANTHROPIC_API_KEY`, `LEAD_SMTP_USER`/`LEAD_SMTP_PASSWORD`/`LEAD_NOTIFY_TO`,
 `LEAD_WEBHOOK_SECRET` (also stored in Vault for the triggers), and
-`PAYTR_MERCHANT_ID`/`PAYTR_MERCHANT_KEY`/`PAYTR_MERCHANT_SALT`/`PAYTR_TEST_MODE`.
-`PAYTR_TEST_MODE` defaults to test when unset.
+`PAYTR_MERCHANT_ID`/`PAYTR_MERCHANT_KEY`/`PAYTR_MERCHANT_SALT`/`PAYTR_TEST_MODE`/
+`PAYTR_VERIFY_KEY`. `PAYTR_TEST_MODE` defaults to test when unset;
+`PAYTR_VERIFY_KEY` (≥ 16 characters) gates the hidden ₺10 live-verification
+checkout at `/purchase/verify?key=…` and is unset once it has served its purpose.
 
 ## 6. Payments (PayTR)
 
