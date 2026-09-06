@@ -1,228 +1,61 @@
-# Cynify — Security & Production Readiness
+# Cynify — Security posture and readiness
 
-> **Do not process real patient, medical, or other sensitive personal data
-> in this application until every item in the "Critical blockers" section
-> below has been completed, independently reviewed, and signed off.**
+Last reviewed: 2026-09-06 (rewritten after the Phase 1 security review; the
+2026-06-10 version described a healthcare/clinical product with a Rust
+backend that was never deployed — see git history and the tag
+`archive/rust-backend`).
 
-Last reviewed: 2026-06-10
-
----
-
-## 1. Current architecture (what actually exists today)
+## 1. What actually runs
 
 | Layer | Status | Notes |
 |---|---|---|
-| Marketing site (React/Vite SPA) | Production-ready for marketing use | Landing, pricing, blog, demo/contact forms, legal pages (EN/TR). |
-| Frontend routing / RBAC guards | Demo only | All `/app/*` routes are gated by a frontend `isAuthenticated` boolean; trivially bypassable if a backend is not enforcing the same checks. |
-| Backend (`backend/`, Rust Axum) | **Code exists, not deployed from this repo.** | Designed for Postgres, JWT auth, append-only audit logs. Must be hosted, configured, and reachable for real use. |
-| Database | None attached to this frontend in production | Lovable Cloud (Supabase) is wired only for the marketing demo-request edge function. The Rust backend expects its own Postgres. |
-| Authentication | Disabled-by-default until backend is reachable | Demo credential bypass has been removed. Logins will fail closed if no backend is reachable. |
-| Patient/clinical data | **Demo data only**, hardcoded in `src/data/*` | No real medical data is or should be entered into the app today. |
-| File uploads | Not implemented | Document/evidence vault is UI scaffolding only. |
-| Audit logging | Backend schema exists; frontend has no enforcement | Append-only triggers exist in `backend/crates/db/migrations/`. Not wired without the Rust API. |
-| Forms (demo, contact) | Submit to a Supabase Edge Function with a `mailto:` fallback | No rate limiting, no captcha, no spam protection. |
+| Marketing site (React/Vite SPA) | Production | Cloudflare Pages; `_headers` CSP/HSTS/COOP/CORP applied at the edge and asserted by `scripts/parity-check.sh`. |
+| Lead capture (`demo-request`) | Production | Turnstile, honeypot, dwell time, bounded body, strict validation, PHI keyword block, durable per-IP and per-e-mail rate limits (fail closed), rows in `lead_submissions`; Founder notified over SMTP via a `pg_net` trigger. |
+| Site assistant (`site-chat`) | Production | Turnstile, per-IP limits (12/10 min, 100/day), bounded transcript, no transcript persistence; answers from a versioned knowledge base. |
+| Online payments (`paytr-token`, `paytr-callback`) | Production (test mode until PayTR live-mode approval) | Server-side price table; PayTR HMAC verified before any write; ranked idempotent status; secrets from env only, never logged. |
+| Order/lead notifications (`notify-lead`, `notify-purchase`) | Production | Shared-secret header (Vault-backed), called by database triggers, outcomes recorded on the row. |
+| Authentication | Production, invite-only | Supabase Auth; sign-ups disabled; 12-character password policy; recovery token kept in the URL fragment. |
+| Admin area (`/app/admin/purchases`, `/app/admin/leads`) | Production | Router gate for UX; RLS `has_role('superadmin')` is the control; money columns writable by the service role only. |
+| Card data | Never touches Cynify | Entered on PayTR's hosted page inside an iframe; Cynify receives order status, reference and amount. |
+| Customer documents, health or clinical data | Not processed by this system | Engagement documents are exchanged outside the site and deleted at the end of an engagement. |
 
-### Frontend-only? Yes, for production purposes.
+## 2. Controls in place
 
-The deployed Lovable app is, today, a **frontend-only React/Vite SPA**. The
-Rust backend in `backend/` is not connected to the deployed site. Until
-`VITE_API_BASE_URL` is set to a hardened, hosted backend, the app must be
-treated as a marketing site with a demo/login UI — **not** as a clinical
-system.
+- **Public endpoints fail closed** (`supabase/functions/_shared/public-endpoint-security.ts`): exact-origin CORS with `Vary: Origin`, bounded JSON bodies, salted subject hashing for rate-limit keys (salt ≥ 32 chars required), Turnstile action + hostname checks, rate-limit RPC failure → 503.
+- **Secrets**: none in the repository at HEAD (verified by pattern sweep and by tests that grep the handlers); the only public values are the Supabase publishable key and the Turnstile site key. `.env*` is ignored. The one historical `.env` commit (March 2026) carried the anon key of a retired project.
+- **Database**: RLS enabled on every application table; `private.edge_rate_limits` reachable only through a `SECURITY DEFINER` RPC granted to the service role; notification trigger functions are `SECURITY DEFINER` with empty `search_path`, read their secret from Vault, and swallow their own errors so a mail failure can never roll back a write.
+- **Edge-function type safety**: `npm run typecheck:functions` runs `deno check` on the entry points (a wrong-arity call to the rate limiter shipped once and crashed `paytr-token`; the check catches that class).
+- **Payments**: amount never taken from the client; `merchant_oid` alphanumeric and random; callback hash verified with a timing-safe compare before any read; duplicate or late deliveries cannot regress a completed order; buyer address echoed before payment (an autofilled address once sent a confirmation to the wrong inbox).
 
----
+## 3. Open items (from the 6 September 2026 review, tracked on `system-clean`)
 
-## 2. What IS safe today
+- Turnstile and a per-e-mail limit on `paytr-token`; insert the pending row only after PayTR returns a token.
+- Callback: compare `total_amount` with the stored amount and `test_mode` with `PAYTR_TEST_MODE`; mismatches must not complete an order or fire notifications.
+- Constant-time secret compare in `notify-purchase`; bounded bodies on every server-to-server endpoint; `cf-connecting-ip` only for rate-limit subjects; atomic status upsert; pruning job for `edge_rate_limits`.
+- Column-scoped grant for `lead_submissions` so the admin Leads page and the migrations agree.
+- CSP: drop `'unsafe-inline'` from `script-src`, remove the unused Paddle/profitwell/GTM/GA sources, name PayTR in `payment=`, narrow `img-src` to measured hosts — each change re-measured in a real browser and asserted in `parity-check.sh`.
+- Rotate the seed credential that the archived Rust backend carried in `backend/.env.example` (it is in git history permanently).
 
-- Public marketing website (landing, blog, pricing, legal pages).
-- **Lead collection via the demo / contact forms** — submissions are
-  server-side validated, anti-bot screened (honeypot + dwell time),
-  rate-limited per IP, and durably persisted to `public.lead_submissions`.
-  Notification email is best-effort: if the email transport is not
-  configured, the lead is still saved and visible to platform
-  superadmins. The forms reject obvious PHI / medical data.
-- **Superadmin Leads console** at `/app/admin/leads`. Access is enforced
-  by Row Level Security on `public.lead_submissions` — only authenticated
-  users with the `superadmin` role can `SELECT` or `UPDATE` leads.
-  Operators can review, change pipeline status (`new`, `contacted`,
-  `qualified`, `unqualified`, `converted`), add internal notes, and
-  export CSV. `reviewed_at` / `reviewed_by` are recorded for traceability.
-- Static demo of the product UI for sales conversations.
+## 4. Needs the Supabase / Cloudflare / PayTR dashboards (not verifiable from the repo)
 
-## 3. What is NOT safe today
+Password policy and leaked-password protection; auth redirect allow-list includes `https://cynify.io/reset-password`; exposed API schemas exclude `private` and `vault`; live grants on `lead_submissions`; no dashboard-created webhooks duplicating the triggers; `PAYTR_TEST_MODE` value; PayTR notification URL and account-level test mode; Turnstile hostname allow-lists; Cloudflare Pages build variables (analytics IDs must stay empty unless consent flows are reviewed).
 
-- Real user accounts and sessions.
-- Storing any company-owned operational data.
-- Storing, viewing, exporting, or processing any patient or health data.
-- Document/evidence upload of any real document.
-- Consent capture intended to be legally relied upon.
+## 5. Security headers (as served)
 
----
+`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`,
+`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`
+(camera/microphone/geolocation denied; `payment` delegated only to the checkout
+origin), `Cross-Origin-Opener-Policy: same-origin`,
+`Cross-Origin-Resource-Policy: same-site`, and a `Content-Security-Policy`
+with `frame-ancestors 'none'`, `object-src 'none'`, `base-uri 'self'`,
+`form-action 'self' mailto:`. The exact policy lives in `public/_headers`;
+every source in it must be justified by a browser measurement, not inferred.
 
-## 4. Critical blockers before real customer onboarding
+## 6. Manual QA checklist
 
-1. **Deploy and harden the Rust backend** (`backend/`) on managed
-   infrastructure with HTTPS, secret management, automated backups,
-   restricted DB network access, and rotated JWT secret.
-2. **Set `VITE_API_BASE_URL`** to the hardened backend and remove any
-   build that points the SPA at a missing API.
-3. **Replace `localStorage` JWT storage** with httpOnly, Secure, SameSite
-   cookies issued by the backend, OR accept the XSS risk explicitly in a
-   threat model signed by security. (Today the token is in
-   `localStorage` — any successful XSS exfiltrates the session.)
-4. **Server-enforced RBAC**: every `/api/*` endpoint must check the
-   caller's role(s) and tenant. Frontend route guards are UX only.
-5. **Multi-tenant isolation**: every query and mutation must be scoped by
-   `organization_id` from the authenticated principal — never from the
-   URL or request body. Add Postgres RLS or equivalent.
-6. **Real audit logging** wired end-to-end (login, logout, failed login,
-   role change, patient view/create/update/delete, document up/download,
-   consent create/revoke, export, admin settings change).
-7. **Privacy / KVKK / GDPR legal review** of all retained pages and copy
-   by qualified counsel. The current legal pages are placeholders.
-8. **DPIA (Data Protection Impact Assessment)** before any health data
-   is processed.
-9. **External penetration test** of the backend + frontend before the
-   first paying healthcare customer.
-10. **Incident response, backup, and breach notification procedures**
-    documented and rehearsed.
-
-## 5. High-priority security tasks
-
-- Tighten the CSP in `public/_headers` to remove `'unsafe-inline'`
-  (requires removing inline GTM bootstrap or moving to a nonce strategy).
-- **Done (2026-06-10):** server-side validation, honeypot, dwell-time
-  check, per-IP in-memory rate limit (5 / 10 min), PHI keyword block,
-  and durable storage in `public.lead_submissions`.
-- **Done (2026-06-10):** Superadmin Leads review console with RLS-enforced
-  access, lead pipeline status, internal notes, mark-as-reviewed, and CSV
-  export. Email notification templates (`lead-demo-notification`,
-  `lead-contact-notification`) are pre-authored as React Email components
-  in `supabase/functions/_shared/transactional-email-templates/`, ready to
-  be registered when the sender domain is provisioned.
-- **Pending (operator action):** configure the Lovable Emails sender
-  domain so notifications send automatically. Until then the
-  `demo-request` edge function records `notification_status='skipped'`
-  with reason `email_infra_not_configured` — leads are still saved.
-  Optional `LEAD_NOTIFY_CC` / `LEAD_NOTIFY_BCC` environment variables
-  may be added once email is live.
-- **Still needed:** edge-level rate limiting (Cloudflare WAF / Turnstile)
-  — the in-memory limiter is per Deno instance and can be bypassed
-  under scale.
-- **Still needed:** configure Lovable Emails (sender domain + DKIM/SPF)
-  so `lead-demo-notification` and `lead-contact-notification` templates
-  can be scaffolded and the operator inbox receives real notifications.
-  Until then, leads must be pulled from the `lead_submissions` table.
-- Add automated dependency scanning (`bun audit` / Dependabot) to CI.
-- Add `noopener noreferrer` to every new `target="_blank"` link as the
-  blog gains real outbound links.
-- Remove or sandbox Google Tag Manager on any authenticated route once
-  the app handles real data — analytics must not see PHI.
-
-## 6. Medium-priority security tasks
-
-- Move the GTM container ID to an env var so staging/preview is not
-  reporting into production analytics.
-- Add a `/robots.txt` directive to disallow `/app/*` once the app is live
-  and authenticated.
-- Add Subresource Integrity for any third-party script we self-host.
-- Add a `well-known/security.txt` with `info@cynify.io`.
-- Add structured logging on the backend with PII redaction.
-
----
-
-## 7. Required production environment variables
-
-### Frontend (`.env`)
-
-| Variable | Sensitive? | Purpose |
-|---|---|---|
-| `VITE_SUPABASE_URL` | Public | Lovable Cloud project URL |
-| `VITE_SUPABASE_PUBLISHABLE_KEY` | Public (anon) | Lovable Cloud anon key |
-| `VITE_SUPABASE_PROJECT_ID` | Public | Lovable Cloud project ID |
-| `VITE_API_BASE_URL` | Public | URL of the hardened Rust backend |
-
-No other `VITE_*` variable may carry a secret — every value with the
-`VITE_` prefix is shipped to the browser.
-
-### Backend (`backend/.env`)
-
-| Variable | Sensitive? | Purpose |
-|---|---|---|
-| `DATABASE_URL` | **Secret** | Postgres connection string |
-| `CYNIFY_JWT_SECRET` | **Secret** | 64+ byte random for HS256 |
-| `CYNIFY_JWT_ISSUER` | Public | Token issuer (`cynify.io`) |
-| `CYNIFY_JWT_TTL_SECONDS` | Public | Token lifetime |
-| `CYNIFY_CORS_ORIGINS` | Public | Exact allowed origins — no `*` |
-| `CYNIFY_SEED_SUPERADMIN_*` | **Secret on first boot** | Rotate immediately after first login |
-
----
-
-## 8. Recommended security headers
-
-Configured in `public/_headers` (Netlify/Lovable syntax). Replicate
-at the CDN / nginx layer when deploying elsewhere.
-
-- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)`
-- A conservative `Content-Security-Policy` — tighten before clinical use.
-- `Cross-Origin-Opener-Policy: same-origin`
-- `Cross-Origin-Resource-Policy: same-site`
-
----
-
-## 9. Recommended RBAC role matrix
-
-| Role | Scope | Can do |
-|---|---|---|
-| Platform Superadmin | Cross-tenant | Tenant lifecycle, billing, platform settings. No clinical data access by default. |
-| Organization Admin | Single tenant | Manage users, roles, org settings, view audit logs. |
-| Clinic / Hospital Admin | Single tenant | Manage clinical staff, treatments, locations. |
-| Agency User | Single tenant + assigned cases only | Manage referrals, see shared journey only. |
-| Doctor / Medical User | Single tenant + assigned patients | Read/write clinical records for own patients. |
-| Auditor / Compliance User | Single tenant | Read-only on audit logs, consents, evidence. |
-| Read-only User | Single tenant | Dashboards and reports only. |
-
-Every role check must run server-side. Frontend role checks are for UX
-only.
-
----
-
-## 10. Required audit log events
-
-Login, logout, failed login, user invited, user removed, role changed,
-patient record viewed, patient record created/updated/deleted, document
-uploaded/downloaded/deleted, consent created/revoked, data exported,
-data deleted, admin settings changed, key rotated, backup/restore.
-
-Logs must be append-only (Postgres triggers reject UPDATE/DELETE on
-`audit_logs` in the Rust backend already) and exportable.
-
----
-
-## 11. Manual QA checklist (security)
-
-- [ ] `/app/*` returns 401/redirect when no token is set.
-- [ ] A token issued for Tenant A cannot read Tenant B records via URL
-      tampering (e.g. `/app/patients/<other-tenant-uuid>`).
-- [ ] Logout removes the token AND prevents reuse server-side.
-- [ ] Failed login responses do not reveal whether the email exists.
-- [ ] `bun run build` produces no source maps containing secrets.
-- [ ] All forms reject payloads >1 MB and oversized fields.
-- [ ] `Content-Security-Policy` blocks an injected `<script>` in a blog
-      preview (test with a malicious slug).
-- [ ] No `console.log` of PII in production build.
-- [ ] `robots.txt` disallows `/app/*` once the app is live.
-- [ ] Security headers verified with `curl -I` against production.
-
----
-
-## 12. Final statement
-
-**Do not process real patient or sensitive health data until all
-critical items above are completed and reviewed by qualified
-security and legal personnel.** The current deployed app is suitable
-for marketing, lead capture, and product demos only.
+- [ ] `bash scripts/parity-check.sh https://cynify.io` → `failures: 0` after every deploy (also `www.` and `preview.`).
+- [ ] A signed-out visit to `/app/admin/purchases` redirects to `/login`; a non-superadmin session sees no rows.
+- [ ] A PayTR test payment: success page shows the `merchant_oid`, both e-mails arrive, the `purchases` row is `completed` with `notification_status` and `buyer_notification_status` = `sent`; a callback retry changes nothing.
+- [ ] Failed login copy is identical for unknown and wrong-password addresses.
+- [ ] No `console.*` line in any edge function prints a secret (covered by `src/test/paytr.test.ts`; re-check when adding functions).
