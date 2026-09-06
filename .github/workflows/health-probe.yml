@@ -1,0 +1,55 @@
+name: health-probe
+
+# Production health probe: known-response checks on the site and every edge
+# function, plus data checks for stuck or unnotified purchases and leads.
+# Runs every 10 minutes and on demand. On failure it keeps ONE open issue
+# labelled health-probe up to date (created once, then commented); it never
+# opens a second one.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Probe
+        id: probe
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: |
+          set +e
+          node scripts/health-probe.mjs | tee probe.txt
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+      - name: Open or update the single issue on failure
+        if: steps.probe.outputs.rc != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create health-probe --color B60205 --description "Production health probe failures" 2>/dev/null || true
+          body=$(printf 'Health probe failed on run %s.\n\n```\n%s\n```\n' "${{ github.run_id }}" "$(cat probe.txt)")
+          existing=$(gh issue list --label health-probe --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Health probe failing: production" --label health-probe --body "$body"
+          fi
+      - name: Fail the run when the probe failed
+        if: steps.probe.outputs.rc != '0'
+        run: exit 1
