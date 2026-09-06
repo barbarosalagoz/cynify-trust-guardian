@@ -52,6 +52,12 @@ const opt = (name, dflt) => {
 const PORT = Number(opt("--port", "8810"));
 const BASE = `http://127.0.0.1:${PORT}`;
 const SKIP_BUILD = flag("--skip-build");
+/** --hosts: also record every third-party origin the browser requests, by
+ *  resource type, plus data:/blob: image sources. Used to justify each CSP
+ *  source by measurement. --browser-only: skip tests/tsc/build/parity and run
+ *  just the emulator + browser sweep against the existing dist/. */
+const HOSTS = flag("--hosts");
+const BROWSER_ONLY = flag("--browser-only");
 
 const MIN = 60_000;
 const CAPS = {
@@ -234,6 +240,12 @@ async function browserCheck(routes) {
   const started = Date.now();
   const seen = new Map(); // violation -> [where]
   const skipped = [];
+  const hosts = new Map(); // `${type} ${origin}` -> Set(where)
+  const noteHost = (type, origin, where) => {
+    const k = `${type} ${origin}`;
+    if (!hosts.has(k)) hosts.set(k, new Set());
+    hosts.get(k).add(where);
+  };
   let measured = 0;
   const deadline = started + CAPS.browser;
 
@@ -284,12 +296,35 @@ async function browserCheck(routes) {
     const where = `${route.lang} ${route.path}`;
     let ctx = await contextFor(route.lang);
     let page = await ctx.newPage();
+    if (HOSTS) {
+      page.on("request", (r) => {
+        try {
+          const u = new URL(r.url());
+          if (u.origin !== BASE) noteHost(r.resourceType(), u.protocol === "data:" || u.protocol === "blob:" ? u.protocol : u.origin, where);
+        } catch {
+          /* unparsable url */
+        }
+      });
+    }
     let timer;
     const hard = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error(`hard ${PAGE_HARD_MS / 1000}s timeout`)), PAGE_HARD_MS + SETTLE_MS * 2);
     });
     try {
       const violations = await Promise.race([visit(page, route), hard]);
+      if (HOSTS) {
+        // data:/blob: images never hit the network; read them off the DOM.
+        const inline = await Promise.race([
+          page.evaluate(() =>
+            Array.from(document.images)
+              .map((i) => i.currentSrc || i.src)
+              .filter((s) => /^(data|blob):/.test(s))
+              .map((s) => s.slice(0, 5)),
+          ),
+          hard,
+        ]);
+        for (const p of inline) noteHost("image", p, where);
+      }
       for (const v of violations) {
         if (!seen.has(v)) seen.set(v, []);
         seen.get(v).push(where);
@@ -331,6 +366,15 @@ async function browserCheck(routes) {
     ...unexpected.map((l) => `  UNEXPECTED ${l}`),
     seen.size === 0 ? "  no CSP violations on any measured page" : "",
     timedOut ? `  BROWSER CAP ${CAPS.browser / MIN} min exceeded` : "",
+    ...(HOSTS
+      ? [
+          "third-party origins requested (type origin [pages] e.g.):",
+          ...[...hosts.entries()]
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([k, where]) => `  HOST ${k} [${where.size}] e.g. ${[...where][0]}`),
+          hosts.size === 0 ? "  (none)" : "",
+        ]
+      : []),
   ]
     .filter(Boolean)
     .join("\n");
@@ -379,20 +423,28 @@ async function main() {
   const routes = full ? fullRoutes() : DEFAULT_ROUTES;
   log(`browser route set: ${full ? `FULL sitemap sweep (${routes.length} pages; ${flag("--full") ? "--full" : "public/_headers changed"})` : `default (${routes.length} pages)`}`);
 
-  const test = await run("test", "npm", ["test"], CAPS.test);
-  record("npm test", test.ok, (test.out.match(/Tests\s+\d+ passed.*|Tests\s+.*failed.*/) || [""])[0].trim());
-
-  const tsc = await run("tsc", "npx", ["tsc", "--noEmit", "-p", "tsconfig.app.json"], CAPS.tsc);
-  record("tsc (tsconfig.app.json)", tsc.ok);
-
-  const fns = await run("typecheck-functions", "npm", ["run", "typecheck:functions"], CAPS.functions);
-  record("typecheck:functions", fns.ok);
-
-  if (SKIP_BUILD && existsSync("dist/index.html")) {
-    record("vite build", true, "skipped (--skip-build, dist/ present)");
+  if (BROWSER_ONLY) {
+    if (!existsSync("dist/index.html")) {
+      record("dist/ present", false, "--browser-only needs an existing build");
+      return finish();
+    }
+    record("static steps", true, "skipped (--browser-only; measurement run, not a gate)");
   } else {
-    const build = await run("build", "npm", ["run", "build"], CAPS.build);
-    record("vite build", build.ok);
+    const test = await run("test", "npm", ["test"], CAPS.test);
+    record("npm test", test.ok, (test.out.match(/Tests\s+\d+ passed.*|Tests\s+.*failed.*/) || [""])[0].trim());
+
+    const tsc = await run("tsc", "npx", ["tsc", "--noEmit", "-p", "tsconfig.app.json"], CAPS.tsc);
+    record("tsc (tsconfig.app.json)", tsc.ok);
+
+    const fns = await run("typecheck-functions", "npm", ["run", "typecheck:functions"], CAPS.functions);
+    record("typecheck:functions", fns.ok);
+
+    if (SKIP_BUILD && existsSync("dist/index.html")) {
+      record("vite build", true, "skipped (--skip-build, dist/ present)");
+    } else {
+      const build = await run("build", "npm", ["run", "build"], CAPS.build);
+      record("vite build", build.ok);
+    }
   }
 
   if (results.some((r) => !r.ok)) {
@@ -418,6 +470,11 @@ async function main() {
     );
   } catch (e) {
     record("CSP browser check", false, String(e.message || e));
+  }
+
+  if (BROWSER_ONLY) {
+    stopEmulator();
+    return finish();
   }
 
   const parity = await run("parity", "bash", ["scripts/parity-check.sh", BASE], CAPS.parity);

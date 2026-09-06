@@ -149,11 +149,12 @@ font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
 frame-src|https://www.paytr.com|PayTR hosted checkout iframe
 EOF
   # Retired hosts must stay gone: Paddle was parked on 1 Sep 2026 and every
-  # paddle.com / profitwell.com source was removed from the policy on 6 Sep.
-  if printf '%s' "$H" | grep -qiE 'paddle\.com|profitwell\.com'; then
-    fail "CSP or Permissions-Policy still names a retired Paddle/profitwell host"
+  # paddle.com / profitwell.com source was removed from the policy on 6 Sep;
+  # the GTM/GA hosts went the same day (never requested, no ID configured).
+  if printf '%s' "$H" | grep -qiE 'paddle\.com|profitwell\.com|googletagmanager\.com|google-analytics\.com'; then
+    fail "CSP or Permissions-Policy still names a retired host (Paddle/profitwell/GTM/GA)"
   else
-    pass "no retired Paddle/profitwell host in the headers"
+    pass "no retired Paddle/profitwell/GTM/GA host in the headers"
   fi
   # Directives that must NOT be present. Nothing in the built bundle contains
   # eval( or new Function(, and no eval violation has ever been observed, so
@@ -165,6 +166,27 @@ EOF
       pass "CSP does not contain $banned"
     fi
   done
+  # Phase 2 B1 (6 Sep 2026), each measured over the full sitemap in a browser:
+  # no inline scripts exist, so script-src carries no 'unsafe-inline'; images
+  # are self + data: only; payment is delegated to PayTR alone.
+  SCRIPT_SRC=$(printf '%s' "$CSP" | tr ';' '\n' | grep -i '[[:space:]]*script-src[[:space:]]')
+  if printf '%s' "$SCRIPT_SRC" | grep -qF "'unsafe-inline'"; then
+    fail "script-src contains 'unsafe-inline' (removed 6 Sep 2026; nothing inline exists)"
+  else
+    pass "script-src has no 'unsafe-inline'"
+  fi
+  IMG_SRC=$(printf '%s' "$CSP" | tr ';' '\n' | grep -i '[[:space:]]*img-src[[:space:]]' | sed -E 's/^[[:space:]]*img-src[[:space:]]+//; s/[[:space:]]+$//')
+  if [ "$IMG_SRC" = "'self' data:" ]; then
+    pass "img-src is exactly 'self' data: (measured: no external image host)"
+  else
+    fail "img-src is '$IMG_SRC' (want exactly 'self' data:)"
+  fi
+  PP=$(printf '%s\n' "$H" | grep -i '^permissions-policy:' | tr -d '\r')
+  if printf '%s' "$PP" | grep -qF 'payment=(self "https://www.paytr.com")'; then
+    pass "Permissions-Policy delegates payment to self and www.paytr.com only"
+  else
+    fail "Permissions-Policy payment delegation is not (self \"https://www.paytr.com\"): $PP"
+  fi
 
   # Live assertion: what the browser actually enforced. Skipped rather than
   # failed when Playwright is unavailable, so the script still runs in CI or on
