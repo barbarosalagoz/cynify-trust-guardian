@@ -39,7 +39,7 @@ The platform, our methodology, report templates and site content belong to Cynif
 
 ## 6. Fees and payment
 
-Fees are stated on the relevant service page. Online payments are collected by Paddle acting as merchant of record, which also handles invoicing and applicable taxes. For business purchases, a separately signed agreement takes precedence.
+Fees are stated on the relevant service page. Online payments are collected by Cynify, as the seller, through the hosted payment infrastructure of a licensed payment institution (PayTR); Cynify issues the invoice, and prices exclude VAT and other applicable taxes unless stated otherwise. For business purchases, a separately signed agreement takes precedence.
 
 ## 7. Withdrawal and refunds
 

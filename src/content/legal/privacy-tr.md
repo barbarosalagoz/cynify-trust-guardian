@@ -32,24 +32,20 @@ BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”), 6698 say�
 - **Supabase** — veritabanı, kimlik doğrulama ve dosya barındırma. Barındırma bölgesi: Avrupa Birliği (Frankfurt).
 - **Anthropic** — site üzerindeki yapay zekâ asistanının yanıtlarını üretir. Sohbet dökümleri tarafımızca saklanmaz; yanıt üretimi dışında model eğitimi için kullanılmaz.
 - **Cloudflare** — içerik dağıtımı, DNS ve bot/kötüye kullanım koruması.
-- **Paddle** — çevrimiçi ödemelerde kayıtlı satıcı (merchant of record); ödeme işleme, faturalama ve vergi yükümlülüklerini kendi sorumluluğunda yürütür.
+- **PayTR** — çevrimiçi satın almalarda kart ödeme altyapısını sağlayan lisanslı ödeme kuruluşu. Kart bilgileri PayTR'ın kendi barındırdığı ödeme sayfasına girilir ve PayTR tarafından kendi gizlilik bildirimine göre işlenir; Cynify'a hiçbir zaman ulaşmaz.
 
 Her sağlayıcıyla veri işleme sözleşmeleri yapılmış olup, Türkiye dışına aktarım gereken hâllerde KVKK Madde 9 ve GDPR Bölüm V mekanizmaları (standart sözleşme hükümleri dâhil) uygulanır.
 
 ## 5. Ödemeler
 
-Çevrimiçi ödemeler, **kayıtlı satıcı (merchant of record)** sıfatıyla
-**Paddle.com Market Limited** tarafından yürütülür. Bu, işlemin satıcısının
-Cynify değil Paddle olduğu anlamına gelir: ödemeyi Paddle tahsil eder, faturayı
-Paddle düzenler ve uygulanabilir satış vergisi ya da KDV'yi kendi
-sorumluluğunda hesaplar, tahsil eder ve ilgili idareye öder. İadeler ve ters
-ibraz (chargeback) işlemleri de aynı kanaldan yürütülür.
+Çevrimiçi ödemeler, satıcı sıfatıyla Cynify tarafından, lisanslı bir ödeme
+kuruluşu olan **PayTR**'ın barındırdığı ödeme altyapısı üzerinden tahsil
+edilir. Faturayı Cynify düzenler. Aksi belirtilmedikçe fiyatlar KDV ve
+uygulanabilir diğer vergiler hariç gösterilir ve nihai tutar, ödeme onayından
+önce sunulur. İadeler aynı kanaldan, ödemenin yapıldığı yönteme yapılır.
 
-Paddle, talimatlarımızla hareket eden bir veri işleyen değil, satıcının kendisi
-olduğundan, ödeme verilerinizin işlenme amaç ve vasıtalarını kendi belirler ve
-bu veriler bakımından bağımsız bir veri sorumlusudur. Ödeme verilerinizi nasıl
-işlediği [Paddle'ın kendi gizlilik bildirimine](https://www.paddle.com/legal/privacy)
-tabidir.
+Kart bilgileriniz PayTR'ın barındırdığı ödeme sayfasına girilir ve PayTR
+tarafından kendi gizlilik bildirimine göre işlenir.
 
 Cynify, kart numaranızı, son kullanma tarihinizi veya güvenlik kodunuzu hiçbir
 zaman almaz ve saklamaz. Yalnızca satın aldığınız hizmeti sunmak ve kendi yasal

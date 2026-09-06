@@ -46,7 +46,7 @@ The demo form may request full name, work email, company/organisation, role/titl
 - payment status, transaction and order references,
 - invoicing and records required by law.
 
-Cynify never receives or stores your payment-card details. Online payments are handled by **Paddle.com Market Limited** as **merchant of record**: Paddle is the seller of record for the transaction and issues the invoice, collects payment, and calculates and remits applicable sales tax or VAT under its own responsibility. We receive only the order and invoice summary.
+Cynify never receives or stores your payment-card details. Online payments are collected by Cynify, as the seller, through the hosted payment infrastructure of **PayTR**, a licensed payment institution; Cynify issues the invoice. Card details are entered on PayTR's own payment page and processed by PayTR under its own privacy notice. We receive only the order status, the transaction reference and the amount.
 
 ### 2.4. Technical and security data
 
@@ -93,7 +93,7 @@ We disclose personal data only where necessary to:
 
 - authorised Cynify personnel and management,
 - providers of hosting, database, email, security, maintenance and technical support,
-- **Paddle.com Market Limited**, as merchant of record for online payments. Paddle is not a processor acting on our instructions: as the seller of record it is an independent controller for payment data, and its processing is governed by its own privacy notice,
+- **PayTR**, the licensed payment institution providing the card-payment infrastructure for online purchases. Card data entered on PayTR's hosted payment page is processed by PayTR under its own privacy notice; Cynify receives only the order status, transaction reference and amount,
 - accounting, legal, audit and professional advisers,
 - courts, regulators and public authorities where legally required.
 

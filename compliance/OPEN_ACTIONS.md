@@ -94,6 +94,41 @@ Lovable will keep applying iyzico rules to generated changes.
 
 ---
 
+## OA-2 — Reopened 6 September 2026 · payment provider changed to PayTR
+
+**Status:** open · **Trigger:** Paddle was parked on 1 September 2026 and never
+went live; online card payments (Article 50 Quick Check, Founder Diagnostic)
+now run through PayTR's hosted (iFrame) checkout, with Cynify as the seller.
+
+The 30 August resolution above rested on a merchant-of-record model. That model
+no longer applies, so the documents were realigned on 5–6 September 2026 to the
+seller-collects wording first written into the distance-sales agreement:
+
+- **Cynify is the seller.** Payments are collected by Cynify through the hosted
+  payment infrastructure of PayTR, a licensed payment institution. Cynify
+  issues the invoice; prices exclude VAT unless stated and the VAT-inclusive
+  total is shown before payment is confirmed.
+- **PayTR is a payment institution, not a seller of record.** Card data is
+  entered on PayTR's own hosted page and processed by PayTR under its own
+  privacy notice; Cynify receives order status, transaction reference and
+  amount only.
+- Refunds run through the same channel, back to the original payment method
+  (`refunds-*.md` §1, already updated on 5 September).
+
+Realigned in this pass: `privacy-en/tr.md` §4 and §5, `privacy-notice-en/tr.md`
+§2.3 and the Recipients list, `terms-en/tr.md` §6, the site assistant's
+knowledge base (`KNOWLEDGE_VERSION` 2026-09-06) and its offline fallback. The
+distance-sales agreement, refund policy and purchase-success page were updated
+on 5 September. `docs/paddle-integration.md` is kept as the archived decision
+record for the parked integration.
+
+**Open for counsel review:** the realigned privacy and terms wording (this
+pass), the September distance-sales revision, and whether PayTR should be named
+with its full registered title in the privacy notice's Recipients list.
+The Lovable memory note above is moot — the Lovable editor is no longer used.
+
+---
+
 ## OA-3 — Workspace localization required before Turkish customer onboarding · **High (gated)**
 
 **Status:** open · **Owner:** Founder / engineering · **Raised:** 30 August 2026

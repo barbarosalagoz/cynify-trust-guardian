@@ -39,7 +39,7 @@ Platform, metodoloji, rapor şablonları ve site içeriği Cynify’a aittir. Si
 
 ## 6. Ücretler ve ödeme
 
-Ücretler ilgili hizmet sayfasında belirtilir. Çevrimiçi ödemeler, kayıtlı satıcı (merchant of record) sıfatıyla Paddle üzerinden alınır; fatura ve vergi işlemleri bu kapsamda yürütülür. Kurumsal satın almalarda ayrıca imzalanan sözleşme hükümleri esastır.
+Ücretler ilgili hizmet sayfasında belirtilir. Çevrimiçi ödemeler, satıcı sıfatıyla Cynify tarafından, lisanslı bir ödeme kuruluşunun (PayTR) barındırdığı ödeme altyapısı üzerinden tahsil edilir; faturayı Cynify düzenler ve aksi belirtilmedikçe fiyatlar KDV ve uygulanabilir diğer vergiler hariçtir. Kurumsal satın almalarda ayrıca imzalanan sözleşme hükümleri esastır.
 
 ## 7. Cayma ve iade
 

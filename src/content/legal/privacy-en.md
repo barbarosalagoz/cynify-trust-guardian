@@ -32,27 +32,24 @@ BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ (“**Cynify**”) is the dat
 - **Supabase** — database, authentication and file storage. Hosting region: European Union (Frankfurt).
 - **Anthropic** — generates the answers of the assistant on this site. Chat transcripts are not persisted by us and are not used to train models beyond producing your answer.
 - **Cloudflare** — content delivery, DNS and bot or abuse protection.
-- **Paddle** — merchant of record for online payments; it handles payment processing, invoicing and tax obligations under its own responsibility.
+- **PayTR** — licensed payment institution providing the card-payment infrastructure for online purchases. Card details are entered on PayTR's own hosted payment page and processed by PayTR under its own privacy notice; they never reach Cynify.
 
 Data-processing agreements are in place with each provider. Where a transfer outside Türkiye or the EEA is required, we rely on the mechanisms of KVKK Article 9 and GDPR Chapter V, including standard contractual clauses.
 
 ## 5. Payments
 
-Online payments are handled by **Paddle.com Market Limited** acting as
-**merchant of record**. This means Paddle, not Cynify, is the seller of record
-for the transaction: it takes the payment, issues the invoice, and calculates,
-collects and remits any applicable sales tax or VAT under its own
-responsibility. Refunds and chargebacks are processed through the same channel.
+Online payments are collected by Cynify, as the seller, through the hosted
+payment infrastructure of **PayTR**, a licensed payment institution. Cynify
+issues the invoice. Prices are shown exclusive of VAT and other applicable taxes
+unless stated otherwise, and the final amount is presented before payment is
+confirmed. Refunds are issued through the same channel, back to the original
+payment method.
 
-Because Paddle is the seller rather than a processor acting on our
-instructions, it determines the purposes and means of processing your payment
-data in its own right and is an independent controller for that data. Its
-handling of your payment data is governed by
-[Paddle's own privacy notice](https://www.paddle.com/legal/privacy).
-
-Cynify never receives or stores your card number, expiry date or security code.
-We receive the order and invoice summary needed to provide the service you
-bought and to meet our own statutory record-keeping obligations — see §6.
+Your card details are entered on PayTR's hosted payment page and are processed
+by PayTR under its own privacy notice. Cynify never receives or stores your card
+number, expiry date or security code. We receive the order status, the
+transaction reference and the amount needed to provide the service you bought
+and to meet our own statutory record-keeping obligations — see §6.
 
 ## 6. Retention
 

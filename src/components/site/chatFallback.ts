@@ -46,9 +46,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "Savunulabilir bir bulgunun neye benzediğini kendi dosyalarımızdan gerçek örneklerle gösteriyoruz: bildirim karar dosyası, hiçbir madde kurulmamışsa madde numarası uydurmak yerine \"Hukuki inceleme gerektirir\" yazan mevzuat eşleştirmesi ve atıf dayanağı notu. Detay: [Kanıt](/evidence)",
     },
     {
-      keys: ["odeme", "fatura", "kredi karti", "paddle"],
+      keys: ["odeme", "fatura", "kredi karti", "paytr", "kart ile"],
       answer:
-        "Çevrimiçi ödemeler, kayıtlı satıcı (merchant of record) sıfatıyla Paddle.com Market Limited tarafından tahsil edilir; faturayı Paddle düzenler, uygulanabilir vergiyi hesaplar, tahsil eder ve ilgili idareye öder. Fiyatlar aksi belirtilmedikçe vergiler hariç gösterilir; nihai tutar ödeme adımında teyit edilir.",
+        "Çevrimiçi ödemeler, satıcı sıfatıyla Cynify tarafından, lisanslı bir ödeme kuruluşu olan PayTR'ın barındırdığı ödeme altyapısı üzerinden tahsil edilir; faturayı Cynify düzenler. Kart bilgileriniz PayTR'ın kendi ödeme sayfasına girilir ve Cynify'a ulaşmaz. Fiyatlar aksi belirtilmedikçe KDV hariç gösterilir; KDV dâhil nihai tutar ödeme adımından önce gösterilir.",
     },
     {
       keys: ["uzman rapor", "rapor", "nasil isliyor", "sure", "kac gun", "kapsam"],
@@ -122,9 +122,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "We show what a defensible finding looks like using real artefacts from our own files: the disclosure decision file, a regulatory mapping that prints \"Requires legal review\" instead of guessing an article number, and a citation basis note. More: [Evidence](/evidence)",
     },
     {
-      keys: ["payment", "invoice", "card", "paddle", "vat"],
+      keys: ["payment", "invoice", "card", "paytr", "vat"],
       answer:
-        "Online payments are taken by Paddle.com Market Limited as merchant of record. Paddle issues the invoice and calculates, collects and remits any applicable sales tax or VAT. Prices are shown exclusive of such taxes unless stated otherwise, and the final amount is confirmed at checkout.",
+        "Online payments are collected by Cynify, as the seller, through the hosted payment infrastructure of PayTR, a licensed payment institution; Cynify issues the invoice. Your card details are entered on PayTR's own payment page and never reach Cynify. Prices are shown exclusive of VAT unless stated otherwise, and the VAT-inclusive total is shown before the payment step.",
     },
     {
       keys: ["expert report", "report", "how does it work", "steps", "scope", "included"],

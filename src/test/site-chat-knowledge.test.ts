@@ -76,9 +76,28 @@ describe("assistant knowledge tracks the pricing page", () => {
 });
 
 describe("assistant knowledge matches the rest of the site", () => {
-  it("names Paddle as merchant of record", () => {
-    expect(KNOWLEDGE).toContain("Paddle.com Market Limited");
-    expect(KB.toLowerCase()).toContain("merchant of record");
+  it("describes payment as collected by the seller through PayTR — never a merchant of record", () => {
+    // The distance-sales contract (LanguageContext serviceDesc), the privacy
+    // pages and the terms all say the seller collects through a licensed
+    // payment institution; the assistant and the offline fallback must agree.
+    expect(KB).toContain("PayTR");
+    expect(KB).toMatch(/collected by Cynify, as the seller/i);
+    for (const [name, text] of [["knowledge", KB], ["fallback", flat(FALLBACK)], ["prompt", SYS]] as const) {
+      expect(text, `${name} still names Paddle`).not.toMatch(/paddle/i);
+      expect(text, `${name} still says merchant of record`).not.toMatch(/merchant of record/i);
+    }
+  });
+
+  it("carries the training launch rule and the company name as the legal pages state them", () => {
+    expect(KB).toMatch(/first 5 corporate customers or until 30 September 2026/);
+    expect(KB).toContain("BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ");
+    expect(KB).not.toMatch(/Ltd\. Şti\./);
+  });
+
+  it("sells an assessment, not a workspace, and keeps NIST/ISO out of the offer", () => {
+    expect(KB).toMatch(/NO software workspace, AI inventory tool, monitoring or discovery product/);
+    expect(KB).not.toMatch(/NIST AI RMF \/ GenAI Profile as voluntary guidance/);
+    expect(KB).toMatch(/primary call to action/i);
   });
 
   it("uses the canonical /privacy route", () => {

@@ -48,7 +48,7 @@ Demo talep formunda; tam ad, iş e-postası, şirket/kuruluş, görev/unvan, kur
 - ödeme durumu, işlem ve sipariş referansları,
 - fatura ve mevzuat gereği tutulması gereken mali kayıtlar.
 
-Ödeme kartı bilgileriniz Cynify tarafından hiçbir zaman alınmaz veya saklanmaz. Çevrimiçi ödemeler, **kayıtlı satıcı (merchant of record)** sıfatıyla **Paddle.com Market Limited** tarafından yürütülür: işlemin satıcısı Paddle'dır; faturayı düzenler, ödemeyi tahsil eder, uygulanabilir satış vergisi veya KDV'yi kendi sorumluluğunda hesaplayıp ilgili idareye öder. Tarafımıza yalnızca sipariş ve fatura özeti ulaşır.
+Ödeme kartı bilgileriniz Cynify tarafından hiçbir zaman alınmaz veya saklanmaz. Çevrimiçi ödemeler, satıcı sıfatıyla Cynify tarafından, lisanslı bir ödeme kuruluşu olan **PayTR**'ın barındırdığı ödeme altyapısı üzerinden tahsil edilir; faturayı Cynify düzenler. Kart bilgileri PayTR'ın kendi ödeme sayfasına girilir ve PayTR tarafından kendi gizlilik bildirimine göre işlenir. Tarafımıza yalnızca sipariş durumu, işlem referansı ve tutar ulaşır.
 
 ### 2.4. Teknik ve güvenlik verileri
 
@@ -95,7 +95,7 @@ Kişisel verileriniz, amaçla sınırlı ve gerekli olduğu ölçüde aşağıda
 
 - Cynify’ın yetkili çalışanları ve yöneticileri,
 - barındırma, veri tabanı, e-posta, güvenlik, bakım ve teknik destek sağlayıcıları,
-- çevrimiçi ödemelerde kayıtlı satıcı (merchant of record) sıfatıyla **Paddle.com Market Limited**. Paddle, talimatlarımızla hareket eden bir veri işleyen değildir: satıcının kendisi olarak ödeme verileri bakımından bağımsız bir veri sorumlusudur ve işleme faaliyeti kendi gizlilik bildirimine tabidir,
+- çevrimiçi satın almalarda kart ödeme altyapısını sağlayan lisanslı ödeme kuruluşu **PayTR**. PayTR'ın barındırdığı ödeme sayfasına girilen kart verileri PayTR tarafından kendi gizlilik bildirimine göre işlenir; Cynify'a yalnızca sipariş durumu, işlem referansı ve tutar ulaşır,
 - muhasebe, hukuk, denetim ve danışmanlık hizmeti sağlayıcıları,
 - kanunen yetkili kamu kurumları, mahkemeler ve idari makamlar.
 

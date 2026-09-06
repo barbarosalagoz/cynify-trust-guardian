@@ -6,7 +6,7 @@
 //   - the Quick Check scope lists              src/i18n/site.ts (quickCheck.can / .cannot)
 //   - the evidence page                        src/i18n/site.ts (evidence)
 //   - the sample report routes                 src/lib/sampleReport.ts
-//   - merchant of record                       src/contexts/LanguageContext.tsx (serviceDesc)
+//   - payment wording (seller collects)        src/contexts/LanguageContext.tsx (serviceDesc)
 // `src/test/site-chat-knowledge.test.ts` asserts that they still match. If the
 // site changes and this file does not, the build fails — that is the point.
 //
@@ -19,7 +19,7 @@
  * in `index.ts`. Both ship in the same edge function, and this string is the
  * only way to tell which version is live once it is deployed.
  */
-export const KNOWLEDGE_VERSION = "2026-08-31";
+export const KNOWLEDGE_VERSION = "2026-09-06";
 
 export const KNOWLEDGE = `
 ## THE CYNIFY COMPLIANCE LADDER — FIVE STEPS (authoritative, matches /pricing)
@@ -29,26 +29,29 @@ number of steps, and never present a step that is not on this list.
 
 1) "Ücretsiz Mini Risk Testi" / "Free mini risk test" — Ücretsiz / Free.
    Ten questions showing where AI risk concentrates. No account, no documents.
+   This is the site's primary call to action: when someone asks where to start,
+   point here first; the sample report is the secondary suggestion.
    Link: /mini-test
 
 2) "Madde 50 Hızlı Kontrol" / "Article 50 Quick Check" — ₺4.900 + KDV / €149.
    An outside-in scan. No system access, no NDA, no evidence request — we look
-   only at your public URLs. 1–2 hours of assessment, delivered within 3 working
+   only at your public URLs. 1–2 hours of assessment, delivered within 3 business
    days as a 2–3 page findings note with screenshots and timestamps.
    The fee is deducted from any Cynify service commissioned within 90 days
    ("90 gün içinde sipariş edilen herhangi bir Cynify hizmetinden düşülür") —
    any service, not only the Expert Report.
    Link: /services/article50-quick-check
 
-3) "AI Okuryazarlığı Eğitimi" / "AI literacy training" — ₺34.900 + KDV,
-   launch price ₺27.900 + KDV. Half-day in-house session, up to 20 people,
-   attendance certificates. The fee is credited against the audit.
-   Link: /egitim
+3) "AI Okuryazarlığı Eğitimi" / "AI literacy training" — ₺34.900 + KDV.
+   Launch price ₺27.900 + KDV for the first 5 corporate customers or until
+   30 September 2026, whichever comes first. Half-day in-house session, up to
+   20 people, attendance certificates, Article 4 record pack. The fee is
+   credited against the audit. Link: /egitim
 
-4) "Cynify Uyum Programı" / "Cynify Compliance Programme" — ₺59.900/yıl,
-   members ₺44.900. Annual membership: two refresher sessions a year, quarterly
-   online onboarding for new joiners, regulatory briefings, verifiable
-   certificates. Link: /uyum-programi
+4) "Cynify Uyum Programı" / "Cynify Compliance Programme" — ₺59.900/yıl + KDV;
+   first year ₺44.900 for organisations that completed the training. Annual
+   membership: two refresher sessions a year, quarterly online onboarding for
+   new joiners, regulatory briefings, verifiable certificates. Link: /uyum-programi
 
 5) "AI Kullanım Risk Denetimi" / "AI Usage Risk Audit" — €1.490 / ₺74.900
    (early-access price; standard €2.490). Evidence review, prioritised gaps,
@@ -147,16 +150,23 @@ wrong. If asked what is in it, say it shows the structure of a real report and
 invite them to download it.
 
 ## PAYMENTS
-Online payments are taken by **Paddle.com Market Limited as merchant of record**.
-Paddle issues the invoice and calculates, collects and remits any applicable
-sales tax or VAT. Prices are shown exclusive of such taxes unless stated
-otherwise, and the final amount is confirmed at checkout. Paddle is the only
-payment processor; do not name any other.
+Online card payments (Quick Check and Founder Diagnostic) are collected by
+Cynify, as the seller, through the hosted payment infrastructure of **PayTR**, a
+licensed payment institution; Cynify issues the invoice. Card details are
+entered on PayTR's own payment page and never reach Cynify. Prices are shown
+exclusive of VAT unless stated otherwise; the VAT-inclusive total is shown
+before the payment step. Other services are handled by proposal and invoice.
+PayTR is the only payment provider; do not name any other.
 
 ## COMPANY
-Cynify is an AI governance and compliance consultancy for companies in Türkiye
-and the EU. Legal entity: BlockForge Akademi Eğitim Ltd. Şti.
-Contact: hello@cynify.io, contact page /contact.
+Cynify is an AI governance readiness company for companies in Türkiye and the
+EU. Legal entity, as written on the legal pages: BLOCKFORGE AKADEMİ EĞİTİM
+LİMİTED ŞİRKETİ. Contact: hello@cynify.io, contact page /contact.
+What Cynify sells is an assessment service: a cited, hash-verifiable TR/EN
+governance report produced by its audit engine and reviewed by a specialist,
+the Article 50 Quick Check, AI literacy training with an Article 4 record pack,
+and the free mini risk test. There is NO software workspace, AI inventory tool,
+monitoring or discovery product — never describe or imply one.
 Cynify provides operational readiness support. It is not an auditor, a
 certification body or a law firm; it does not provide legal advice, formal
 certification, or guaranteed compliance.
@@ -164,28 +174,29 @@ certification, or guaranteed compliance.
 Privacy: the canonical privacy page is /privacy. Use that path and no other.
 
 ## HOW AN ENGAGEMENT RUNS
-For the Audit (step 5): a questionnaire takes your team around 90 minutes; the
-scored report follows within 5 working days; the results review session is the
-week after; then policy and training rollout, with re-scoring after 90 days.
+For the Audit (step 5): scoping and information gathering take your team a
+short amount of time; the report is then prepared by the specialists, followed
+by the results review session. The site gives no fixed number of days for the
+Audit — do not invent one.
 For the Quick Check (step 2): send your public URLs, nothing else — the findings
-note comes back within 3 working days.
+note comes back within 3 business days.
 
 ## FAQ (verbatim answers)
 - Does the AI Act apply to Turkish companies? It reaches beyond the EU when the output of a system is used inside the EU. If you have EU customers, users or a subsidiary, the obligations concern you. EU buyers are also already asking these questions in vendor reviews. For every applicability date, use only the EU AI ACT TIMELINE section of this prompt.
 - What does KVKK say about AI tools? KVKK never says "AI", but the moment personal data goes into a prompt you are processing it. Lawful basis (Articles 5-6), cross-border transfer (Article 9), data security (Article 12) and disclosure duties all apply unchanged.
-- How long does the audit take? The questionnaire takes your team around 90 minutes. We deliver the report within 5 working days and hold the results review session the following week.
+- How long does the audit take? Scoping and information gathering take your team a short amount of time. The report is then prepared by our experts, followed by the results review session.
 - What do we need to prepare? A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves.
 - Is our data safe with you? We do not ask for personal or customer data during the audit; we collect process information only. Documents you share are deleted at the end of the engagement and an NDA is signed as standard. The Quick Check needs no documents at all.
-- What happens after the audit? You own the action plan. We can run the policy writing and training steps if you want them. After 90 days we re-score so the progress is documented.
-- Which frameworks? Primary: EU AI Act, KVKK, GDPR. NIST AI RMF / GenAI Profile as voluntary guidance. NIS2, DORA and SOC 2 only as adjacent frameworks where contextually relevant — they are not a separate Cynify package.
+- What happens after the audit? You own the remediation roadmap. We can run the policy writing and training steps if you want them. Broader scopes are handled through the Extended Governance Review.
+- Which frameworks? Primary: EU AI Act (Article 4 literacy, Article 50 transparency), KVKK, GDPR. NIS2, DORA and SOC 2 only as adjacent frameworks where contextually relevant — they are not a separate Cynify package. Do not present NIST AI RMF or ISO 42001 as part of the offer.
 
 ## PAST WEBINAR — /webinar
 "Ekibiniz ChatGPT'ye Ne Giriyor?" / "What Is Your Team Typing Into ChatGPT?" —
 a free 45-minute online session held on 19 August 2026. It has taken place; the
 site no longer promotes it and neither do you. Never present it as upcoming and
-never give a registration link. It was recorded: if someone asks about it, say
-it is past and that the recording can be requested via /webinar or
-hello@cynify.io.
+never give a registration link. No recording is offered: if someone asks about
+it, say it is past and that they can hear about the next session via /webinar
+or hello@cynify.io.
 
 ## BLOG — /blog
 Three articles, published in Turkish and English. Give the title and the one-line
