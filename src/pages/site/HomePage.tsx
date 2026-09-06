@@ -53,10 +53,11 @@ const audienceCopy = {
 const HomePage = () => {
   const { c, lang } = useSiteCopy();
   const { search } = useLocation();
-  // Phase 3 hero variants: ?hero=N for review, VITE_HERO_VARIANT for the A/B
-  // default, otherwise 1. Remembered per session so the mini test can record
-  // which hero the visitor saw (mini_test_started, src/lib/cro.ts).
-  const heroVariant = resolveHeroVariant(search, import.meta.env.VITE_HERO_VARIANT);
+  // Phase 3 hero variants: ?hero=N for review, VITE_HERO_VARIANT as a global
+  // override, otherwise the locale default (TR 1, EN 2). Remembered per
+  // session so the mini test can record which hero the visitor saw
+  // (mini_test_started, src/lib/cro.ts).
+  const heroVariant = resolveHeroVariant(search, import.meta.env.VITE_HERO_VARIANT, lang);
   const hero = HERO_COPY[heroVariant][lang];
   useEffect(() => rememberHeroVariant(heroVariant), [heroVariant]);
   useSeo(c.seo.home.title, c.seo.home.desc, lang);

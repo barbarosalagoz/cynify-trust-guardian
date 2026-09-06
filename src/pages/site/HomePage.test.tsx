@@ -43,6 +43,13 @@ describe("HomePage hero", () => {
     expect(sessionStorage.getItem(HERO_STORAGE_KEY)).toBe("1");
   });
 
+  it("renders variant 2 by default in English", () => {
+    renderHome("en");
+    expect(screen.getByTestId("hero")).toHaveAttribute("data-hero-variant", "2");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HERO_COPY[2].en.headline);
+    expect(sessionStorage.getItem(HERO_STORAGE_KEY)).toBe("2");
+  });
+
   it("?hero=2 and ?hero=3 switch the variant, in English too", () => {
     renderHome("en", "?hero=2");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HERO_COPY[2].en.headline);

@@ -67,20 +67,22 @@ describe("hero copy constraints", () => {
 });
 
 describe("resolveHeroVariant", () => {
-  it("defaults to 1", () => {
-    expect(DEFAULT_HERO_VARIANT).toBe(1);
-    expect(resolveHeroVariant("", undefined)).toBe(1);
-    expect(resolveHeroVariant("", "")).toBe(1);
-    expect(resolveHeroVariant("?utm=x", "nope")).toBe(1);
+  it("defaults per locale: TR 1, EN 2", () => {
+    expect(DEFAULT_HERO_VARIANT).toEqual({ tr: 1, en: 2 });
+    expect(resolveHeroVariant("", undefined, "tr")).toBe(1);
+    expect(resolveHeroVariant("", undefined, "en")).toBe(2);
+    expect(resolveHeroVariant("", "", "en")).toBe(2);
+    expect(resolveHeroVariant("?utm=x", "nope", "tr")).toBe(1);
+    expect(resolveHeroVariant("", "4", "en")).toBe(2);
   });
-  it("takes the build-time flag", () => {
-    expect(resolveHeroVariant("", "2")).toBe(2);
-    expect(resolveHeroVariant("", " 3 ")).toBe(3);
-    expect(resolveHeroVariant("", "4")).toBe(1);
+  it("the build-time flag overrides both locales", () => {
+    expect(resolveHeroVariant("", "3", "tr")).toBe(3);
+    expect(resolveHeroVariant("", " 3 ", "en")).toBe(3);
+    expect(resolveHeroVariant("", "1", "en")).toBe(1);
   });
-  it("lets ?hero=N override the flag per visit", () => {
-    expect(resolveHeroVariant("?hero=3", "2")).toBe(3);
-    expect(resolveHeroVariant("?a=1&hero=2", undefined)).toBe(2);
-    expect(resolveHeroVariant("?hero=9", "2")).toBe(2);
+  it("lets ?hero=N override everything per visit", () => {
+    expect(resolveHeroVariant("?hero=3", "2", "tr")).toBe(3);
+    expect(resolveHeroVariant("?a=1&hero=1", undefined, "en")).toBe(1);
+    expect(resolveHeroVariant("?hero=9", "3", "en")).toBe(3);
   });
 });

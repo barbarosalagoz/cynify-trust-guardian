@@ -14,10 +14,11 @@
  * deferred to 2 December 2027. The engine figures (59 controls, 257 tests,
  * SHA-256) and the 3-business-day Quick Check are the product's own.
  *
- * Variant selection: VITE_HERO_VARIANT (build-time, for the A/B default) or
- * ?hero=N on the URL (per visit, for review and screenshots). The variant a
- * visitor saw is kept in sessionStorage so the mini test can record it with
- * mini_test_started (src/lib/cro.ts).
+ * Variant selection: ?hero=N on the URL (per visit, for review and
+ * screenshots), else VITE_HERO_VARIANT (build-time global override), else
+ * the locale default (TR 1, EN 2). The variant a visitor saw is kept in
+ * sessionStorage so the mini test can record it with mini_test_started
+ * (src/lib/cro.ts).
  */
 import type { Lang } from "@/i18n/site";
 
@@ -49,7 +50,7 @@ const CTA_PRIMARY: Record<Lang, string> = {
 export const HERO_COPY: Record<HeroVariant, Record<Lang, HeroCopy>> = {
   1: {
     tr: {
-      headline: "Ekibiniz yapay zekâ kullanıyor; şirketiniz bunu gösteremiyor.",
+      headline: "Ekibiniz yapay zekâ kullanıyor. Şirketiniz bunu yönettiğini gösterebiliyor mu?",
       subline:
         "Türkiye'de bireylerin %19,2'si, şirketlerin %7,5'i yapay zekâ kullanıyor (TÜİK 2025). Kullanım ile kurumsal kayıt arasındaki farkı atıflı bir raporla kapatın.",
       proof: PROOF.tr,
@@ -97,7 +98,11 @@ export const HERO_COPY: Record<HeroVariant, Record<Lang, HeroCopy>> = {
   },
 };
 
-export const DEFAULT_HERO_VARIANT: HeroVariant = 1;
+/**
+ * Default per locale (Founder decision, 7 September 2026): Turkish visitors
+ * get the shadow-AI gap (1), English visitors the EU-customer question (2).
+ */
+export const DEFAULT_HERO_VARIANT: Record<Lang, HeroVariant> = { tr: 1, en: 2 };
 export const HERO_STORAGE_KEY = "cynify_hero_variant";
 
 const asVariant = (value: unknown): HeroVariant | null => {
@@ -107,12 +112,13 @@ const asVariant = (value: unknown): HeroVariant | null => {
 
 /**
  * ?hero=N on the URL wins (review, screenshots, a link in a test campaign);
- * otherwise the build-time flag; otherwise variant 1. Anything else is 1.
+ * otherwise the build-time flag (a global override for both locales);
+ * otherwise the locale default. Anything unrecognised falls through.
  */
-export function resolveHeroVariant(search: string, envValue: string | undefined): HeroVariant {
+export function resolveHeroVariant(search: string, envValue: string | undefined, lang: Lang): HeroVariant {
   const fromQuery = asVariant(new URLSearchParams(search).get("hero"));
   if (fromQuery) return fromQuery;
-  return asVariant(envValue?.trim()) ?? DEFAULT_HERO_VARIANT;
+  return asVariant(envValue?.trim()) ?? DEFAULT_HERO_VARIANT[lang] ?? DEFAULT_HERO_VARIANT.tr;
 }
 
 export function rememberHeroVariant(variant: HeroVariant): void {
