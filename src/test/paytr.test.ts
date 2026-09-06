@@ -21,8 +21,10 @@ import {
   amountMatches,
   asciiFoldTr,
   buildPaytrToken,
+  DEFAULT_BUYER_NAME,
   intendedCallbackStatus,
   makeMerchantOid,
+  parseCheckoutInput,
   PAYTR_STATUS_RANK,
   repairMojibake,
   resolveNextStatus,
@@ -353,8 +355,77 @@ describe("repairMojibake (double-encoded names at ingest)", () => {
     expect(repairMojibake("Diagnostic Probe")).toBe("Diagnostic Probe");
   });
   it("paytr-token applies it to the stored name, before the ASCII fold for PayTR", () => {
-    expect(TOKEN_CODE).toContain("repairMojibake(raw.name.trim())");
-    expect(TOKEN_CODE.indexOf("repairMojibake(raw.name")).toBeLessThan(TOKEN_CODE.indexOf("asciiFoldTr(name)"));
+    // The repair happens in parseCheckoutInput (below); the handler folds the
+    // repaired name for the wire and stores it as typed.
+    expect(TOKEN_CODE).toContain("parseCheckoutInput(raw, Object.keys(PRICES))");
+    expect(TOKEN_CODE).toContain("asciiFoldTr(name)");
+    expect(TOKEN_CODE).toContain("customer_name: name,");
+  });
+});
+
+describe("paytr-token input contract (parseCheckoutInput)", () => {
+  const SKUS = ["quick-check", "founder-diagnostic", "live-check"];
+  const good = (over: Record<string, unknown> = {}) => ({
+    sku: "quick-check",
+    email: "Buyer@Example.com",
+    name: "Ayşe Yılmaz",
+    lang: "tr",
+    turnstileToken: "tok",
+    ...over,
+  });
+
+  it("accepts a well-formed request and normalises it", () => {
+    const r = parseCheckoutInput(good(), SKUS);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value).toEqual({
+      sku: "quick-check",
+      email: "Buyer@Example.com",
+      name: "Ayşe Yılmaz",
+      lang: "tr",
+      verifyKey: "",
+      turnstileToken: "tok",
+    });
+  });
+
+  it("rejects unknown, empty or non-string skus without leaking the table", () => {
+    for (const sku of ["", "  ", "QUICK-CHECK", "nope", 42, null, undefined, ["quick-check"]]) {
+      const r = parseCheckoutInput(good({ sku }), SKUS);
+      expect(r, String(sku)).toEqual({ ok: false, error: "unknown_sku" });
+    }
+    expect(parseCheckoutInput(good({ sku: " live-check " }), SKUS).ok).toBe(true);
+  });
+
+  it("validates and caps the e-mail", () => {
+    for (const email of ["", "no-at", "a@b", "a b@c.co", 7, undefined]) {
+      const r = parseCheckoutInput(good({ email }), SKUS);
+      expect(r, String(email)).toEqual({ ok: false, error: "invalid_email" });
+    }
+    const long = parseCheckoutInput(good({ email: `${"a".repeat(120)}@example.com` }), SKUS);
+    expect(long.ok).toBe(false); // cut at 100 chars, no longer a valid address
+  });
+
+  it("defaults, repairs and caps the buyer name", () => {
+    const latin1 = Array.from(new TextEncoder().encode("Çiğdem Öztürk"), (b) => String.fromCharCode(b)).join("");
+    const r1 = parseCheckoutInput(good({ name: latin1 }), SKUS);
+    expect(r1.ok && r1.value.name).toBe("Çiğdem Öztürk");
+    const r2 = parseCheckoutInput(good({ name: "   " }), SKUS);
+    expect(r2.ok && r2.value.name).toBe(DEFAULT_BUYER_NAME);
+    const r3 = parseCheckoutInput(good({ name: undefined }), SKUS);
+    expect(r3.ok && r3.value.name).toBe(DEFAULT_BUYER_NAME);
+    const r4 = parseCheckoutInput(good({ name: "x".repeat(100) }), SKUS);
+    expect(r4.ok && r4.value.name.length).toBe(60);
+  });
+
+  it("lang is en only when asked, verifyKey is trimmed and capped, the Turnstile token passes through untyped", () => {
+    const r = parseCheckoutInput(good({ lang: "fr", verifyKey: `  ${"k".repeat(300)}  `, turnstileToken: 5 }), SKUS);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value.lang).toBe("tr");
+    expect(r.value.verifyKey.length).toBe(256);
+    expect(r.value.turnstileToken).toBe(5);
+    const en = parseCheckoutInput(good({ lang: "en" }), SKUS);
+    expect(en.ok && en.value.lang).toBe("en");
   });
 });
 
@@ -479,7 +550,7 @@ describe("handler grep-guards", () => {
   });
 
   it("paytr-token requires a Turnstile token bound to paytr_checkout and limits per e-mail (M-2)", () => {
-    expect(TOKEN_CODE).toContain('verifyTurnstile(raw.turnstileToken, rateLimitIp, "paytr_checkout")');
+    expect(TOKEN_CODE).toContain('verifyTurnstile(parsed.value.turnstileToken, rateLimitIp, "paytr_checkout")');
     expect(TOKEN_CODE).toMatch(/if \(!turnstile\.ok\) return json\(req, 400, \{ error: "bot_verification_failed" \}\)/);
     expect(TOKEN_CODE).toMatch(/consumeRateLimit\(supabase, "paytr-token:email", email\.toLowerCase\(\), 5, 3600\)/);
     // Turnstile is checked before any rate-limit bucket is spent.

@@ -143,6 +143,53 @@ export function asciiFoldTr(value: string): string {
 }
 
 /**
+ * Input contract of paytr-token, in one testable place (Phase 2 D). The
+ * handler decides what to do with the result; this only says what the
+ * client sent, trimmed, capped and typed.
+ */
+export interface CheckoutInput {
+  sku: string;
+  email: string;
+  /** As the buyer typed it (mojibake repaired), for the purchases row. */
+  name: string;
+  lang: "tr" | "en";
+  verifyKey: string;
+  turnstileToken: unknown;
+}
+
+const CHECKOUT_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const DEFAULT_BUYER_NAME = "Cynify Musterisi";
+
+export function parseCheckoutInput(
+  raw: Record<string, unknown>,
+  knownSkus: ReadonlySet<string> | string[],
+): { ok: true; value: CheckoutInput } | { ok: false; error: "unknown_sku" | "invalid_email" } {
+  const skus = knownSkus instanceof Set ? knownSkus : new Set(knownSkus);
+  const sku = typeof raw.sku === "string" ? raw.sku.trim() : "";
+  if (!sku || !skus.has(sku)) return { ok: false, error: "unknown_sku" };
+
+  const email = typeof raw.email === "string" ? raw.email.trim().slice(0, 100) : "";
+  if (!CHECKOUT_EMAIL_RE.test(email)) return { ok: false, error: "invalid_email" };
+
+  const name =
+    typeof raw.name === "string" && raw.name.trim()
+      ? repairMojibake(raw.name.trim()).slice(0, 60)
+      : DEFAULT_BUYER_NAME;
+
+  return {
+    ok: true,
+    value: {
+      sku,
+      email,
+      name,
+      lang: raw.lang === "en" ? "en" : "tr",
+      verifyKey: typeof raw.verifyKey === "string" ? raw.verifyKey.trim().slice(0, 256) : "",
+      turnstileToken: raw.turnstileToken,
+    },
+  };
+}
+
+/**
  * merchant_oid must be alphanumeric only (PayTR: "En fazla 64 karakter, Alfa
  * numerik") and unique per transaction. Prefix identifies the product family
  * so the id is readable in the purchases table and in PayTR's panel.

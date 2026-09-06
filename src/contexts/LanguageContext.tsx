@@ -44,7 +44,8 @@ export function useLanguage() {
   return ctx;
 }
 
-const translations: Partial<Record<Language, Record<string, unknown>>> = {
+// Exported for the TR/EN key-parity test only.
+export const translations: Partial<Record<Language, Record<string, unknown>>> = {
   en: {
     login: {
       sideText: "Sign in to the Cynify workspace. During early access it holds your account; the reports you order arrive by e-mail as PDFs within 3 business days.",

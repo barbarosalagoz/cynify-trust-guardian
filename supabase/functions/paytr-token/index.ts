@@ -39,13 +39,13 @@ import {
 import {
   asciiFoldTr,
   buildPaytrToken,
+  DEFAULT_BUYER_NAME,
   makeMerchantOid,
-  repairMojibake,
+  parseCheckoutInput,
   timingSafeEqualStrings,
 } from "../_shared/paytr.ts";
 
 const GET_TOKEN_URL = "https://www.paytr.com/odeme/api/get-token";
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Server-side price table, minor units (kuruş). The client sends only a sku.
@@ -101,32 +101,27 @@ Deno.serve(async (req) => {
     return json(req, 400, { error: "invalid_body" });
   }
 
-  const sku = typeof raw.sku === "string" ? raw.sku.trim() : "";
+  // Input contract (sku, e-mail, name with mojibake repair, lang, keys) is
+  // parsed by the shared, unit-tested parser; the price table is the only
+  // source of amounts.
+  const parsed = parseCheckoutInput(raw, Object.keys(PRICES));
+  if (!parsed.ok) return json(req, 400, { error: parsed.error });
+  const { sku, email, name, lang, verifyKey: presented } = parsed.value;
   const price = PRICES[sku];
-  if (!price) return json(req, 400, { error: "unknown_sku" });
 
   // The verification SKU fails closed: no secret configured, or no/mismatched
   // key presented, and it does not exist as far as the caller can tell.
   if (VERIFY_ONLY_SKUS.has(sku)) {
     const verifyKey = Deno.env.get("PAYTR_VERIFY_KEY")?.trim();
-    const presented = typeof raw.verifyKey === "string" ? raw.verifyKey.trim() : "";
     if (!verifyKey || verifyKey.length < 16 || !timingSafeEqualStrings(presented, verifyKey)) {
       console.error("paytr_token_verify_key_rejected");
       return json(req, 400, { error: "unknown_sku" });
     }
   }
 
-  const email = typeof raw.email === "string" ? raw.email.trim().slice(0, 100) : "";
-  if (!EMAIL_RE.test(email)) return json(req, 400, { error: "invalid_email" });
-
   // The row keeps the buyer's name as typed; only the copy sent to PayTR is
   // ASCII-folded (see asciiFoldTr).
-  const name =
-    typeof raw.name === "string" && raw.name.trim()
-      ? repairMojibake(raw.name.trim()).slice(0, 60)
-      : "Cynify Musterisi";
-  const nameForPaytr = asciiFoldTr(name) || "Cynify Musterisi";
-  const lang = raw.lang === "en" ? "en" : "tr";
+  const nameForPaytr = asciiFoldTr(name) || DEFAULT_BUYER_NAME;
 
   const supabase = createClient(SUPABASE_URL, SERVICE_KEY, {
     auth: { persistSession: false, autoRefreshToken: false },
@@ -143,7 +138,7 @@ Deno.serve(async (req) => {
   // verifyTurnstile THROW when their upstream is unavailable — a payment
   // endpoint fails closed, never open.
   try {
-    const turnstile = await verifyTurnstile(raw.turnstileToken, rateLimitIp, "paytr_checkout");
+    const turnstile = await verifyTurnstile(parsed.value.turnstileToken, rateLimitIp, "paytr_checkout");
     if (!turnstile.ok) return json(req, 400, { error: "bot_verification_failed" });
 
     const allowedByIp = await consumeRateLimit(supabase, "paytr-token:ip", rateLimitIp, 10, 3600);
