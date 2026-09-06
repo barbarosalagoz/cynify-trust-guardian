@@ -123,7 +123,7 @@ function AppRoutes() {
       <Route path="/workflow-sprint" element={<WorkflowSprintPage />} />
       <Route path="/ai-enablement" element={<AiEnablementPage />} />
 
-      {/* Paddle returns the buyer here after a completed checkout. Not gated:
+      {/* PayTR returns the buyer here after a completed checkout. Not gated:
           the buyer is a customer, not necessarily a workspace user. */}
       <Route path="/purchase/success" element={<PurchaseSuccessPage />} />
       <Route path="/purchase/failed" element={<PurchaseFailedPage />} />

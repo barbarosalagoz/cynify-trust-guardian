@@ -31,85 +31,31 @@
 #   .subscribe() in src/ is onAuthStateChange, which is an in-process emitter,
 #   not a realtime channel.
 #
-# PADDLE -- MEASURED in a real sandbox checkout, not inferred.
-#
-# scripts/csp-browser-check.mjs was pointed at an actual overlay checkout on
-# the preview host and the browser reported exactly one violation:
-#
-#   style-src-elem | https://sandbox-cdn.paddle.com/paddle/v2/assets/css/paddle.css
-#
-# The provisional list had Paddle in script-src, connect-src and frame-src and
-# had missed style-src entirely -- Paddle loads a stylesheet, which no amount
-# of reading the SDK would have revealed, because paddle.js fetches it at
-# runtime. This is exactly why that list was marked as not-evidence.
-#
-# Hosts the browser actually requested, and where each belongs:
-#   script      cdn.paddle.com                     -> script-src
-#   stylesheet  sandbox-cdn.paddle.com             -> style-src  (was missing)
-#   document    sandbox-buy.paddle.com             -> frame-src
-#   xhr         sandbox-checkout-service.paddle.com -> connect-src
-#
-# Narrowed against the measurement rather than left as a superset:
-#   - sandbox-cdn.paddle.com removed from script-src: paddle.js is served from
-#     cdn.paddle.com even in a sandbox build. Confirmed in the same run.
-#   - api.paddle.com / sandbox-api.paddle.com removed from connect-src
-#     entirely: the browser never calls the Paddle API. Only our edge function
-#     does, server-side, where CSP does not apply.
-#   - cdn.paddle.com removed from connect-src: never requested as xhr/fetch.
-#
-# Production counterparts (cdn/buy/checkout-service without the sandbox- prefix)
-# are kept alongside the sandbox hosts so that going live does not need a CSP
-# change -- a change that would only be discovered by a customer.
-#
-# Permissions-Policy also had to change, and the browser is what revealed it.
-# During the first end-to-end sandbox checkout Chromium logged, repeatedly:
-#
-#   Permissions policy violation: payment is not allowed in this document.
-#
-# `payment=(self)` allows the Payment Request API on our own origin only, and
-# Paddle renders its checkout in a cross-origin iframe on buy.paddle.com. The
-# card form still worked -- which is exactly why this would have gone unnoticed
-# -- but Apple Pay and Google Pay inside the checkout would have been silently
-# unavailable, with no error a customer or we would ever see. The origins are
-# named explicitly rather than widened to `*`.
-#
-# public.profitwell.com -- Paddle Retain, and a correction to the note above.
-# The measurement that produced this policy was taken against SANDBOX, and the
-# sandbox build never requests it. The first live checkout attempt immediately
-# reported:
-#
-#   script-src-elem | https://public.profitwell.com/js/profitwell.js?auth=paddletoken_live_…
-#
-# So a sandbox-measured CSP is NOT sufficient evidence for production, which is
-# worth remembering the next time a policy is called "measured".
-#
-# script-src is measured. connect-src is PRECAUTIONARY and unverified: Retain
-# will plausibly report back, but it never got far enough to try, and the site
-# is on sandbox again so it cannot be measured now. Narrow or confirm it during
-# the next live flip rather than leaving it as an assumption.
-#
-# Re-measure after any Paddle SDK upgrade. Requests made from inside the
-# checkout iframe are governed by Paddle's own CSP, not ours, and will not
-# appear in our violation log.
-#
-# PAYTR (5 Sep 2026) -- www.paytr.com added to frame-src only. The PayTR
-# hosted checkout is a single iframe at www.paytr.com/odeme/guvenli/<token>;
-# the token request goes through our edge function (server-side, no CSP), and
+# PAYTR (5 Sep 2026) -- www.paytr.com in frame-src only. The PayTR hosted
+# checkout is a single iframe at www.paytr.com/odeme/guvenli/<token>; the
+# token request goes through our edge function (server-side, no CSP), and
 # PayTR's iframeResizer script is deliberately not loaded, so script-src and
 # connect-src stay untouched. Requests made inside the iframe are governed by
-# PayTR's own CSP. Verify in a real browser on the first test payment, as the
-# Paddle notes above demonstrate is necessary.
+# PayTR's own CSP.
+#
+# History: the Paddle checkout hosts (cdn/buy/checkout-service, their sandbox
+# variants, public.profitwell.com and the payment= delegation) were measured
+# in a real sandbox checkout in August 2026 and removed on 6 Sep 2026 after
+# the integration was parked; a headless run over every public route showed
+# none of them requested. Every source that remains below must be justified by
+# a browser measurement, not inferred -- the sandbox-measured policy missed a
+# stylesheet host and a live-only script host, which is the lesson to keep.
 # ---------------------------------------------------------------------------
 
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self "https://buy.paddle.com" "https://sandbox-buy.paddle.com")
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.paddle.com https://sandbox-cdn.paddle.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com https://cdn.paddle.com https://public.profitwell.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com https://checkout-service.paddle.com https://sandbox-checkout-service.paddle.com https://public.profitwell.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://buy.paddle.com https://sandbox-buy.paddle.com https://www.paytr.com; form-action 'self' mailto:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://challenges.cloudflare.com; connect-src 'self' https://iapbtqceoubkigcurkdk.supabase.co https://www.google-analytics.com https://challenges.cloudflare.com; frame-src https://www.googletagmanager.com https://challenges.cloudflare.com https://www.paytr.com; form-action 'self' mailto:; upgrade-insecure-requests
 
 # Never cache the SPA shell — always serve fresh routing
 /index.html

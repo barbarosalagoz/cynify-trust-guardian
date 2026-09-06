@@ -7,11 +7,11 @@ import LeadForm from "@/components/site/LeadForm";
 /**
  * Invoice-request purchase path for the two fixed-price products.
  *
- * Replaces the Paddle overlay checkout on public pages while the PayTR
- * integration is prepared: instead of opening a payment provider, the button
- * reveals the existing lead form and the submission goes through the existing
- * demo-request pipeline, tagged with product and currency so the notification
- * e-mail identifies exactly what was requested.
+ * The non-card purchase path: used where the PayTR checkout does not apply
+ * (English locale, EUR prices). Instead of opening a payment provider, the
+ * button reveals the existing lead form and the submission goes through the
+ * existing demo-request pipeline, tagged with product and currency so the
+ * notification e-mail identifies exactly what was requested.
  */
 export type ProductSku = "quick-check" | "founder-diagnostic";
 

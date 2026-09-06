@@ -144,20 +144,14 @@ frame-src|https://challenges.cloudflare.com|Turnstile challenge iframe
 connect-src|https://iapbtqceoubkigcurkdk.supabase.co|edge functions + auth
 style-src|https://fonts.googleapis.com|Google Fonts stylesheet (src/index.css @import)
 font-src|https://fonts.gstatic.com|the woff2 files that stylesheet references
-script-src|https://cdn.paddle.com|Paddle.js
-style-src|https://cdn.paddle.com|Paddle checkout stylesheet (measured, was missed by inference)
-style-src|https://sandbox-cdn.paddle.com|Paddle checkout stylesheet, sandbox
-frame-src|https://buy.paddle.com|Paddle overlay checkout iframe
-frame-src|https://sandbox-buy.paddle.com|Paddle overlay checkout iframe, sandbox
 frame-src|https://www.paytr.com|PayTR hosted checkout iframe
-connect-src|https://checkout-service.paddle.com|Paddle checkout XHR
-script-src|https://public.profitwell.com|Paddle Retain, only requested by the LIVE build
 EOF
-  # Permissions-Policy is not a CSP directive but fails the same way: silently.
-  if printf '%s' "$H" | grep -qi 'permissions-policy:.*payment=(self "https://buy.paddle.com"'; then
-    pass "Permissions-Policy allows payment in the Paddle checkout iframe"
+  # Retired hosts must stay gone: Paddle was parked on 1 Sep 2026 and every
+  # paddle.com / profitwell.com source was removed from the policy on 6 Sep.
+  if printf '%s' "$H" | grep -qiE 'paddle\.com|profitwell\.com'; then
+    fail "CSP or Permissions-Policy still names a retired Paddle/profitwell host"
   else
-    fail "Permissions-Policy blocks payment in Paddle's iframe -- Apple Pay and Google Pay will be silently unavailable"
+    pass "no retired Paddle/profitwell host in the headers"
   fi
   # Directives that must NOT be present. Nothing in the built bundle contains
   # eval( or new Function(, and no eval violation has ever been observed, so

@@ -159,7 +159,7 @@ export function makeMerchantOid(sku: string, now: number = Date.now()): string {
  *
  * PayTR retries until it receives "OK", so the same merchant_oid can be
  * notified more than once; its docs say to honour only the first delivery.
- * Ranked exactly like the Paddle webhook: a lower rank never overwrites a
+ * Ranked: a lower rank never overwrites a
  * higher one, so a duplicate or late "failed" cannot regress a completed
  * order, and a duplicate "success" is a no-op.
  */

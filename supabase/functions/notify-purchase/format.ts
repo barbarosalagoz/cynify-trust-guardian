@@ -25,10 +25,9 @@ const SKU_LABEL: Record<string, string> = {
 /**
  * Minor units to a human figure.
  *
- * Both currencies we sell in are two-decimal — verified against Paddle's own
- * formatted output when the catalog was created, not assumed. If a zero-decimal
- * currency is ever added this must learn about it; until then, dividing by 100
- * is correct and honest about its scope.
+ * Both currencies we sell in are two-decimal. If a zero-decimal currency is
+ * ever added this must learn about it; until then, dividing by 100 is correct
+ * and honest about its scope.
  */
 export function formatAmount(minor: string | null | undefined, currency: string | null | undefined): string {
   if (!minor || !currency) return "—";

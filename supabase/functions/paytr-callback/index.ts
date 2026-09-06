@@ -1,7 +1,7 @@
 /**
  * PayTR iFrame checkout — step 2: the Bildirim URL (server-to-server callback).
  *
- * Contract, in the order it is enforced (mirrors the Paddle webhook):
+ * Contract, in the order it is enforced:
  *
  *  1. Parse the form body and verify the PayTR hash before acting on anything.
  *     HMAC-SHA256(merchant_oid + merchant_salt + status + total_amount) with
@@ -10,7 +10,7 @@
  *     retries and bury a forged or corrupted delivery silently.
  *  3. Deliveries are at-least-once: PayTR retries until it reads "OK", and its
  *     docs say to honour only the first notification per merchant_oid. Writes
- *     go through the same ranked-status rule as the Paddle webhook, so a
+ *     go through a ranked-status rule, so a
  *     duplicate success is a no-op and a late failure cannot regress a
  *     completed order. The notify trigger's WHEN clause (status = completed
  *     AND notification_status = 'pending') makes the e-mails once-only.

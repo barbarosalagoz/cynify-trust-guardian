@@ -6,7 +6,7 @@
  * Supabase JWT), and it writes rows that represent money. The hash helpers in
  * _shared/paytr.ts are plain TypeScript and import cleanly; the two handlers
  * use Deno globals, so they are read as text and grep-guarded, the same split
- * the Paddle webhook tests use.
+ * this repo's other edge-function tests use.
  *
  * The webcrypto implementation is cross-checked against an independent
  * node:crypto HMAC rather than against itself, so a mistake in the shared

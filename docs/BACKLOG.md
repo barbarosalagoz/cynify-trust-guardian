@@ -116,7 +116,7 @@ Copy:
 | TR | Çok fazla deneme. Lütfen birkaç dakika sonra tekrar deneyin. |
 | EN | Too many attempts. Please try again in a few minutes. |
 
-Ship alongside the Paddle purchase flow, which introduces its own error surface and
+Ship alongside the PayTR purchase flow, which introduces its own error surface and
 should not repeat the same mistake.
 
 ### Rate limits are documented in the testing checklist — done 31 August 2026
