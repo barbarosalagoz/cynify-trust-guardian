@@ -17,6 +17,8 @@ import {
 } from "../_shared/public-endpoint-security.ts";
 
 const MAX_MESSAGES = 40;
+/** Answered messages per day across all visitors; beyond it the assistant degrades to the static fallback. */
+const SITE_CHAT_GLOBAL_DAILY_CAP = 600;
 const MAX_MESSAGE_LENGTH = 1500;
 const MAX_TOTAL_CHARS = 12000;
 const HISTORY_LIMIT = 12;
@@ -301,6 +303,27 @@ Deno.serve(async (req) => {
     );
 
     if (!dailyAllowed) {
+      return json(req, 429, {
+        error: "rate_limited",
+        degraded: true,
+        correlationId,
+      });
+    }
+
+    // Global daily budget (Founder decision, 7 September 2026): per-IP caps
+    // bound one visitor, not the bill. 600 answered messages per day across
+    // all visitors, then the same degraded fallback the client already
+    // handles. Fixed subject, so every caller shares one bucket.
+    const globalAllowed = await consumeRateLimit(
+      supabase,
+      "site-chat:global",
+      "all",
+      SITE_CHAT_GLOBAL_DAILY_CAP,
+      24 * 60 * 60,
+    );
+
+    if (!globalAllowed) {
+      console.error(`[${correlationId}] site_chat_global_daily_cap_reached cap=${SITE_CHAT_GLOBAL_DAILY_CAP}`);
       return json(req, 429, {
         error: "rate_limited",
         degraded: true,
