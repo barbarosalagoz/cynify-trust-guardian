@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useHreflang, useSiteCopy } from "@/hooks/useSite";
+import { useSiteCopy } from "@/hooks/useSite";
 import { lockupNavy, lockupWhite, markNavy, markWhite } from "@/assets/brand";
 import ChatAssistant from "@/components/site/ChatAssistant";
 import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
@@ -49,7 +49,6 @@ function LangToggle() {
 const SiteLayout = ({ children }: { children: ReactNode }) => {
   const { c } = useSiteCopy();
   const { lang } = useLanguage();
-  useHreflang();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();

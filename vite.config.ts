@@ -7,6 +7,14 @@ import { seoRoutes, SITE_ORIGIN, DEFAULT_IMAGE } from "./scripts/seo-routes.mjs"
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** hreflang links for a route with a separate URL per language; x-default is English. */
+const alternateLinks = (alternates?: { tr: string; en: string }) =>
+  alternates
+    ? (["tr", "en"] as const)
+        .map((l) => `\n    <link rel="alternate" hreflang="${l}" href="${SITE_ORIGIN}${alternates[l]}" />`)
+        .join("") + `\n    <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${alternates.en}" />`
+    : "";
+
 /**
  * Emits one static HTML file per public route with crawler-visible head tags.
  * Social crawlers do not execute JavaScript, so useSeo() alone is not enough.
@@ -53,7 +61,10 @@ const prerenderSeo = () => ({
           /<meta name="twitter:description" content="[\s\S]*?">/,
           `<meta name="twitter:description" content="${description}">`,
         )
-        .replace(/<link rel="canonical" href="[\s\S]*?" \/>/, `<link rel="canonical" href="${url}" />`);
+        .replace(
+          /<link rel="canonical" href="[\s\S]*?" \/>/,
+          `<link rel="canonical" href="${url}" />${alternateLinks(route.alternates)}`,
+        );
 
       if (route.path === "/") {
         fs.writeFileSync(templatePath, html);

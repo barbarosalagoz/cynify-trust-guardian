@@ -40,7 +40,6 @@ const LegalInformationPage = ({ lang }: { lang: Language }) => {
       title={m.title}
       description={m.description}
       path={legalInformationPaths[lang]}
-      alternates={legalInformationPaths}
       tocLabel={m.toc}
       breadcrumbLabel={m.crumb}
     />

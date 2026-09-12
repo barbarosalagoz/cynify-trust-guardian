@@ -4,7 +4,6 @@ import trMd from "@/content/legal/refunds-tr.md?raw";
 import enMd from "@/content/legal/refunds-en.md?raw";
 
 const sources: Record<Language, string> = { tr: trMd, en: enMd };
-const alternates: Record<Language, string> = { tr: "/refunds", en: "/refunds" };
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
@@ -34,7 +33,6 @@ const RefundsPage = () => {
       title={m.title}
       description={m.description}
       path="/refunds"
-      alternates={alternates}
       tocLabel={m.toc}
       breadcrumbLabel={m.crumb}
     />

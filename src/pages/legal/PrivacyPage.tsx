@@ -4,7 +4,6 @@ import trMd from "@/content/legal/privacy-tr.md?raw";
 import enMd from "@/content/legal/privacy-en.md?raw";
 
 const sources: Record<Language, string> = { tr: trMd, en: enMd };
-const alternates: Record<Language, string> = { tr: "/privacy", en: "/privacy" };
 
 const meta: Record<Language, { title: string; description: string; toc: string; crumb: string }> = {
   tr: {
@@ -34,7 +33,6 @@ const PrivacyPage = () => {
       title={m.title}
       description={m.description}
       path="/privacy"
-      alternates={alternates}
       tocLabel={m.toc}
       breadcrumbLabel={m.crumb}
     />

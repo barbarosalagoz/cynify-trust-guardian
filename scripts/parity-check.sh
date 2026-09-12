@@ -39,10 +39,17 @@ echo
 echo "== 1b. Prerendered routes carry their body in the HTML =="
 # Crawlers and link unfurlers do not run JavaScript. Every seo-routes entry must
 # serve visible text inside #root, not an empty mount point.
-while read -r r; do
-  words=$(curl -s -m 25 "$BASE$r" | sed -n '/<div id="root"/,$p' | sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' | wc -w | tr -d ' ')
+# Head: exactly one canonical, pointing at the route itself; hreflang only on
+# the routes with a separate URL per language (three links), none elsewhere.
+while read -r r want_alt; do
+  page=$(curl -s -m 25 "$BASE$r")
+  words=$(printf '%s' "$page" | sed -n '/<div id="root"/,$p' | sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' | wc -w | tr -d ' ')
   [ "$words" -ge 10 ] && pass "$r body $words words" || fail "$r body $words words (want >= 10: prerendered text)"
-done < <(node --input-type=module -e 'const { seoRoutes } = await import("./scripts/seo-routes.mjs"); console.log(seoRoutes.map((r) => r.path).join("\n"));')
+  canon=$(printf '%s' "$page" | grep -o 'rel="canonical" href="[^"]*"' | sed 's/.*href="//; s/"$//' | paste -sd' ' -)
+  [ "$canon" = "https://cynify.io$r" ] && pass "$r canonical $canon" || fail "$r canonical '${canon}' (want exactly one: https://cynify.io$r)"
+  alt=$(printf '%s' "$page" | grep -c 'rel="alternate" hreflang=')
+  [ "$alt" = "$want_alt" ] && pass "$r hreflang links $alt" || fail "$r hreflang links $alt (want $want_alt)"
+done < <(node --input-type=module -e 'const { seoRoutes } = await import("./scripts/seo-routes.mjs"); console.log(seoRoutes.map((r) => `${r.path} ${r.alternates ? 3 : 0}`).join("\n"));')
 
 echo
 echo "== 2. _redirects fire as real 301s =="

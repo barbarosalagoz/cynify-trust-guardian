@@ -40,7 +40,6 @@ const CookiePolicyPage = ({ lang }: { lang: Language }) => {
       title={m.title}
       description={m.description}
       path={cookiePolicyPaths[lang]}
-      alternates={cookiePolicyPaths}
       tocLabel={m.toc}
       breadcrumbLabel={m.crumb}
     />

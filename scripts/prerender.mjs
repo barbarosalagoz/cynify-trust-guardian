@@ -57,10 +57,6 @@ const CLIENT_ONLY_ROUTES = [
   "/app/superadmin",
   "/app/admin/leads",
   "/app/admin/purchases",
-  // Public, but without their own seo-routes entry yet: until they have one
-  // they keep today's empty shell rather than inherit the homepage body.
-  "/evidence",
-  "/services/article50-quick-check",
 ];
 
 const MIN_WORDS = 10;

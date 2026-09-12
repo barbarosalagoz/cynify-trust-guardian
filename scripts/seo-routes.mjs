@@ -98,6 +98,18 @@ export const seoRoutes = [
       "Yapay zekâ yönetişimi açıklarınızı kanıta dayalı, savunulabilir bir aksiyon planına dönüştüren uzman inceleme raporu.",
   },
   {
+    path: "/evidence",
+    title: "Kanıt — savunulabilir bir bulgu neye benzer | Cynify",
+    description:
+      "Cynify bulgularının arkasındaki belgeler: bir bildirim karar dosyası, tahmin yürütmek yerine \"hukuki inceleme gerektirir\" diyen bir mevzuat eşlemesi ve bir atıf dayanağı notu. Kendi dosyalarımızdan alınmıştır.",
+  },
+  {
+    path: "/services/article50-quick-check",
+    title: "Madde 50 Hızlı Kontrol — dışarıdan şeffaflık taraması | Cynify",
+    description:
+      "Sitenize ilk kez gelen bir ziyaretçinin fiilen neyle karşılaştığına dair kısa bir dış tarama: yapay zekâ asistanınız ilk mesajdan önce kendisini tanıtıyor mu ve yayımlanan içerik Madde 50'nin beklediği etiketlemeyi taşıyor mu. Sistem erişimi gerekmez.",
+  },
+  {
     path: "/blog/eu-ai-act-turkish-companies",
     title: "EU AI Act Türk Şirketlerini Neden İlgilendiriyor? — Cynify",
     description:
@@ -136,13 +148,17 @@ export const seoRoutes = [
       "Dijital ürünlerde 14 günlük cayma hakkı, ifanın başlamasıyla oluşan istisna, abonelikler, kurumsal satın almalar ve iade talebi süreci.",
   },
 
-  // Locale-bound legal pages (Phase 2 C, 6 September 2026). Until now these
+  // Locale-bound legal pages (Phase 2 C, 6 September 2026). These are the only
+  // routes with a separate URL per language, so they are the only ones that
+  // carry hreflang `alternates`; everywhere else the language is a client-side
+  // toggle on one URL, and hreflang would claim versions that do not exist. Until now these
   // were served as the bare SPA shell -- homepage title, lang="tr" on the
   // English pages -- which is what crawlers and the PayTR reviewer saw. `lang`
   // sets <html lang> in the prerendered file; the values mirror each page's
   // own meta object.
   {
     path: "/tr/cerez-politikasi",
+    alternates: { tr: "/tr/cerez-politikasi", en: "/en/cookie-policy" },
     lang: "tr",
     title: "Çerez Politikası | Cynify",
     description:
@@ -150,6 +166,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/cookie-policy",
+    alternates: { tr: "/tr/cerez-politikasi", en: "/en/cookie-policy" },
     lang: "en",
     title: "Cookie Policy | Cynify",
     description:
@@ -157,6 +174,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/gizlilik-ve-kvkk-aydinlatma-metni",
+    alternates: { tr: "/tr/gizlilik-ve-kvkk-aydinlatma-metni", en: "/en/privacy-notice" },
     lang: "tr",
     title: "Gizlilik ve KVKK Aydınlatma Metni | Cynify",
     description:
@@ -164,6 +182,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/privacy-notice",
+    alternates: { tr: "/tr/gizlilik-ve-kvkk-aydinlatma-metni", en: "/en/privacy-notice" },
     lang: "en",
     title: "Privacy Notice | Cynify",
     description:
@@ -171,6 +190,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/yasal-bilgiler",
+    alternates: { tr: "/tr/yasal-bilgiler", en: "/en/legal-information" },
     lang: "tr",
     title: "Yasal Bilgiler | Cynify",
     description:
@@ -178,6 +198,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/legal-information",
+    alternates: { tr: "/tr/yasal-bilgiler", en: "/en/legal-information" },
     lang: "en",
     title: "Legal Information | Cynify",
     description:
@@ -185,24 +206,28 @@ export const seoRoutes = [
   },
   {
     path: "/tr/teslimat-ve-iade-kosullari",
+    alternates: { tr: "/tr/teslimat-ve-iade-kosullari", en: "/delivery-and-refund" },
     lang: "tr",
     title: "Teslimat ve İade Koşulları | Cynify",
     description: "Cynify dijital hizmetler için teslimat ve iade politikası.",
   },
   {
     path: "/delivery-and-refund",
+    alternates: { tr: "/tr/teslimat-ve-iade-kosullari", en: "/delivery-and-refund" },
     lang: "en",
     title: "Delivery and Refund Terms | Cynify",
     description: "Cynify delivery and refund policy for digital services.",
   },
   {
     path: "/tr/mesafeli-satis-sozlesmesi",
+    alternates: { tr: "/tr/mesafeli-satis-sozlesmesi", en: "/distance-sales-agreement" },
     lang: "tr",
     title: "Mesafeli Satış Sözleşmesi | Cynify",
     description: "Cynify dijital hizmetler için Mesafeli Satış Sözleşmesi.",
   },
   {
     path: "/distance-sales-agreement",
+    alternates: { tr: "/tr/mesafeli-satis-sozlesmesi", en: "/distance-sales-agreement" },
     lang: "en",
     title: "Distance Sales Agreement | Cynify",
     description: "Cynify Distance Sales Agreement for digital services.",

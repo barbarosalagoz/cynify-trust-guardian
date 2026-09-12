@@ -10,7 +10,6 @@ interface Props {
   title: string;
   description: string;
   path: string;
-  alternates: Record<Language, string>;
   tocLabel: string;
   breadcrumbLabel: string;
   children?: ReactNode;
@@ -21,9 +20,8 @@ function useLegalHead({
   title,
   description,
   path,
-  alternates,
   breadcrumbLabel,
-}: Pick<Props, "lang" | "title" | "description" | "path" | "alternates" | "breadcrumbLabel">) {
+}: Pick<Props, "lang" | "title" | "description" | "path" | "breadcrumbLabel">) {
   useEffect(() => {
     const canonical = `${SITE_ORIGIN}${path}`;
     const previousTitle = document.title;
@@ -46,18 +44,9 @@ function useLegalHead({
     meta("property", "og:description", description);
     meta("property", "og:url", canonical);
 
-    const link = (rel: string, href: string, hreflang?: string) => {
-      const el = document.createElement("link");
-      el.rel = rel;
-      el.href = href;
-      if (hreflang) el.hreflang = hreflang;
-      document.head.appendChild(el);
-      created.push(el);
-    };
-
-    link("canonical", canonical);
-    (Object.keys(alternates) as Language[]).forEach((l) => link("alternate", `${SITE_ORIGIN}${alternates[l]}`, l));
-    link("alternate", `${SITE_ORIGIN}${alternates.en}`, "x-default");
+    // No canonical or hreflang here: both are static in the prerendered head
+    // (scripts/seo-routes.mjs), and a second copy added at runtime made
+    // crawlers that render JavaScript see conflicting or duplicate tags.
 
     const ld = document.createElement("script");
     ld.type = "application/ld+json";
@@ -76,7 +65,7 @@ function useLegalHead({
       created.forEach((el) => el.remove());
       document.title = previousTitle;
     };
-  }, [lang, title, description, path, alternates, breadcrumbLabel]);
+  }, [lang, title, description, path, breadcrumbLabel]);
 }
 
 const LegalPageLayout = ({
@@ -85,11 +74,10 @@ const LegalPageLayout = ({
   title,
   description,
   path,
-  alternates,
   tocLabel,
   breadcrumbLabel,
 }: Props) => {
-  useLegalHead({ lang, title, description, path, alternates, breadcrumbLabel });
+  useLegalHead({ lang, title, description, path, breadcrumbLabel });
 
   const { title: docTitle, body } = stripTitle(markdown);
   const revision = body.split("\n").find((l) => l.trim().startsWith("**"))?.replace(/\*\*/g, "").trim() ?? "";

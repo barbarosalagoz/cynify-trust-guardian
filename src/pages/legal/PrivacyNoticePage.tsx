@@ -40,7 +40,6 @@ const PrivacyNoticePage = ({ lang }: { lang: Language }) => {
       title={m.title}
       description={m.description}
       path={privacyNoticePaths[lang]}
-      alternates={privacyNoticePaths}
       tocLabel={m.toc}
       breadcrumbLabel={m.crumb}
     />
