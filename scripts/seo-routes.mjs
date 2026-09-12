@@ -1,48 +1,66 @@
-// Crawler-visible metadata for the public routes, emitted as static HTML at build
-// time by the prerender plugin in vite.config.ts. Values mirror the default (tr)
-// copy in src/i18n/site.ts, src/data/articles.ts and src/lib/webinar.ts; useSeo()
-// still owns in-browser title/meta behaviour for both languages.
+// The one list of indexable pages. scripts/prerender.mjs writes, from this
+// list and nothing else, each page's crawler-visible <head>, its prerendered
+// body and dist/sitemap.xml -- so a page cannot be in the sitemap without a
+// head, or have a head without being in the sitemap.
+//
+// Static pages are listed here by hand; blog articles are generated from
+// src/data/articles.ts by seoRoutes() below, so publishing an article is an
+// edit to that file only. Routed pages that must never be indexed (auth,
+// purchase results, the signed-in area) are listed in client-routes.mjs, and
+// src/test/route-manifest.test.ts fails for any route in src/App.tsx that is in
+// neither list.
+//
+// Titles and descriptions mirror the default (tr) copy in src/i18n/site.ts and
+// src/lib/webinar.ts; useSeo() still owns in-browser title/meta for both
+// languages.
 export const SITE_ORIGIN = "https://cynify.io";
 export const DEFAULT_IMAGE = `${SITE_ORIGIN}/og/cynify-brand.png`;
 
-export const seoRoutes = [
+export const staticRoutes = [
   {
     path: "/",
+    sitemap: { changefreq: "weekly", priority: 1.0 },
     title: "Cynify | Yapay zekâ yönetişimi, kanıt ve düzenleyici hazırlık",
     description:
       "Yapay zekâ kullanımınızın oluşturduğu kontrol boşluklarını, eksik kanıtları ve öncelikli adımları gösteren atıflı yönetişim raporları. AB Yapay Zekâ Yasası hazırlığı, Madde 4 okuryazarlık, Madde 50 şeffaflık, KVKK ve GDPR.",
   },
   {
     path: "/ai-governance",
+    sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Yapay Zekâ Yönetişimi Değerlendirmesi — Cynify",
     description:
       "Kanıta dayalı değerlendirme, atıflı bulgular ve SHA-256 ile doğrulanabilir Türkçe/İngilizce yönetişim raporları. AB Yapay Zekâ Yasası, KVKK ve GDPR ekseninde hazırlık desteği.",
   },
   {
     path: "/compliance",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Çerçeveler: AB Yapay Zekâ Yasası, KVKK ve GDPR — Cynify",
     description:
       "Cynify; kontrolleri ve bulguları AB Yapay Zekâ Yasası, KVKK ve GDPR ile ilişkilendirir; neyin yürürlükte, neyin yaklaşan yükümlülük olduğunu ayırt eder.",
   },
   {
     path: "/about",
+    sitemap: { changefreq: "monthly", priority: 0.6 },
     title: "Hakkımızda — Cynify",
     description:
       "Eğitimcilikten teknolojiye geçen bir kurucunun hikâyesi: iki çalışma dili, BT altyapısı geçmişi ve kendi araçlarını yapay zekâ ile geliştiren bir yaklaşım.",
   },
   {
     path: "/contact",
+    sitemap: { changefreq: "monthly", priority: 0.7 },
     title: "İletişim — Cynify",
     description: "Yapay zekâ yönetişimi, denetim ve eğitim hakkında konuşalım. hello@cynify.io",
   },
   {
     path: "/blog",
+    sitemap: { changefreq: "weekly", priority: 0.8 },
     title: "Blog — Yapay zekâ yönetişimi ve uyumluluk yazıları | Cynify",
     description:
       "AB Yapay Zekâ Yasası, KVKK ve GDPR'ın Türkiye'deki şirketler için ne anlama geldiğini anlatan kısa, uygulamaya dönük yazılar.",
   },
   {
     path: "/webinar",
+    sitemap: { changefreq: "weekly", priority: 0.9 },
     title: "Webinar: Şirketinizin Yapay Zekâ Riski | Cynify",
     description:
       "19 Ağustos 2026 oturumu tamamlandı. Yönetim, IT ve İnsan Kaynakları ekipleri için şirket içi yapay zekâ riski oturumu — bir sonraki oturumdan haberdar olmak için bize yazın.",
@@ -50,30 +68,35 @@ export const seoRoutes = [
   },
   {
     path: "/egitim",
+    sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
     description:
       "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Lansman fiyatı ₺27.900 — ilk 5 kurumsal müşteri veya 30 Eylül 2026'ya kadar. Madde 4 kayıt paketi dâhil.",
   },
   {
     path: "/uyum-programi",
+    sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Cynify Uyum Programı — yıllık yapay zekâ uyum üyeliği | Cynify",
     description:
       "Yılda 2 tazeleme oturumu, çeyreklik online onboarding, mevzuat bültenleri ve doğrulama kodlu sertifikalar. ₺59.900/yıl + KDV; ilk yıl ₺44.900.",
   },
   {
     path: "/founder-diagnostic",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Founder Diagnostic — önce AI değil, darboğaz | Cynify",
     description:
       "Girişimler için 90 dakikalık yapılandırılmış teşhis, 8 alanlı yazılı rapor ve 30 günlük deney planı. ₺12.900 + KDV lansman fiyatı.",
   },
   {
     path: "/workflow-sprint",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Workflow Sprint — tek iş akışını uçtan uca kurun | Cynify",
     description:
       "Tek iş akışı tetikleyiciden metriğe tasarlanır; prompt kütüphanesi, SOP ve 2 iterasyonla devredilir. ₺29.900 + KDV.",
   },
   {
     path: "/ai-enablement",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "AI Enablement — girişim ve kurum atölyeleri | Cynify",
     description:
       "Uygulamalı atölye: ekibiniz kendi iş akışını tasarlar. Kurumsal yarım gün ₺39.900, tam gün ₺69.900 + KDV.",
@@ -81,68 +104,56 @@ export const seoRoutes = [
 
   {
     path: "/pricing",
+    sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Fiyatlandırma — Eğitimden denetime yapay zekâ uyum yolu | Cynify",
     description:
       "Ücretsiz mini risk testinden AI okuryazarlığı eğitimine, yıllık Cynify Uyum Programı'na ve AI Kullanım Risk Denetimi'ne kadar dört adımlı uyum yolu ve güncel fiyatlar.",
   },
   {
     path: "/quick-scan",
+    sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Ücretsiz AI Yönetişimi Hızlı Tarama | Cynify",
     description:
       "10 soruda kuruluşunuzun yapay zekâ yönetişimi hazırlığını ölçün; sonuçları anında görün ve öncelikli adımları öğrenin.",
   },
   {
     path: "/expert-report",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Uzman AI Yönetişimi Raporu | Cynify",
     description:
       "Yapay zekâ yönetişimi açıklarınızı kanıta dayalı, savunulabilir bir aksiyon planına dönüştüren uzman inceleme raporu.",
   },
   {
     path: "/evidence",
+    sitemap: { changefreq: "monthly", priority: 0.7 },
     title: "Kanıt — savunulabilir bir bulgu neye benzer | Cynify",
     description:
       "Cynify bulgularının arkasındaki belgeler: bir bildirim karar dosyası, tahmin yürütmek yerine \"hukuki inceleme gerektirir\" diyen bir mevzuat eşlemesi ve bir atıf dayanağı notu. Kendi dosyalarımızdan alınmıştır.",
   },
   {
     path: "/services/article50-quick-check",
+    sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Madde 50 Hızlı Kontrol — dışarıdan şeffaflık taraması | Cynify",
     description:
       "Sitenize ilk kez gelen bir ziyaretçinin fiilen neyle karşılaştığına dair kısa bir dış tarama: yapay zekâ asistanınız ilk mesajdan önce kendisini tanıtıyor mu ve yayımlanan içerik Madde 50'nin beklediği etiketlemeyi taşıyor mu. Sistem erişimi gerekmez.",
   },
   {
-    path: "/blog/eu-ai-act-turkish-companies",
-    title: "EU AI Act Türk Şirketlerini Neden İlgilendiriyor? — Cynify",
-    description:
-      "\"Biz Türkiye'deyiz, AB kanunu bizi bağlamaz.\" Bu cümleyi çok duyuyoruz — ve çoğu zaman yanlış.",
-    type: "article",
-  },
-  {
-    path: "/blog/kvkk-ai-every-prompt-data-processing",
-    title: "KVKK ve Yapay Zekâ: Her Prompt Bir Veri İşleme Faaliyetidir — Cynify",
-    description:
-      "Bir çalışanınız müşteri şikâyetini ChatGPT'ye yapıştırıp \"buna kibar bir cevap yaz\" dediğinde, hukuken ne olur?",
-    type: "article",
-  },
-  {
-    path: "/blog/gdpr-turkish-companies-eu",
-    title: "GDPR ve Türk Şirketleri: AB'ye Dokunan Herkesin Bilmesi Gerekenler — Cynify",
-    description: "GDPR bir AB tüzüğü — ama uygulama alanı AB'de kurulu şirketlerle sınırlı değil.",
-    type: "article",
-  },
-  {
     path: "/terms",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     title: "Kullanım Koşulları | Cynify",
     description:
       "Cynify yapay zekâ yönetişimi değerlendirmeleri, üretilen raporlar ve çalışma alanı erişimi için kullanım koşulları, ödeme ve sorumluluk esasları.",
   },
   {
     path: "/privacy",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     title: "Gizlilik Politikası | Cynify",
     description:
       "Cynify'ın hangi kişisel verileri işlediği, hukuki sebepler, hizmet sağlayıcılar, saklama süreleri ve KVKK ile GDPR kapsamındaki haklarınız.",
   },
   {
     path: "/refunds",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     title: "İade Politikası | Cynify",
     description:
       "Dijital ürünlerde 14 günlük cayma hakkı, ifanın başlamasıyla oluşan istisna, abonelikler, kurumsal satın almalar ve iade talebi süreci.",
@@ -158,6 +169,7 @@ export const seoRoutes = [
   // own meta object.
   {
     path: "/tr/cerez-politikasi",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/cerez-politikasi", en: "/en/cookie-policy" },
     lang: "tr",
     title: "Çerez Politikası | Cynify",
@@ -166,6 +178,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/cookie-policy",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/cerez-politikasi", en: "/en/cookie-policy" },
     lang: "en",
     title: "Cookie Policy | Cynify",
@@ -174,6 +187,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/gizlilik-ve-kvkk-aydinlatma-metni",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/gizlilik-ve-kvkk-aydinlatma-metni", en: "/en/privacy-notice" },
     lang: "tr",
     title: "Gizlilik ve KVKK Aydınlatma Metni | Cynify",
@@ -182,6 +196,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/privacy-notice",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/gizlilik-ve-kvkk-aydinlatma-metni", en: "/en/privacy-notice" },
     lang: "en",
     title: "Privacy Notice | Cynify",
@@ -190,6 +205,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/yasal-bilgiler",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/yasal-bilgiler", en: "/en/legal-information" },
     lang: "tr",
     title: "Yasal Bilgiler | Cynify",
@@ -198,6 +214,7 @@ export const seoRoutes = [
   },
   {
     path: "/en/legal-information",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/yasal-bilgiler", en: "/en/legal-information" },
     lang: "en",
     title: "Legal Information | Cynify",
@@ -206,6 +223,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/teslimat-ve-iade-kosullari",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/teslimat-ve-iade-kosullari", en: "/delivery-and-refund" },
     lang: "tr",
     title: "Teslimat ve İade Koşulları | Cynify",
@@ -213,6 +231,7 @@ export const seoRoutes = [
   },
   {
     path: "/delivery-and-refund",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/teslimat-ve-iade-kosullari", en: "/delivery-and-refund" },
     lang: "en",
     title: "Delivery and Refund Terms | Cynify",
@@ -220,6 +239,7 @@ export const seoRoutes = [
   },
   {
     path: "/tr/mesafeli-satis-sozlesmesi",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/mesafeli-satis-sozlesmesi", en: "/distance-sales-agreement" },
     lang: "tr",
     title: "Mesafeli Satış Sözleşmesi | Cynify",
@@ -227,9 +247,73 @@ export const seoRoutes = [
   },
   {
     path: "/distance-sales-agreement",
+    sitemap: { changefreq: "yearly", priority: 0.4 },
     alternates: { tr: "/tr/mesafeli-satis-sozlesmesi", en: "/distance-sales-agreement" },
     lang: "en",
     title: "Distance Sales Agreement | Cynify",
     description: "Cynify Distance Sales Agreement for digital services.",
   },
 ];
+
+const ARTICLE_SITEMAP = { changefreq: "monthly", priority: 0.7 };
+
+/** Every indexable page: the static list plus one entry per blog article. */
+export function seoRoutes(articles) {
+  const articleRoutes = articles.map((a) => ({
+    path: `/blog/${a.slug}`,
+    title: `${a.versions.tr.title} — Cynify`,
+    description: a.versions.tr.summary,
+    type: "article",
+    sitemap: ARTICLE_SITEMAP,
+  }));
+  return [...staticRoutes, ...articleRoutes];
+}
+
+export function sitemapXml(routes) {
+  const urls = routes.map(
+    (r) =>
+      `  <url><loc>${SITE_ORIGIN}${r.path}</loc><changefreq>${r.sitemap.changefreq}</changefreq><priority>${r.sitemap.priority.toFixed(1)}</priority></url>`,
+  );
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+}
+
+const escapeHtml = (value) =>
+  value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** hreflang links for a route with a separate URL per language; x-default is English. */
+const alternateLinks = (alternates) =>
+  alternates
+    ? ["tr", "en"].map((l) => `\n    <link rel="alternate" hreflang="${l}" href="${SITE_ORIGIN}${alternates[l]}" />`).join("") +
+      `\n    <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${alternates.en}" />`
+    : "";
+
+/**
+ * The shell (dist/index.html as Vite emits it) with this route's head tags.
+ * Social crawlers do not execute JavaScript, so useSeo() alone is not enough.
+ */
+export function renderHead(template, route) {
+  const url = `${SITE_ORIGIN}${route.path}`;
+  const image = route.image ?? DEFAULT_IMAGE;
+  const type = route.type ?? "website";
+  const title = escapeHtml(route.title);
+  const description = escapeHtml(route.description);
+  const lang = route.lang ?? "tr";
+
+  return template
+    .replace(/<html lang="[a-z-]+">/, `<html lang="${lang}">`)
+    .replace(/<meta property="og:locale" content="[\s\S]*?" \/>/, `<meta property="og:locale" content="${lang === "en" ? "en_GB" : "tr_TR"}" />`)
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace(/<meta name="description" content="[\s\S]*?">/, `<meta name="description" content="${description}">`)
+    .replace(/<meta property="og:type" content="[\s\S]*?" \/>/, `<meta property="og:type" content="${type}" />`)
+    .replace(/<meta property="og:url" content="[\s\S]*?" \/>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<meta property="og:image" content="[\s\S]*?" \/>/, `<meta property="og:image" content="${image}" />`)
+    .replace(/<meta property="og:title" content="[\s\S]*?">/, `<meta property="og:title" content="${title}">`)
+    .replace(/<meta property="og:description" content="[\s\S]*?">/, `<meta property="og:description" content="${description}">`)
+    .replace(/<meta name="twitter:image" content="[\s\S]*?" \/>/, `<meta name="twitter:image" content="${image}" />`)
+    .replace(/<meta name="twitter:title" content="[\s\S]*?">/, `<meta name="twitter:title" content="${title}">`)
+    .replace(/<meta name="twitter:description" content="[\s\S]*?">/, `<meta name="twitter:description" content="${description}">`)
+    .replace(
+      /<link rel="canonical" href="[\s\S]*?" \/>/,
+      `<link rel="canonical" href="${url}" />${alternateLinks(route.alternates)}`,
+    );
+}

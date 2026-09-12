@@ -67,8 +67,9 @@ Rules that hold across the code:
 │   ├── functions/           demo-request, site-chat, notify-lead, notify-purchase, paytr-token, paytr-callback, _shared
 │   ├── migrations/          schema, RLS, triggers, rate-limit RPC
 │   └── config.toml          per-function verify_jwt settings
-├── public/                  _headers, _redirects, sitemap.xml, robots.txt, brand assets, sample PDFs
-├── scripts/                 parity-check.sh, csp-browser-check.mjs, seo-routes.mjs (prerender list)
+├── public/                  _headers, _redirects, robots.txt, brand assets, sample PDFs
+├── scripts/                 parity-check.sh, csp-browser-check.mjs, seo-routes.mjs (indexable pages: head,
+│                            body and dist/sitemap.xml via prerender.mjs), client-routes.mjs
 ├── compliance/              editorial review log, Article 50 decision log, OPEN_ACTIONS.md
 └── docs/                    hosting migration record, backlog, audits, archived Paddle decision record
 ```

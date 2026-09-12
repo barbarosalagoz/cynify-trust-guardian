@@ -17,6 +17,8 @@ vi.mock("@/integrations/supabase/db", () => ({ supabase: { functions: { invoke: 
 vi.mock("@/components/security/TurnstileWidget", () => ({ default: () => null }));
 
 import PurchaseVerifyPage from "./PurchaseVerifyPage";
+import { articles } from "@/data/articles";
+import { seoRoutes, sitemapXml } from "../../scripts/seo-routes.mjs";
 
 const renderAt = (url: string) => {
   localStorage.setItem("cynify_lang", "en"); // the verify page is Turkish regardless of locale
@@ -51,7 +53,7 @@ describe("/purchase/verify", () => {
   it("is routed but unlisted: not in the sitemap, the prerender list or the site copy", () => {
     const root = resolve(__dirname, "../..");
     expect(readFileSync(resolve(root, "src/App.tsx"), "utf-8")).toContain('path="/purchase/verify"');
-    expect(readFileSync(resolve(root, "public/sitemap.xml"), "utf-8")).not.toContain("purchase/verify");
+    expect(sitemapXml(seoRoutes(articles))).not.toContain("purchase/verify"); // generates dist/sitemap.xml
     expect(readFileSync(resolve(root, "scripts/seo-routes.mjs"), "utf-8")).not.toContain("purchase/verify");
     expect(readFileSync(resolve(root, "src/i18n/site.ts"), "utf-8")).not.toContain("purchase/verify");
   });

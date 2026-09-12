@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * Build step 3 of 3: put each public route's rendered markup into its HTML.
+ * Build step 3 of 3: write every public route's HTML and the sitemap.
  *
- *   vite build                                          (client bundle + per-route <head>)
+ *   vite build                                          (client bundle + shell index.html)
  *   vite build --ssr src/entry-server.tsx --outDir dist-ssr
  *   node scripts/prerender.mjs                          (this file)
  *
- * Before this step every route served `<div id="root"></div>`: the prerender
- * plugin in vite.config.ts wrote crawler-visible <head> tags and nothing else,
- * so crawlers and link unfurlers that do not run JavaScript saw no text at all.
+ * One list drives all of it: seoRoutes(articles) from scripts/seo-routes.mjs.
+ * For each entry this writes the crawler-visible <head> and the rendered body
+ * into `<route>.html`, and the same list becomes dist/sitemap.xml. Before, the
+ * head came from a Vite plugin and the sitemap was a hand-edited
+ * public/sitemap.xml, and a page missing from either served the homepage head.
  *
  * Approach: renderToString in Node at build time, not a headless-browser
  * snapshot. Cloudflare Pages builds this repository itself with
@@ -30,37 +32,20 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 
-import { seoRoutes, SITE_ORIGIN } from "./seo-routes.mjs";
+import { clientOnlyRoutes } from "./client-routes.mjs";
+import { renderHead, seoRoutes, sitemapXml, SITE_ORIGIN } from "./seo-routes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
 const SSR_ENTRY = path.join(ROOT, "dist-ssr", "entry-server.js");
 const EMPTY_ROOT = '<div id="root"></div>';
 
-/** Routed in src/App.tsx, rendered only in the browser, never prerendered. */
-const CLIENT_ONLY_ROUTES = [
-  "/login",
-  "/signup",
-  "/forgot-password",
-  "/reset-password",
-  "/mini-test",
-  "/compliance-programme",
-  "/fiyatlandirma",
-  "/purchase/success",
-  "/purchase/failed",
-  "/purchase/verify",
-  "/change-password",
-  "/organization-setup",
-  "/onboarding",
-  "/app",
-  "/app/settings",
-  "/app/superadmin",
-  "/app/admin/leads",
-  "/app/admin/purchases",
-];
-
 const MIN_WORDS = 10;
 
+// Flat `<route>.html`, NOT `<route>/index.html`. Cloudflare Pages derives the
+// canonical URL from the file layout: `/about.html` is served at `/about`,
+// while `/about/index.html` is served at `/about/` and 308-redirects `/about`
+// to it, away from the non-slash canonical every head and sitemap URL uses.
 const fileFor = (route) => path.join(DIST, route === "/" ? "index.html" : `${route.slice(1)}.html`);
 
 const visibleText = (html) =>
@@ -92,19 +77,23 @@ for (const key of ["window", "document", "navigator", "localStorage", "sessionSt
   Object.defineProperty(globalThis, key, { value: dom.window[key], configurable: true, writable: true });
 }
 
-const { render } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, articles } = await import(pathToFileURL(SSR_ENTRY).href);
 
-const shell = readFileSync(path.join(DIST, "index.html"), "utf8");
+const routes = seoRoutes(articles);
+const template = readFileSync(path.join(DIST, "index.html"), "utf8");
+if (!template.includes(EMPTY_ROOT)) {
+  console.error("prerender: dist/index.html has no empty root -- was this step already run on this dist/?");
+  process.exit(1);
+}
+const home = routes.find((r) => r.path === "/");
+const shell = renderHead(template, home);
 const failures = [];
 
-for (const { path: route, lang = "tr" } of seoRoutes) {
-  const file = fileFor(route);
-  const html = readFileSync(file, "utf8");
-  if (!html.includes(EMPTY_ROOT)) {
-    failures.push(`${route}: ${path.relative(ROOT, file)} has no empty root to fill`);
-    continue;
-  }
-  dom.reconfigure({ url: `${SITE_ORIGIN}${route}` });
+for (const route of routes) {
+  const { path: routePath, lang = "tr" } = route;
+  const file = fileFor(routePath);
+  const html = renderHead(template, route);
+  dom.reconfigure({ url: `${SITE_ORIGIN}${routePath}` });
   window.localStorage.clear();
   window.sessionStorage.clear();
   // The body is rendered in the language the head declares. LanguageProvider
@@ -112,21 +101,25 @@ for (const { path: route, lang = "tr" } of seoRoutes) {
   // language of the prefix-based legal pages, is an effect and never runs here.
   window.localStorage.setItem("cynify_lang", lang);
 
-  const markup = render(route);
+  const markup = render(routePath);
   const words = visibleText(markup).split(" ").filter(Boolean).length;
-  if (words < MIN_WORDS) failures.push(`${route}: rendered ${words} words`);
-  if (/Sayfa bulunamadı|Page not found/.test(markup)) failures.push(`${route}: rendered the 404 page`);
+  if (words < MIN_WORDS) failures.push(`${routePath}: rendered ${words} words`);
+  if (/Sayfa bulunamadı|Page not found/.test(markup)) failures.push(`${routePath}: rendered the 404 page`);
 
+  mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, html.replace(EMPTY_ROOT, `<div id="root" data-prerendered>${markup}</div>`));
-  console.log(`prerender: ${route.padEnd(44)} ${String(words).padStart(5)} words`);
+  console.log(`prerender: ${routePath.padEnd(44)} ${String(words).padStart(5)} words`);
 }
 
-for (const route of CLIENT_ONLY_ROUTES) {
+for (const route of clientOnlyRoutes) {
   const file = fileFor(route);
   mkdirSync(path.dirname(file), { recursive: true });
   writeFileSync(file, shell);
 }
-console.log(`prerender: ${CLIENT_ONLY_ROUTES.length} client-only routes written as empty shells`);
+console.log(`prerender: ${clientOnlyRoutes.length} client-only routes written as empty shells`);
+
+writeFileSync(path.join(DIST, "sitemap.xml"), sitemapXml(routes));
+console.log(`prerender: dist/sitemap.xml with ${routes.length} URLs`);
 
 if (failures.length) {
   console.error(`prerender: ${failures.length} failure(s)\n  ${failures.join("\n  ")}`);

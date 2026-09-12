@@ -39,6 +39,18 @@ echo
 echo "== 1b. Prerendered routes carry their body in the HTML =="
 # Crawlers and link unfurlers do not run JavaScript. Every seo-routes entry must
 # serve visible text inside #root, not an empty mount point.
+# The indexable routes are the ones in the deployed sitemap, which the build
+# generates from seoRoutes(articles); hreflang expectations come from the
+# static entries (articles have none). An empty list is a failure, not a pass.
+SEO_ROUTES=$(curl -s -m 25 "$BASE/sitemap.xml" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g; s#^https://cynify\.io##; s#^$#/#' |
+  node --input-type=module -e '
+    const { staticRoutes } = await import("./scripts/seo-routes.mjs");
+    const alt = new Map(staticRoutes.map((r) => [r.path, r.alternates ? 3 : 0]));
+    const paths = (await new Promise((ok) => { let d = ""; process.stdin.on("data", (c) => (d += c)).on("end", () => ok(d)); })).split("\n").filter(Boolean);
+    console.log(paths.map((p) => `${p} ${alt.get(p) ?? 0}`).join("\n"));')
+n_seo=$(printf '%s' "$SEO_ROUTES" | grep -c . || true)
+[ "$n_seo" -ge 30 ] && pass "sitemap lists $n_seo indexable routes" || fail "sitemap lists $n_seo indexable routes (want >= 30; $BASE/sitemap.xml unreadable?)"
+
 # Head: exactly one canonical, pointing at the route itself; hreflang only on
 # the routes with a separate URL per language (three links), none elsewhere.
 while read -r r want_alt; do
@@ -49,7 +61,7 @@ while read -r r want_alt; do
   [ "$canon" = "https://cynify.io$r" ] && pass "$r canonical $canon" || fail "$r canonical '${canon}' (want exactly one: https://cynify.io$r)"
   alt=$(printf '%s' "$page" | grep -c 'rel="alternate" hreflang=')
   [ "$alt" = "$want_alt" ] && pass "$r hreflang links $alt" || fail "$r hreflang links $alt (want $want_alt)"
-done < <(node --input-type=module -e 'const { seoRoutes } = await import("./scripts/seo-routes.mjs"); console.log(seoRoutes.map((r) => `${r.path} ${r.alternates ? 3 : 0}`).join("\n"));')
+done < <(printf '%s\n' "$SEO_ROUTES")
 
 echo
 echo "== 2. _redirects fire as real 301s =="

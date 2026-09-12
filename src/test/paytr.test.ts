@@ -17,6 +17,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
+import { articles } from "@/data/articles";
+import { seoRoutes as indexableRoutes, sitemapXml } from "../../scripts/seo-routes.mjs";
+
 import {
   amountMatches,
   asciiFoldTr,
@@ -299,7 +302,7 @@ describe("hidden live-verification SKU", () => {
     // Not on any public page: only the verify page and the checkout component know it.
     const site = readFileSync(resolve(ROOT, "src/i18n/site.ts"), "utf-8");
     expect(site).not.toContain("live-check");
-    const sitemap = readFileSync(resolve(ROOT, "public/sitemap.xml"), "utf-8");
+    const sitemap = sitemapXml(indexableRoutes(articles)); // dist/sitemap.xml is generated from exactly this
     expect(sitemap).not.toContain("/purchase/verify");
     const seoRoutes = readFileSync(resolve(ROOT, "scripts/seo-routes.mjs"), "utf-8");
     expect(seoRoutes).not.toContain("/purchase/verify");
