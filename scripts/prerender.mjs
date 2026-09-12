@@ -21,9 +21,14 @@
  * language or state differs from the default never gets a mismatched tree.
  *
  * Client-only routes (auth, purchase results, the signed-in area, client-side
- * redirects) get an empty-root copy of the shell. Without their own file the
- * Pages SPA fallback would serve index.html, which now carries the homepage
- * body, and a visitor to /login would see the homepage before the app loaded.
+ * redirects) get an empty-root copy of the shell.
+ *
+ * Every other path is a real 404. The build writes dist/404.html, and a
+ * top-level 404.html switches Cloudflare Pages from its SPA fallback (serve
+ * index.html with 200 for anything unknown -- once index.html carried the
+ * homepage body, an unlimited supply of duplicate homepages) to serving that
+ * file with HTTP 404. The flip side: a route in src/App.tsx with no file of its
+ * own now returns 404 too, which src/test/route-manifest.test.ts rules out.
  *
  * Fails the build when a route renders no text or renders the 404 page.
  */
@@ -33,7 +38,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 
 import { clientOnlyRoutes } from "./client-routes.mjs";
-import { renderHead, seoRoutes, sitemapXml, SITE_ORIGIN } from "./seo-routes.mjs";
+import { renderHead, renderNotFoundHead, seoRoutes, sitemapXml, SITE_ORIGIN } from "./seo-routes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "dist");
@@ -117,6 +122,16 @@ for (const route of clientOnlyRoutes) {
   writeFileSync(file, shell);
 }
 console.log(`prerender: ${clientOnlyRoutes.length} client-only routes written as empty shells`);
+
+// Rendered through the router at a path no route matches, so the body is the
+// app's own NotFound page in the default language.
+dom.reconfigure({ url: `${SITE_ORIGIN}/404` });
+window.localStorage.clear();
+window.sessionStorage.clear();
+const notFound = render("/404");
+if (!/Sayfa bulunamadı/.test(notFound)) failures.push("404.html: did not render the NotFound page");
+writeFileSync(path.join(DIST, "404.html"), renderNotFoundHead(template).replace(EMPTY_ROOT, `<div id="root">${notFound}</div>`));
+console.log("prerender: dist/404.html (served with HTTP 404 for every path without a file)");
 
 writeFileSync(path.join(DIST, "sitemap.xml"), sitemapXml(routes));
 console.log(`prerender: dist/sitemap.xml with ${routes.length} URLs`);

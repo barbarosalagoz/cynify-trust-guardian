@@ -7,7 +7,8 @@
  * scripts/seo-routes.mjs (static pages by hand, blog articles from
  * src/data/articles.ts). That removes drift between head and sitemap; this test
  * removes the remaining way to go wrong, a route added to App.tsx and to
- * neither list. Before (Phase 2 C/D, and again with /evidence and the Quick
+ * neither list. Since dist/404.html exists, such a route would not just serve
+ * the wrong head: Cloudflare Pages would answer it with HTTP 404. Before (Phase 2 C/D, and again with /evidence and the Quick
  * Check page) a public route missing from the prerender list served the
  * homepage head with canonical https://cynify.io/ and nothing failed.
  *
@@ -23,11 +24,12 @@ import { describe, expect, it } from "vitest";
 import { articles } from "@/data/articles";
 import { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH } from "@/lib/authRoutes";
 import { clientOnlyRoutes } from "../../scripts/client-routes.mjs";
-import { seoRoutes, sitemapXml } from "../../scripts/seo-routes.mjs";
+import { renderHead, renderNotFoundHead, seoRoutes, sitemapXml } from "../../scripts/seo-routes.mjs";
 
 const ROOT = resolve(__dirname, "../..");
 const APP = readFileSync(resolve(ROOT, "src/App.tsx"), "utf-8");
 const REDIRECTS = readFileSync(resolve(ROOT, "public/_redirects"), "utf-8");
+const TEMPLATE = readFileSync(resolve(ROOT, "index.html"), "utf-8");
 
 const PATH_CONSTANTS: Record<string, string> = { FORGOT_PASSWORD_PATH, RESET_PASSWORD_PATH };
 
@@ -124,5 +126,17 @@ describe("route manifest", () => {
         expect(indexable.find((x) => x.path === other)?.alternates, `${other} reciprocates ${r.path}`).toEqual(r.alternates);
       }
     }
+  });
+
+  it("the 404 page head claims no URL: noindex, no canonical, no og:url", () => {
+    const head = renderNotFoundHead(TEMPLATE);
+    expect(head).toContain('<meta name="robots" content="noindex">');
+    expect(head).toContain("<title>Sayfa bulunamadı | Cynify</title>");
+    expect(head).not.toContain('rel="canonical"');
+    expect(head).not.toContain('property="og:url"');
+    // The template it starts from does carry both, so the removal is real.
+    const home = renderHead(TEMPLATE, indexable.find((r) => r.path === "/")!);
+    expect(home).toContain('<link rel="canonical" href="https://cynify.io/" />');
+    expect(home).toContain('property="og:url"');
   });
 });

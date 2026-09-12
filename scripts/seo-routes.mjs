@@ -288,6 +288,29 @@ const alternateLinks = (alternates) =>
     : "";
 
 /**
+ * Head of dist/404.html, which Cloudflare Pages serves with HTTP 404 for any
+ * path that has no file. No canonical and no og:url: a missing page must not
+ * claim to be the homepage, which is what the SPA fallback made every unknown
+ * URL do once bodies were prerendered. noindex for crawlers that ignore status.
+ */
+export function renderNotFoundHead(template) {
+  const title = "Sayfa bulunamadı | Cynify";
+  const description = "Aradığınız sayfa taşınmış veya hiç var olmamış olabilir.";
+  return template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace(
+      /<meta name="description" content="[\s\S]*?">/,
+      `<meta name="description" content="${description}">\n    <meta name="robots" content="noindex">`,
+    )
+    .replace(/\s*<meta property="og:url" content="[\s\S]*?" \/>/, "")
+    .replace(/<meta property="og:title" content="[\s\S]*?">/, `<meta property="og:title" content="${title}">`)
+    .replace(/<meta property="og:description" content="[\s\S]*?">/, `<meta property="og:description" content="${description}">`)
+    .replace(/<meta name="twitter:title" content="[\s\S]*?">/, `<meta name="twitter:title" content="${title}">`)
+    .replace(/<meta name="twitter:description" content="[\s\S]*?">/, `<meta name="twitter:description" content="${description}">`)
+    .replace(/\s*<link rel="canonical" href="[\s\S]*?" \/>/, "");
+}
+
+/**
  * The shell (dist/index.html as Vite emits it) with this route's head tags.
  * Social crawlers do not execute JavaScript, so useSeo() alone is not enough.
  */

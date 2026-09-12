@@ -18,3 +18,4 @@ export declare const staticRoutes: SeoRoute[];
 export declare function seoRoutes(articles: Article[]): SeoRoute[];
 export declare function sitemapXml(routes: SeoRoute[]): string;
 export declare function renderHead(template: string, route: SeoRoute): string;
+export declare function renderNotFoundHead(template: string): string;

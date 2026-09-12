@@ -25,14 +25,25 @@ ROUTES_200=(
   /compliance-programme /fiyatlandirma
   # Signed-in area: empty-root shell files written by scripts/prerender.mjs.
   /app /change-password /organization-setup /onboarding
-  # SPA fallback proof: no file at all, must still be 200 not 404.
-  /app/no-such-page
 )
 
-echo "== 1. Routes -> 200 (SPA fallback verified) =="
+echo "== 1. Routes -> 200 (every route has its own file) =="
 for r in "${ROUTES_200[@]}"; do
   code=$(curl -s -o /dev/null -m 25 -w '%{http_code}' "$BASE$r")
   [ "$code" = "200" ] && pass "$r -> $code" || fail "$r -> $code (want 200)"
+done
+
+echo
+echo "== 1a. Unknown URLs are real 404s, not duplicate homepages =="
+# dist/404.html turns off the Pages SPA fallback. Each path below has no file:
+# it must answer 404 with the NotFound body, noindex and no canonical.
+for r in /definitely-not-a-route /app/no-such-page /blog/no-such-article; do
+  body=$(curl -s -m 25 -w '\n%{http_code}' "$BASE$r")
+  code=${body##*$'\n'}
+  [ "$code" = "404" ] && pass "$r -> 404" || fail "$r -> $code (want 404)"
+  printf '%s' "$body" | grep -q 'Sayfa bulunamadı' && pass "$r body is the NotFound page" || fail "$r body is not the NotFound page"
+  printf '%s' "$body" | grep -q '<meta name="robots" content="noindex">' && pass "$r noindex" || fail "$r has no noindex"
+  printf '%s' "$body" | grep -q 'rel="canonical"' && fail "$r declares a canonical" || pass "$r declares no canonical"
 done
 
 echo
