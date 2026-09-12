@@ -23,8 +23,10 @@ ROUTES_200=(
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
   /compliance-programme /fiyatlandirma
-  # SPA fallback proof: no file, no prerender, must still be 200 not 404.
+  # Signed-in area: empty-root shell files written by scripts/prerender.mjs.
   /app /change-password /organization-setup /onboarding
+  # SPA fallback proof: no file at all, must still be 200 not 404.
+  /app/no-such-page
 )
 
 echo "== 1. Routes -> 200 (SPA fallback verified) =="
@@ -32,6 +34,15 @@ for r in "${ROUTES_200[@]}"; do
   code=$(curl -s -o /dev/null -m 25 -w '%{http_code}' "$BASE$r")
   [ "$code" = "200" ] && pass "$r -> $code" || fail "$r -> $code (want 200)"
 done
+
+echo
+echo "== 1b. Prerendered routes carry their body in the HTML =="
+# Crawlers and link unfurlers do not run JavaScript. Every seo-routes entry must
+# serve visible text inside #root, not an empty mount point.
+while read -r r; do
+  words=$(curl -s -m 25 "$BASE$r" | sed -n '/<div id="root"/,$p' | sed -e 's/<script[^>]*>.*<\/script>//g' -e 's/<[^>]*>/ /g' | wc -w | tr -d ' ')
+  [ "$words" -ge 10 ] && pass "$r body $words words" || fail "$r body $words words (want >= 10: prerendered text)"
+done < <(node --input-type=module -e 'const { seoRoutes } = await import("./scripts/seo-routes.mjs"); console.log(seoRoutes.map((r) => r.path).join("\n"));')
 
 echo
 echo "== 2. _redirects fire as real 301s =="

@@ -13,7 +13,9 @@ const escapeHtml = (value: string) =>
  */
 const prerenderSeo = () => ({
   name: "cynify-prerender-seo",
-  apply: "build" as const,
+  // Client build only. The second, --ssr build (src/entry-server.tsx, used by
+  // scripts/prerender.mjs to fill each file's body) must not rewrite dist/.
+  apply: (_config: unknown, env: { command: string; isSsrBuild?: boolean }) => env.command === "build" && !env.isSsrBuild,
   closeBundle() {
     const outDir = path.resolve(__dirname, "dist");
     const templatePath = path.join(outDir, "index.html");

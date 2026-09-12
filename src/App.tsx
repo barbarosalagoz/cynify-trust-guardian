@@ -6,7 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider, useAuth } from "@/contexts/AuthContext";
 import { OrganizationProvider } from "@/contexts/OrganizationContext";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef, type ComponentType, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import NotFound from "./pages/NotFound";
 import LoginPage from "./pages/LoginPage";
@@ -102,10 +102,28 @@ function PasswordRecoveryHold() {
   return null;
 }
 
+/**
+ * Releases the prerender animation guard (see `#root[data-prerendered]` in
+ * index.css) on the first navigation away from the page the visitor landed
+ * on. A layout effect, so the incoming page's `.reveal` elements start their
+ * fade before first paint rather than appearing and then blinking.
+ */
+function PrerenderAnimationRelease() {
+  const { pathname } = useLocation();
+  const landedOn = useRef(pathname);
+
+  useLayoutEffect(() => {
+    if (pathname !== landedOn.current) document.getElementById("root")?.removeAttribute("data-prerendered");
+  }, [pathname]);
+
+  return null;
+}
+
 function AppRoutes() {
   return (
     <>
     <PasswordRecoveryHold />
+    <PrerenderAnimationRelease />
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
@@ -210,27 +228,42 @@ function AppRoutes() {
   );
 }
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <LanguageProvider>
-        <AuthProvider>
-          <OrganizationProvider>
-            <BrowserRouter>
-              <CookieConsentProvider>
-                <ConsentScriptLoader />
-                <AppRoutes />
-                <CookieConsentBanner />
-                <CookiePreferencesModal />
-              </CookieConsentProvider>
-            </BrowserRouter>
-          </OrganizationProvider>
-        </AuthProvider>
-      </LanguageProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+type RouterShell = ComponentType<{ children: ReactNode }>;
+
+/**
+ * The whole application with the router passed in, so the build-time
+ * prerender (src/entry-server.tsx) can render the same tree through a
+ * StaticRouter that the browser renders through BrowserRouter.
+ *
+ * `prerender` leaves out the consent banner and preferences modal: the static
+ * HTML cannot know whether this visitor already chose, and a banner baked into
+ * every page would flash for everyone who did before the app replaced it.
+ */
+export function AppShell({ Router, prerender = false }: { Router: RouterShell; prerender?: boolean }) {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <LanguageProvider>
+          <AuthProvider>
+            <OrganizationProvider>
+              <Router>
+                <CookieConsentProvider>
+                  <ConsentScriptLoader />
+                  <AppRoutes />
+                  {!prerender && <CookieConsentBanner />}
+                  {!prerender && <CookiePreferencesModal />}
+                </CookieConsentProvider>
+              </Router>
+            </OrganizationProvider>
+          </AuthProvider>
+        </LanguageProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+}
+
+const App = () => <AppShell Router={BrowserRouter} />;
 
 export default App;

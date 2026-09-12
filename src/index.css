@@ -172,6 +172,13 @@
   .reveal {
     animation: fade-in 0.5s ease-out both;
   }
+  /* Prerendered pages are already on screen when the app replaces their markup
+     (scripts/prerender.mjs); replaying the fade from opacity 0 would blink the
+     content away and back. The attribute is removed on the first in-app
+     navigation (src/App.tsx), so later pages still fade in. */
+  #root[data-prerendered] .reveal {
+    animation: none;
+  }
 
   .text-balance {
     text-wrap: balance;
