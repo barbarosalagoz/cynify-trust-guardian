@@ -66,9 +66,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "Ücretsiz Mini Risk Testi: 10 sabit seçenekli soru, hesap gerekmez, belge gerekmez. Yalnızca gösterge niteliğinde bir yönetişim hazırlığı görünümü verir; hukuki danışmanlık veya uyum tespiti değildir. Başlayın: [Mini Risk Testi](/mini-test)",
     },
     {
-      keys: ["cerceve", "nis2", "soc 2", "soc2", "uyum", "nist", "hangi mevzuat"],
+      keys: ["cerceve", "soc 2", "soc2", "uyum", "nist", "hangi mevzuat"],
       answer:
-        "Birincil çerçeveler: EU AI Act, KVKK ve GDPR. NIST AI RMF / GenAI Profile gönüllü rehberlik olarak kullanılır. NIS2, DORA ve SOC 2 yalnızca bağlam gerektirdiğinde komşu güvenlik/uyum çerçeveleri olarak ele alınır; Cynify'ın ayrı bir ticari paketi değildir. Detay: [Uyum](/compliance)",
+        "Birincil çerçeveler: EU AI Act, KVKK ve GDPR. NIST AI RMF / GenAI Profile gönüllü rehberlik olarak kullanılır. DORA ve SOC 2 yalnızca bağlam gerektirdiğinde komşu güvenlik/uyum çerçeveleri olarak ele alınır; Cynify'ın ayrı bir ticari paketi değildir. Detay: [Uyum](/compliance)",
     },
     {
       keys: ["kvkk", "kisisel veri"],
@@ -142,9 +142,9 @@ const DATA: Record<FallbackLang, Entry[]> = {
         "The free mini risk test is 10 fixed-choice questions, no account and no documents required. It gives an indicative readiness view only — not legal advice or a compliance determination. Start here: [Mini risk test](/mini-test)",
     },
     {
-      keys: ["frameworks", "nis2", "soc 2", "soc2", "nist", "compliance", "which regulations"],
+      keys: ["frameworks", "soc 2", "soc2", "nist", "compliance", "which regulations"],
       answer:
-        "Primary frameworks are the EU AI Act, KVKK and GDPR. NIST AI RMF / GenAI Profile is used as voluntary guidance. NIS2, DORA and SOC 2 are only referenced as adjacent security and compliance frameworks where contextually relevant — they are not a separate Cynify package. More: [Compliance](/compliance)",
+        "Primary frameworks are the EU AI Act, KVKK and GDPR. NIST AI RMF / GenAI Profile is used as voluntary guidance. DORA and SOC 2 are only referenced as adjacent security and compliance frameworks where contextually relevant — they are not a separate Cynify package. More: [Compliance](/compliance)",
     },
     {
       keys: ["kvkk", "personal data"],

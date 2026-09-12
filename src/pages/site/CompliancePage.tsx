@@ -47,7 +47,7 @@ const CompliancePage = () => {
         <div className="container mt-16 max-w-4xl border-t border-border pt-12">
           <h2 className="font-display text-xl font-semibold text-foreground md:text-2xl">{c.compliance.adjacentTitle}</h2>
           <p className="mt-3 max-w-[68ch] text-[15px] leading-[1.7] text-muted-foreground">{c.compliance.adjacentBody}</p>
-          <dl className="mt-8 grid gap-6 sm:grid-cols-3">
+          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
             {c.compliance.adjacent.map((a) => (
               <div key={a.name}>
                 <dt className="font-display text-base font-semibold text-foreground">{a.name}</dt>

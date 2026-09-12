@@ -246,7 +246,6 @@ const HomePage = () => {
                   </li>
                 ))}
               </ul>
-              <p className="mt-8 max-w-[62ch] text-[13px] leading-relaxed text-primary-foreground/55">{c.home.adjacentNote}</p>
             </div>
             <figure className="lg:col-span-6">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">

@@ -188,7 +188,7 @@ note comes back within 3 business days.
 - What do we need to prepare? A list of the tools in use, any draft policies, your processing inventory, and a rough picture of who has access to what. If none of that exists, we can still start — the gaps are findings in themselves.
 - Is our data safe with you? We do not ask for personal or customer data during the audit; we collect process information only. Documents you share are deleted at the end of the engagement and an NDA is signed as standard. The Quick Check needs no documents at all.
 - What happens after the audit? You own the remediation roadmap. We can run the policy writing and training steps if you want them. Broader scopes are handled through the Extended Governance Review.
-- Which frameworks? Primary: EU AI Act (Article 4 literacy, Article 50 transparency), KVKK, GDPR. NIS2, DORA and SOC 2 only as adjacent frameworks where contextually relevant — they are not a separate Cynify package. Do not present NIST AI RMF or ISO 42001 as part of the offer.
+- Which frameworks? Primary: EU AI Act (Article 4 literacy, Article 50 transparency), KVKK, GDPR. DORA and SOC 2 only as adjacent frameworks where contextually relevant — they are not a separate Cynify package. Do not present NIST AI RMF or ISO 42001 as part of the offer.
 
 ## PAST WEBINAR — /webinar
 "Ekibiniz ChatGPT'ye Ne Giriyor?" / "What Is Your Team Typing Into ChatGPT?" —

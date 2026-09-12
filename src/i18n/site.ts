@@ -212,7 +212,6 @@ export const siteCopy = {
         { name: "GDPR", body: "Veri koruma kontrollerinin yapay zekâ süreçleriyle birlikte kanıta bağlanması." },
         { name: "Madde 4 — yapay zekâ okuryazarlığı", body: "2 Şubat 2025'ten bu yana geçerli olan okuryazarlık yükümlülüğü; eğitim ve Madde 4 kayıt paketiyle belgelenir." },
       ],
-      adjacentNote: "NIS2, DORA ve SOC 2 yalnızca komşu çerçeveler olarak çapraz eşlenir; Cynify'ın birincil konumlandırması değildir.",
       closingTitle: "Nereden başlayacağınızı bugün görün",
       closingBody: "Ücretsiz mini risk testiyle başlayın, örnek raporu inceleyin veya kapsam ve fiyatlandırma için bize yazın.",
       disclaimer: "Cynify operasyonel hazırlık desteği sunar; hukuki danışmanlık, resmî sertifikasyon veya garanti edilmiş uyumluluk sağlamaz. Bulgular hukuki inceleme gerektirebilir.",
@@ -319,7 +318,6 @@ export const siteCopy = {
       adjacentTitle: "Komşu çerçeveler ve gelecekteki çapraz eşleşmeler",
       adjacentBody: "Aşağıdaki çerçeveler Cynify'ın birincil konumlandırması değildir. Kurumsal alıcı süreçlerinde gündeme geldiklerinde, mevcut kontrollerinizle çapraz eşleştirme yapılabilir.",
       adjacent: [
-        { name: "NIS2", body: "Kapsam dahilindeki kuruluşlar için komşu çerçeve; birincil konumlandırma değildir." },
         { name: "DORA", body: "Finansal hizmetlerde komşu çerçeve; talep hâlinde çapraz eşleştirilir." },
         { name: "SOC 2", body: "Bağımsız denetçi tarafından düzenlenen bir rapordur; Cynify yalnızca hazırlık aşamasını destekler." },
       ],
@@ -864,7 +862,6 @@ export const siteCopy = {
         { name: "GDPR", body: "Ties data protection controls to the AI processes they are designed to support." },
         { name: "Article 4 — AI literacy", body: "The literacy duty in force since 2 February 2025, met with training and the Article 4 record pack." },
       ],
-      adjacentNote: "NIS2, DORA and SOC 2 are cross-mapped as adjacent frameworks only — they are not Cynify's primary positioning.",
       closingTitle: "See where to start today",
       closingBody: "Start with the free mini risk test, view the sample report, or write to us about scope and pricing.",
       disclaimer: "Cynify provides operational readiness support. It does not provide legal advice, formal certification or guaranteed compliance. Findings may require legal review.",
@@ -964,7 +961,6 @@ export const siteCopy = {
       adjacentTitle: "Adjacent frameworks and future cross-mappings",
       adjacentBody: "These frameworks are not Cynify's primary positioning. Where enterprise buyers raise them, existing controls can be cross-mapped.",
       adjacent: [
-        { name: "NIS2", body: "An adjacent framework for in-scope organisations, not a primary positioning." },
         { name: "DORA", body: "An adjacent framework in financial services, cross-mapped on request." },
         { name: "SOC 2", body: "A report issued by an independent auditor; Cynify supports the readiness stage only." },
       ],
