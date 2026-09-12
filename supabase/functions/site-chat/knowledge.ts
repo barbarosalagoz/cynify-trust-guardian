@@ -19,7 +19,7 @@
  * in `index.ts`. Both ship in the same edge function, and this string is the
  * only way to tell which version is live once it is deployed.
  */
-export const KNOWLEDGE_VERSION = "2026-09-06";
+export const KNOWLEDGE_VERSION = "2026-09-13";
 
 export const KNOWLEDGE = `
 ## THE CYNIFY COMPLIANCE LADDER — FIVE STEPS (authoritative, matches /pricing)
