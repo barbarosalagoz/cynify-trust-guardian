@@ -66,7 +66,7 @@ function copy(text: string | null | undefined, label: string) {
 }
 
 function toCsv(rows: Lead[]) {
-  const headers = [
+  const headers: (keyof Lead)[] = [
     "created_at","form_type","full_name","work_email","phone","company","organization_type",
     "source_lang","source_url","lead_status","notification_status","correlation_id","internal_notes",
   ];
@@ -75,7 +75,7 @@ function toCsv(rows: Lead[]) {
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return [headers.join(",")]
-    .concat(rows.map((r) => headers.map((h) => esc((r as any)[h])).join(",")))
+    .concat(rows.map((r) => headers.map((h) => esc(r[h])).join(",")))
     .join("\n");
 }
 
