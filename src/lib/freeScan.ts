@@ -16,79 +16,85 @@ export const freeScanPlacesLeft = (taken = FREE_SCAN_TAKEN, capacity = FREE_SCAN
 /** Lead classification in lead_submissions.service_interest. */
 export const FREE_SCAN_SERVICE_INTEREST = "free-scan";
 
-export const SALES_CHANNELS = [
-  { value: "own-site", label: "Kendi sitemden satıyorum" },
-  { value: "marketplace", label: "Pazaryerinden satıyorum (Etsy, Amazon vb.)" },
-  { value: "eu-supplier", label: "AB'li bir firmaya tedarikçiyim" },
-  { value: "several", label: "Birden fazlası" },
+/** Where the company uses AI (intake field 3). Stored by label in the lead message. */
+export const AI_USES = [
+  { value: "chatbot", label: "Sohbet botu" },
+  { value: "product-copy", label: "Ürün açıklaması" },
+  { value: "translation", label: "Çeviri" },
+  { value: "images", label: "Görsel" },
+  { value: "ads", label: "Reklam" },
+  { value: "unsure", label: "Başka bir yerde ya da emin değilim" },
 ] as const;
-export type SalesChannel = (typeof SALES_CHANNELS)[number]["value"];
+export type AiUse = (typeof AI_USES)[number]["value"];
 
 /**
- * Turkish only for now; the English page comes with the rewrite.
- *
- * DRAFT COPY. The DM template this page was meant to be copied from is not in
- * the repository. The three questions and the intake fields below are derived
- * from the one-pager (Cynify_Urun_Tanitimi_v2.pdf: "Kimi ilgilendiriyor" and
- * "Ne yapıyoruz") and need the Founder's wording before this is merged.
+ * Turkish only for now; the English page comes with the rewrite. The copy is
+ * the Founder's, adapted from the DM template (18 September 2026). The five
+ * intake fields are in the template's order; name and e-mail follow them.
  */
 export const FREE_SCAN_COPY = {
-  seoTitle: "Ücretsiz tarama: AB yapay zekâ kuralları karşısında nerede duruyorsunuz | Cynify",
+  seoTitle: "Ücretsiz AB hazırlık taraması | Cynify",
   seoDesc:
-    "AB'ye satış yapan firmalar için ücretsiz tarama. Sitenize ve satış kanallarınıza üç soruyla bakıyor, üç iş günü içinde bir sayfalık özet gönderiyoruz. İlk 10 firma için.",
+    "Sitenize ve satış kanallarınıza AB'deki bir müşterinin gözüyle bakıyoruz. Sonucu 3 iş günü içinde tek sayfalık bir özet olarak gönderiyoruz. Ücret yok, taahhüt yok.",
   label: "AB'ye ihracat yapan firmalar için",
-  title: "Ücretsiz tarama",
-  lead:
-    "Sitenize ve satış kanallarınıza dışarıdan bakıyoruz. Madde 50 karşısında nerede durduğunuzu üç iş günü içinde bir sayfada gösteriyoruz.",
-  lookTitle: "Neye bakıyoruz",
+  title: "Ücretsiz AB hazırlık taraması",
+  lead: "Sitenize ve satış kanallarınıza AB'deki bir müşterinin gözüyle bakıyoruz.",
+  lookTitle: "Üç soruya cevap arıyoruz",
   questions: [
-    {
-      title: "AB kullanıcısına ulaşan yapay zekâ var mı?",
-      body: "Sohbet botu, yapay zekâyla yazılmış ürün açıklaması, üretilmiş görsel. Sitenizde ve pazaryeri sayfalarınızda.",
-    },
-    {
-      title: "Bildirim doğru yerde mi?",
-      body: "Madde 50 bildirimi ilk temasta ve ekranda olmalı. Kullanım koşullarının içinde olması yetmiyor.",
-    },
-    {
-      title: "KVKK ve GDPR metinleriniz bu kullanımı kapsıyor mu?",
-      body: "Aydınlatma ve gizlilik metinlerinde yapay zekâ kullanımının yeri var mı, yok mu.",
-    },
+    "Yapay zekâ kullandığınız yerlerde AB'nin istediği bildirimler var mı?",
+    "KVKK metinleriniz bu kullanımı kapsıyor mu?",
+    "Bir AB alıcısı tedarikçi anketi gönderse elinizde cevap var mı?",
   ],
-  backTitle: "Size ne dönüyor",
-  backBody:
-    "Üç iş günü içinde e-postanıza bir sayfalık özet: üç sorunun cevabı, gördüğümüz eksikler ve ilk yapılacak iş. Ücretsiz. Devamı için bir yükümlülük doğmuyor.",
-  backNote: "Tarama dışarıdan görülebilen sayfalara bakar; sistemlerinize erişim istemez. Hukuki görüş yerine geçmez.",
-  formTitle: "Tarama için beş bilgi",
+  backTitle: "Çıktı",
+  backBody: "Sonucu 3 iş günü içinde tek sayfalık bir özet olarak gönderiyoruz. Ücret yok, taahhüt yok.",
+  formTitle: "Tarama için bilgiler",
   fields: {
-    fullName: "Ad soyad",
-    workEmail: "İş e-postası",
-    company: "Firma",
-    site: "Web sitesi ya da mağaza adresi",
+    site: "Web siteniz ya da mağaza linkiniz",
     sitePlaceholder: "ornek.com ya da etsy.com/shop/…",
-    channel: "AB'ye nasıl satıyorsunuz?",
-    channelPlaceholder: "Seçin",
+    markets: "Hangi AB ülkelerine, hangi kanaldan satıyorsunuz?",
+    marketsHint: "Kendi siteniz, Amazon, Etsy vb.",
+    aiUses: "Yapay zekâyı nerede kullanıyorsunuz?",
+    asked: "Bugüne kadar bir AB alıcısı ya da pazaryeri yapay zekâ kullanımınızı sordu mu?",
+    yes: "Evet",
+    no: "Hayır",
+    stats: "Bulguların firma adı verilmeden toplu istatistikte kullanılmasına izin veriyorum.",
+    fullName: "Ad soyad",
+    workEmail: "E-posta",
   },
   errors: {
-    site: "Web sitesi ya da mağaza adresini yazın.",
-    channel: "AB'ye nasıl sattığınızı seçin.",
+    site: "Web sitenizi ya da mağaza linkinizi yazın.",
+    markets: "Hangi ülkelere, hangi kanaldan sattığınızı yazın.",
+    aiUses: "Yapay zekâyı nerede kullandığınızı işaretleyin.",
+    asked: "Evet ya da hayır seçin.",
   },
   submit: "Taramayı isteyin",
   waitlistSubmit: "Sıraya yazılın",
-  success: "Talebiniz alındı. Üç iş günü içinde bir sayfalık özeti e-postanıza gönderiyoruz.",
+  success: "Talebiniz alındı. Sonucu 3 iş günü içinde tek sayfalık bir özet olarak gönderiyoruz.",
   waitlistSuccess: "Sıraya yazıldınız. Yer açıldığında size yazacağız.",
-  counterOpen: (left: number) => `İlk ${FREE_SCAN_CAPACITY} firma için ücretsiz. Kalan yer: ${left}.`,
+  counterOpen: (left: number) => `İlk ${FREE_SCAN_CAPACITY} firma için. Kalan yer: ${left}.`,
   counterFull: `İlk ${FREE_SCAN_CAPACITY} firmalık yer doldu. Formu bırakırsanız sıraya yazıyoruz.`,
-  subject: "Ücretsiz tarama",
+  subject: "Ücretsiz AB hazırlık taraması",
 } as const;
 
-/** The message stored with the lead: the two extra intake answers, then the campaign. */
-export function buildFreeScanMessage(input: { site: string; channelLabel: string; utm: string; waitlist: boolean }): string {
+/** The message stored with the lead: the five intake answers, then the campaign. */
+export function buildFreeScanMessage(input: {
+  site: string;
+  markets: string;
+  aiUses: string[];
+  asked: boolean;
+  statsConsent: boolean;
+  utm: string;
+  waitlist: boolean;
+}): string {
+  const oneLine = (v: string) => v.replace(/\s+/g, " ").trim();
   return [
     "[free-scan]",
     input.waitlist ? "[waitlist]" : "",
-    `Site: ${input.site}`,
-    `Kanal: ${input.channelLabel}`,
+    `1. Site: ${oneLine(input.site)}`,
+    `2. Ülkeler ve kanal: ${oneLine(input.markets)}`,
+    `3. Yapay zekâ kullanımı: ${input.aiUses.join(", ")}`,
+    `4. AB alıcısı ya da pazaryeri sordu mu: ${input.asked ? "evet" : "hayır"}`,
+    `5. Toplu istatistik izni: ${input.statsConsent ? "evet" : "hayır"}`,
     input.utm ? `UTM: ${input.utm}` : "UTM: yok",
   ]
     .filter(Boolean)

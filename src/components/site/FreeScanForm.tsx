@@ -1,16 +1,18 @@
 import { useState } from "react";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { supabase } from "@/integrations/supabase/db";
 import { useSiteCopy } from "@/hooks/useSite";
 import TurnstileWidget, { getTurnstileMessage } from "@/components/security/TurnstileWidget";
 import {
+  AI_USES,
   FREE_SCAN_COPY as t,
   FREE_SCAN_SERVICE_INTEREST,
-  SALES_CHANNELS,
   buildFreeScanMessage,
+  type AiUse,
 } from "@/lib/freeScan";
 import { formatUtm, readUtm } from "@/lib/utm";
 
@@ -19,17 +21,21 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_RE = /^\S+\.\S+$/;
 
 /**
- * The free scan's five intake fields. Same transport as LeadForm (the
- * demo-request function, Turnstile, honeypot, dwell time), so the row lands in
- * lead_submissions as form_type "contact", service_interest "free-scan". The
- * site address and the sales channel have no column of their own: the channel
- * goes to organization_type, and both go in the message with the campaign
- * parameters. The site address must not be sent as `website`, which is the
- * honeypot key.
+ * The free scan's intake: the DM template's five fields in its order, then
+ * name and e-mail. Same transport as LeadForm (the demo-request function,
+ * Turnstile, honeypot, dwell time), so the row lands in lead_submissions as
+ * form_type "contact", service_interest "free-scan". The five answers have no
+ * columns of their own and travel in the message with the campaign
+ * parameters. The function requires a company; the template does not ask for
+ * one, so the site address is sent as the company. It must not be sent as
+ * `website`, which is the honeypot key.
  */
 const FreeScanForm = ({ waitlist = false }: { waitlist?: boolean }) => {
   const { c, lang } = useSiteCopy();
-  const [values, setValues] = useState({ fullName: "", workEmail: "", company: "", site: "", channel: "" });
+  const [values, setValues] = useState({ site: "", markets: "", fullName: "", workEmail: "" });
+  const [aiUses, setAiUses] = useState<AiUse[]>([]);
+  const [asked, setAsked] = useState<"" | "yes" | "no">("");
+  const [statsConsent, setStatsConsent] = useState(false);
   const [website, setWebsite] = useState("");
   const [mountedAt] = useState(() => Date.now());
   const [loading, setLoading] = useState(false);
@@ -40,18 +46,20 @@ const FreeScanForm = ({ waitlist = false }: { waitlist?: boolean }) => {
   const [touched, setTouched] = useState(false);
 
   const set = (k: keyof typeof values, v: string) => setValues((p) => ({ ...p, [k]: v }));
+  const toggleUse = (v: AiUse) => setAiUses((p) => (p.includes(v) ? p.filter((x) => x !== v) : [...p, v]));
   const engage = () => setTouched(true);
   const emailValid = EMAIL_RE.test(values.workEmail.trim());
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    const site = values.site.trim().slice(0, 200);
+    if (!SITE_RE.test(site)) return setError(t.errors.site);
+    if (values.markets.trim().length < 2) return setError(t.errors.markets);
+    if (aiUses.length === 0) return setError(t.errors.aiUses);
+    if (!asked) return setError(t.errors.asked);
     if (values.fullName.trim().length < 2) return setError(t.fields.fullName);
     if (!EMAIL_RE.test(values.workEmail.trim())) return setError(t.fields.workEmail);
-    if (!values.company.trim()) return setError(t.fields.company);
-    if (!SITE_RE.test(values.site.trim())) return setError(t.errors.site);
-    const channel = SALES_CHANNELS.find((ch) => ch.value === values.channel);
-    if (!channel) return setError(t.errors.channel);
 
     if (!turnstileToken) {
       setError(getTurnstileMessage(lang));
@@ -67,14 +75,16 @@ const FreeScanForm = ({ waitlist = false }: { waitlist?: boolean }) => {
           formType: "contact",
           fullName: values.fullName.trim(),
           workEmail: values.workEmail.trim(),
-          company: values.company.trim(),
-          organizationType: channel.value,
+          company: site,
           mainInterest: FREE_SCAN_SERVICE_INTEREST,
           serviceInterest: FREE_SCAN_SERVICE_INTEREST,
           subject: t.subject,
           message: buildFreeScanMessage({
-            site: values.site.trim().slice(0, 300),
-            channelLabel: channel.label,
+            site,
+            markets: values.markets.slice(0, 600),
+            aiUses: AI_USES.filter((u) => aiUses.includes(u.value)).map((u) => u.label),
+            asked: asked === "yes",
+            statsConsent,
             utm: formatUtm(readUtm(window.location.search)),
             waitlist,
           }),
@@ -110,16 +120,97 @@ const FreeScanForm = ({ waitlist = false }: { waitlist?: boolean }) => {
     );
   }
 
+  const choiceCls =
+    "flex items-center gap-2.5 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground has-[:checked]:border-accent has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring";
+  const legendCls = "text-sm font-medium leading-snug text-foreground";
+
   return (
     <form
       onSubmit={onSubmit}
       onFocusCapture={engage}
       onPointerDownCapture={engage}
-      className="space-y-4"
+      className="space-y-5"
       noValidate
       data-testid="free-scan-form"
     >
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="space-y-1.5" data-intake="1">
+        <Label htmlFor="tarama-site">{t.fields.site}</Label>
+        <Input
+          id="tarama-site"
+          inputMode="url"
+          placeholder={t.fields.sitePlaceholder}
+          value={values.site}
+          onChange={(e) => set("site", e.target.value)}
+          autoComplete="url"
+          required
+        />
+      </div>
+
+      <div className="space-y-1.5" data-intake="2">
+        <Label htmlFor="tarama-markets">{t.fields.markets}</Label>
+        <Textarea
+          id="tarama-markets"
+          rows={2}
+          value={values.markets}
+          onChange={(e) => set("markets", e.target.value)}
+          aria-describedby="tarama-markets-hint"
+          required
+        />
+        <p id="tarama-markets-hint" className="text-xs text-muted-foreground">
+          {t.fields.marketsHint}
+        </p>
+      </div>
+
+      <fieldset className="space-y-2" data-intake="3">
+        <legend className={legendCls}>{t.fields.aiUses}</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {AI_USES.map((u) => (
+            <label key={u.value} className={choiceCls}>
+              <input
+                type="checkbox"
+                name="tarama-ai-uses"
+                value={u.value}
+                checked={aiUses.includes(u.value)}
+                onChange={() => toggleUse(u.value)}
+                className="h-4 w-4 accent-[hsl(var(--accent))]"
+              />
+              {u.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="space-y-2" data-intake="4">
+        <legend className={legendCls}>{t.fields.asked}</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {(["yes", "no"] as const).map((v) => (
+            <label key={v} className={choiceCls}>
+              <input
+                type="radio"
+                name="tarama-asked"
+                value={v}
+                checked={asked === v}
+                onChange={() => setAsked(v)}
+                className="h-4 w-4 accent-[hsl(var(--accent))]"
+              />
+              {v === "yes" ? t.fields.yes : t.fields.no}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label className="flex items-start gap-2.5 text-sm leading-snug text-foreground" data-intake="5">
+        <input
+          type="checkbox"
+          id="tarama-stats"
+          checked={statsConsent}
+          onChange={(e) => setStatsConsent(e.target.checked)}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[hsl(var(--accent))]"
+        />
+        {t.fields.stats}
+      </label>
+
+      <div className="grid gap-4 border-t border-border pt-5 sm:grid-cols-2">
         <div className="space-y-1.5">
           <Label htmlFor="tarama-name">{t.fields.fullName}</Label>
           <Input id="tarama-name" value={values.fullName} onChange={(e) => set("fullName", e.target.value)} autoComplete="name" required />
@@ -133,41 +224,6 @@ const FreeScanForm = ({ waitlist = false }: { waitlist?: boolean }) => {
             </p>
           )}
         </div>
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="tarama-company">{t.fields.company}</Label>
-        <Input id="tarama-company" value={values.company} onChange={(e) => set("company", e.target.value)} autoComplete="organization" required />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="tarama-site">{t.fields.site}</Label>
-        <Input
-          id="tarama-site"
-          inputMode="url"
-          placeholder={t.fields.sitePlaceholder}
-          value={values.site}
-          onChange={(e) => set("site", e.target.value)}
-          autoComplete="url"
-          required
-        />
-      </div>
-      <div className="space-y-1.5">
-        <Label htmlFor="tarama-channel">{t.fields.channel}</Label>
-        <select
-          id="tarama-channel"
-          value={values.channel}
-          onChange={(e) => set("channel", e.target.value)}
-          required
-          className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          <option value="" disabled>
-            {t.fields.channelPlaceholder}
-          </option>
-          {SALES_CHANNELS.map((ch) => (
-            <option key={ch.value} value={ch.value}>
-              {ch.label}
-            </option>
-          ))}
-        </select>
       </div>
 
       <div className="hidden" aria-hidden="true">
