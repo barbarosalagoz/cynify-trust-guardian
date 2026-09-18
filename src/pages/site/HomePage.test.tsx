@@ -35,12 +35,30 @@ beforeEach(() => {
 });
 
 describe("HomePage hero", () => {
-  it("renders variant 1 by default in Turkish and remembers it", () => {
+  it("renders the EU-exporter hero by default in Turkish and remembers it", () => {
     renderHome("tr");
-    expect(screen.getByTestId("hero")).toHaveAttribute("data-hero-variant", "1");
+    expect(screen.getByTestId("hero")).toHaveAttribute("data-hero-variant", "2");
+    expect(screen.getByText("AB'ye ihracat yapan firmalar için")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HERO_COPY[2].tr.headline);
+    expect(screen.getByText(HERO_COPY[2].tr.subline)).toBeInTheDocument();
+    expect(sessionStorage.getItem(HERO_STORAGE_KEY)).toBe("2");
+  });
+
+  it("the Turkish default hero has no proof strip, no TÜİK line, and its CTA goes to /tarama", () => {
+    renderHome("tr");
+    expect(screen.queryByTestId("hero-proof")).toBeNull();
+    expect(screen.getByTestId("hero")).not.toHaveTextContent(/TÜİK|59 kontrol|257 test/);
+    const cta = screen.getByTestId("hero-cta-primary");
+    expect(cta).toHaveAttribute("href", "/tarama");
+    expect(cta).toHaveTextContent("Ücretsiz tarama");
+    // Secondary CTA: the sample report stays in the hero.
+    expect(screen.getByTestId("hero").querySelector("a[download]")).not.toBeNull();
+  });
+
+  it("?hero=1 still shows the earlier Turkish hero with its proof strip", () => {
+    renderHome("tr", "?hero=1");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(HERO_COPY[1].tr.headline);
     expect(screen.getByTestId("hero-proof")).toHaveTextContent("59 kontrol");
-    expect(sessionStorage.getItem(HERO_STORAGE_KEY)).toBe("1");
   });
 
   it("renders variant 2 by default in English", () => {
@@ -57,13 +75,38 @@ describe("HomePage hero", () => {
     expect(sessionStorage.getItem(HERO_STORAGE_KEY)).toBe("2");
   });
 
-  it("primary CTA goes to the free mini test and records the click with the variant", () => {
+  it("the other variants' primary CTA still goes to the free mini test and records the click", () => {
     renderHome("tr", "?hero=3");
-    const cta = screen.getByTestId("hero-cta-mini-test");
+    const cta = screen.getByTestId("hero-cta-primary");
     expect(cta).toHaveAttribute("href", "/mini-test");
     expect(cta).toHaveTextContent(HERO_COPY[3].tr.ctaPrimary);
     fireEvent.click(cta);
     const dl = (window as unknown as { dataLayer: Array<Record<string, unknown>> }).dataLayer;
     expect(dl.find((e) => e.event === "hero_cta_click")).toMatchObject({ hero_variant: 3, lang: "tr" });
+  });
+});
+
+describe("HomePage below the fold (EU-exporter alignment, 18 September 2026)", () => {
+  it("the training block is outside the hero and carries no launch price", () => {
+    renderHome("tr");
+    const hero = screen.getByTestId("hero");
+    const teaser = screen.getByTestId("training-teaser");
+    expect(hero.contains(teaser)).toBe(false);
+    expect(hero.querySelector('a[href="/egitim"]')).toBeNull();
+    expect(screen.getByTestId("audience-section").querySelector('a[href="/egitim"]')).not.toBeNull();
+    expect(document.body).not.toHaveTextContent(/Lansman|27\.900|Launch price/);
+  });
+
+  it("hides the Girişimler card in both languages", () => {
+    renderHome("tr");
+    expect(screen.getByTestId("audience-section")).not.toHaveTextContent(/Girişim|Founder Diagnostic/);
+    expect(document.querySelector('a[href="/founder-diagnostic"]')).toBeNull();
+  });
+
+  it("uses the approved frameworks heading", () => {
+    renderHome("tr");
+    expect(
+      screen.getByRole("heading", { name: "Türkiye'den AB'ye iş yapan şirketlerin karşılaştığı kurallar" }),
+    ).toBeInTheDocument();
   });
 });

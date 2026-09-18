@@ -19,7 +19,7 @@
  * in `index.ts`. Both ship in the same edge function, and this string is the
  * only way to tell which version is live once it is deployed.
  */
-export const KNOWLEDGE_VERSION = "2026-09-13";
+export const KNOWLEDGE_VERSION = "2026-09-18";
 
 export const KNOWLEDGE = `
 ## THE CYNIFY COMPLIANCE LADDER — FIVE STEPS (authoritative, matches /pricing)
@@ -43,8 +43,8 @@ number of steps, and never present a step that is not on this list.
    Link: /services/article50-quick-check
 
 3) "AI Okuryazarlığı Eğitimi" / "AI literacy training" — ₺34.900 + KDV.
-   Launch price ₺27.900 + KDV for the first 5 corporate customers or until
-   30 September 2026, whichever comes first. Half-day in-house session, up to
+   There is no launch or discounted price; the earlier launch offer has ended.
+   Half-day in-house session, up to
    20 people, attendance certificates, Article 4 record pack. The fee is
    credited against the audit. Link: /egitim
 

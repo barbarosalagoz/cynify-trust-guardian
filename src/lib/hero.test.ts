@@ -6,11 +6,14 @@
  */
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_HERO_VARIANT, HERO_COPY, resolveHeroVariant, type HeroVariant } from "./hero";
+import { DEFAULT_HERO_VARIANT, FOUNDER_COPY, HERO_COPY, resolveHeroVariant, type HeroVariant } from "./hero";
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const VARIANTS: HeroVariant[] = [1, 2, 3];
 const LANGS = ["tr", "en"] as const;
+// Copy the Founder supplied verbatim: no word caps, no proof line (see hero.ts).
+const isFounderCopy = (v: HeroVariant, lang: (typeof LANGS)[number]) =>
+  FOUNDER_COPY.some(([fv, fl]) => fv === v && fl === lang);
 
 // Fear, certification, guarantee and discovery-product language, both languages.
 const BANNED = [
@@ -23,25 +26,25 @@ describe("hero copy constraints", () => {
   for (const v of VARIANTS) {
     for (const lang of LANGS) {
       const h = HERO_COPY[v][lang];
-      it(`variant ${v} ${lang}: headline ≤ 12 words, subline ≤ 25 words`, () => {
+      it.skipIf(isFounderCopy(v, lang))(`variant ${v} ${lang}: headline ≤ 12 words, subline ≤ 25 words`, () => {
         expect(words(h.headline), h.headline).toBeLessThanOrEqual(12);
         expect(words(h.subline), h.subline).toBeLessThanOrEqual(25);
         expect(words(h.headline)).toBeGreaterThan(3);
       });
-      it(`variant ${v} ${lang}: proof line carries the real numbers`, () => {
+      it.skipIf(isFounderCopy(v, lang))(`variant ${v} ${lang}: proof line carries the real numbers`, () => {
         expect(h.proof).toMatch(/\b59\b/);
         expect(h.proof).toMatch(/\b257\b/);
         expect(h.proof).toMatch(/\b3\b/);
         expect(h.proof).toContain("SHA-256");
       });
       it(`variant ${v} ${lang}: no fear, certification, guarantee or discovery language`, () => {
-        const all = `${h.headline} ${h.subline} ${h.proof} ${h.ctaPrimary}`;
+        const all = `${h.label ?? ""} ${h.headline} ${h.subline} ${h.proof ?? ""} ${h.ctaPrimary}`;
         for (const re of BANNED) expect(all, `${re}`).not.toMatch(re);
       });
     }
     it(`variant ${v} tr: uses the "yapay zekâ" spelling and never suffixes "AI"`, () => {
       const tr = HERO_COPY[v].tr;
-      const all = `${tr.headline} ${tr.subline} ${tr.proof} ${tr.ctaPrimary}`;
+      const all = `${tr.label ?? ""} ${tr.headline} ${tr.subline} ${tr.proof ?? ""} ${tr.ctaPrimary}`;
       expect(all).not.toMatch(/yapay zeka\b/i);
       expect(all).not.toMatch(/\bAI'/);
       expect(all).not.toMatch(/\bYZ\b/);
@@ -66,13 +69,27 @@ describe("hero copy constraints", () => {
   });
 });
 
+describe("Turkish default hero (EU-exporter alignment, 18 September 2026)", () => {
+  const h = HERO_COPY[2].tr;
+  it("carries the one-pager copy, goes to /tarama and has no proof strip or TÜİK line", () => {
+    expect(h.label).toBe("AB'ye ihracat yapan firmalar için");
+    expect(h.headline).toBe("AB'nin yapay zekâ kuralları yürürlükte. Türkiye'den satıyor olmanız fark etmiyor.");
+    expect(h.subline).toContain("Madde 50, 2 Ağustos 2026'dan beri uygulanıyor.");
+    expect(h.subline).toContain("Nerede durduğunuzu üç iş gününde gösteriyoruz.");
+    expect(h.ctaPrimary).toBe("Ücretsiz tarama");
+    expect(h.ctaPrimaryTo).toBe("/tarama");
+    expect(h.proof).toBeUndefined();
+    expect(`${h.headline} ${h.subline}`).not.toMatch(/TÜİK|59 kontrol|257/);
+  });
+});
+
 describe("resolveHeroVariant", () => {
-  it("defaults per locale: TR 1, EN 2", () => {
-    expect(DEFAULT_HERO_VARIANT).toEqual({ tr: 1, en: 2 });
-    expect(resolveHeroVariant("", undefined, "tr")).toBe(1);
+  it("defaults per locale: TR 2, EN 2", () => {
+    expect(DEFAULT_HERO_VARIANT).toEqual({ tr: 2, en: 2 });
+    expect(resolveHeroVariant("", undefined, "tr")).toBe(2);
     expect(resolveHeroVariant("", undefined, "en")).toBe(2);
     expect(resolveHeroVariant("", "", "en")).toBe(2);
-    expect(resolveHeroVariant("?utm=x", "nope", "tr")).toBe(1);
+    expect(resolveHeroVariant("?utm=x", "nope", "tr")).toBe(2);
     expect(resolveHeroVariant("", "4", "en")).toBe(2);
   });
   it("the build-time flag overrides both locales", () => {

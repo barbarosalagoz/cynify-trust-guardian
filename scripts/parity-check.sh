@@ -9,7 +9,7 @@ fail() { printf '  \033[31mFAIL\033[0m %s\n' "$1"; FAIL=$((FAIL+1)); }
 
 # Every route reachable from src/App.tsx that should render (not redirect).
 ROUTES_200=(
-  / /ai-governance /quick-scan /mini-test /expert-report /egitim /uyum-programi
+  / /ai-governance /quick-scan /mini-test /tarama /expert-report /egitim /uyum-programi
   /founder-diagnostic /workflow-sprint /ai-enablement /pricing /compliance /evidence
   /services/article50-quick-check /about /contact /blog /webinar
   /blog/eu-ai-act-turkish-companies /blog/kvkk-ai-every-prompt-data-processing

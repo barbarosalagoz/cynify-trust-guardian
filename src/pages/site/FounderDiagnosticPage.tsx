@@ -6,7 +6,7 @@ const copy: Record<"tr" | "en", OfferPageContent> = {
   tr: {
     seoTitle: "Founder Diagnostic — önce AI değil, darboğaz | Cynify",
     seoDesc:
-      "Girişimler için yapılandırılmış teşhis: 90 dakikalık görüşme, 8 alanlı yazılı rapor, 30 günlük deney planı ve 1 hafta asenkron destek. ₺12.900 + KDV lansman fiyatı.",
+      "Girişimler için yapılandırılmış teşhis: 90 dakikalık görüşme, 8 alanlı yazılı rapor, 30 günlük deney planı ve 1 hafta asenkron destek. ₺12.900 + KDV.",
     eyebrow: "Founder Diagnostic",
     title: "Önce AI değil, darboğaz.",
     sub:
@@ -14,7 +14,6 @@ const copy: Record<"tr" | "en", OfferPageContent> = {
     priceLabel: "Teşhis bedeli",
     price: "₺12.900 + KDV",
     priceNote: "Tek kurucu veya kurucu ekip için; uzaktan yapılır.",
-    badge: "Lansman fiyatı",
     includedTitle: "Süreç ve çıktılar",
     included: [
       { icon: ClipboardList, title: "Ön form", body: "Görüşmeden önce iş modelinizi, metriklerinizi ve mevcut tıkanmalarınızı toplarız." },
@@ -34,7 +33,7 @@ const copy: Record<"tr" | "en", OfferPageContent> = {
   en: {
     seoTitle: "Founder Diagnostic — the bottleneck before the AI | Cynify",
     seoDesc:
-      "A structured diagnostic for founders: 90-minute session, an eight-part written report, a 30-day experiment plan and one week of async support. ₺12,900 + VAT launch price.",
+      "A structured diagnostic for founders: 90-minute session, an eight-part written report, a 30-day experiment plan and one week of async support. ₺12,900 + VAT.",
     eyebrow: "Founder Diagnostic",
     title: "The bottleneck first, the AI second.",
     sub:
@@ -42,7 +41,6 @@ const copy: Record<"tr" | "en", OfferPageContent> = {
     priceLabel: "Diagnostic fee",
     price: "₺12,900 + VAT",
     priceNote: "For a founder or founding team; delivered remotely.",
-    badge: "Launch price",
     includedTitle: "Process and deliverables",
     included: [
       { icon: ClipboardList, title: "Intake form", body: "We collect your business model, metrics and current blockers before the session." },

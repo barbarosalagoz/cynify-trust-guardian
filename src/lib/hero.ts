@@ -16,20 +16,41 @@
  *
  * Variant selection: ?hero=N on the URL (per visit, for review and
  * screenshots), else VITE_HERO_VARIANT (build-time global override), else
- * the locale default (TR 1, EN 2). The variant a visitor saw is kept in
+ * the locale default (TR 2, EN 2). The variant a visitor saw is kept in
  * sessionStorage so the mini test can record it with mini_test_started
  * (src/lib/cro.ts).
+ *
+ * 18 September 2026, EU-exporter alignment: the Turkish default moved from 1
+ * to 2, and Turkish variant 2 now carries the Founder's one-pager copy word
+ * for word. That copy is exempt from the word caps and has no proof line
+ * (FOUNDER_COPY below); its primary CTA goes to the free scan at /tarama. The
+ * other five heroes are unchanged and are reachable with ?hero=N. A full
+ * rewrite is planned for the following week.
  */
 import type { Lang } from "@/i18n/site";
 
 export type HeroVariant = 1 | 2 | 3;
 
 export interface HeroCopy {
+  /** Eyebrow above the headline; the page's default eyebrow when absent. */
+  label?: string;
   headline: string;
   subline: string;
-  proof: string;
+  /** Engine-figures strip under the subline; not rendered when absent. */
+  proof?: string;
   ctaPrimary: string;
+  /** Where the primary CTA goes; the free mini test when absent. */
+  ctaPrimaryTo?: string;
 }
+
+export const DEFAULT_CTA_PRIMARY_TO = "/mini-test";
+
+/**
+ * Heroes whose text the Founder supplied verbatim. hero.test.ts skips the
+ * word caps and the proof-line requirement for these; the banned-language and
+ * spelling checks still apply.
+ */
+export const FOUNDER_COPY: ReadonlyArray<readonly [HeroVariant, Lang]> = [[2, "tr"]];
 
 export const HERO_TENSIONS: Record<HeroVariant, string> = {
   1: "shadow-AI gap: your people already use AI; your company cannot show it",
@@ -66,11 +87,12 @@ export const HERO_COPY: Record<HeroVariant, Record<Lang, HeroCopy>> = {
   },
   2: {
     tr: {
-      headline: "AB müşteriniz soracak. Sözle değil, raporla yanıt verin.",
+      label: "AB'ye ihracat yapan firmalar için",
+      headline: "AB'nin yapay zekâ kuralları yürürlükte. Türkiye'den satıyor olmanız fark etmiyor.",
       subline:
-        "AB'de şirketlerin %20'si yapay zekâ kullanıyor; kullanmayanların %52,5'i hukuki belirsizliği neden gösteriyor (Eurostat 2025). Sorulduğunda elinizde atıflı, hash'li bir rapor olsun.",
-      proof: PROOF.tr,
-      ctaPrimary: CTA_PRIMARY.tr,
+        "Madde 50, 2 Ağustos 2026'dan beri uygulanıyor. Sitenizdeki sohbet botu, yapay zekâyla yazılmış ürün açıklaması ya da üretilmiş görsel bir AB kullanıcısına ulaşıyorsa sorumluluk sizde. Nerede durduğunuzu üç iş gününde gösteriyoruz.",
+      ctaPrimary: "Ücretsiz tarama",
+      ctaPrimaryTo: "/tarama",
     },
     en: {
       headline: "Your EU customer will ask. Answer with a report, not a promise.",
@@ -99,10 +121,11 @@ export const HERO_COPY: Record<HeroVariant, Record<Lang, HeroCopy>> = {
 };
 
 /**
- * Default per locale (Founder decision, 7 September 2026): Turkish visitors
- * get the shadow-AI gap (1), English visitors the EU-customer question (2).
+ * Default per locale. 7 September 2026: Turkish visitors got the shadow-AI
+ * gap (1), English visitors the EU-customer question (2). 18 September 2026:
+ * Turkish moved to the EU-customer variant (2) to match the one-pager.
  */
-export const DEFAULT_HERO_VARIANT: Record<Lang, HeroVariant> = { tr: 1, en: 2 };
+export const DEFAULT_HERO_VARIANT: Record<Lang, HeroVariant> = { tr: 2, en: 2 };
 export const HERO_STORAGE_KEY = "cynify_hero_variant";
 
 const asVariant = (value: unknown): HeroVariant | null => {
