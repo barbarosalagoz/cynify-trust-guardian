@@ -28,7 +28,7 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["fiyat", "ucret", "maliyet", "kac para", "paket", "teklif", "merdiven", "adim"],
       answer:
-        "Cynify'ın uyum merdiveni beş adımdır:\n\n1. Ücretsiz Mini Risk Testi — Ücretsiz\n2. Madde 50 Hızlı Kontrol — ₺4.900 + KDV / €149\n3. AI Okuryazarlığı Eğitimi — ₺34.900 + KDV (lansman ₺27.900)\n4. Cynify Uyum Programı — ₺59.900/yıl (üyelere ₺44.900)\n5. AI Kullanım Risk Denetimi — €1.490 / ₺74.900\n\nTüm fiyatlar KDV / uygulanabilir vergiler hariçtir. Detay: [Fiyatlandırma](/pricing)",
+        "Cynify'ın uyum merdiveni beş adımdır:\n\n1. Ücretsiz Mini Risk Testi — Ücretsiz\n2. Madde 50 Hızlı Kontrol — ₺4.900 + KDV / €149\n3. AI Okuryazarlığı Eğitimi — ₺34.900 + KDV\n4. Cynify Uyum Programı — ₺59.900/yıl (üyelere ₺44.900)\n5. AI Kullanım Risk Denetimi — €1.490 / ₺74.900\n\nTüm fiyatlar KDV / uygulanabilir vergiler hariçtir. Detay: [Fiyatlandırma](/pricing)",
     },
     {
       keys: ["hizli kontrol", "madde 50", "quick check", "disaridan tarama"],
@@ -104,7 +104,7 @@ const DATA: Record<FallbackLang, Entry[]> = {
     {
       keys: ["price", "pricing", "cost", "how much", "package", "quote", "ladder", "steps"],
       answer:
-        "Cynify's compliance ladder has five steps:\n\n1. Free mini risk test — Free\n2. Article 50 Quick Check — ₺4.900 + KDV / €149\n3. AI literacy training — ₺34,900 + VAT (launch ₺27,900)\n4. Cynify Compliance Programme — ₺59,900/year (members ₺44,900)\n5. AI Usage Risk Audit — €1,490 / ₺74,900\n\nAll prices exclude VAT / applicable taxes. More: [Pricing](/pricing)",
+        "Cynify's compliance ladder has five steps:\n\n1. Free mini risk test — Free\n2. Article 50 Quick Check — ₺4.900 + KDV / €149\n3. AI literacy training — ₺34,900 + VAT\n4. Cynify Compliance Programme — ₺59,900/year (members ₺44,900)\n5. AI Usage Risk Audit — €1,490 / ₺74,900\n\nAll prices exclude VAT / applicable taxes. More: [Pricing](/pricing)",
     },
     {
       keys: ["quick check", "article 50", "outside-in", "external scan"],

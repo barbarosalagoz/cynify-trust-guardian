@@ -88,8 +88,10 @@ describe("assistant knowledge matches the rest of the site", () => {
     }
   });
 
-  it("carries the training launch rule and the company name as the legal pages state them", () => {
-    expect(KB).toMatch(/first 5 corporate customers or until 30 September 2026/);
+  it("no longer offers the training launch price, and names the company as the legal pages state it", () => {
+    // Removed 18 September 2026; the offer expired on 30 September 2026.
+    expect(KB).not.toMatch(/27[.,]900|first 5 corporate customers|30 September 2026/);
+    expect(KB).toMatch(/no launch or discounted price/i);
     expect(KB).toContain("BLOCKFORGE AKADEMİ EĞİTİM LİMİTED ŞİRKETİ");
     expect(KB).not.toMatch(/Ltd\. Şti\./);
   });

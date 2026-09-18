@@ -29,9 +29,9 @@ export const staticRoutes = [
     // src/lib/freeScan.ts. Title and description mirror FREE_SCAN_COPY.
     path: "/tarama",
     sitemap: { changefreq: "weekly", priority: 0.9 },
-    title: "Ücretsiz tarama: AB yapay zekâ kuralları karşısında nerede duruyorsunuz | Cynify",
+    title: "Ücretsiz AB hazırlık taraması | Cynify",
     description:
-      "AB'ye satış yapan firmalar için ücretsiz tarama. Sitenize ve satış kanallarınıza üç soruyla bakıyor, üç iş günü içinde bir sayfalık özet gönderiyoruz. İlk 10 firma için.",
+      "Sitenize ve satış kanallarınıza AB'deki bir müşterinin gözüyle bakıyoruz. Sonucu 3 iş günü içinde tek sayfalık bir özet olarak gönderiyoruz. Ücret yok, taahhüt yok.",
   },
   {
     path: "/ai-governance",
@@ -80,7 +80,7 @@ export const staticRoutes = [
     sitemap: { changefreq: "monthly", priority: 0.9 },
     title: "Yapay Zekâ Okuryazarlığı Eğitimi | Cynify",
     description:
-      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Lansman fiyatı ₺27.900 — ilk 5 kurumsal müşteri veya 30 Eylül 2026'ya kadar. Madde 4 kayıt paketi dâhil.",
+      "Kurum içi yarım günlük yapay zekâ okuryazarlığı eğitimi: ₺34.900 + KDV, 20 kişiye kadar. Madde 4 kayıt paketi dâhil.",
   },
   {
     path: "/uyum-programi",
@@ -94,7 +94,7 @@ export const staticRoutes = [
     sitemap: { changefreq: "monthly", priority: 0.8 },
     title: "Founder Diagnostic — önce AI değil, darboğaz | Cynify",
     description:
-      "Girişimler için 90 dakikalık yapılandırılmış teşhis, 8 alanlı yazılı rapor ve 30 günlük deney planı. ₺12.900 + KDV lansman fiyatı.",
+      "Girişimler için 90 dakikalık yapılandırılmış teşhis, 8 alanlı yazılı rapor ve 30 günlük deney planı. ₺12.900 + KDV.",
   },
   {
     path: "/workflow-sprint",
