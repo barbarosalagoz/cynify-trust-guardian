@@ -15,6 +15,7 @@ import { lockupNavy, lockupWhite, markNavy, markWhite } from "@/assets/brand";
 import ChatAssistant from "@/components/site/ChatAssistant";
 import WebinarAnnouncementBar from "@/components/site/WebinarAnnouncementBar";
 import { webinarText } from "@/lib/webinar";
+import { captureUtm } from "@/lib/utm";
 import { sampleReportFileName, sampleReportPath, sampleReportText } from "@/lib/sampleReport";
 import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import { cookiePolicyPath, legalFooterLabels, legalInformationPath, privacyNoticePath } from "@/lib/legalRoutes";
@@ -64,12 +65,22 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
     setOpen(false);
   }, [pathname]);
 
+  // First-touch utm_* for the session, so a visitor who lands on the homepage
+  // from a campaign link still carries it when they reach /tarama.
+  useEffect(() => {
+    captureUtm(window.location.search);
+  }, [pathname]);
+
   const links = [
     { to: "/", label: c.nav.home, end: true },
     { to: "/egitim", label: c.nav.training },
     { to: "/uyum-programi", label: c.nav.programme },
   ];
 
+  // 18 September 2026: "Girişimler" is out of the main nav (desktop dropdown
+  // and mobile list) while the site is aligned to EU exporters. The routes
+  // and pages stay; set this to true to bring the group back.
+  const showStartupNav = false;
   const startupLinks = [
     { to: "/founder-diagnostic", label: c.nav.founderDiagnostic },
     { to: "/workflow-sprint", label: c.nav.workflowSprint },
@@ -142,6 +153,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 {l.label}
               </NavLink>
             ))}
+            {showStartupNav && (
             <DropdownMenu>
               <DropdownMenuTrigger className="inline-flex items-center gap-1 rounded-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 {c.nav.startups}
@@ -155,6 +167,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
+            )}
             {tailLinks.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass}>
                 {l.label}
@@ -210,7 +223,7 @@ const SiteLayout = ({ children }: { children: ReactNode }) => {
         {open && (
           <nav id="mobile-nav" aria-label="Mobile" className="reveal navbar:hidden border-t border-border bg-background">
             <ul className="container flex flex-col py-2">
-              {[...links, ...startupLinks, ...tailLinks].map((l) => (
+              {[...links, ...(showStartupNav ? startupLinks : []), ...tailLinks].map((l) => (
                 <li key={l.to} className="border-b border-border/60">
                   <Link
                     to={l.to}

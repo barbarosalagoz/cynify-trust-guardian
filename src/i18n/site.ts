@@ -160,8 +160,8 @@ export const siteCopy = {
     },
     seo: {
       home: {
-        title: "Cynify | Yapay zekâ yönetişimi, kanıt ve düzenleyici hazırlık",
-        desc: "Yapay zekâ kullanımınızın oluşturduğu kontrol boşluklarını, eksik kanıtları ve öncelikli adımları gösteren atıflı yönetişim raporları. AB Yapay Zekâ Yasası hazırlığı, Madde 4 okuryazarlık, Madde 50 şeffaflık, KVKK ve GDPR.",
+        title: "Cynify | AB'ye ihracat yapan firmalar için yapay zekâ hazırlığı",
+        desc: "Avrupa'ya ürün ihraç eden e-ihracat firmaları için AB yapay zekâ hazırlığı. Madde 50 bildirimleri, KVKK metinleri ve AB'li alıcıların tedarikçi anketleri için kanıt raporları.",
       },
       ai: {
         title: "Yapay Zekâ Yönetişimi Değerlendirmesi — Cynify",
@@ -193,7 +193,7 @@ export const siteCopy = {
       ctaTraining: "Yapay Zekâ Okuryazarlığı Eğitimi",
       ctaMiniTest: "Ücretsiz mini risk testi",
       trainingTeaser:
-        "Uyum yolculuğu eğitimle başlar: yarım günlük kurum içi oturum ₺34.900 + KDV (20 kişiye kadar). Lansman fiyatı ₺27.900 + KDV — ilk 5 kurumsal müşteri için veya 30 Eylül 2026'ya kadar.",
+        "Uyum yolculuğu eğitimle başlar: yarım günlük kurum içi oturum ₺34.900 + KDV (20 kişiye kadar).",
       lifecycleTitle: "Uçtan uca yönetişim döngüsü",
       lifecycleSub: "Kullanım kapsamının belirlenmesinden versiyonlu rapora kadar kanıta dayalı, tek bir metodolojiyle ilerleyen süreç.",
       lifecycle: [
@@ -204,7 +204,7 @@ export const siteCopy = {
         { n: "05", title: "Yeniden değerlendirme", body: "İyileştirme sonrası kontrolleri yeniden değerlendirin; ilerleme denetlenebilir biçimde kayda geçer." },
         { n: "06", title: "Rapor", body: "Şablon ve puanlama sürümü kayıtlı, versiyonlu ve savunulabilir bir yönetişim raporu üretin." },
       ],
-      frameworksTitle: "Birincil düzenleyici çerçeveler",
+      frameworksTitle: "Türkiye'den AB'ye iş yapan şirketlerin karşılaştığı kurallar",
       frameworksSub: "Kontroller ve bulgular, aşağıdaki çerçevelerle ilişkilendirilerek raporlanır.",
       frameworks: [
         { name: "AB Yapay Zekâ Yasası", body: "Yürürlükteki ve yaklaşan yükümlülükler için hazırlık değerlendirmesi ve hazırlayıcı öneriler. 2 Ağustos 2026'dan bu yana uygulanan Madde 50 şeffaflık yükümlülükleri — etkileşim bildirimi, sentetik içerik işaretlemesi ve yapay zekâ üretimi metin etiketlemesi — ayrı bir kontrol grubu olarak değerlendirilir." },
@@ -409,7 +409,7 @@ export const siteCopy = {
       disclaimer: "Bu içerik genel bilgilendirme amaçlıdır ve hukuki danışmanlık değildir.",
     },
     footer: {
-      tagline: "Türkiye ve AB'deki şirketler için yapay zekâ yönetişimi ve uyumluluk danışmanlığı.",
+      tagline: "AB'ye ihracat yapan firmalar için yapay zekâ hazırlığı ve kanıt raporları.",
       services: "Hizmetler",
       company: "Şirket",
       legal: "Cynify",
@@ -843,7 +843,7 @@ export const siteCopy = {
       ctaTraining: "AI literacy training",
       ctaMiniTest: "Free mini risk test",
       trainingTeaser:
-        "Compliance starts with training: a half-day in-house session at ₺34,900 + VAT for up to 20 people. Launch price ₺27,900 + VAT — for the first 5 corporate customers or until 30 September 2026.",
+        "Compliance starts with training: a half-day in-house session at ₺34,900 + VAT for up to 20 people.",
       lifecycleTitle: "One governance lifecycle, end to end",
       lifecycleSub: "From an inventory record to a versioned report — one evidence-based methodology.",
       lifecycle: [
@@ -854,7 +854,7 @@ export const siteCopy = {
         { n: "05", title: "Reassess", body: "Re-evaluate controls after remediation so progress is captured as an auditable revision." },
         { n: "06", title: "Report", body: "Generate a versioned, defensible governance report that records its template and scoring version." },
       ],
-      frameworksTitle: "Primary regulatory frameworks",
+      frameworksTitle: "The rules you meet working between Türkiye and the EU",
       frameworksSub: "Controls and findings are mapped to the frameworks that apply to your organisation.",
       frameworks: [
         { name: "EU AI Act", body: "Readiness assessment and preparatory recommendations for current and upcoming obligations. The Article 50 transparency duties that have applied since 2 August 2026 — interaction disclosure, synthetic content marking and AI-generated text labelling — are assessed as their own control group." },

@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check } from "lucide-react";
-import { HERO_COPY, rememberHeroVariant, resolveHeroVariant } from "@/lib/hero";
+import { DEFAULT_CTA_PRIMARY_TO, HERO_COPY, rememberHeroVariant, resolveHeroVariant } from "@/lib/hero";
 import { trackEvent } from "@/lib/cro";
 import { Button } from "@/components/ui/button";
 import SiteLayout from "@/components/site/SiteLayout";
@@ -10,6 +10,12 @@ import RedactedLine from "@/components/site/RedactedLine";
 import WebinarHomeSection from "@/components/site/WebinarHomeSection";
 import { useSeo, useSiteCopy } from "@/hooks/useSite";
 import reportMockup from "@/assets/report_preview.png.asset.json";
+
+// 18 September 2026: the startup track is hidden on the homepage and removed
+// from the main nav while the site is aligned to EU exporters. Its routes and
+// pages are untouched; flip this to bring the card back.
+const SHOW_STARTUP_TRACK = false;
+const STARTUP_TRACK_TO = "/founder-diagnostic";
 
 const audienceCopy = {
   tr: [
@@ -54,7 +60,7 @@ const HomePage = () => {
   const { c, lang } = useSiteCopy();
   const { search } = useLocation();
   // Phase 3 hero variants: ?hero=N for review, VITE_HERO_VARIANT as a global
-  // override, otherwise the locale default (TR 1, EN 2). Remembered per
+  // override, otherwise the locale default (TR 2, EN 2). Remembered per
   // session so the mini test can record which hero the visitor saw
   // (mini_test_started, src/lib/cro.ts).
   const heroVariant = resolveHeroVariant(search, import.meta.env.VITE_HERO_VARIANT, lang);
@@ -63,6 +69,9 @@ const HomePage = () => {
   useSeo(c.seo.home.title, c.seo.home.desc, lang);
   const pills = c.home.frameworks.map((f) => f.name).slice(0, 4);
   const pipeline = c.home.lifecycle.slice(0, 6);
+  const audiences = audienceCopy[lang === "en" ? "en" : "tr"].filter(
+    (a) => SHOW_STARTUP_TRACK || a.to !== STARTUP_TRACK_TO,
+  );
 
   return (
     <SiteLayout>
@@ -86,7 +95,7 @@ const HomePage = () => {
           <div className="reveal relative lg:col-span-7" data-hero-variant={heroVariant} data-testid="hero">
             <p className="eyebrow rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              {c.home.heroEyebrow}
+              {hero.label ?? c.home.heroEyebrow}
             </p>
             <h1 className="mt-6 max-w-[19ch] text-balance font-display text-[2.1rem] font-semibold leading-[1.1] text-primary-foreground sm:text-4xl md:text-5xl lg:text-[3.35rem]">
               {hero.headline}
@@ -94,12 +103,14 @@ const HomePage = () => {
             <p className="mt-6 max-w-[58ch] text-base leading-[1.75] text-primary-foreground/75 md:text-lg">
               {hero.subline}
             </p>
-            <p
-              className="mt-4 font-mono text-[12px] uppercase tracking-[0.12em] text-primary-foreground/60"
-              data-testid="hero-proof"
-            >
-              {hero.proof}
-            </p>
+            {hero.proof && (
+              <p
+                className="mt-4 font-mono text-[12px] uppercase tracking-[0.12em] text-primary-foreground/60"
+                data-testid="hero-proof"
+              >
+                {hero.proof}
+              </p>
+            )}
             <ul className="mt-7 flex flex-wrap gap-2">
               {pills.map((p) => (
                 <li
@@ -117,8 +128,8 @@ const HomePage = () => {
                 asChild
               >
                 <Link
-                  to="/mini-test"
-                  data-testid="hero-cta-mini-test"
+                  to={hero.ctaPrimaryTo ?? DEFAULT_CTA_PRIMARY_TO}
+                  data-testid="hero-cta-primary"
                   onClick={() => trackEvent("hero_cta_click", { hero_variant: heroVariant, lang })}
                 >
                   {hero.ctaPrimary} <ArrowRight className="ml-1.5 h-4 w-4" />
@@ -129,14 +140,6 @@ const HomePage = () => {
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Button
                 size="lg"
-                variant="outline"
-                className="h-12 w-full rounded-full border-primary-foreground/25 bg-primary-foreground/[0.04] px-6 text-[15px] text-primary-foreground backdrop-blur-sm transition-colors hover:bg-primary-foreground/10 hover:text-primary-foreground sm:w-auto"
-                asChild
-              >
-                <Link to="/egitim">{c.home.ctaTraining}</Link>
-              </Button>
-              <Button
-                size="lg"
                 variant="ghost"
                 className="h-12 w-full rounded-full px-6 text-[15px] text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
                 asChild
@@ -144,9 +147,6 @@ const HomePage = () => {
                 <Link to="/pricing">{c.nav.pricing}</Link>
               </Button>
             </div>
-            <p className="mt-4 max-w-[52ch] text-[13px] leading-relaxed text-primary-foreground/60">
-              {c.home.trainingTeaser}
-            </p>
           </div>
           <div className="reveal relative lg:col-span-5" style={{ animationDelay: "0.12s" }}>
             <RedactedLine lang={lang} />
@@ -172,14 +172,20 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Audience split */}
-      <section className="section-padding">
-        <div className="container grid gap-6 md:grid-cols-2">
-          {audienceCopy[lang === "en" ? "en" : "tr"].map((a) => (
+      {/* Audience split. The training block lives here, below the fold; it was
+          in the hero until 18 September 2026. */}
+      <section className="section-padding" data-testid="audience-section">
+        <div className={`container grid gap-6 ${audiences.length > 1 ? "md:grid-cols-2" : "max-w-3xl"}`}>
+          {audiences.map((a) => (
             <article key={a.title} className="card-surface flex h-full flex-col rounded-2xl p-7 md:p-8">
               <p className="eyebrow text-accent">{a.eyebrow}</p>
               <h2 className="mt-4 font-display text-xl font-semibold text-foreground md:text-2xl">{a.title}</h2>
               <p className="mt-3 text-[15px] leading-[1.75] text-muted-foreground">{a.body}</p>
+              {a.to === "/egitim" && (
+                <p className="mt-3 text-[14px] leading-[1.7] text-muted-foreground" data-testid="training-teaser">
+                  {c.home.trainingTeaser}
+                </p>
+              )}
               <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-5">
                 {a.items.map((i) => (
                   <li key={i} className="flex gap-2.5 text-[14px] leading-[1.6] text-muted-foreground">

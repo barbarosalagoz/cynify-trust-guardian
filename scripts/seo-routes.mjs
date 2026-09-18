@@ -20,9 +20,18 @@ export const staticRoutes = [
   {
     path: "/",
     sitemap: { changefreq: "weekly", priority: 1.0 },
-    title: "Cynify | Yapay zekâ yönetişimi, kanıt ve düzenleyici hazırlık",
+    title: "Cynify | AB'ye ihracat yapan firmalar için yapay zekâ hazırlığı",
     description:
-      "Yapay zekâ kullanımınızın oluşturduğu kontrol boşluklarını, eksik kanıtları ve öncelikli adımları gösteren atıflı yönetişim raporları. AB Yapay Zekâ Yasası hazırlığı, Madde 4 okuryazarlık, Madde 50 şeffaflık, KVKK ve GDPR.",
+      "Avrupa'ya ürün ihraç eden e-ihracat firmaları için AB yapay zekâ hazırlığı. Madde 50 bildirimleri, KVKK metinleri ve AB'li alıcıların tedarikçi anketleri için kanıt raporları.",
+  },
+  {
+    // Turkish only; copy and the hand-set "ilk 10 firma" counter are in
+    // src/lib/freeScan.ts. Title and description mirror FREE_SCAN_COPY.
+    path: "/tarama",
+    sitemap: { changefreq: "weekly", priority: 0.9 },
+    title: "Ücretsiz tarama: AB yapay zekâ kuralları karşısında nerede duruyorsunuz | Cynify",
+    description:
+      "AB'ye satış yapan firmalar için ücretsiz tarama. Sitenize ve satış kanallarınıza üç soruyla bakıyor, üç iş günü içinde bir sayfalık özet gönderiyoruz. İlk 10 firma için.",
   },
   {
     path: "/ai-governance",

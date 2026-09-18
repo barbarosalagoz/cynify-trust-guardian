@@ -50,6 +50,7 @@ import ContactUsPage from "./pages/site/ContactUsPage";
 import SiteBlogPage from "./pages/site/BlogPage";
 import BlogArticlePage from "./pages/site/BlogArticlePage";
 import QuickScanPage from "./pages/site/QuickScanPage";
+import TaramaPage from "./pages/site/TaramaPage";
 import ExpertReportPage from "./pages/site/ExpertReportPage";
 import TrainingPage from "./pages/site/TrainingPage";
 import PricingPage from "./pages/site/PricingPage";
@@ -129,6 +130,7 @@ function AppRoutes() {
       <Route path="/ai-governance" element={<AiGovernanceServicePage />} />
       <Route path="/quick-scan" element={<QuickScanPage />} />
       <Route path="/mini-test" element={<QuickScanPage />} />
+      <Route path="/tarama" element={<TaramaPage />} />
       <Route path="/expert-report" element={<ExpertReportPage />} />
       <Route path="/egitim" element={<TrainingPage />} />
       <Route path="/uyum-programi" element={<ComplianceProgrammePage />} />
