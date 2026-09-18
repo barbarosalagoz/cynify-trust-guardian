@@ -20,6 +20,7 @@ ROUTES_200=(
   /tr/cerez-politikasi /en/cookie-policy
   /tr/gizlilik-ve-kvkk-aydinlatma-metni /en/privacy-notice
   /tr/yasal-bilgiler /en/legal-information
+  /en/articles/two-clocks /tr/makaleler/iki-saat
   # client-side <Navigate> routes: the edge must still serve the SPA shell (200),
   # the redirect happens in the router.
   /compliance-programme /fiyatlandirma
@@ -51,14 +52,14 @@ echo "== 1b. Prerendered routes carry their body in the HTML =="
 # Crawlers and link unfurlers do not run JavaScript. Every seo-routes entry must
 # serve visible text inside #root, not an empty mount point.
 # The indexable routes are the ones in the deployed sitemap, which the build
-# generates from seoRoutes(articles); hreflang expectations come from the
-# static entries (articles have none). An empty list is a failure, not a pass.
+# generates from seoRoutes(articles, longformArticles); hreflang is expected on
+# the static entries that declare alternates and on every long-form article
+# URL (hreflangLinkCount), nowhere else. An empty list is a failure, not a pass.
 SEO_ROUTES=$(curl -s -m 25 "$BASE/sitemap.xml" | grep -oE '<loc>[^<]+</loc>' | sed -E 's#</?loc>##g; s#^https://cynify\.io##; s#^$#/#' |
   node --input-type=module -e '
-    const { staticRoutes } = await import("./scripts/seo-routes.mjs");
-    const alt = new Map(staticRoutes.map((r) => [r.path, r.alternates ? 3 : 0]));
+    const { hreflangLinkCount } = await import("./scripts/seo-routes.mjs");
     const paths = (await new Promise((ok) => { let d = ""; process.stdin.on("data", (c) => (d += c)).on("end", () => ok(d)); })).split("\n").filter(Boolean);
-    console.log(paths.map((p) => `${p} ${alt.get(p) ?? 0}`).join("\n"));')
+    console.log(paths.map((p) => `${p} ${hreflangLinkCount(p)}`).join("\n"));')
 n_seo=$(printf '%s' "$SEO_ROUTES" | grep -c . || true)
 [ "$n_seo" -ge 30 ] && pass "sitemap lists $n_seo indexable routes" || fail "sitemap lists $n_seo indexable routes (want >= 30; $BASE/sitemap.xml unreadable?)"
 
@@ -73,6 +74,31 @@ while read -r r want_alt; do
   alt=$(printf '%s' "$page" | grep -c 'rel="alternate" hreflang=')
   [ "$alt" = "$want_alt" ] && pass "$r hreflang links $alt" || fail "$r hreflang links $alt (want $want_alt)"
 done < <(printf '%s\n' "$SEO_ROUTES")
+
+echo
+echo "== 1c. Long-form articles: byline, article meta, JSON-LD, og:image =="
+# Every /en/articles/* and /tr/makaleler/* URL in the sitemap is one language
+# of a co-authored piece. Its prerendered HTML must carry both authors as
+# rel="author" links, article:published_time from the data, exactly one
+# Article JSON-LD naming both authors, and an og:image that actually serves.
+LONGFORM_ROUTES=$(printf '%s\n' "$SEO_ROUTES" | cut -d' ' -f1 | grep -E '^/(en/articles|tr/makaleler)/' || true)
+n_lf=$(printf '%s' "$LONGFORM_ROUTES" | grep -c . || true)
+[ "$n_lf" -ge 2 ] && pass "sitemap lists $n_lf long-form article URLs" || fail "sitemap lists $n_lf long-form article URLs (want >= 2)"
+for r in $LONGFORM_ROUTES; do
+  page=$(curl -s -m 25 "$BASE$r")
+  authors=$(printf '%s' "$page" | grep -o 'rel="author' | wc -l | tr -d ' ')
+  [ "$authors" = "2" ] && pass "$r byline links 2 authors" || fail "$r byline links $authors authors (want 2)"
+  meta_authors=$(printf '%s' "$page" | grep -o 'property="article:author"' | wc -l | tr -d ' ')
+  [ "$meta_authors" = "2" ] && pass "$r article:author x2" || fail "$r article:author x$meta_authors (want 2)"
+  published=$(printf '%s' "$page" | grep -o 'property="article:published_time" content="[^"]*"' | sed 's/.*content="//; s/"$//')
+  [[ "$published" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && pass "$r article:published_time $published" || fail "$r article:published_time '$published' (want an ISO date)"
+  ld=$(printf '%s' "$page" | grep -o '<script type="application/ld+json">[^<]*</script>' | grep -c '"@type":"Article"')
+  [ "$ld" = "1" ] && pass "$r one Article JSON-LD" || fail "$r Article JSON-LD blocks: $ld (want 1)"
+  printf '%s' "$page" | grep -o '<script type="application/ld+json">[^<]*</script>' | grep -q '"datePublished":"' && pass "$r JSON-LD has datePublished" || fail "$r JSON-LD lacks datePublished"
+  og=$(printf '%s' "$page" | grep -o 'property="og:image" content="[^"]*"' | sed 's/.*content="//; s/"$//; s#^https://cynify\.io##')
+  read -r code ctype < <(curl -s -o /dev/null -m 25 -w '%{http_code} %{content_type}' "$BASE$og")
+  [ "$code" = "200" ] && [[ "$ctype" == image/png* ]] && pass "$r og:image $og -> $code $ctype" || fail "$r og:image $og -> $code ${ctype:-<none>} (want 200 image/png)"
+done
 
 echo
 echo "== 2. _redirects fire as real 301s =="

@@ -1,0 +1,9 @@
+The font files in this directory are used only to rasterise the per-article
+social images at build time (scripts/og-image.mjs). They are the same faces
+the site loads from Google Fonts (src/index.css).
+
+  Inter          Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+  Space Grotesk  Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
+
+Both are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org

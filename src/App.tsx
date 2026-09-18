@@ -49,6 +49,7 @@ import AboutUsPage from "./pages/site/AboutUsPage";
 import ContactUsPage from "./pages/site/ContactUsPage";
 import SiteBlogPage from "./pages/site/BlogPage";
 import BlogArticlePage from "./pages/site/BlogArticlePage";
+import LongformArticlePage from "./pages/site/LongformArticlePage";
 import QuickScanPage from "./pages/site/QuickScanPage";
 import TaramaPage from "./pages/site/TaramaPage";
 import ExpertReportPage from "./pages/site/ExpertReportPage";
@@ -159,6 +160,12 @@ function AppRoutes() {
       <Route path="/blog" element={<SiteBlogPage />} />
       <Route path="/webinar" element={<WebinarPage />} />
       <Route path="/blog/:slug" element={<BlogArticlePage />} />
+      {/* Long-form co-authored pieces: one URL per language, prerendered
+          separately with its own head, hreflang pair and og:image
+          (src/data/longform.ts). Separate from the blog above, which keeps
+          one URL and an in-page language toggle. */}
+      <Route path="/en/articles/:slug" element={<LongformArticlePage lang="en" />} />
+      <Route path="/tr/makaleler/:slug" element={<LongformArticlePage lang="tr" />} />
       <Route path="/login" element={<GuestLoginRoute />} />
       <Route path="/signup" element={<GuestSignUpRoute />} />
       {/* Password recovery. Deliberately outside WorkspaceRouteGate: a recovery

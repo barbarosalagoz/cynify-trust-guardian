@@ -16,9 +16,11 @@ import { renderToString } from "react-dom/server";
 import { StaticRouter } from "react-router-dom/server";
 import { AppShell } from "./App";
 
-// scripts/prerender.mjs generates the blog's head entries and sitemap URLs from
-// the same data the article pages render, taken from this bundle.
+// scripts/prerender.mjs generates the blog's and the long-form pieces' head
+// entries, sitemap URLs and social images from the same data the pages render,
+// taken from this bundle.
 export { articles } from "./data/articles";
+export { longformArticles } from "./data/longform";
 
 export function render(url: string): string {
   const Router = ({ children }: { children: ReactNode }) => <StaticRouter location={url}>{children}</StaticRouter>;

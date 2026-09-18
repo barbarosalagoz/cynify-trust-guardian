@@ -6,11 +6,13 @@
  *   vite build --ssr src/entry-server.tsx --outDir dist-ssr
  *   node scripts/prerender.mjs                          (this file)
  *
- * One list drives all of it: seoRoutes(articles) from scripts/seo-routes.mjs.
- * For each entry this writes the crawler-visible <head> and the rendered body
- * into `<route>.html`, and the same list becomes dist/sitemap.xml. Before, the
- * head came from a Vite plugin and the sitemap was a hand-edited
- * public/sitemap.xml, and a page missing from either served the homepage head.
+ * One list drives all of it: seoRoutes(articles, longformArticles) from
+ * scripts/seo-routes.mjs. For each entry this writes the crawler-visible
+ * <head> and the rendered body into `<route>.html`, and the same list becomes
+ * dist/sitemap.xml. Before, the head came from a Vite plugin and the sitemap
+ * was a hand-edited public/sitemap.xml, and a page missing from either served
+ * the homepage head. Each long-form piece also gets its social image per
+ * language, rendered from its title and authors (scripts/og-image.mjs).
  *
  * Approach: renderToString in Node at build time, not a headless-browser
  * snapshot. Cloudflare Pages builds this repository itself with
@@ -38,6 +40,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { JSDOM } from "jsdom";
 
 import { clientOnlyRoutes } from "./client-routes.mjs";
+import { renderOgImage } from "./og-image.mjs";
 import { renderHead, renderNotFoundHead, seoRoutes, sitemapXml, SITE_ORIGIN } from "./seo-routes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -82,9 +85,9 @@ for (const key of ["window", "document", "navigator", "localStorage", "sessionSt
   Object.defineProperty(globalThis, key, { value: dom.window[key], configurable: true, writable: true });
 }
 
-const { render, articles } = await import(pathToFileURL(SSR_ENTRY).href);
+const { render, articles, longformArticles } = await import(pathToFileURL(SSR_ENTRY).href);
 
-const routes = seoRoutes(articles);
+const routes = seoRoutes(articles, longformArticles);
 const template = readFileSync(path.join(DIST, "index.html"), "utf8");
 if (!template.includes(EMPTY_ROOT)) {
   console.error("prerender: dist/index.html has no empty root -- was this step already run on this dist/?");
@@ -122,6 +125,18 @@ for (const route of clientOnlyRoutes) {
   writeFileSync(file, shell);
 }
 console.log(`prerender: ${clientOnlyRoutes.length} client-only routes written as empty shells`);
+
+// The og:image each long-form head points at, one per language, from the
+// same data: title and both author names.
+for (const article of longformArticles) {
+  for (const lang of ["en", "tr"]) {
+    const version = article.versions[lang];
+    const file = path.join(DIST, version.ogImage.slice(1));
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, renderOgImage({ title: version.title, authors: article.authors, lang }));
+    console.log(`prerender: ${version.ogImage.padEnd(44)} og:image`);
+  }
+}
 
 // Rendered through the router at a path no route matches, so the body is the
 // app's own NotFound page in the default language.

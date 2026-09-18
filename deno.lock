@@ -18,6 +18,7 @@
         "npm:@radix-ui/react-switch@^1.2.5",
         "npm:@radix-ui/react-toast@^1.2.14",
         "npm:@radix-ui/react-tooltip@^1.2.7",
+        "npm:@resvg/resvg-js@^2.6.2",
         "npm:@supabase/supabase-js@^2.115.0",
         "npm:@tanstack/react-query@^5.102.8",
         "npm:@testing-library/jest-dom@^6.6.0",

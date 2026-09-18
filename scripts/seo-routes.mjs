@@ -4,8 +4,9 @@
 // head, or have a head without being in the sitemap.
 //
 // Static pages are listed here by hand; blog articles are generated from
-// src/data/articles.ts by seoRoutes() below, so publishing an article is an
-// edit to that file only. Routed pages that must never be indexed (auth,
+// src/data/articles.ts and long-form co-authored pieces from
+// src/data/longform.ts by seoRoutes() below, so publishing either is an edit
+// to that file only. Routed pages that must never be indexed (auth,
 // purchase results, the signed-in area) are listed in client-routes.mjs, and
 // src/test/route-manifest.test.ts fails for any route in src/App.tsx that is in
 // neither list.
@@ -15,6 +16,16 @@
 // languages.
 export const SITE_ORIGIN = "https://cynify.io";
 export const DEFAULT_IMAGE = `${SITE_ORIGIN}/og/cynify-brand.png`;
+
+// Long-form co-authored pieces: one URL per language, English original at
+// /en/articles/<slug>, Turkish translation at /tr/makaleler/<slug>. The blog
+// at /blog/* is a separate, older family (one URL, in-page language toggle)
+// and is not touched by any of this. src/data/longform.ts derives each
+// version's path from these prefixes, and scripts/parity-check.sh uses them
+// to know which sitemap URLs must carry hreflang.
+export const LONGFORM_PREFIXES = { en: "/en/articles/", tr: "/tr/makaleler/" };
+/** Where scripts/prerender.mjs writes the per-article social image, under dist/. */
+export const longformOgPath = (lang, slug) => `/og/articles/${lang}/${slug}.png`;
 
 export const staticRoutes = [
   {
@@ -266,8 +277,13 @@ export const staticRoutes = [
 
 const ARTICLE_SITEMAP = { changefreq: "monthly", priority: 0.7 };
 
-/** Every indexable page: the static list plus one entry per blog article. */
-export function seoRoutes(articles) {
+/**
+ * Every indexable page: the static list, one entry per blog article and one
+ * entry per language of each long-form piece. A long-form entry carries
+ * `lang`, the hreflang pair, its generated og:image and an `article` object
+ * that renderHead turns into article:* meta and the Article JSON-LD.
+ */
+export function seoRoutes(articles, longform = []) {
   const articleRoutes = articles.map((a) => ({
     path: `/blog/${a.slug}`,
     title: `${a.versions.tr.title} — Cynify`,
@@ -275,7 +291,40 @@ export function seoRoutes(articles) {
     type: "article",
     sitemap: ARTICLE_SITEMAP,
   }));
-  return [...staticRoutes, ...articleRoutes];
+  const longformRoutes = longform.flatMap((a) => {
+    const alternates = { tr: a.versions.tr.path, en: a.versions.en.path };
+    return ["en", "tr"].map((lang) => {
+      const v = a.versions[lang];
+      return {
+        path: v.path,
+        lang,
+        alternates,
+        title: `${v.title} — Cynify`,
+        description: v.description,
+        type: "article",
+        image: `${SITE_ORIGIN}${v.ogImage}`,
+        sitemap: ARTICLE_SITEMAP,
+        article: {
+          headline: v.title,
+          publishedTime: a.datePublished,
+          modifiedTime: a.dateModified,
+          authors: a.authors.map((author) => ({ name: author.name, role: author.role[lang], url: author.url })),
+        },
+      };
+    });
+  });
+  return [...staticRoutes, ...articleRoutes, ...longformRoutes];
+}
+
+/**
+ * How many hreflang links a route's head carries: three (tr, en, x-default)
+ * where the page has a URL per language, none elsewhere. Used by
+ * scripts/parity-check.sh, which sees only the deployed sitemap URLs.
+ */
+export function hreflangLinkCount(path) {
+  const entry = staticRoutes.find((r) => r.path === path);
+  if (entry) return entry.alternates ? 3 : 0;
+  return Object.values(LONGFORM_PREFIXES).some((prefix) => path.startsWith(prefix)) ? 3 : 0;
 }
 
 export function sitemapXml(routes) {
@@ -295,6 +344,50 @@ const alternateLinks = (alternates) =>
     ? ["tr", "en"].map((l) => `\n    <link rel="alternate" hreflang="${l}" href="${SITE_ORIGIN}${alternates[l]}" />`).join("") +
       `\n    <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${alternates.en}" />`
     : "";
+
+/** The Article JSON-LD for a long-form route: both authors, both dates, from the data. */
+export function articleJsonLd(route) {
+  const { article } = route;
+  const url = `${SITE_ORIGIN}${route.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.headline,
+    description: route.description,
+    inLanguage: route.lang,
+    url,
+    mainEntityOfPage: url,
+    image: route.image ?? DEFAULT_IMAGE,
+    datePublished: article.publishedTime,
+    dateModified: article.modifiedTime,
+    author: article.authors.map((a) => ({ "@type": "Person", name: a.name, jobTitle: a.role, url: a.url })),
+    publisher: {
+      "@type": "Organization",
+      name: "Cynify",
+      url: SITE_ORIGIN,
+      logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/brand/cynify-lockup-navy.png` },
+    },
+  };
+}
+
+/**
+ * article:published_time, article:modified_time, one article:author per
+ * author and the JSON-LD, for a route with an `article` object. Static in the
+ * prerendered head only, like canonical and hreflang: the page adds none of
+ * it at runtime, so a crawler that renders JavaScript sees one copy.
+ */
+const articleHead = (route) => {
+  if (!route.article) return "";
+  const { article } = route;
+  const meta = [
+    `<meta property="article:published_time" content="${escapeHtml(article.publishedTime)}" />`,
+    `<meta property="article:modified_time" content="${escapeHtml(article.modifiedTime)}" />`,
+    ...article.authors.map((a) => `<meta property="article:author" content="${escapeHtml(a.url)}" />`),
+  ];
+  // "<" cannot end the script element early once escaped inside the JSON.
+  const ld = JSON.stringify(articleJsonLd(route)).replace(/</g, "\\u003c");
+  return `\n    ${meta.join("\n    ")}\n    <script type="application/ld+json">${ld}</script>`;
+};
 
 /**
  * Head of dist/404.html, which Cloudflare Pages serves with HTTP 404 for any
@@ -346,6 +439,6 @@ export function renderHead(template, route) {
     .replace(/<meta name="twitter:description" content="[\s\S]*?">/, `<meta name="twitter:description" content="${description}">`)
     .replace(
       /<link rel="canonical" href="[\s\S]*?" \/>/,
-      `<link rel="canonical" href="${url}" />${alternateLinks(route.alternates)}`,
+      `<link rel="canonical" href="${url}" />${alternateLinks(route.alternates)}${articleHead(route)}`,
     );
 }

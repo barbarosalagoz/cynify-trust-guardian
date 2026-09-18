@@ -56,11 +56,14 @@ Rules that hold across the code:
 
 ```
 ├── src/
-│   ├── pages/site/          public pages (home, services, pricing, blog, legal, checkout results)
+│   ├── pages/site/          public pages (home, services, pricing, blog, long-form articles, legal, checkout results)
 │   ├── pages/legal/         markdown-backed legal pages (privacy, terms, cookies, legal information)
 │   ├── pages/app/           authenticated admin area (Purchases, Leads)
 │   ├── components/site/     layout, forms, PayTR checkout, chat assistant
 │   ├── content/legal/       legal markdown, TR + EN
+│   ├── data/articles.ts     blog posts (/blog/<slug>, one URL, in-page language toggle)
+│   ├── data/longform.ts     long-form co-authored pieces: /en/articles/<slug> + /tr/makaleler/<slug>,
+│   │                        authors, dates, block content; hreflang pair, Article JSON-LD and og:image derive from it
 │   ├── i18n/site.ts         site copy, TR + EN (key parity is tested)
 │   └── integrations/supabase/db.ts   the single Supabase client (publishable key)
 ├── supabase/
@@ -69,7 +72,9 @@ Rules that hold across the code:
 │   └── config.toml          per-function verify_jwt settings
 ├── public/                  _headers, _redirects, robots.txt, brand assets, sample PDFs
 ├── scripts/                 parity-check.sh, csp-browser-check.mjs, seo-routes.mjs (indexable pages: head,
-│                            body and dist/sitemap.xml via prerender.mjs), client-routes.mjs
+│                            body and dist/sitemap.xml via prerender.mjs), client-routes.mjs,
+│                            og-image.mjs (per-article 1200x630 social image, rendered at build from
+│                            the fonts under scripts/og/fonts)
 ├── compliance/              editorial review log, Article 50 decision log, OPEN_ACTIONS.md
 └── docs/                    hosting migration record, backlog, audits, archived Paddle decision record
 ```
